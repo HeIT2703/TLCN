@@ -1,0 +1,9 @@
+suite,total,passed,failed,incomplete
+testAlgorithmHelp,6,6,0,0
+testAlgorithms,9,9,0,0
+testDataAndPublicRuns,3,3,0,0
+testImportedDatasets,7,7,0,0
+testMainView,10,10,0,0
+testMassCandidateMask,4,4,0,0
+testMompVersions,6,6,0,0
+testUIState,6,6,0,0

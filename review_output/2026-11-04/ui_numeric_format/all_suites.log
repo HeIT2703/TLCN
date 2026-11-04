@@ -1,0 +1,65 @@
+Running testAlgorithmHelp
+......
+Done testAlgorithmHelp
+__________
+
+Running testAlgorithms
+.........
+Done testAlgorithms
+__________
+
+Running testDataAndPublicRuns
+..PUBLIC_RUN=eog_sample momp_v9 m=400 pair=[1617 2562] distance=9.707335142 runtime=1.4847
+PUBLIC_RUN=eog_sample stamp m=400 pair=[1617 2562] distance=9.707335142 runtime=6.5251
+PUBLIC_RUN=eog_sample stomp m=400 pair=[1617 2562] distance=9.707335142 runtime=3.9897
+PUBLIC_RUN=penguin_sample momp_v9 m=800 pair=[2199 3226] distance=22.09071556 runtime=1.6382
+PUBLIC_RUN=penguin_sample stamp m=800 pair=[2199 3226] distance=22.09071556 runtime=4.7855
+PUBLIC_RUN=penguin_sample stomp m=800 pair=[2199 3226] distance=22.09071556 runtime=1.6698
+.
+Done testDataAndPublicRuns
+__________
+
+Running testImportedDatasets
+.PREPARED_DEFAULT_SEGMENTS_PASS=71
+.....ECG_PUBLIC_RUN=momp_v9 pair=[660 3280] distance=0.948353720809 runtime=1.30746
+ECG_PUBLIC_RUN=stamp pair=[660 3280] distance=0.948353720809 runtime=6.43217
+ECG_PUBLIC_RUN=stomp pair=[660 3280] distance=0.948353720809 runtime=2.68434
+.
+Done testImportedDatasets
+__________
+
+Running testMainView
+..........
+Done testMainView
+__________
+
+Running testMassCandidateMask
+...MASS_STATOR_REGRESSION pair=[361 30815] distance=0.767746828348054 runtime=243.333
+.
+Done testMassCandidateMask
+__________
+
+Running testMompVersions
+......
+Done testMompVersions
+__________
+
+Running testUIState
+......
+Done testUIState
+__________
+
+              suite              total    passed    failed    incomplete
+    _________________________    _____    ______    ______    __________
+
+    {'testAlgorithmHelp'    }      6         6        0           0     
+    {'testAlgorithms'       }      9         9        0           0     
+    {'testDataAndPublicRuns'}      3         3        0           0     
+    {'testImportedDatasets' }      7         7        0           0     
+    {'testMainView'         }     10        10        0           0     
+    {'testMassCandidateMask'}      4         4        0           0     
+    {'testMompVersions'     }      6         6        0           0     
+    {'testUIState'          }      6         6        0           0     
+
+FORMATS=%d %d %d %d %d
+UI_TESTS_TOTAL=51 PASSED=51

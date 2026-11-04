@@ -128,6 +128,8 @@ windowLabel=uilabel(bar,'Text','Cửa sổ','FontSize',11,'FontColor',app.Muted)
 app.WindowSize=uieditfield(bar,'numeric','Value',1024,'Limits',[4 Inf], ...
     'RoundFractionalValues','on','ValueChangedFcn',@(~,~)app.changeWindow());
 app.WindowSize.Tooltip='Số mẫu hiển thị; không thay đổi dataset dùng để tìm motif.';
+% Integer fields show whole numbers (16384, not the default 1.638e+04).
+set([app.M app.Column app.First app.Count app.Seed app.Repeats app.WindowSize],'ValueDisplayFormat','%d');
 app.OverviewName=uilabel(bar,'Text','Chưa chạy','FontSize',11,'FontColor',app.Muted);
 app.ViewState=uilabel(bar,'Text','Xem trước','FontSize',11,'FontColor',app.Muted);
 app.ToA=uibutton(bar,'Text','Tới A','Enable','off','ButtonPushedFcn',@(~,~)app.goToMotif(1));
