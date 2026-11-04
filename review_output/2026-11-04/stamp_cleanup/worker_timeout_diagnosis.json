@@ -1,0 +1,6 @@
+{
+  "classification": "verification_harness_timeout",
+  "worker_folder": "results/tpaa0d08ad_79d4_4eb8_9c08_4fa764c69b0c",
+  "cause": "55-second wall-clock harness deadline expired after MATLAB startup consumed about 52 seconds; event log shows STAMP finished two repeats in about 2.65 seconds and MASS V2 was making progress when harness cleanup cancelled it. No algorithm error was emitted.",
+  "repair": "Use the existing project smoke_async budget of 180 seconds, with event polling; no product code changes."
+}

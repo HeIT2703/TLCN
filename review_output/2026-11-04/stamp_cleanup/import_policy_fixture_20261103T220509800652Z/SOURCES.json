@@ -1,0 +1,37 @@
+{
+  "files": [
+    {
+      "path": "src/MOMP/github_699300b/momp_v2.m",
+      "original_name": "momp_v2.m",
+      "sha256": "013a09b969e4eb78f32dabd34ec6bfca9a781a368102c84c506de7efcb81a5b3",
+      "bytes": 9275,
+      "status": "downloaded",
+      "role": "original_matlab",
+      "collection": "MOMP",
+      "source_url": "https://github.com/maryam-shchgh/momp",
+      "download_url": "https://example.invalid/fixture/momp_v2.m",
+      "resolved_download_url": "https://example.invalid/fixture/momp_v2.m",
+      "authors": [
+        "Maryam Shahcheraghi",
+        "Chin-Chia Michael Yeh",
+        "Yan Zheng",
+        "Junpeng Wang",
+        "Zhongfang Zhuang",
+        "Liang Wang",
+        "Mahashweta Das",
+        "Eamonn Keogh"
+      ],
+      "code_authors": [],
+      "license": "No repository-wide license declared; preserve upstream notices.",
+      "downloaded_at_utc": "2026-11-03T22:05:09.858499+00:00",
+      "commit": "699300b25b6a13ce543c0fd88106f9c02a2ddc3a",
+      "repository_maintainer": "Maryam Shahcheraghi",
+      "code_author_note": "Individual code authors are not named in this file; distributed by the MOMP authors."
+    },
+    {
+      "path": "src/UCR_HundredQuestions/Have we ever seen a pattern that looks just like this/findNN.m",
+      "sha256": "9e66feeaa97407da7b7fe8808ff71a0f28c86c478302ea005d8c586897a26e23"
+    }
+  ],
+  "updated_at_utc": "2026-11-03T22:05:09.858499+00:00"
+}

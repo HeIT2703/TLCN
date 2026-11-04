@@ -1,0 +1,12 @@
+{
+  "method": "computer-use sky window capture of the actual MATLAB uialert",
+  "verified": true,
+  "title": "Chạy batch tuần tự",
+  "text_wraps_and_is_readable": true,
+  "long_content_scrolls": true,
+  "final_paragraph_visible_after_scroll": true,
+  "ok_button_closes_dialog": true,
+  "parent_ui_restored": true,
+  "exportapp_captures_the_dialog": false,
+  "screenshot_payload_saved": false
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "path": "ui/MotifDemoApp.m",
+    "sha256": "b8931881510e90cbe7f593b8dab078bd615f0b0ab0397cf3f8af7b0667b0723e"
+  },
+  {
+    "path": "ui/+motifdemo/buildMainUI.m",
+    "sha256": "3e74e7a3e36fc97e5c355419b14659ff1ffd5a65798bdd480f6ea157cfdc2875"
+  },
+  {
+    "path": "ui/README.md",
+    "sha256": "8a01b98896ecbb8eb398ed5f30c56ed1def56dd23bc207250c7d455f82b826af"
+  }
+]

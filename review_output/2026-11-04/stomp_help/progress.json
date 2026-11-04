@@ -1,0 +1,53 @@
+{
+  "status": "complete",
+  "approval": "User replied yes to retaining one serial STOMP 1D choice, parallel source-only, and extending STOMP help; synchronize result explanation, docs and verify. Existing no-Git manual-backup exception continues.",
+  "current_behavior": "One stomp choice uses one-column mSTAMP adapter; parallel source not registered; STOMP help has five brief steps while result explanation separately has six.",
+  "flow": "catalog -> native ?/algorithmHelp -> algorithmInfo; result detail -> algorithmSteps; runAlgorithm -> stomp_mstamp_ui unchanged.",
+  "allowed_paths": [
+    "ui/+motifdemo/algorithmInfo.m",
+    "ui/+motifdemo/algorithmSteps.m",
+    "ui/README.md",
+    "ui/INTEGRATIONS.md",
+    "ui/STOMP.md"
+  ],
+  "out_of_scope": [
+    "Algorithm math",
+    "Original src files",
+    "Catalog/manifest semantics",
+    "Thesis Word/PDF",
+    "Datasets",
+    "Historical results",
+    "Parallel execution"
+  ],
+  "units": [
+    {
+      "id": "stomp_explanation",
+      "status": "complete"
+    },
+    {
+      "id": "documentation",
+      "status": "complete"
+    },
+    {
+      "id": "verification_review",
+      "status": "complete"
+    }
+  ],
+  "verification_plan": [
+    "Existing testAlgorithmHelp and testAlgorithms suites",
+    "Native ? buttons in single/family/version/result views and four tabs",
+    "Real STOMP result vs independent full-profile test and Seed invariance",
+    "Protected source/catalog hash equality and whole meaningful diff review"
+  ],
+  "next_action": "None. Deliver completion report.",
+  "verification": {
+    "regression": "14 passed, 0 failed, 0 incomplete",
+    "native": "Passed: four question-button locations, four tabs, five inspected exports; real loader, ECG result and Seed invariance",
+    "integrity": "92 protected hashes and four backup hashes match; algorithm math and source-only parallel status unchanged",
+    "static": "0 Code Analyzer messages across two changed MATLAB files",
+    "review": "Complete meaningful diff reviewed; other algorithm family branches unchanged; documentation links valid",
+    "diagnosis": "verification_diagnosis.json: initial fixture input mismatch repaired in harness only"
+  },
+  "completed_at_utc": "2026-11-03T22:27:03.793310+00:00",
+  "completion": "COMPLETION.md"
+}

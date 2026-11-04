@@ -1,0 +1,254 @@
+[
+  {
+    "path": "ui/MotifDemoApp.m",
+    "sha256": "e307d3cb4bac5119d6a2eb57d565a77ef450644b2abfb203d381d3830ce478bb"
+  },
+  {
+    "path": "ui/+motifdemo/algorithmHelp.m",
+    "sha256": "ca6a60807822f7e86d06c0162302c8ef9b37d5a2f2aa0b8fef7aef7b7197c785"
+  },
+  {
+    "path": "ui/+motifdemo/algorithmInfo.m",
+    "sha256": "d4edf69a972e2e310c7a99bee48e16dd9155cc0a12a4e8fa1fba618af3dd6387"
+  },
+  {
+    "path": "ui/+motifdemo/algorithmSteps.m",
+    "sha256": "b4b85089fe064fed591a26afb5818072b3c2605a9fe7fd896bf46a2d99880ab8"
+  },
+  {
+    "path": "ui/+motifdemo/batchWorker.m",
+    "sha256": "70c77c732982df28ce784fcb9afa97ecb937188399cbe7416dfb767fe86da23e"
+  },
+  {
+    "path": "ui/+motifdemo/buildMainUI.m",
+    "sha256": "3e74e7a3e36fc97e5c355419b14659ff1ffd5a65798bdd480f6ea157cfdc2875"
+  },
+  {
+    "path": "ui/+motifdemo/catalog.m",
+    "sha256": "52a3deb1e2ca181a5e8ae23e1ec1b7f794f37220a5fd083fba11ae1687ab5202"
+  },
+  {
+    "path": "ui/+motifdemo/checkpoint.m",
+    "sha256": "5a35970062138a5d2c2bbdf476c750591b0dfa8b2977d730a01ed6f0c6d285b0"
+  },
+  {
+    "path": "ui/+motifdemo/context.m",
+    "sha256": "5c9d271d9ee14b0e5e2a4eb5d959d271ac55c94903bf5ef77eb035ecaf69f34c"
+  },
+  {
+    "path": "ui/+motifdemo/datasets.m",
+    "sha256": "54b8c1359a05cf23a786202d6a3474ffac6c50b799c0580d56722ec6d3d77a6f"
+  },
+  {
+    "path": "ui/+motifdemo/envelope.m",
+    "sha256": "dcc47548669795458d859fbc2e89ed2462a112a45e30fc61d9288d0556794aba"
+  },
+  {
+    "path": "ui/+motifdemo/loadDataset.m",
+    "sha256": "031342112fa9353d19f33b7b91bbb76ca7c45b95a37e60b641f98193b75de4a3"
+  },
+  {
+    "path": "ui/+motifdemo/massSearch.m",
+    "sha256": "2f9da26b49a00b63f5d28849b029e455c041546fad047c4423365a4473a94973"
+  },
+  {
+    "path": "ui/+motifdemo/MotifDetailApp.m",
+    "sha256": "71dd4de154b8592a35a003fa787cac54e1b63542a98af20578a6426d080dfe95"
+  },
+  {
+    "path": "ui/+motifdemo/normalize.m",
+    "sha256": "12b2270184a56ca8632b3048327712d468149465926c641ec0cd98ba345b7616"
+  },
+  {
+    "path": "ui/+motifdemo/plotPair.m",
+    "sha256": "6debc8f6203f48141d8795d7a012e4c6a3bb4ee9453e826a84ac30e679a238a2"
+  },
+  {
+    "path": "ui/+motifdemo/realtimeWorker.m",
+    "sha256": "5111d254023f956767aa4c72cdd61b1d7a89c501198624628407adf7e62441f3"
+  },
+  {
+    "path": "ui/+motifdemo/runAlgorithm.m",
+    "sha256": "eae22588abe1569ada9ad15dc5607bc3a00cc43c54ef22c5344de31dc0db272e"
+  },
+  {
+    "path": "ui/+motifdemo/sourceBrowser.m",
+    "sha256": "89661156ec038d7c87168e7387725eeffada44f6571b49f99695d185de515aa4"
+  },
+  {
+    "path": "ui/+motifdemo/streamPosition.m",
+    "sha256": "bc96ff2d4dd3d1147bc3284636ea75394ac515d93a6ff95f3a5e7af690c09ac2"
+  },
+  {
+    "path": "ui/+motifdemo/streamViewport.m",
+    "sha256": "93dc31b8568614b028fb69d28cd9380015857a911962f37a14ff7fb02563d3d6"
+  },
+  {
+    "path": "ui/+motifdemo/utcSeconds.m",
+    "sha256": "ff38bbdf674717981c46cfc58d49bf636444d22fc62dc060912b2fdb7d34a345"
+  },
+  {
+    "path": "ui/+motifdemo/validateInput.m",
+    "sha256": "32ccbac648a12c6990033354b141d8ffea93a92cab6284689fa3beb4ab10ee84"
+  },
+  {
+    "path": "ui/+motifdemo/WorkerProcess.m",
+    "sha256": "1e1546fa3f6d2fbdca1718abd1d3d3d66e5470b44c4f4582452b7f35abf005d8"
+  },
+  {
+    "path": "ui/+motifdemo/writeEvent.m",
+    "sha256": "4fded856deef89810f4ea294abc4b06e7b05418daab21d75dde0ae6ce9451ca6"
+  },
+  {
+    "path": "ui/integrations/MASS/MASS_V2.m",
+    "sha256": "517efe579301adf31ecadd6a45ddee5e60decad5972e6ad7bcddb6e3b1114d52"
+  },
+  {
+    "path": "ui/integrations/MASS/MASS_V3.m",
+    "sha256": "d8b70b103734264535632ce72fa87a743158881d6d4b4c9b3408dbe7335afb41"
+  },
+  {
+    "path": "ui/integrations/MASS/MASS_V4.m",
+    "sha256": "5a8bc4b5b0619fffd4efbb70e4e2ae23e9581b83e8ddc30e4a2c7f76378bd9ee"
+  },
+  {
+    "path": "ui/integrations/MASS/zNorm.m",
+    "sha256": "bc1f7c67217175ff3314abb87f289a14f042fe29f82cdc2c6cd58fb88c6d8ff3"
+  },
+  {
+    "path": "ui/integrations/MOMP/ktip_v1.m",
+    "sha256": "41facb861551a64dd52827022f9338d17bd3d822a7a450cf3b19bb4a4a4bfb33"
+  },
+  {
+    "path": "ui/integrations/MOMP/ktip_v2.m",
+    "sha256": "d0aac7a98c2eefee99f7a8ad74ca7f5e77f856ab37426f1e66a546860f95051f"
+  },
+  {
+    "path": "ui/integrations/MOMP/momp_historical_ui.m",
+    "sha256": "66071f9ca4acc974d5151e06e8b98de162f7d89b9563aed2a5210c3f8bf6745a"
+  },
+  {
+    "path": "ui/integrations/MOMP/momp_v2_ui.m",
+    "sha256": "8eb64497dfb3f1d08c034de18063efe69211d1d3ad29f02d4fdfb23b2ce52b0f"
+  },
+  {
+    "path": "ui/integrations/MOMP/momp_v3_ui.m",
+    "sha256": "c94961cb4403f7197b25eab8c92ef50f1b6f9b4b044be65b3242b2b6371a551e"
+  },
+  {
+    "path": "ui/integrations/MOMP/momp_v4_ui.m",
+    "sha256": "39fb070d9bdec19eade13953da4b24da0fe7b38293168f1111afb0e5adef6f09"
+  },
+  {
+    "path": "ui/integrations/MOMP/momp_v5_ui.m",
+    "sha256": "89a838ed37521cf095a76548234dd1d1d60de8bdfb1b656edfbc507131161dc0"
+  },
+  {
+    "path": "ui/integrations/MOMP/momp_v6_ui.m",
+    "sha256": "92932a5a2c0af5d6f62c0ce1b4517b1afbc3b4952e83b92ec9312ca931156fed"
+  },
+  {
+    "path": "ui/integrations/MOMP/momp_v9_ui.m",
+    "sha256": "20ebce5558777b6bde6ef9ac8e69d83aa00f8ea271c48dc4e5d96437f7b3f570"
+  },
+  {
+    "path": "ui/integrations/MOMP/mpx_v2.m",
+    "sha256": "9cf72d821941f5fbde28b9cb02fa920c8d532eb2a3a0c4e1c506362bf335db20"
+  },
+  {
+    "path": "ui/integrations/MOMP/paa.m",
+    "sha256": "51eafcb8c7209d6f7798dcb8acbb04f12808046351b10fd804143998a67d39d4"
+  },
+  {
+    "path": "ui/integrations/SCRIMP/scrimp_core.m",
+    "sha256": "fa962a3b02d72bbcb54b80c3e129f75388c5c611ea02cac915140a7396c3b36a"
+  },
+  {
+    "path": "ui/integrations/STAMP/Time_series_Self_Join_Fast.m",
+    "sha256": "f7d5ff21c82f5c5e5877310601531f1245dd3ddb17cdbd0cb2353bf1fb00fa9d"
+  },
+  {
+    "path": "ui/integrations/STOMP/stomp_mstamp_ui.m",
+    "sha256": "cb05f1614bea5ae8e2c646498f185d2fbe6da95a766ef39ce6ca02b4a9f6fa88"
+  },
+  {
+    "path": "ui/tests/capture_demo.m",
+    "sha256": "9a9211baf6f787a027d65b0ce7777ef37b546a83c3d20ed5e7b5dd28587a6a97"
+  },
+  {
+    "path": "ui/tests/development_check.m",
+    "sha256": "c082b50d232f79490983138e4b49023d2741f0fe1a6b2333141a4d0f4d19355a"
+  },
+  {
+    "path": "ui/tests/PollExitFixture.m",
+    "sha256": "0d4384930f4b05f0aa30212ff2ea655b998ffc12dedbc57b1e588b00ddae57a8"
+  },
+  {
+    "path": "ui/tests/run_checks.m",
+    "sha256": "6e6c5cbedc26a29ed474c941b89a760e24a7fe51ee4f939a60aeeb3c63396f07"
+  },
+  {
+    "path": "ui/tests/smoke_async.m",
+    "sha256": "ffdea5c0832c1df367c5bc63188167a3a17e8b6169fb5f5a778679d593e3f428"
+  },
+  {
+    "path": "ui/tests/smoke_force_stop.m",
+    "sha256": "fbe1517d7e366a1d9cf859fbba7e88e723f31caff2bc309ceb400e2d381b2fd1"
+  },
+  {
+    "path": "ui/tests/smoke_imports.m",
+    "sha256": "2989373bf4afd22e805d0238f7d919c8884b3f5b83a969225f12a8922c30fbc7"
+  },
+  {
+    "path": "ui/tests/smoke_realtime.m",
+    "sha256": "06ff70fd911592f4ec7813890086dfc24058f50a248471b0a6000031a1bbbf90"
+  },
+  {
+    "path": "ui/tests/smoke_smoothing.m",
+    "sha256": "6f633a38e49b045bcbcd86237aeae0a07ee5d40c35f83243b39217ee67575bff"
+  },
+  {
+    "path": "ui/tests/smoke_ui.m",
+    "sha256": "96b13d5a34b89bf66fa4c60b42f85111414fd185406f93a929d03be0e3a1ceb6"
+  },
+  {
+    "path": "ui/tests/testAlgorithmHelp.m",
+    "sha256": "2aceec15f8cd204c3658fcc3b2e3de1f5ac18dc8ac5d19a52adf5ca2c8d7695f"
+  },
+  {
+    "path": "ui/tests/testAlgorithms.m",
+    "sha256": "de4b42a865193a5603dae2c1f99ad5178bbdf1f85396385234d707bc2fd4a52c"
+  },
+  {
+    "path": "ui/tests/testDataAndPublicRuns.m",
+    "sha256": "f9d618455218af90c85ff43ce726f777bc302b14716195c4e72e30df6374003d"
+  },
+  {
+    "path": "ui/tests/testImportedDatasets.m",
+    "sha256": "099dcd5eb915df44d9b7aec0e974e12cd470bd36f26fac32b582139d8917e1aa"
+  },
+  {
+    "path": "ui/tests/testMassCandidateMask.m",
+    "sha256": "c40fd8b5a03639cfac2e1785e701abe255f6cfcafb356cee16f77263b903be72"
+  },
+  {
+    "path": "ui/tests/testMompVersions.m",
+    "sha256": "3fe987d926cd4d6466734ef6968427d1f7a43cbbbd80e0acb3dc211d933621ca"
+  },
+  {
+    "path": "run_motif_demo.m",
+    "sha256": "dc60537f7c41f9a8d7fa436af53a91a16fffc382acecab73a6dffee81a2db2bb"
+  },
+  {
+    "path": "SOURCES.json",
+    "sha256": "24c1b0df0c0870245bf19c1ff589810587cd9734ea1773906bffd58c80e062a0"
+  },
+  {
+    "path": "SOURCE_CATALOG.json",
+    "sha256": "2162a02ece77decebf2b2fd377e59fb59f6b720550f8c1c8791bf57661b183d2"
+  },
+  {
+    "path": "ui/integrations/manifest.json",
+    "sha256": "c8263358ac0c2edb023d04ac38a2916cf71cb327e6fed16c3873833721681652"
+  }
+]

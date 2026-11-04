@@ -1,0 +1,14 @@
+{
+  "generator_exercised_in_isolation": true,
+  "source_rows": 30,
+  "changed_paths": [
+    "src/MOMP/ktip_v1.m",
+    "src/MOMP/github_699300b/ktip_v2.m",
+    "src/MOMP/mpx_v2.m",
+    "src/MOMP/paa.m"
+  ],
+  "only_changed_field": "status",
+  "ordering_unchanged": true,
+  "manifest_unchanged_except_fixture_timestamp": true,
+  "real_manifest_written": false
+}

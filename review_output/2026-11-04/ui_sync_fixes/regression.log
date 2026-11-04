@@ -1,0 +1,46 @@
+Running testAlgorithms
+.........
+Done testAlgorithms
+__________
+
+Running testMompVersions
+......
+Done testMompVersions
+__________
+
+Running testAlgorithmHelp
+......
+Done testAlgorithmHelp
+__________
+
+Running testUIState
+......
+Done testUIState
+__________
+
+Running testMassCandidateMask
+...MASS_STATOR_REGRESSION pair=[361 30815] distance=0.767746828348054 runtime=69.136
+.
+Done testMassCandidateMask
+__________
+
+Running testDataAndPublicRuns
+..PUBLIC_RUN=eog_sample momp_v9 m=400 pair=[1617 2562] distance=9.707335142 runtime=0.0864
+PUBLIC_RUN=eog_sample stamp m=400 pair=[1617 2562] distance=9.707335142 runtime=0.6709
+PUBLIC_RUN=eog_sample stomp m=400 pair=[1617 2562] distance=9.707335142 runtime=0.2067
+PUBLIC_RUN=penguin_sample momp_v9 m=800 pair=[2199 3226] distance=22.09071556 runtime=0.0803
+PUBLIC_RUN=penguin_sample stamp m=800 pair=[2199 3226] distance=22.09071556 runtime=0.5678
+PUBLIC_RUN=penguin_sample stomp m=800 pair=[2199 3226] distance=22.09071556 runtime=0.1891
+.
+Done testDataAndPublicRuns
+__________
+
+Running testImportedDatasets
+.PREPARED_DEFAULT_SEGMENTS_PASS=71
+.....ECG_PUBLIC_RUN=momp_v9 pair=[660 3280] distance=0.948353720809 runtime=0.32075
+ECG_PUBLIC_RUN=stamp pair=[660 3280] distance=0.948353720809 runtime=2.61278
+ECG_PUBLIC_RUN=stomp pair=[660 3280] distance=0.948353720809 runtime=0.80407
+.
+Done testImportedDatasets
+__________
+

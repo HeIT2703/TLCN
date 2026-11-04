@@ -1,0 +1,13 @@
+exported
+saved fig_architecture
+saved fig_momp_flow
+saved fig_datasets
+saved fig_motifs
+saved fig_momp_stages
+saved fig_runtime_datasets
+saved fig_speedup_prune
+saved fig_scaling_n
+saved fig_effect_m
+saved fig_effect_noise
+saved fig_bad_cases
+saved fig_convergence

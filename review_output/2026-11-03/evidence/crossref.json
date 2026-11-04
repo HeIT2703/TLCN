@@ -1,0 +1,936 @@
+[
+  {
+    "ref": "1",
+    "query": "Temporary Rules of Retail Product Sales Time Series Based on the Matrix Profile",
+    "url": "https://api.crossref.org/works?query.title=Temporary+Rules+of+Retail+Product+Sales+Time+Series+Based+on+the+Matrix+Profile&rows=2",
+    "items": [
+      {
+        "title": [
+          "Temporary rules of retail product sales time series based on the matrix profile"
+        ],
+        "author": [
+          {
+            "given": "Hailin",
+            "family": "Li",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-5479-2873",
+            "authenticated-orcid": false,
+            "given": "Yenchun Jim",
+            "family": "Wu",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Shijie",
+            "family": "Zhang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-3208-3934",
+            "authenticated-orcid": false,
+            "given": "Jinchuan",
+            "family": "Zou",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Journal of Retailing and Consumer Services"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2021,
+              5
+            ]
+          ]
+        },
+        "published-online": null,
+        "published-print": {
+          "date-parts": [
+            [
+              2021,
+              5
+            ]
+          ]
+        },
+        "volume": "60",
+        "issue": null,
+        "page": "102431",
+        "DOI": "10.1016/j.jretconser.2020.102431",
+        "type": "journal-article",
+        "URL": "https://doi.org/10.1016/j.jretconser.2020.102431"
+      },
+      {
+        "title": [
+          "Matrix Profile-Based Interpretable Time Series Classifier"
+        ],
+        "author": [
+          {
+            "given": "Riccardo",
+            "family": "Guidotti",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Matteo",
+            "family": "D’Onofrio",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Frontiers in Artificial Intelligence"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2021,
+              10,
+              20
+            ]
+          ]
+        },
+        "published-online": {
+          "date-parts": [
+            [
+              2021,
+              10,
+              20
+            ]
+          ]
+        },
+        "published-print": null,
+        "volume": "4",
+        "issue": null,
+        "page": null,
+        "DOI": "10.3389/frai.2021.699448",
+        "type": "journal-article",
+        "URL": "https://doi.org/10.3389/frai.2021.699448"
+      }
+    ]
+  },
+  {
+    "ref": "2",
+    "query": "Matrix Profile-Based Interpretable Time Series Classifier",
+    "url": "https://api.crossref.org/works?query.title=Matrix+Profile-Based+Interpretable+Time+Series+Classifier&rows=2",
+    "items": [
+      {
+        "title": [
+          "Matrix Profile-Based Interpretable Time Series Classifier"
+        ],
+        "author": [
+          {
+            "given": "Riccardo",
+            "family": "Guidotti",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Matteo",
+            "family": "D’Onofrio",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Frontiers in Artificial Intelligence"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2021,
+              10,
+              20
+            ]
+          ]
+        },
+        "published-online": {
+          "date-parts": [
+            [
+              2021,
+              10,
+              20
+            ]
+          ]
+        },
+        "published-print": null,
+        "volume": "4",
+        "issue": null,
+        "page": null,
+        "DOI": "10.3389/frai.2021.699448",
+        "type": "journal-article",
+        "URL": "https://doi.org/10.3389/frai.2021.699448"
+      },
+      {
+        "title": [
+          "Matrix Profile based Shapelets Discovery for Time Series Classification"
+        ],
+        "author": [
+          {
+            "given": "Qin",
+            "family": "Tao",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Jun",
+            "family": "Yang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Bing",
+            "family": "Wang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Siyuan",
+            "family": "Jing",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Proceedings of the 9th International Conference on Computational Intelligence and Security"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2023
+            ]
+          ]
+        },
+        "published-online": null,
+        "published-print": {
+          "date-parts": [
+            [
+              2023
+            ]
+          ]
+        },
+        "volume": null,
+        "issue": null,
+        "page": "524-529",
+        "DOI": "10.3850/978-981-18-8813-7_p203-cd",
+        "type": "proceedings-article",
+        "URL": "https://doi.org/10.3850/978-981-18-8813-7_p203-cd"
+      }
+    ]
+  },
+  {
+    "ref": "3",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "ref": "4",
+    "query": "Motiflets Simple and Accurate Detection of Motifs in Time Series",
+    "url": "https://api.crossref.org/works?query.title=Motiflets+Simple+and+Accurate+Detection+of+Motifs+in+Time+Series&rows=2",
+    "items": [
+      {
+        "title": [
+          "Triadic time series motifs"
+        ],
+        "author": [
+          {
+            "given": "Wen-Jie",
+            "family": "Xie",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Rui-Qi",
+            "family": "Han",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Wei-Xing",
+            "family": "Zhou",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "EPL (Europhysics Letters)"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2019,
+              1,
+              30
+            ]
+          ]
+        },
+        "published-online": {
+          "date-parts": [
+            [
+              2019,
+              1,
+              30
+            ]
+          ]
+        },
+        "published-print": null,
+        "volume": "125",
+        "issue": "1",
+        "page": "18002",
+        "DOI": "10.1209/0295-5075/125/18002",
+        "type": "journal-article",
+        "URL": "https://doi.org/10.1209/0295-5075/125/18002"
+      },
+      {
+        "title": [
+          "Latent Time-Series Motifs"
+        ],
+        "author": [
+          {
+            "given": "Josif",
+            "family": "Grabocka",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "ISMLL, University of Hildesheim, Hildesheim, Germany"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Nicolas",
+            "family": "Schilling",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "ISMLL, University of Hildesheim, Hildesheim, Germany"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Lars",
+            "family": "Schmidt-Thieme",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "ISMLL, University of Hildesheim, Hildesheim, Germany"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "ACM Transactions on Knowledge Discovery from Data"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2016,
+              7,
+              20
+            ]
+          ]
+        },
+        "published-online": {
+          "date-parts": [
+            [
+              2016,
+              7,
+              20
+            ]
+          ]
+        },
+        "published-print": {
+          "date-parts": [
+            [
+              2017,
+              2,
+              28
+            ]
+          ]
+        },
+        "volume": "11",
+        "issue": "1",
+        "page": "1-20",
+        "DOI": "10.1145/2940329",
+        "type": "journal-article",
+        "URL": "https://doi.org/10.1145/2940329"
+      }
+    ]
+  },
+  {
+    "ref": "5",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "ref": "6",
+    "query": "LoCoMotif Discovering Time-Warped Motifs in Time Series",
+    "url": "https://api.crossref.org/works?query.title=LoCoMotif+Discovering+Time-Warped+Motifs+in+Time+Series&rows=2",
+    "items": [
+      {
+        "title": [
+          "LoCoMotif: discovering time-warped motifs in time series"
+        ],
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0002-4941-5480",
+            "authenticated-orcid": false,
+            "given": "Daan",
+            "family": "Van Wesenbeeck",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-6213-5427",
+            "authenticated-orcid": false,
+            "given": "Aras",
+            "family": "Yurtman",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-9560-3872",
+            "authenticated-orcid": false,
+            "given": "Wannes",
+            "family": "Meert",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0003-0378-3699",
+            "authenticated-orcid": false,
+            "given": "Hendrik",
+            "family": "Blockeel",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Data Mining and Knowledge Discovery"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2024,
+              5,
+              30
+            ]
+          ]
+        },
+        "published-online": {
+          "date-parts": [
+            [
+              2024,
+              5,
+              30
+            ]
+          ]
+        },
+        "published-print": {
+          "date-parts": [
+            [
+              2024,
+              7
+            ]
+          ]
+        },
+        "volume": "38",
+        "issue": "4",
+        "page": "2276-2305",
+        "DOI": "10.1007/s10618-024-01032-z",
+        "type": "journal-article",
+        "URL": "https://doi.org/10.1007/s10618-024-01032-z"
+      },
+      {
+        "title": [
+          "Parameter-free Spikelet: Discovering Different Length and Warped Time Series Motifs using an Adaptive Time Series Representation"
+        ],
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0002-8308-665X",
+            "authenticated-orcid": false,
+            "given": "Makoto",
+            "family": "Imamura",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "Tokai University Educational System, Tokyo Minato-ku, Japan"
+              }
+            ],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0009-0000-0489-1830",
+            "authenticated-orcid": false,
+            "given": "Takaaki",
+            "family": "Nakamura",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Mitsubishi Electric Corporation, Kanagawa-ken Kamakura, Japan"
+              }
+            ],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Proceedings of the 29th ACM SIGKDD Conference on Knowledge Discovery and Data Mining"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2023,
+              8,
+              4
+            ]
+          ]
+        },
+        "published-online": {
+          "date-parts": [
+            [
+              2023,
+              8,
+              4
+            ]
+          ]
+        },
+        "published-print": {
+          "date-parts": [
+            [
+              2023,
+              8,
+              6
+            ]
+          ]
+        },
+        "volume": null,
+        "issue": null,
+        "page": "857-866",
+        "DOI": "10.1145/3580305.3599310",
+        "type": "proceedings-article",
+        "URL": "https://doi.org/10.1145/3580305.3599310"
+      }
+    ]
+  },
+  {
+    "ref": "7",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "ref": "8",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "ref": "10",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "query": "10.1109/ICKG63256.2024.00049",
+    "url": "https://api.crossref.org/works/10.1109/ICKG63256.2024.00049",
+    "items": [
+      {
+        "title": [
+          "Matrix Profile XXXI: Motif Discovery Made Faster"
+        ],
+        "author": [
+          {
+            "given": "Maryam",
+            "family": "Shahcheraghi",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "University of California,Riverside"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Chin-Chia Michael",
+            "family": "Yeh",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Visa Research Foster City,USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Yan",
+            "family": "Zheng",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Visa Research Foster City,USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Junpeng",
+            "family": "Wang",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Visa Research Foster City,USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Zhongfang",
+            "family": "Zhuang",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Visa Research Foster City,USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Liang",
+            "family": "Wang",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Visa Research Foster City,USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Mahashweta",
+            "family": "Das",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Visa Research Foster City,USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Eamonn",
+            "family": "Keogh",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of California,Riverside"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "2024 IEEE International Conference on Knowledge Graph (ICKG)"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2024,
+              12,
+              11
+            ]
+          ]
+        },
+        "DOI": "10.1109/ickg63256.2024.00049",
+        "type": "proceedings-article",
+        "URL": "https://doi.org/10.1109/ickg63256.2024.00049"
+      }
+    ]
+  },
+  {
+    "query": "10.1007/s10618-024-01005-2",
+    "url": "https://api.crossref.org/works/10.1007/s10618-024-01005-2",
+    "items": [
+      {
+        "title": [
+          "MASS: distance profile of a query over a time series"
+        ],
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0002-5016-7330",
+            "authenticated-orcid": false,
+            "given": "Sheng",
+            "family": "Zhong",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Abdullah",
+            "family": "Mueen",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Data Mining and Knowledge Discovery"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2024,
+              2,
+              5
+            ]
+          ]
+        },
+        "DOI": "10.1007/s10618-024-01005-2",
+        "type": "journal-article",
+        "URL": "https://doi.org/10.1007/s10618-024-01005-2"
+      }
+    ]
+  },
+  {
+    "query": "10.1109/51.932724",
+    "url": "https://api.crossref.org/works/10.1109/51.932724",
+    "items": [
+      {
+        "title": [
+          "The impact of the MIT-BIH Arrhythmia Database"
+        ],
+        "author": [
+          {
+            "given": "G.B.",
+            "family": "Moody",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "R.G.",
+            "family": "Mark",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "IEEE Engineering in Medicine and Biology Magazine"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2001
+            ]
+          ]
+        },
+        "DOI": "10.1109/51.932724",
+        "type": "journal-article",
+        "URL": "https://doi.org/10.1109/51.932724"
+      }
+    ]
+  },
+  {
+    "query": "10.13026/C2F305",
+    "url": "https://api.crossref.org/works/10.13026/C2F305",
+    "error": "HTTP Error 404: Not Found"
+  }
+]

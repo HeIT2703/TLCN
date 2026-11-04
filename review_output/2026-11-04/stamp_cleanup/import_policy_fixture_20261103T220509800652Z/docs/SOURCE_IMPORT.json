@@ -1,0 +1,15 @@
+{
+  "commit": "699300b25b6a13ce543c0fd88106f9c02a2ddc3a",
+  "added": [
+    "src/MOMP/github_699300b/momp_v2.m"
+  ],
+  "duplicates": [
+    {
+      "name": "findNN.m",
+      "source": "https://www.cs.unm.edu/~mueen/findNN.html",
+      "existing": "src/UCR_HundredQuestions/Have we ever seen a pattern that looks just like this/findNN.m",
+      "reason": "Same MATLAB source after HTML publish dash substitution and whitespace normalization."
+    }
+  ],
+  "source_reports": "User-supplied AI reports used as discovery leads; sources and attribution checked independently."
+}

@@ -1,0 +1,147 @@
+[
+  {
+    "path": "src/MASS/extensions/MASS_weighted.m",
+    "sha256": "e257880e501e752ed0bc3bf7b4bb86dc9a97d11a272950ed1c3134d9607e2b4f",
+    "removed": true
+  },
+  {
+    "path": "src/MASS/extensions/MASS_absolute.m",
+    "sha256": "a4c353bdcc1dbb5b6d1cc935a3ee5877c6853118c1c591825ec9e3843ad591b9",
+    "removed": true
+  },
+  {
+    "path": "src/STAMP/ab_join/Time_series_Join_Fast_Parfor.m",
+    "sha256": "3b18866d6507fd244a86517f45812cac945bf7924a391e3c74be93b63f3ff090",
+    "removed": true
+  },
+  {
+    "path": "src/STAMP/ab_join/Time_series_Join_Fast.m",
+    "sha256": "502e2101d1708fa3218900079407b1f5e48a1459a7a04b31943feb4a8a9f1a4b",
+    "removed": true
+  },
+  {
+    "path": "src/STAMP/anytime_gui/interactiveMatrixProfile.m",
+    "sha256": "f7ab2649c4e2cb56772c597e6f341b6cd7c18a8dbb3e6eb5f4d13f029492892f",
+    "removed": true
+  },
+  {
+    "path": "src/MOMP/github_699300b/momp_v4_AB.m",
+    "sha256": "a4280fcd6c7c4ad97fafc5acf169124aef5d0a0ce69ab08af0adfb2941a48b0f",
+    "removed": true
+  },
+  {
+    "path": "src/MOMP/github_699300b/momp_v5_AB.m",
+    "sha256": "a8da68485eba9cd266c0286401933486eaafb74cd01e46de7ea82bcd3abdb7e0",
+    "removed": true
+  },
+  {
+    "path": "src/MOMP/momp_v9_global.m",
+    "sha256": "bf3d59e6296ea5f6e3df0e1ec269b8fb5ba359b778a3ef00111305783d7c9b6f",
+    "removed": true
+  },
+  {
+    "path": "SOURCES.json",
+    "sha256": "8c63ea63f4cafa330392f7c71a146f3360265b0745215b82b19582d81553fb3a",
+    "removed": false
+  },
+  {
+    "path": "SOURCE_CATALOG.json",
+    "sha256": "1bb3ec927b753ebd3fc0e45fb7e4ab8697b91893de313a3eaaed867e952969eb",
+    "removed": false
+  },
+  {
+    "path": "README.md",
+    "sha256": "94d0e99e35354ec30ddaf1e7f1cb1e3543f13190f20e91a099c183bdbb081558",
+    "removed": false
+  },
+  {
+    "path": "src/MOMP/README.md",
+    "sha256": "cffd7507f64dd0eaeef5186ffc69a860f0081983c44e1a4b45b3201145455338",
+    "removed": false
+  },
+  {
+    "path": "src/STAMP/README.md",
+    "sha256": "054a812c5f8f4acf08bf5dd65f6281f20a3dd4b25ddabed4f4754f27a97d925c",
+    "removed": false
+  },
+  {
+    "path": "src/MASS/README.md",
+    "sha256": "37ce05bdacbb69ca5307f27538064dab4bd14f6091bc7f5ffdef6d8e1d303f44",
+    "removed": false
+  },
+  {
+    "path": "ui/README.md",
+    "sha256": "f40e92006a397a99ff1e35ac10969430aa49de0d1e34954acd43c1b88ec019c5",
+    "removed": false
+  },
+  {
+    "path": "ui/INTEGRATIONS.md",
+    "sha256": "ec95706cd237adafe733e21450386222650b8e9e6814e5ec0071afa8f15985f1",
+    "removed": false
+  },
+  {
+    "path": "ui/+motifdemo/massSearch.m",
+    "sha256": "9b48359670cd624060627ab5fde195c4c6c4bf49c4c606d788117b13bcd1e5b0",
+    "removed": false
+  },
+  {
+    "path": "ui/+motifdemo/algorithmInfo.m",
+    "sha256": "572a3123162b4e65ffbbd4a9695d43ef44f7971603cf8ffbb8e619fb1f4d4cc7",
+    "removed": false
+  },
+  {
+    "path": "ui/+motifdemo/algorithmSteps.m",
+    "sha256": "732f9889bda2234fc4a465cba72801a6a5b45626b7c8d4f50a5c83b1a2fb1d3c",
+    "removed": false
+  },
+  {
+    "path": "ui/+motifdemo/runAlgorithm.m",
+    "sha256": "03744d38c32040afb434c5e2c7fef7ce64fc1b825b9824e1c59958d7ca4529d3",
+    "removed": false
+  },
+  {
+    "path": "ui/tests/testAlgorithmHelp.m",
+    "sha256": "99e42dc380c699a2c4d28dd624d023152b784a0a2db3d393622e73fec222dff5",
+    "removed": false
+  },
+  {
+    "path": "ui/tests/run_checks.m",
+    "sha256": "54b12d34bb7fc70e2d7b176dc2a1f0330ec88165ace7a7c7e3b4a3f526fd4750",
+    "removed": false
+  },
+  {
+    "path": "ui/integrations/manifest.json",
+    "sha256": "d314191e894105298b047e1c2bb63479f829dc12873db53f28240c9bcda7cc56",
+    "removed": false
+  },
+  {
+    "path": "ui/tools/build_manifest.py",
+    "sha256": "aaaeabfa5ac9d8e7a3656762d968e1cf753484c155c0c5eed1fea6008a3e0a99",
+    "removed": false
+  },
+  {
+    "path": "tools/import_public_code.py",
+    "sha256": "5160d15777ea7629c1744ffeb0e1921778200c37040c5c89cbf407185a9bec3e",
+    "removed": false
+  },
+  {
+    "path": "tools/refresh_public_catalogs.py",
+    "sha256": "3989a80104e032063750029827695fdee14d3dafae7658275ea9ae864e28e577",
+    "removed": false
+  },
+  {
+    "path": "tools/refresh_integrations.py",
+    "sha256": "e777dd27ace8602d24bf0d21e8159875457590735eb908c57ddb4871db896244",
+    "removed": false
+  },
+  {
+    "path": "docs/RESEARCH_IMPORT.md",
+    "sha256": "efe08823a57b20b86afb7e69b991cce977453818cc1ac49ff290fbc505af6466",
+    "removed": false
+  },
+  {
+    "path": "docs/PUBLIC_MATLAB_VARIANTS.md",
+    "sha256": "1d037e34f5167132b04c943f7414911b4919e5b27d1b2f39f4a3166f1d1648aa",
+    "removed": false
+  }
+]

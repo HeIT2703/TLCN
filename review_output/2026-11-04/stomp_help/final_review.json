@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "scope": "STOMP metadata and result explanation only; other family branches byte-equal as text; documentation synchronized",
+  "protected_hashes": 92,
+  "local_completion_links": "valid",
+  "native_images_reviewed": {
+    "stomp-help-steps.png": [
+      950,
+      720
+    ],
+    "stomp-help-parameters.png": [
+      950,
+      720
+    ],
+    "stomp-help-integration.png": [
+      950,
+      720
+    ],
+    "stomp-help-sources.png": [
+      950,
+      720
+    ],
+    "stomp-result-recurrence.png": [
+      1280,
+      810
+    ]
+  },
+  "regression_passed": 14,
+  "code_analyzer_messages": 0,
+  "native_check": "four help locations/four tabs, real app loader and result popup, Seed invariance",
+  "out_of_scope_preserved": "Original sources, numerical adapter, catalogs/manifests, datasets, thesis and historical results",
+  "completed_at_utc": "2026-11-03T22:27:03.793310+00:00"
+}

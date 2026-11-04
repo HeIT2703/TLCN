@@ -1,0 +1,30 @@
+[
+  {
+    "path": "tools/refresh_public_catalogs.py",
+    "sha256": "2fbac74e6b981bf78d00d4af5c801ce5866ce5221d4a6a26a74bba1c990e31f9"
+  },
+  {
+    "path": "SOURCE_CATALOG.json",
+    "sha256": "2162a02ece77decebf2b2fd377e59fb59f6b720550f8c1c8791bf57661b183d2"
+  },
+  {
+    "path": "ui/MotifDemoApp.m",
+    "sha256": "e307d3cb4bac5119d6a2eb57d565a77ef450644b2abfb203d381d3830ce478bb"
+  },
+  {
+    "path": "ui/tests/smoke_imports.m",
+    "sha256": "2989373bf4afd22e805d0238f7d919c8884b3f5b83a969225f12a8922c30fbc7"
+  },
+  {
+    "path": "ui/tests/testAlgorithmHelp.m",
+    "sha256": "2aceec15f8cd204c3658fcc3b2e3de1f5ac18dc8ac5d19a52adf5ca2c8d7695f"
+  },
+  {
+    "path": "ui/tests/run_checks.m",
+    "sha256": "6e6c5cbedc26a29ed474c941b89a760e24a7fe51ee4f939a60aeeb3c63396f07"
+  },
+  {
+    "path": "ui/README.md",
+    "sha256": "9a1859eb02e527a3ea8a498e7095d3fc0097fedffd176012edd718692e0a7fb4"
+  }
+]

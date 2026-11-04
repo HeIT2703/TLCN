@@ -1,0 +1,898 @@
+--- before/README.md
++++ after/README.md
+@@ -51,13 +51,19 @@
+ trực tiếp; nút **Nguồn & tác giả** có danh mục bản mã và DOI dataset.
+ Xem [chi tiết thêm mới, bỏ trùng và thứ tự ưu tiên](docs/RESEARCH_IMPORT.md).
+ 
++**Cập nhật 04/11/2026:** đã loại 8 bản ngoài phạm vi khỏi src và danh mục;
++nguồn & tác giả còn 30 mục. STAMP giữ self-join tuần tự làm mặc định cùng
++MASS V2/V3/V4 exhaustive; Parfor chỉ tham khảo. Lỗi kiểm tra số học MASS ở
++cặp bị loại đã được sửa; nội dung ? giải thích riêng bốn lựa chọn.
++Xem [STAMP/MASS](ui/STAMP_MASS_VERSIONS.md).
++
+ ## Cấu trúc
+ 
+ ```text
+ src/
+-  MOMP/                  9 file Drive + 15 file GitHub trong github_699300b/
+-  STAMP/                 5 file: self-join, Parfor, ab_join/, anytime_gui/
+-  MASS/                  V2/V3/V4 + extensions/weighted và absolute
++  MOMP/                  8 file Drive + 13 file GitHub trong github_699300b/
++  STAMP/                 2 file: self-join tuần tự và self-join Parfor
++  MASS/                  V2/V3/V4 · giữ trong nhóm STAMP trên UI
+   STOMP/                 mstamp.m, mstamp_par.m, README tác giả · một bản UI 1D
+   SCRIMP_plus_plus/       Nguồn UCR lưu trữ · không chạy trên UI hiện tại
+   UCR_HundredQuestions/  39 file MATLAB ví dụ, chia theo bài thực hành gốc
+@@ -81,9 +87,9 @@
+ ```
+ 
+ Đợt đầu có **127 file gốc**: 54 file `.m`, 68 file dữ liệu và 5 file tài liệu.
+-Sau bổ sung STOMP, manifest có **986 file**, tổng **8.357.611.106 byte** (8,36 GB;
+-7,78 GiB): 127 file cũ + 24 file nguồn/tài liệu mới + 764 file trong các gói
+-dataset gốc + 71 bản MAT chuyển định dạng. Hiện có **76 file `.m` trong src/**.
++Phạm vi sau tinh gọn 04/11/2026: manifest còn **978 file**,
++tổng **8,357,546,009 byte** và **68 file .m trong src/**. Các mục dữ liệu
++được giữ nguyên; 8 file thuật toán đã bỏ được lưu riêng cùng hash phục hồi.
+ Số liệu không bao gồm archive cache, metadata của dự án hoặc kết quả chạy UI.
+ 
+ ## Nguồn và phiên bản
+@@ -91,7 +97,7 @@
+ | Thành phần | Nguồn |
+ | --- | --- |
+ | MOMP | [Trang dự án](https://sites.google.com/view/momp2024), [mã Drive](https://drive.google.com/drive/folders/13IGBrsxQXES8EXav6KGWo3NIunVvno3K), [GitHub của Maryam Shahcheraghi](https://github.com/maryam-shchgh/momp/tree/699300b25b6a13ce543c0fd88106f9c02a2ddc3a), [benchmark](https://drive.google.com/drive/folders/1aKjBtu88tuLpv4xaiYEfFm3ZUtfEYmh5) |
+-| STAMP | [Matrix Profile I](https://sites.google.com/site/icdmstamp); đủ 5 bản MATLAB public, header credit Chin-Chia Michael Yeh |
++| STAMP | [Matrix Profile I](https://sites.google.com/site/icdmstamp); giữ 2 bản self-join, header credit Chin-Chia Michael Yeh |
+ | MASS | [Trang Abdullah Mueen / UNM](https://www.cs.unm.edu/~mueen/FastestSimilaritySearch.html); máy chủ trực tiếp không kết nối được, nên dùng bản lưu của chính các URL gốc tại Internet Archive |
+ | STOMP | [Kho mSTAMP của Chin-Chia Michael Yeh](https://github.com/mcyeh/mstamp/tree/b40961528493d369bf03d8b0fbc4be48201b2594); STOMP-based, tích hợp một chiều, credit và hash nguyên bản |
+ | SCRIMP++ lưu trữ và dữ liệu UCR | [Trang Matrix Profile / UCR](https://www.cs.ucr.edu/~eamonn/MatrixProfile.html) |
+
+--- before/src/MOMP/README.md
++++ after/src/MOMP/README.md
+@@ -1,48 +1,32 @@
+-# MOMP — mã gốc
++# MOMP — mã nguồn đang giữ trong dự án
+ 
+-Nguồn: [trang MOMP](https://sites.google.com/view/momp2024) và
+-[thư mục mã chính thức](https://drive.google.com/drive/folders/13IGBrsxQXES8EXav6KGWo3NIunVvno3K).
+-Nguồn bổ sung: [GitHub của Maryam Shahcheraghi](https://github.com/maryam-shchgh/momp/tree/699300b25b6a13ce543c0fd88106f9c02a2ddc3a).
+-Ngày tải: 10/09/2026. Có **24 file `.m` gốc**: 9 file Drive ở đây và 15 file
+-mới trong `github_699300b/`. Nội dung từng file public giữ nguyên.
++Phạm vi ngày **04/11/2026**: **21 file .m gốc**, gồm 8 file từ Drive và
++13 file bổ sung từ GitHub trong github_699300b. Nội dung các file còn lại
++được giữ nguyên từng byte; các bản người dùng loại đã có bản sao phục hồi
++ngoài src và không còn trong danh mục nguồn hiện hành.
+ 
+-Tác giả bài báo MOMP: **Maryam Shahcheraghi, Chin-Chia Michael Yeh, Yan Zheng,
+-Junpeng Wang, Zhongfang Zhuang, Liang Wang, Mahashweta Das, Eamonn Keogh**.
+-Kho GitHub do Maryam Shahcheraghi duy trì; không suy ra bà là người viết từng
+-helper. Header `mpx_v2.m` ghi credit code/công thức cho **Kaveh Kamgar**.
+-Xem [citation đầy đủ](../../docs/REFERENCES.bib).
++Nguồn: [trang MOMP](https://sites.google.com/view/momp2024),
++[mã chính thức](https://drive.google.com/drive/folders/13IGBrsxQXES8EXav6KGWo3NIunVvno3K)
++và [GitHub Maryam Shahcheraghi](https://github.com/maryam-shchgh/momp/tree/699300b25b6a13ce543c0fd88106f9c02a2ddc3a).
+ 
+-- `momp_v9.m`: hàm chính, khai báo
+-  `[momp_out, momp_loc] = momp_v9(T, m, verbose, run_mp, plotting)`.
+-- `momp_v9_global.m`, `momp_v9_score.m`: các biến thể đi kèm nguồn tác giả.
+-- `ktip_v1.m`, `MASS_s2.m`, `mpx_v2.m`, `paa.m`, `cat_timeseris.m`: mã hỗ trợ
+-  được phát hành trong cùng thư mục.
+-- `compile.m`: script minh họa tạo dữ liệu và gọi `momp_v9`; tên file được
+-  giữ nguyên như nguồn tác giả.
++Tác giả bài báo: Maryam Shahcheraghi, Chin-Chia Michael Yeh, Yan Zheng,
++Junpeng Wang, Zhongfang Zhuang, Liang Wang, Mahashweta Das, Eamonn Keogh.
++Kho do Maryam Shahcheraghi duy trì; header mpx_v2 ghi credit Kaveh Kamgar.
+ 
+-Benchmark chính thức nằm tại [dataset/MOMP](../../dataset/MOMP), được chia
+-thư mục theo bộ dữ liệu. Dữ liệu không được nhân bản vào thư mục mã nguồn.
+-Kích thước và SHA-256 từng file có trong [SOURCES.json](../../SOURCES.json).
++- momp_v9.m: bản chính theo README tác giả; v9_score giữ làm bản bổ sung.
++- github_699300b/: momp.m, momp_v2.m đến momp_v6.m; các helper KTIP/MPX,
++  findMotifs, genData và script minh họa compile theo nguồn/commit ghim.
++- ktip_v1, MASS_s2, mpx_v2, paa, cat_timeseris và compile của bộ Drive
++  được giữ ở thư mục này. Các helper khác byte giữa Drive/GitHub giữ riêng.
++- mpx_v2_AB còn là helper tham khảo của nguồn; không được thêm làm lựa chọn
++  chạy hoặc thuật toán benchmark trong đợt tinh gọn này.
+ 
+-## Phiên bản GitHub đã bổ sung
++UI có sáu bản chính v2/v3/v4/v5/v6/v9 và v9_score bổ sung, dùng adapter
++ngoài src. Xem [MOMP_VERSIONS.md](../../ui/MOMP_VERSIONS.md) và
++[INTEGRATIONS.md](../../ui/INTEGRATIONS.md). Bản momp.m đời đầu chỉ tham khảo.
+ 
+-`github_699300b/` chứa `momp.m`, `momp_v2.m` đến `momp_v6.m`,
+-`momp_v4_AB.m`, `momp_v5_AB.m`, `ktip_v1.m`, `ktip_v2.m`, `mpx.m`,
+-`mpx_v2_AB.m`, `compile.m`, `findMotifs.m`, `genData.m` và README upstream.
+-Nhãn `github_699300b` chỉ nguồn/commit; không phải phiên bản thuật toán mới.
+-
+-Sáu file GitHub trùng SHA-256 với bộ Drive được dùng chung tại thư mục này:
+-`MASS_s2.m`, `cat_timeseris.m`, `momp_v9.m`, `momp_v9_global.m`, `mpx_v2.m`,
+-`paa.m`. `ktip_v1.m` và `compile.m` cùng tên nhưng khác byte nên giữ riêng.
+-README upstream vẫn hướng dẫn **momp_v9**, là mặc định của demo.
+-
+-Để nghiên cứu bản GitHub, thêm có chọn lọc thư mục này cho helper dùng chung,
+-rồi `github_699300b` lên trước MATLAB path; dùng `which <function> -all` để
+-kiểm tra file được gọi. Tránh `addpath(genpath('src'))` vì nguồn UCR/Drive/
+-GitHub có nhiều tên hàm trùng. Các script minh họa gốc có đường dẫn dữ liệu
+-riêng và có thể cần cấu hình ngoài src.
+-
+-Các bản lịch sử/AB/helper mới **đã tải nhưng chưa tích hợp và kiểm thử chạy**.
+-UI dùng bản tích hợp v9/v9_score ngoài `src/`, có chỉnh sửa được ghi trong
+-[ui/INTEGRATIONS.md](../../ui/INTEGRATIONS.md). Không tự đặt v7/v8 hoặc coi
+-AB-join là bản thay thế trực tiếp cho self-join một chuỗi.
++Hash/URL/credit từng file nằm trong [SOURCES.json](../../SOURCES.json).
++Benchmark gốc ở [dataset/MOMP](../../dataset/MOMP). Tránh addpath(genpath('src'))
++vì các gói nguồn chứa nhiều hàm trùng tên; chỉ nạp thư mục cần dùng và kiểm
++tra which <function> -all. Script minh họa nguồn có thể cần cấu hình đường
++dẫn dữ liệu trước khi chạy.
+
+--- before/src/STAMP/README.md
++++ after/src/STAMP/README.md
+@@ -1,25 +1,21 @@
+-# STAMP — các bản MATLAB public gốc
++# STAMP — bộ nguồn self-join
+ 
+-Nguồn: [Matrix Profile I](https://sites.google.com/site/icdmstamp).
+-Ngày tải: 10/09/2026. Có đủ **5 file MATLAB** từ liên kết trang tác giả.
+-Header credit **Chin-Chia Michael Yeh, 26/01/2016**; danh sách tác giả bài
+-Matrix Profile I được giữ trong từng file và [REFERENCES.bib](../../docs/REFERENCES.bib).
++Phạm vi hiện hành ngày **04/11/2026**: giữ hai file MATLAB gốc của
++Chin-Chia Michael Yeh, header ngày 26/01/2016, từ [Matrix Profile I](https://sites.google.com/site/icdmstamp).
+ 
+-- [Time_series_Self_Join_Fast.m](https://www.dropbox.com/s/r4oeg58xdxuzjb7/Time_series_Self_Join_Fast.m?dl=1).
+-- [Time_series_Self_Join_Fast_Parfor.m](https://www.dropbox.com/s/vq4zb8lnoucbmpv/Time_series_Self_Join_Fast_Parfor.m?dl=1).
+-- `ab_join/` — [Time_series_Join_Fast.m](https://www.dropbox.com/s/qnphc5vrrqlj91o/Time_series_Join_Fast.m?dl=1) và [Time_series_Join_Fast_Parfor.m](https://www.dropbox.com/s/z0g6747z8ekh15v/Time_series_Join_Fast_Parfor.m?dl=1).
+-- `anytime_gui/` — [interactiveMatrixProfile.m](https://www.dropbox.com/s/9fqk5x24jxx5nru/interactiveMatrixProfile.m?dl=1).
++- [Time_series_Self_Join_Fast.m](Time_series_Self_Join_Fast.m): bản tuần tự,
++  có adapter đang chạy trên UI, là mặc định của nhóm STAMP.
++- [Time_series_Self_Join_Fast_Parfor.m](Time_series_Self_Join_Fast_Parfor.m):
++  cùng bài toán self-join, chia query cho nhiều worker và hợp nhất profile.
++  Giữ để tham khảo; chưa bật quản lý pool hoặc benchmark UI.
+ 
+-Bản thường trả về `[MatrixProfile, MPindex]` từ `(A, SubsequenceLength)`.
+-Bản Parfor có thêm tham số `workerNum`.
+-Mã gốc đặt exclusion zone bằng `round(SubsequenceLength/4)`;
+-quy tắc này cần được xét khi thiết kế benchmark với các thuật toán khác.
++Hai file còn lại giữ nguyên nội dung tác giả. Nguồn gốc, tác giả bài báo,
++URL tải và hash nằm trong [SOURCES.json](../../SOURCES.json).
++Bản nguồn dùng exclusion round(m/4); adapter thống nhất floor(m/2), bỏ
++cửa sổ hằng và thêm checkpoint. Không đặt tên giả STAMP v1/v2/v3.
+ 
+-Nội dung file, chú thích tác giả và tên hàm được giữ nguyên.
+-Bản self-join có bản tích hợp UI đã được kiểm tra; Parfor và ba file mới
+-được lưu để nghiên cứu, chưa tích hợp thực thi. Đây là các kiểu triển khai,
+-không đặt lại thành các release `STAMP_v1/v2/v3`.
+-
+-MASS là distance-profile primitive của STAMP. UI xếp baseline exhaustive
+-MASS V2/V3/V4 vào nhóm STAMP. Nguồn MASS tiếp tục ở [src/MASS](../MASS)
+-để giữ đường dẫn đã có; không cần sao chép hay di chuyển file vào đây.
++MASS V2/V3/V4 tiếp tục thuộc nhóm STAMP trên UI, có vòng exhaustive của
++ứng dụng để tìm cặp motif toàn cục. Mã primitive nằm ở [src/MASS](../MASS).
++Xem [giải thích các bản đang chạy](../../ui/STAMP_MASS_VERSIONS.md).
++Các bản ngoài phạm vi đã được loại khỏi src và danh mục theo yêu cầu;
++bản sao phục hồi nằm trong review_output ngày 04/11/2026.
+
+--- before/src/MASS/README.md
++++ after/src/MASS/README.md
+@@ -10,16 +10,12 @@
+ | `MASS_V2.m` | `MASS_V2(x, y)` | [13/08/2017 14:24:19 UTC](https://web.archive.org/web/20170813142419id_/http://www.cs.unm.edu:80/~mueen/MASS_V2.m) |
+ | `MASS_V3.m` | `MASS_V3(x, y, k)` | [13/08/2017 14:32:20 UTC](https://web.archive.org/web/20170813143220id_/http://www.cs.unm.edu:80/~mueen/MASS_V3.m) |
+ | `MASS_V4.m` | `MASS_V4(T, Q, k)` | [18/04/2024 16:36:56 UTC](https://web.archive.org/web/20240418163656id_/https://www.cs.unm.edu/~mueen/MASS_V4.m) |
+-| `extensions/MASS_weighted.m` | Distance profile có trọng số | [18/04/2024 17:11:41 UTC](https://web.archive.org/web/20240418171141id_/https://www.cs.unm.edu/~mueen/MASS_weighted.m) |
+-| `extensions/MASS_absolute.m` | Distance profile không z-normalize | [18/04/2024 17:26:20 UTC](https://web.archive.org/web/20240418172620id_/https://www.cs.unm.edu/~mueen/MASS_absolute.m) |
+ 
+ Credit giữ theo header từng bản:
+ 
+-- V2, V3, absolute: **Abdullah Mueen, Yan Zhu, Michael Yeh, Kaveh Kamgar,
++- V2, V3: **Abdullah Mueen, Yan Zhu, Michael Yeh, Kaveh Kamgar,
+   Krishnamurthy Viswanathan, Chetan Kumar Gupta, Eamonn Keogh**.
+ - V4 DCT: **Sheng Zhong, Abdullah Mueen**.
+-- Weighted: **Abdullah Mueen, Krishnamurthy Viswanathan, Chetan Kumar Gupta,
+-  Eamonn Keogh**.
+ 
+ MASS đời đầu `findNN.m` đã nằm trong
+ `src/UCR_HundredQuestions/Have we ever seen a pattern that looks just like this/`.
+@@ -50,5 +46,6 @@
+ MASS tính distance profile cho một query; UI có lớp exhaustive self-join
+ cho V2/V3/V4, đặt trong **nhóm STAMP**. Phụ thuộc/tích hợp V4 được xử lý bên
+ ngoài `src/`, xem [INTEGRATIONS.md](../../ui/INTEGRATIONS.md).
+-Weighted/absolute mới được tải để nghiên cứu, chưa bật làm phiên bản benchmark
+-vì chúng thay đổi khoảng cách so với hợp đồng z-normalized đang dùng.
++Phạm vi ngày 04/11/2026 chỉ giữ V2/V3/V4 ở đây và findNN lịch sử trong UCR.
++Các bản mở rộng đã được loại khỏi src và danh mục theo yêu cầu người dùng.
++Xem [giải thích và kiểm chứng](../../ui/STAMP_MASS_VERSIONS.md).
+
+--- before/ui/README.md
++++ after/ui/README.md
+@@ -84,12 +84,17 @@
+ adapter ở ui/integrations/STOMP. URL, commit, tác giả và SHA-256 trong
+ SOURCES.json; các thay đổi được ghi ở [INTEGRATIONS.md](INTEGRATIONS.md).
+ 
+-Nút **Nguồn & tác giả** có danh mục 38 mục code và nguồn dataset. Bản lưu
++Nút **Nguồn & tác giả** có danh mục 30 mục code và nguồn dataset. Bản lưu
+ trữ/chưa tích hợp có trạng thái riêng. Ngoài sáu bản MOMP chính và v9_score
+ đã liệt kê, các bản MOMP còn lại, AB-join và helper không tự được coi là
+ lựa chọn chạy. Xuất CSV giữ số liệu; result MAT
+ có source hash, input metadata, runtime từng lần và trace. Trace của batch
+ lặp là lần cuối, có số lần và runtime riêng, không phải trace của median.
++
++STAMP giữ bốn lựa chọn hiện tại: self-join, MASS V2/V3/V4 exhaustive.
++Nội dung ? giải thích riêng cách tính profile, lịch query, k, Seed, giới hạn
++và nguồn; xem [STAMP_MASS_VERSIONS.md](STAMP_MASS_VERSIONS.md). Tám bản ngoài
++phạm vi đã bỏ khỏi src và danh mục; self-join Parfor tiếp tục chỉ tham khảo.
+ 
+ ## Dữ liệu và quy tắc tính
+ 
+@@ -126,6 +131,15 @@
+ bốn tab trợ giúp. Bằng chứng và giới hạn kiểm chứng ở
+ [bản ghi tích hợp MOMP](../review_output/2026-11-03/momp_versions/COMPLETION.md).
+ 
++**Ngày 04/11/2026:** sau khi tinh gọn 8 bản nguồn và sửa kiểm tra ứng viên
++MASS, **34/34 tests đạt**, không Failed/Incomplete. MASS V2 chạy self-join
++trên 32768 mẫu Stator với m=512, khớp STOMP. Worker chạy đủ bốn lựa chọn
++STAMP/MASS, hai lần mỗi lựa chọn trên MIT-BIH record 100 (4096 mẫu, m=180),
++cùng cặp [660, 3280] và khoảng cách 0.948353720809. Đã xem UI ở hai kích
++thước và trợ giúp riêng từng bản. Kiểm tra hash của 86 file nguồn/bản tích
++hợp còn giữ và kiểm tra nhập nguồn cô lập đều đạt. Xem
++[bản ghi tinh gọn STAMP/MASS](../review_output/2026-11-04/stamp_cleanup/COMPLETION.md).
++
+ Để chạy lại các kiểm tra:
+ 
+ ```matlab
+
+--- before/ui/INTEGRATIONS.md
++++ after/ui/INTEGRATIONS.md
+@@ -4,8 +4,10 @@
+ dùng trong lựa chọn exhaustive thuộc STAMP. Đây là phân nhóm của UI được
+ người dùng chốt; không đổi tên MASS thành bản phát hành STAMP của tác giả.
+ 
+-`src/` chứa file nguồn gốc, không được sửa. `ui/integrations/` chứa các bản
+-tích hợp. Manifest và result hiện mang version dự án **2.1.0**. Các tên `v2`–`v6`, `v9`,
++`src/` chứa các file nguồn gốc còn trong phạm vi, giữ nguyên nội dung.
++Ngày 04/11/2026 đã loại 8 bản theo yêu cầu; có bản sao và hash phục hồi
++trong review_output. Danh mục hiện hành không liệt kê các file đã loại. `ui/integrations/` chứa các bản
++tích hợp. Manifest và result hiện mang version dự án **2.2.0**. Các tên `v2`–`v6`, `v9`,
+ `v9_score`, `V2/V3/V4` chỉ rõ nguồn xuất phát; không có bản release mới
+ của tác giả được ngụ ý. `integrations/manifest.json` lưu hash nguồn và hash
+ bản tích hợp. `integrations/patches/` lưu diff để kiểm tra thay đổi.
+@@ -95,6 +97,13 @@
+ cặp toàn cục cùng exclusion, kiểm tra độ dài/khoảng cách số học.
+ Đây **không phải** thuật toán STAMP gốc được đổi tên V2/V3/V4.
+ 
++Từ 04/11/2026, massSearch dựng tập ứng viên j>i+floor(m/2) và không hằng
++trước khi kiểm tra hữu hạn/sai số âm. Giá trị ở self-match, vùng exclusion
++hoặc cặp đã xét không còn làm hỏng lượt tính. Sai số âm nghiêm trọng hoặc
++không hữu hạn tại một ứng viên hợp lệ vẫn gây motifdemo:Numerical; không
++bỏ kiểm tra hoặc thay bằng kết quả giả. Query không còn ứng viên được bỏ qua.
++Chi tiết k, lịch query và nội dung ? ở [STAMP_MASS_VERSIONS.md](STAMP_MASS_VERSIONS.md).
++
+ Bản STAMP Parfor gốc có trong catalog nguồn nhưng `enabled=false`: chưa
+ tích hợp quản lý pool để đo công bằng trong luồng worker hiện tại.
+ 
+
+--- before/ui/+motifdemo/massSearch.m
++++ after/ui/+motifdemo/massSearch.m
+@@ -5,6 +5,11 @@
+ for i=1:L
+     motifdemo.checkpoint(i-1,L,"MASS exhaustive",best,pair,struct('nextQueryIndex',i));
+     if ~valid(i), continue; end
++    % Only future, nontrivial, nonconstant targets can affect this query.
++    % Values at excluded targets (including self-distance) must not abort it.
++    eligible=valid;
++    eligible(1:min(L,i+floor(m/2)))=false;
++    if ~any(eligible),continue;end
+     Q=T(i:i+m-1);
+     switch id
+         case "mass_v2", D=MASS_V2(T,Q);
+@@ -14,14 +19,14 @@
+     if numel(D)~=L, error('motifdemo:ProfileLength','MASS trả distance profile sai chiều dài.'); end
+     % Tiny negative squared distances may become pure imaginary at roundoff.
+     squared=real(D(:).^2);
+-    if any(~isfinite(squared(valid)))
++    if any(~isfinite(squared(eligible)))
+         error('motifdemo:Numerical','MASS có khoảng cách không hữu hạn tại đoạn hợp lệ.');
+     end
+-    if any(squared(valid)<-1e-6*m)
++    if any(squared(eligible)<-1e-6*m)
+         error('motifdemo:Numerical','MASS có sai số âm vượt ngưỡng.');
+     end
+-    D=sqrt(max(0,squared));D(~valid)=inf;
+-    D(1:min(L,i+floor(m/2)))=inf; % Evaluate each eligible unordered pair once.
++    D=inf(L,1);
++    D(eligible)=sqrt(max(0,squared(eligible)));
+     [value,j]=min(D);
+     if value<best, best=value;pair=[i,j]; end
+ end
+
+--- before/ui/+motifdemo/algorithmInfo.m
++++ after/ui/+motifdemo/algorithmInfo.m
+@@ -96,20 +96,67 @@
+         end
+     case "STAMP"
+         if startsWith(string(id),"mass_")
+-            kinds=["FFT","FFT theo khối","DCT theo khối"];index=str2double(extractAfter(string(id),"mass_v"))-1;
+-            info.summary=entry.version+": tính distance profile bằng "+kinds(index)+"; lớp exhaustive tìm cặp motif toàn cục.";
+-            info.steps=["1. Duyệt từng query hợp lệ.";"2. Tính distance profile bằng "+kinds(index)+"."; ...
+-                "3. Chỉ xét j>i+floor(m/2), bỏ cửa sổ hằng.";"4. Cập nhật cặp tốt nhất và kiểm tra lại khoảng cách trên dữ liệu gốc."];
+-            info.differences=["MASS là primitive query-vs-series; ứng dụng thêm vòng exhaustive self-join.";"MASS được tổ chức trong nhóm STAMP."];
+             info.paperUrl="https://doi.org/10.1007/s10618-024-01005-2";
++            info.preparation="Lấy query từ chuỗi đã điều kiện hóa; mỗi cửa sổ dùng mean và std population. Primitive MASS tính một distance profile, lớp bao của dự án mới giải self-join toàn cục.";
++            info.schedule="Duyệt query theo thứ tự vị trí tăng dần. Seed không đổi thứ tự này; mỗi cặp không thứ tự chỉ cần xét một lần.";
++            switch string(id)
++                case "mass_v2"
++                    info.summary="MASS V2: FFT trên toàn chuỗi cho mỗi query; vòng exhaustive của dự án tìm cặp motif toàn cục.";
++                    method="FFT trên toàn chuỗi: đảo query, đệm zero, nhân phổ và IFFT để lấy tích vô hướng; chuyển sang khoảng cách z-normalized.";
++                    info.differences=["MASS V2 dùng một FFT trên toàn chuỗi cho mỗi query; không có tham số chia khối k."; ...
++                        "Khác STAMP tích hợp: lớp bao chỉ giữ cặp tốt nhất, không duy trì toàn bộ Matrix Profile và MPI."; ...
++                        "Khác V3/V4 ở primitive tính profile; hợp đồng khoảng cách và tập cặp cần xét giữ chung."];
++                    info.parameters(end+1)="V2: không có k. n là độ dài đoạn dữ liệu được chọn, không phải toàn bộ file khi UI chỉ nạp một đoạn.";
++                case "mass_v3"
++                    info.summary="MASS V3: FFT theo các khối chồng lấn; vòng exhaustive của dự án tìm cặp motif toàn cục.";
++                    method="FFT theo khối chồng lấn m-1 mẫu; ghép các phần distance profile, xử lý phần đuôi để giữ đủ n-m+1 khoảng cách.";
++                    info.differences=["V3 chia chuỗi thành các khối thay vì FFT toàn chuỗi như V2; có tham số k."; ...
++                        "Các khối chồng lấn để không mất cửa sổ qua ranh giới khối; xử lý phần đuôi nằm trong mã tác giả."; ...
++                        "Bản tích hợp vẫn duyệt đủ query cần thiết và chỉ giữ cặp tốt nhất; không có khẳng định V3 luôn nhanh hơn V2."];
++                    info.parameters(end+1)="V3: k=min(n,2^nextpow2(max(4*m,256))). Đây là chính sách tự chọn của ứng dụng, chưa là ô chỉnh trên UI; nguồn khuyến nghị k là lũy thừa hai và lớn hơn m.";
++                case "mass_v4"
++                    info.summary="MASS V4: DCT theo khối, credit Sheng Zhong và Abdullah Mueen; vòng exhaustive tìm cặp motif.";
++                    method="DCT Type II và Type I với cách đệm theo nguồn để tính tích vô hướng theo khối, sau đó chuyển sang khoảng cách z-normalized.";
++                    info.differences=["V4 ở đây là bản DCT ba tham số T,Q,k của Sheng Zhong và Abdullah Mueen."; ...
++                        "Khác V2/V3 dùng FFT. Tên V4 không có nghĩa luôn nhanh nhất hoặc miễn mọi sai số số học."; ...
++                        "File MASS_V4 trong bài thực hành UCR là một bản FFT hai tham số khác; runner chỉ nạp thư mục tích hợp đúng bản DCT."];
++                    info.parameters(end+1)="V4: đặt k0=min(n,2^nextpow2(max(4*m,256))), truyền k=max(k0,ceil((3*m+1)/2)). Mã nguồn tự chọn kích thước batch DCT từ k; k không phải độ dài motif.";
++                    info.parameters(end+1)="Phụ thuộc: dct của Signal Processing Toolbox; helper zNorm của ứng dụng dùng std(Q,1).";
++            end
++            info.steps=["1. Chuẩn bị: "+info.preparation;"2. Lịch query: "+info.schedule; ...
++                "3. Tính distance profile: "+method; ...
++                "4. Chọn ứng viên: chỉ giữ j>i+floor(m/2) và cửa sổ không hằng. Kiểm tra hữu hạn và sai số âm trên tập ứng viên này trước khi lấy căn."; ...
++                "5. Cập nhật best-so-far: lấy khoảng cách nhỏ nhất hợp lệ của query và cải thiện cặp tốt nhất toàn cục."; ...
++                "6. Hoàn tất: duyệt đủ các query còn cặp cần xét, rồi kiểm tra khoảng cách cặp trả về trên dữ liệu gốc. Cặp đang hiển thị khi chưa xong là tạm thời."];
++            info.integration=[info.integration; ...
++                "MASS được giữ trong nhóm STAMP theo cấu trúc dự án; V2/V3/V4 là phiên bản của MASS, không phải release STAMP V2/V3/V4."; ...
++                "Lớp bao exhaustive, cách chọn k, checkpoint và kiểm tra ứng viên là phần của dự án; mã primitive nguồn được giữ nguyên."; ...
++                "Chỉ kiểm tra số học trên cặp thực sự cần xét. Sai số âm nhỏ được chặn về 0; giá trị không hữu hạn hoặc bình phương khoảng cách dưới -1e-6*m tại ứng viên hợp lệ vẫn gây lỗi."];
++            info.limitations=["MASS một query chưa giải bài toán motif toàn cục. Runtime UI bao gồm vòng exhaustive nhiều query, không phải thời gian một lần MASS."; ...
++                "Cặp best-so-far không bảo đảm tối ưu trước khi duyệt đủ. Hủy chạy không được ghi exact."; ...
++                "Hiệu năng phụ thuộc n, m, kích thước khối và môi trường. Chỉ so trên cùng dữ liệu và điều kiện đo; chưa xếp hạng nhanh nhất."];
+         else
+-            info.summary="STAMP self-join: duyệt query theo thứ tự ngẫu nhiên, dùng MASS/FFT để cập nhật Matrix Profile.";
+-            info.steps=["1. Tính trước FFT và thống kê cửa sổ.";"2. Chọn thứ tự query bằng Seed."; ...
+-                "3. Tính distance profile, áp dụng exclusion và cập nhật profile.";"4. Duyệt đủ query rồi chọn cặp có khoảng cách nhỏ nhất."];
+-            info.differences=["Lưu nearest neighbor cho từng cửa sổ; lấy motif từ min(profile).";"Bản Parfor hiện chỉ lưu nguồn, chưa bật chạy."];
+             info.paperUrl="https://doi.org/10.1109/ICDM.2016.0179";
++            info.summary="STAMP self-join: thứ tự query ngẫu nhiên, MASS/FFT và cập nhật Matrix Profile; bản mặc định của nhóm.";
++            info.preparation="Tính trước FFT của chuỗi và thống kê mean/std cửa sổ; profile khởi tạo Inf, MPI lưu vị trí láng giềng.";
++            info.schedule="Tạo randperm(n-m+1) theo Seed, bỏ query hằng. Thứ tự ngẫu nhiên phục vụ diễn tiến anytime; duyệt đủ mới xác nhận kết quả exact.";
++            info.steps=["1. Chuẩn bị: "+info.preparation;"2. Thứ tự query: "+info.schedule; ...
++                "3. Với mỗi query, đảo và đệm query, dùng FFT/IFFT để tính distance profile. FFT của chuỗi được tái sử dụng qua các query."; ...
++                "4. Áp exclusion abs(i-j)>floor(m/2), loại cửa sổ hằng và xử lý roundoff trong bản tích hợp."; ...
++                "5. Cập nhật từng ô Matrix Profile khi khoảng cách tốt hơn; lưu MPI là vị trí query tương ứng. Cặp best-so-far có thể cải thiện dần."; ...
++                "6. Duyệt xong, lấy min(profile) cùng MPI để tìm hai start. Kiểm tra lại d_z trên hai đoạn gốc trước khi công bố kết quả hoàn tất."];
++            info.differences=["STAMP duy trì profile và MPI cho toàn bộ cửa sổ, còn các baseline MASS exhaustive hiện tại chỉ giữ cặp tốt nhất."; ...
++                "STAMP tái sử dụng FFT của chuỗi và duyệt query bằng randperm; Seed có thể đổi trace, runtime hoặc cặp khi đồng hạng."; ...
++                "Nguồn self-join Parfor giải cùng bài toán bằng nhiều worker; hiện chỉ tham khảo, chưa bật thực thi UI."];
++            info.parameters(end+1)="Seed điều khiển randperm và được khôi phục sau lượt chạy. n,m theo đoạn đã nạp; không có lựa chọn số worker trong bản tuần tự.";
++            info.integration=[info.integration; ...
++                "Exclusion nguồn round(m/4) được đổi thành floor(m/2) theo hợp đồng chung của ứng dụng."; ...
++                "Bản tích hợp bỏ query/target hằng, khởi tạo profile Inf, thống nhất cập nhật và thêm checkpoint. Không sửa file nguồn src/STAMP."; ...
++                "Anytime ở đây là cải thiện kết quả tạm thời trong quá trình xử lý input cố định; khác chế độ phát dữ liệu từng mẫu của UI."];
++            info.limitations=["Dừng trước khi duyệt đủ chỉ có kết quả tạm thời; không gán bảo đảm exact cho lần chạy chưa hoàn tất."; ...
++                "Các cặp đồng hạng có thể khác chỉ số nhưng cùng khoảng cách. Kiểm tra một cặp không tự chứng minh tối ưu trên mọi input."; ...
++                "Runtime đo bản tích hợp tuần tự; không so trực tiếp với Parfor khi chưa kiểm soát số worker và chi phí khởi tạo pool."];
+         end
+-        info.limitations="So sánh trên cùng dữ liệu, m, exclusion và điều kiện đo; không suy ra thứ hạng hiệu năng từ tên phiên bản.";
+     case "STOMP"
+         info.summary="STOMP dựa trên mSTAMP một chiều: khởi tạo tích vô hướng bằng FFT rồi cập nhật bằng truy hồi.";
+         info.steps=["1. Tính mean và std population của cửa sổ.";"2. Khởi tạo hàng tích vô hướng bằng FFT."; ...
+
+--- before/ui/+motifdemo/algorithmSteps.m
++++ after/ui/+motifdemo/algorithmSteps.m
+@@ -25,22 +25,15 @@
+             descriptions(5)=descriptions(5)+sprintf(' Run này: %d mức, từ %d xuống tối thiểu %d mẫu.',size(h,1),h(1,2),min(h(:,2)));
+         end
+     case "STAMP"
++        info=motifdemo.algorithmInfo(r.id);
+         if startsWith(string(r.id),"mass_")
+-            titles=["1 · Chuẩn bị","2 · Duyệt query","3 · MASS distance profile","4 · Exclusion & best-so-far","5 · Hoàn tất exhaustive"];
+-            descriptions=[common; ...
+-                "Duyệt từng query hợp lệ theo thứ tự vị trí. Đây là baseline exhaustive của dự án dùng MASS, được đặt trong nhóm STAMP để so sánh."; ...
+-                "Tính khoảng cách query tới các cửa sổ của T bằng "+string(r.version)+". V2 dùng FFT, V3 chia khối FFT, V4 dùng DCT theo nguồn tác giả."; ...
+-                "Chỉ xét j>i+floor(m/2), loại cửa sổ hằng và cập nhật cặp tốt nhất toàn cục. Mỗi cặp không thứ tự chỉ cần xét một lần."; ...
+-                "Sau khi duyệt đủ query, trả cặp có d_z nhỏ nhất. Kiểm tra lại trên input gốc trước khi ghi exact."];
++            titles=["1 · Chuẩn bị","2 · Duyệt query","3 · Distance profile", ...
++                "4 · Ứng viên & số học","5 · Best-so-far","6 · Hoàn tất exhaustive"];
+         else
+-            titles=["1 · Chuẩn bị","2 · Thứ tự query","3 · MASS / FFT","4 · Exclusion","5 · Cập nhật Matrix Profile","6 · Chọn motif"];
+-            descriptions=[common+" Tính trước FFT và thống kê cửa sổ."; ...
+-                "Tạo randperm để chọn thứ tự query, được điều khiển bằng seed. Duyệt đủ mọi query hợp lệ để có kết quả exact."; ...
+-                "Với từng query, MASS dùng FFT để tính distance profile tới các cửa sổ trong T, rồi chuyển sang khoảng cách z-normalized."; ...
+-                "Đặt khoảng cách thành Inf trong exclusion zone và tại cửa sổ hằng, tránh self-match và trivial match."; ...
+-                "Giữ khoảng cách nhỏ hơn cho từng ô profile và lưu vị trí láng giềng tương ứng. Cặp tạm thời có thể cải thiện khi xử lý thêm query."; ...
+-                "Lấy min(Matrix Profile), đi cùng profileIndex để có hai start. Tính lại d_z trên dữ liệu gốc và ghi exact sau khi hoàn tất."];
++            titles=["1 · Chuẩn bị","2 · Thứ tự query","3 · MASS / FFT", ...
++                "4 · Exclusion","5 · Cập nhật Matrix Profile","6 · Chọn motif"];
+         end
++        descriptions=info.steps;descriptions(1)=common+" "+descriptions(1);
+     case "STOMP"
+         titles=["1 · Thống kê cửa sổ","2 · Khởi tạo bằng FFT","3 · Truy hồi tích vô hướng","4 · Distance profile","5 · Exclusion & nearest neighbor","6 · Chọn motif"];
+         descriptions=[common+" Tính mean và population standard deviation cho mỗi cửa sổ."; ...
+
+--- before/ui/+motifdemo/runAlgorithm.m
++++ after/ui/+motifdemo/runAlgorithm.m
+@@ -61,7 +61,7 @@
+ end
+ result=struct('id',entry.id,'family',entry.family,'version',entry.version, ...
+     'author',entry.author,'source',entry.source,'sourceFile',entry.file, ...
+-    'adapterVersion',"2.1.0",'status',"completed",'exact',true,'pair',pair, ...
++    'adapterVersion',"2.2.0",'status',"completed",'exact',true,'pair',pair, ...
+     'distance',recomputed,'algorithmDistance',distance,'correlation',dot(za,zb)/m, ...
+     'runtime',runtime,'n',numel(T),'m',m,'exclusionZone',floor(m/2), ...
+     'seed',options.Seed,'detail',detail,'matlabVersion',string(version));
+
+--- before/ui/tests/testAlgorithmHelp.m
++++ after/ui/tests/testAlgorithmHelp.m
+@@ -51,3 +51,55 @@
+ windows=app.HelpWindows;app.close();
+ verifyTrue(testCase,all(cellfun(@(w)~isgraphics(w),windows)));
+ end
++
++function testStampHelpCompleteness(testCase)
++ids=["stamp","mass_v2","mass_v3","mass_v4"];summaries=strings(1,4);
++for k=1:4
++    info=motifdemo.algorithmInfo(ids(k));summaries(k)=info.summary;
++    verifyEqual(testCase,numel(info.steps),6);
++    verifyGreaterThanOrEqual(testCase,numel(info.differences),3);
++    verifyGreaterThanOrEqual(testCase,numel(info.parameters),4);
++    verifyGreaterThanOrEqual(testCase,numel(info.integration),6);
++    verifyGreaterThanOrEqual(testCase,numel(info.limitations),3);
++    verifyTrue(testCase,isfile(fullfile(testCase.TestData.root,info.sourceFile)));
++    [titles,descriptions]=motifdemo.algorithmSteps(struct('id',ids(k),'family',"STAMP"));
++    verifyEqual(testCase,numel(titles),6);
++    verifyEqual(testCase,descriptions(2:end),info.steps(2:end));
++end
++verifyEqual(testCase,numel(unique(summaries)),4);
++info=motifdemo.algorithmInfo("mass_v3");
++verifyTrue(testCase,contains(strjoin(info.parameters),"nextpow2"));
++info=motifdemo.algorithmInfo("mass_v4");
++verifyTrue(testCase,contains(strjoin(info.steps),"DCT"));
++verifyTrue(testCase,contains(strjoin(info.parameters),"Signal Processing Toolbox"));
++end
++
++function testStampButtonsAndSelectedSources(testCase)
++app=run_motif_demo(Visible="off");cleanup=onCleanup(@()app.close());
++app.Family.Value='STAMP';app.onFamily();
++verifyEqual(testCase,string(app.Version.Value),"stamp");
++ids=["stamp","mass_v2","mass_v3","mass_v4"];
++verifyEqual(testCase,string(app.Version.ItemsData),ids);
++app.Mode.Value='versions';app.onMode();
++verifyEqual(testCase,app.selectedJobs(),ids);
++for id=ids
++    button=findobj(app.Plan,'Tag',char("variant-help-"+id));
++    callback=button.ButtonPushedFcn;callback(button,[]);
++    verifyEqual(testCase,string(app.HelpWindows{end}.UserData.id),id);
++end
++app.JobIds=ids;app.Results=cell(1,4);app.createCards();
++callback=app.CardHelpButtons{4}.ButtonPushedFcn;callback(app.CardHelpButtons{4},[]);
++verifyEqual(testCase,string(app.HelpWindows{end}.UserData.id),"mass_v4");
++catalog=jsondecode(fileread(fullfile(testCase.TestData.root,'SOURCE_CATALOG.json')));
++rows=catalog.sources;if iscell(rows),rows=[rows{:}];end
++for row=reshape(rows,1,[])
++    verifyTrue(testCase,isfile(fullfile(testCase.TestData.root,row.path)),row.path);
++end
++policy=jsondecode(fileread(fullfile(testCase.TestData.root,'tools','excluded_variants.json')));
++for file=reshape(string(policy.paths),1,[])
++    verifyFalse(testCase,isfile(fullfile(testCase.TestData.root,file)));
++    verifyFalse(testCase,any(string({rows.path})==file));
++end
++verifyTrue(testCase,isfile(fullfile(testCase.TestData.root, ...
++    'src','STAMP','Time_series_Self_Join_Fast_Parfor.m')));
++end
+
+--- before/ui/tests/run_checks.m
++++ after/ui/tests/run_checks.m
+@@ -3,6 +3,7 @@
+ results=runtests({fullfile(root,'ui','tests','testAlgorithms.m'), ...
+     fullfile(root,'ui','tests','testMompVersions.m'), ...
+     fullfile(root,'ui','tests','testAlgorithmHelp.m'), ...
++    fullfile(root,'ui','tests','testMassCandidateMask.m'), ...
+     fullfile(root,'ui','tests','testDataAndPublicRuns.m'), ...
+     fullfile(root,'ui','tests','testImportedDatasets.m')});
+ disp(results);
+
+--- before/ui/tools/build_manifest.py
++++ after/ui/tools/build_manifest.py
+@@ -6,7 +6,7 @@
+ 
+ ROOT = Path(__file__).resolve().parents[2]
+ TARGET = ROOT / "ui" / "integrations"
+-VERSION = "2.1.0"
++VERSION = "2.2.0"
+ HISTORICAL = [f"src/MOMP/github_699300b/momp_v{v}.m" for v in range(2, 7)]
+ SOURCES = {
+     **{f"MOMP/momp_v{v}_ui.m": [source] for v, source in zip(range(2, 7), HISTORICAL)},
+
+--- before/tools/import_public_code.py
++++ after/tools/import_public_code.py
+@@ -9,6 +9,8 @@
+ from datetime import datetime, timezone
+ 
+ ROOT=Path(__file__).resolve().parents[1]
++EXCLUDED_PATHS=frozenset(json.loads((ROOT/'tools/excluded_variants.json').read_text(encoding='utf-8'))['paths'])
++EXCLUDED_NAMES=frozenset(Path(p).name for p in EXCLUDED_PATHS)
+ COMMIT='699300b25b6a13ce543c0fd88106f9c02a2ddc3a'
+ MOMP_AUTHORS=['Maryam Shahcheraghi','Chin-Chia Michael Yeh','Yan Zheng','Junpeng Wang',
+               'Zhongfang Zhuang','Liang Wang','Mahashweta Das','Eamonn Keogh']
+@@ -27,7 +29,7 @@
+     added=[];duplicates=[];at=datetime.now(timezone.utc).isoformat()
+     for item in staged:
+         if item['status']!='staged':raise RuntimeError(item)
+-        if item['name']=='findNN.html':continue
++        if item['name']=='findNN.html' or item['name'] in EXCLUDED_NAMES:continue
+         digest=item['sha256'];original_url=item['url']
+         if digest in by_hash:
+             f=by_hash[digest];aliases=f.setdefault('alternate_sources',[])
+
+--- before/tools/refresh_public_catalogs.py
++++ after/tools/refresh_public_catalogs.py
+@@ -4,12 +4,12 @@
+ from pathlib import Path
+ from datetime import datetime,timezone
+ from import_public_datasets import ROOT,COLLECTIONS,sha256
+-from import_public_code import MOMP_AUTHORS,STAMP_AUTHORS,MASS4,MASS7,COMMIT
++from import_public_code import MOMP_AUTHORS,STAMP_AUTHORS,MASS4,MASS7,COMMIT,EXCLUDED_PATHS
+ 
+ 
+ def main():
+     path=ROOT/'SOURCES.json';manifest=json.loads(path.read_text(encoding='utf-8'))
+-    files={f['path']:f for f in manifest['files']}
++    files={f['path']:f for f in manifest['files'] if f['path'] not in EXCLUDED_PATHS}
+     for c in COLLECTIONS:
+         base=ROOT/'dataset'/c['id']
+         imported=json.loads((base/'import.json').read_text(encoding='utf-8'))
+@@ -84,7 +84,6 @@
+                 priority=10+int(re.search(r'_v(\d+)',name).group(1))
+                 status='Có bản tích hợp UI · kiểm thử self-join theo hợp đồng chung'
+                 variant=f'MOMP {Path(p).stem.removeprefix("momp_")} · tích hợp'
+-            elif name=='momp_v9_global.m':priority=30
+             else:priority=10+int(re.search(r'_v(\d+)',name).group(1)) if re.search(r'_v(\d+)',name) else 10
+         elif group=='STAMP':
+             category='AB-join' if 'Self' not in name and 'interactive' not in name else 'self-join'
+
+--- before/tools/refresh_integrations.py
++++ after/tools/refresh_integrations.py
+@@ -13,7 +13,7 @@
+     rows=manifest['files']
+     if not any(f['path']=='ui/integrations/STOMP/stomp_mstamp_ui.m' for f in rows):
+         rows.append(dict(path='ui/integrations/STOMP/stomp_mstamp_ui.m',sources=[dict(path='src/STOMP/mstamp.m')]))
+-    manifest['integration_version']='2.0.0'
++    manifest['integration_version']='2.2.0'
+     for row in rows:
+         content=(ROOT/row['path']).read_bytes()
+         row['integration_sha256']=hashlib.sha256(content).hexdigest()
+
+--- before/docs/RESEARCH_IMPORT.md
++++ after/docs/RESEARCH_IMPORT.md
+@@ -1,4 +1,9 @@
+-# Bổ sung từ hai báo cáo research
++# Lịch sử bổ sung từ hai báo cáo research
++
++**Phạm vi hiện hành 04/11/2026:** 8 bản đã được loại theo yêu cầu; các bảng
++bên dưới ghi lại lần nhập 10/09/2026, không phải danh mục file còn giữ.
++Nguồn hiện hành ở SOURCE_CATALOG.json (30 mục); xem
++[STAMP/MASS](../ui/STAMP_MASS_VERSIONS.md) và [MOMP](../ui/MOMP_VERSIONS.md).
+ 
+ Ngày đối chiếu và nhập: **10/09/2026**. Phạm vi: mã MATLAB của MOMP, STAMP
+ (bao gồm MASS), SCRIMP/SCRIMP++ và năm dataset được hai báo cáo đề xuất.
+
+--- before/docs/PUBLIC_MATLAB_VARIANTS.md
++++ after/docs/PUBLIC_MATLAB_VARIANTS.md
+@@ -1,289 +1,27 @@
+-# Các bản MATLAB public, thuật toán liên quan và tác giả
++# Danh mục MATLAB hiện hành
+ 
+-Cập nhật **03/11/2026**: MOMP v2, v3, v4, v5, v6 đã có adapter thực thi,
+-cùng v9 mặc định và v9_score bổ sung. Nguồn gốc được bảo toàn. Các nhánh
+-thực thi, điều chỉnh và nút giải thích `?` được mô tả trong
+-[MOMP_VERSIONS.md](../ui/MOMP_VERSIONS.md). Những ghi chú khảo sát cũ bên dưới
+-phản ánh thời điểm thu thập, không thay thế danh mục thực thi hiện tại.
++Cập nhật **04/11/2026** sau khi tinh gọn phạm vi theo yêu cầu người dùng.
++SOURCE_CATALOG.json còn **30 mục**, gồm nguồn tích hợp, bản tham khảo và
++helper có ghi rõ trạng thái. Danh mục thực thi khác danh mục file nguồn.
+ 
+-Cập nhật 11/10/2026: UI hiện có MOMP, STAMP, STOMP. Đã tải
+-`src/STOMP/mstamp.m`, `mstamp_par.m` và README từ kho tác giả mcyeh/mstamp,
+-commit `b40961528493d369bf03d8b0fbc4be48201b2594`. Header credit Chin-Chia
+-Michael Yeh; mã STOMP-based đa chiều được tích hợp về một cột dưới tên
+-**mSTAMP 1D · tích hợp**. Parallel chỉ lưu nguồn. SCRIMP/SCRIMP++ chuyển
+-sang lưu trữ. Mô tả khảo sát 10/09 bên dưới được giữ làm tài liệu lịch sử.
++| Nhóm | Lựa chọn chạy | Tham khảo còn giữ |
++| --- | --- | --- |
++| MOMP | v2, v3, v4, v5, v6, v9 mặc định; v9_score bổ sung | momp đời đầu, helper và script theo nguồn |
++| STAMP | Self-join tuần tự, mặc định của nhóm | Self-join Parfor; chưa tích hợp pool |
++| MASS, thuộc STAMP | V2 FFT, V3 FFT theo khối, V4 DCT theo khối; đều có vòng exhaustive | findNN lịch sử trong UCR |
++| STOMP | Adapter mSTAMP một chiều | mstamp_par chưa bật chạy |
++| SCRIMP/SCRIMP++ | Không bật chạy | Nguồn đóng băng và kết quả lịch sử |
+ 
++Tám bản được người dùng yêu cầu bỏ đã rời src và danh mục. Chính sách trong
++[excluded_variants.json](../tools/excluded_variants.json) ngăn công cụ nhập
++lại các bản này. Mã gốc còn giữ, dữ liệu và kết quả lịch sử không bị sửa.
++Bản sao trước thay đổi ở review_output/2026-11-04/stamp_cleanup.
+ 
+-Đối chiếu ngày **10/09/2026**. Đây là danh mục nghiên cứu gồm cả nguồn đã
+-tải và nguồn liên quan để khảo sát sau. Đợt nhập theo hai báo cáo đã bổ sung
+-MATLAB MOMP GitHub, ba bản STAMP, MASS weighted/absolute và năm bộ dataset;
+-xem [RESEARCH_IMPORT.md](RESEARCH_IMPORT.md) để biết file cụ thể và kiểm tra.
+-Các mục mở rộng ở phần 5 ngoài mSTAMP cho STOMP chưa được nhập. Tải file không đồng nghĩa đã tích
+-hợp/benchmark tất cả các phiên bản thuật toán.
++- [MOMP: nguồn, khác biệt và điều chỉnh](../ui/MOMP_VERSIONS.md).
++- [STAMP/MASS: nguồn, khác biệt, tham số và số học](../ui/STAMP_MASS_VERSIONS.md).
++- [Nguồn và hợp đồng tích hợp](../ui/INTEGRATIONS.md).
++- [Lịch sử nhập nguồn và dữ liệu](RESEARCH_IMPORT.md).
+ 
+-## Cách hiểu phiên bản và tác giả
+-
+-- `v2`, `v3`, `v9` trong tên file là nhãn phiên bản của người viết mã.
+-  Không tự suy ra đó là thuật toán khác, một bản phát hành ổn định, hoặc
+-  phiên bản luôn nhanh hơn.
+-- `Matrix Profile I`, `II`, `VI`, `XI`, `XXXI` là số thứ tự các bài nghiên cứu
+-  trong chuỗi Matrix Profile, không phải version của cùng một file MATLAB.
+-- Tách **tác giả bài báo/thuật toán**, **người viết/chỉnh sửa bản mã** và
+-  **nguồn đang phân phối file**. Một bản code được sửa lại ở kho khác cần giữ
+-  cả thông tin thuật toán gốc lẫn tác giả bản sửa.
+-- Với dataset, tách **người tạo dữ liệu gốc** và **người tuyển chọn/công bố
+-  benchmark**. Không gán toàn bộ dữ liệu được tuyển chọn cho tác giả thuật toán.
+-
+-## 1. MOMP
+-
+-**Kho của tác giả:** [maryam-shchgh/momp](https://github.com/maryam-shchgh/momp).
+-GitHub profile xác nhận tên **Maryam Shahcheraghi**. README gắn kho này với
+-bài nghiên cứu MOMP và hướng dẫn dùng `momp_v9`.
+-
+-**Tác giả bài báo:** Maryam Shahcheraghi, Chin-Chia Michael Yeh, Yan Zheng,
+-Junpeng Wang, Zhongfang Zhuang, Liang Wang, Mahashweta Das, Eamonn Keogh.
+-
+-**Bài đã xuất bản:** *Matrix Profile XXXI: Motif Discovery Made Faster*,
+-IEEE ICKG 2024, [DOI: 10.1109/ICKG63256.2024.00049](https://doi.org/10.1109/ICKG63256.2024.00049).
+-Trang dự án và README còn dùng tên *Motif-Only Matrix Profile: Orders of
+-Magnitude Faster*. Khi lập tài liệu tham khảo cho bài đã xuất bản, dùng
+-metadata theo DOI.
+-
+-Kho được kiểm tra tại commit
+-[`699300b25b6a13ce543c0fd88106f9c02a2ddc3a`](https://github.com/maryam-shchgh/momp/tree/699300b25b6a13ce543c0fd88106f9c02a2ddc3a).
+-
+-| Nhóm | File public đã xác nhận | Ý nghĩa/giới hạn |
+-| --- | --- | --- |
+-| MOMP tự ghép một chuỗi | `momp.m`, `momp_v2.m`, `momp_v3.m`, `momp_v4.m`, `momp_v5.m`, `momp_v6.m`, `momp_v9.m` | Có nhiều bản triển khai để đối chiếu; chưa đánh giá tốc độ hoặc tính đúng của từng bản cũ |
+-| MOMP biến thể | `momp_v9_global.m` | Có trong kho tác giả và bộ Drive đã tải |
+-| MOMP AB-join | `momp_v4_AB.m`, `momp_v5_AB.m` | Dành cho quan hệ giữa hai chuỗi; cần tách khỏi benchmark self-join |
+-| Hàm hỗ trợ | `ktip_v1.m`, `ktip_v2.m`, `mpx.m`, `mpx_v2.m`, `mpx_v2_AB.m`, `MASS_s2.m`, `paa.m`, `cat_timeseris.m` | Số version của helper không đồng nghĩa số version thuật toán MOMP |
+-| Sinh dữ liệu | `genData.m` | Có lựa chọn random walk/noise; nhánh random walk tạo hai lần xuất hiện của một mẫu và thêm nhiễu |
+-
+-Đã so sánh từng byte: `momp_v9.m` ở commit trên **giống hệt** file đã tải từ
+-Drive vào `src/MOMP/`, SHA-256
+-`d66e9dd3436db40487fe9df984f0ad533df720c6a686ca53efe50b5ea861a711`.
+-
+-**Gói MOMP-AB chính thức:**
+-[Google Drive do trang dự án liên kết](https://drive.google.com/drive/folders/1ljtZET_6MzLYwoKyi6Y_ZDQBBUd19CFk).
+-Gói có 7 file MATLAB, gồm `momp_v5_AB.m`, `mpx_v2_AB.m`, script minh họa
+-`compile.m` và helper. Gói Drive và GitHub có file trùng tên nhưng kích thước
+-khác nhau; cần giữ riêng nguồn/commit thay vì ghi đè theo tên file.
+-
+-**Tình trạng hiện tại:** bộ Drive self-join đã có đủ 9 file trong `src/MOMP`,
+-gồm `momp_v9_score.m` mà danh sách GitHub tại commit kiểm tra không có.
+-Đã bổ sung 15 file MATLAB GitHub trong `src/MOMP/github_699300b/`, gồm các
+-bản cũ và AB; sáu file trùng SHA-256 dùng chung ở thư mục cha. Hai file
+-`ktip_v1.m` và `compile.m` khác byte được giữ riêng. Gói AB **Drive** nêu ở
+-trên vẫn chỉ là nguồn tham khảo, chưa nhập như một distribution riêng.
+-
+-## 2. STAMP
+-
+-**Nguồn chính thức:** [Matrix Profile I](https://sites.google.com/site/icdmstamp).
+-**Người viết mã:** **Chin-Chia Michael Yeh**, ghi trong header ngày 26/01/2016.
+-
+-**Tác giả bài báo:** Chin-Chia Michael Yeh, Yan Zhu, Liudmila Ulanova,
+-Nurjahan Begum, Yifei Ding, Hoang Anh Dau, Diego Furtado Silva, Abdullah Mueen,
+-Eamonn Keogh. ICDM 2016,
+-[DOI: 10.1109/ICDM.2016.0179](https://doi.org/10.1109/ICDM.2016.0179).
+-
+-| File | Chức năng | Đã có trong thư mục thuật toán chính? |
+-| --- | --- | --- |
+-| [Time_series_Self_Join_Fast.m](https://www.dropbox.com/s/r4oeg58xdxuzjb7/Time_series_Self_Join_Fast.m?dl=1) | Self-join | Có |
+-| [Time_series_Self_Join_Fast_Parfor.m](https://www.dropbox.com/s/vq4zb8lnoucbmpv/Time_series_Self_Join_Fast_Parfor.m?dl=1) | Self-join song song | Có |
+-| [Time_series_Join_Fast.m](https://www.dropbox.com/s/qnphc5vrrqlj91o/Time_series_Join_Fast.m?dl=1) | Join hai chuỗi | Có, `src/STAMP/ab_join/` |
+-| [Time_series_Join_Fast_Parfor.m](https://www.dropbox.com/s/z0g6747z8ekh15v/Time_series_Join_Fast_Parfor.m?dl=1) | Join hai chuỗi song song | Có, `src/STAMP/ab_join/` |
+-| [interactiveMatrixProfile.m](https://www.dropbox.com/s/9fqk5x24jxx5nru/interactiveMatrixProfile.m?dl=1) | Công cụ tương tác đời đầu | Có, `src/STAMP/anytime_gui/` |
+-
+-Đây là các kiểu triển khai/join khác nhau. Nguồn này không đặt chúng thành
+-chuỗi `STAMP_v1`, `STAMP_v2`, `STAMP_v3`.
+-
+-Trang còn có các gói tái lập từng hình/bảng. Đã mở
+-[`figure1.zip`](https://www.dropbox.com/s/gix2xhfgnf8rgg2/figure1.zip?dl=1):
+-gồm `plotFigure1.m`, `README.txt`, `Time_series_Self_Join_Fast.m` và dữ liệu
+-`testdata-d.csv`. README dẫn nguồn dữ liệu về bài *Sustainable Operation and
+-Management of Data Center Chillers Using Temporal Data Mining*, KDD 2009,
+-của Patnaik và cộng sự. Cần giữ citation dữ liệu này cùng citation STAMP.
+-Gói figure1 được khảo sát ở đợt tìm nguồn trước, chưa nhập vào workspace.
+-
+-## 3. MASS
+-
+-**Nguồn:** [trang Abdullah Mueen / UNM](https://www.cs.unm.edu/~mueen/FastestSimilaritySearch.html).
+-Máy chủ trực tiếp không truy cập được trong đợt thu thập trước;
+-[bản lưu trang tác giả ngày 28/02/2024](https://web.archive.org/web/20240228200438id_/https://www.cs.unm.edu/~mueen/FastestSimilaritySearch.html)
+-có lịch sử phiên bản và hướng dẫn citation.
+-
+-| Bản mã | Vai trò | Credit trong mã/nguồn |
+-| --- | --- | --- |
+-| `findNN.m` — đời đầu của MASS | Distance profile dùng FFT | Abdullah Mueen, Krishnamurthy Viswanathan, Chetan Kumar Gupta, Eamonn Keogh |
+-| `MASS_V2.m` | Bản triển khai cải tiến năm 2017 | Abdullah Mueen, Yan Zhu, Michael Yeh, Kaveh Kamgar, Krishnamurthy Viswanathan, Chetan Kumar Gupta, Eamonn Keogh |
+-| `MASS_V3.m` | Tính theo từng khối; tham số `(x,y,k)` | Cùng nhóm credit bảy người ghi ở V2 |
+-| `MASS_V4.m` | Dùng DCT; tham số `(T,Q,k)` | Sheng Zhong và Abdullah Mueen |
+-| `MASS_weighted.m` | Distance profile có trọng số | Abdullah Mueen, Krishnamurthy Viswanathan, Chetan Kumar Gupta, Eamonn Keogh |
+-| `MASS_absolute.m` | Khoảng cách không z-normalize | Abdullah Mueen, Yan Zhu, Michael Yeh, Kaveh Kamgar, Krishnamurthy Viswanathan, Chetan Kumar Gupta, Eamonn Keogh |
+-
+-`findNN.m` đã nằm trong bộ UCR ở bài thực hành *Have we ever seen a pattern
+-that looks just like this*. V2/V3/V4 đã nằm trong `src/MASS/`.
+-Weighted/absolute đã nhập vào `src/MASS/extensions/` từ các bản lưu sau:
+-
+-- [MASS_weighted.m, bản lưu 18/04/2024 17:11:41 UTC](https://web.archive.org/web/20240418171141id_/https://www.cs.unm.edu/~mueen/MASS_weighted.m).
+-- [MASS_absolute.m, bản lưu 18/04/2024 17:26:20 UTC](https://web.archive.org/web/20240418172620id_/https://www.cs.unm.edu/~mueen/MASS_absolute.m).
+-
+-**Bài báo về MASS:** Sheng Zhong và Abdullah Mueen, *MASS: distance profile
+-of a query over a time series*, Data Mining and Knowledge Discovery, 2024,
+-[DOI: 10.1007/s10618-024-01005-2](https://doi.org/10.1007/s10618-024-01005-2).
+-Tác giả bài này không thay thế danh sách credit của các bản code cũ.
+-
+-Lưu ý: V4 DCT đã tải còn gọi helper `zNorm` không có định nghĩa trong gói
+-thu thập. File mang tên `MASS_V4.m` trong bài thực hành UCR là bản FFT khác.
+-Không chọn phiên bản chỉ dựa vào tên file. MASS vẫn giải query-vs-series;
+-cần một lớp exhaustive self-join nếu dùng làm baseline tìm cặp motif toàn cục.
+-
+-## 4. SCRIMP / SCRIMP++
+-
+-Tên đúng là **SCRIMP / SCRIMP++**.
+-
+-**Tác giả bài báo:** Yan Zhu, Chin-Chia Michael Yeh, Zachary Zimmerman,
+-Kaveh Kamgar, Eamonn Keogh, *Matrix Profile XI: SCRIMP++: Time Series Motif
+-Discovery at Interactive Speeds*, ICDM 2018,
+-[DOI: 10.1109/ICDM.2018.00099](https://doi.org/10.1109/ICDM.2018.00099).
+-
+-**Bản chính thức đã có:**
+-[`interactiveMatrixProfileVer3_website.m`](https://www.cs.ucr.edu/~eamonn/interactiveMatrixProfileVer3_website.m).
+-Header ghi công cụ gốc do Chin-Chia Michael Yeh/Eamonn Keogh, cập nhật
+-SCRIMP++ bởi Yan Zhu tháng 02/2018. Biến nội bộ `anytimeMode` có mode 2 cho
+-SCRIMP và mode 3 cho SCRIMP++; bản tải về đặt mode 3.
+-`Ver3` là phiên bản công cụ tương tác, không phải bằng chứng có thuật toán
+-độc lập tên “SCRIMP++ v3”.
+-
+-**Bản bỏ GUI của bên thứ ba:**
+-[`SCRIMP_Codde_Test.m`](https://github.com/tanmayGIT/Quick-Matrix-Profile/blob/4245352cbeb5d11e8da73c1abc9b75f3e2b4e57e/SCRIMP_Codde_Test.m),
+-trong kho **Tanmoy Mondal**. Header nói đã lấy bản UCR và bỏ phần GUI.
+-Hàm nhận tham số `whichAnyTime`; mã có nhánh SCRIMP và SCRIMP++.
+-Ghi nguồn là bản chuyển thể của kho này, giữ cả credit thuật toán gốc.
+-Chưa kiểm chứng tuyên bố của người chuyển thể rằng các phần khác hoàn toàn
+-không đổi, và chưa đo tốc độ hay tính đúng của bản này.
+-Bản bên thứ ba này chưa được nhập; UI đang dùng integration của MOMP Lab
+-trích từ nguồn UCR và ghi thay đổi trong [INTEGRATIONS.md](../ui/INTEGRATIONS.md).
+-
+-Trang cũ `sites.google.com/site/scrimpplusplus/` chuyển tới đăng nhập khi
+-kiểm tra, vì vậy không coi trang này là một liên kết tải public hiện còn
+-hoạt động. File trực tiếp tại UCR ở trên vẫn là nguồn đã xác nhận.
+-
+-## 5. Các thuật toán/triển khai khác đáng xem
+-
+-### MPX
+-
+-**Tác giả code và công thức cập nhật: Kaveh Kamgar**, được ghi trực tiếp
+-trong cả `mpx.m` và `mpx_v2.m`. Header cũng ghi credit phần GUI/chọn motif
+-cho Michael Yeh và ý tưởng liên quan cho Abdullah Mueen.
+-
+-Hai file đã có:
+-
+-- `src/UCR_HundredQuestions/I need to find motifs faster Part I/mpx.m`.
+-- `src/MOMP/mpx_v2.m`.
+-
+-Nguồn tương ứng là [gói UCR HundredQuestions](https://www.cs.ucr.edu/~eamonn/HundredQuestions.zip)
+-và [MOMP](https://sites.google.com/view/momp2024).
+-MPX tính Matrix Profile, phù hợp để xem xét thêm vào so sánh self-join
+-z-normalized. Cần kiểm tra cấu hình đầu vào trước khi benchmark; bản `mpx.m`
+-trong bài thực hành có gọi GUI.
+-
+-### STOMP, ACAMP và ACAMP_Optimized
+-
+-**Kho:** [tanmayGIT/Quick-Matrix-Profile](https://github.com/tanmayGIT/Quick-Matrix-Profile).
+-**Chủ kho/người cung cấp bản mã:** Tanmoy Mondal, xác nhận qua GitHub profile.
+-Commit kiểm tra:
+-[`4245352cbeb5d11e8da73c1abc9b75f3e2b4e57e`](https://github.com/tanmayGIT/Quick-Matrix-Profile/tree/4245352cbeb5d11e8da73c1abc9b75f3e2b4e57e).
+-
+-Có `STOMP.m`, `ACAMP_1.m`, `ACAMP_Optimized.m`, `AAMP.m`,
+-`SCRIMP_Codde_Test.m` và script so sánh.
+-
+-- **STOMP:** tác giả thuật toán theo bài Matrix Profile II là Yan Zhu,
+-  Zachary Zimmerman, Nader Shakibay Senobari, Chin-Chia Michael Yeh,
+-  Gareth Funning, Abdullah Mueen, Philip Brisk, Eamonn Keogh.
+-  `STOMP.m` trong kho này tự ghi là mã viết dựa trên `mcyeh/mstamp`;
+-  không ghi nhãn bản này là file nguyên gốc do UCR phát hành.
+-- **ACAMP/ACAMP_Optimized:** README mô tả tính Matrix Profile bằng
+-  z-normalized Euclidean distance. Header các file còn ẩn tác giả để review,
+-  đồng thời dẫn một bản thảo tên *Efficient Matrix Profile Algorithms for
+-  Normalized and Non-Normalized Distances*. Đã xác nhận người cung cấp mã;
+-  chưa xác nhận đầy đủ tác giả/citation xuất bản của bản thảo này. Cần bổ sung
+-  xác minh đó nếu dùng ACAMP làm thuật toán chính trong báo cáo.
+-- **AAMP:** dùng khoảng cách Euclidean không chuẩn hóa. Cần xếp vào thí nghiệm
+-  khác nếu mục tiêu hiện tại là motif sau z-normalize.
+-
+-Kho có `ProteinData.mat`, `SheepDataFull.mat`, 7 file trong `ECG_Data/` và
+-5 file trong `Seismic Dataset/`. Đây là thông tin về người phân phối benchmark;
+-chưa xác minh tác giả dữ liệu gốc của từng file.
+-
+-### mSTAMP — motif nhiều chiều
+-
+-**Tác giả:** Chin-Chia Michael Yeh, Nickolas Kavantzas, Eamonn Keogh.
+-**Bài báo:** *Matrix Profile VI: Meaningful Multidimensional Motif Discovery*,
+-ICDM 2017. **Kho tác giả:** [mcyeh/mstamp](https://github.com/mcyeh/mstamp).
+-
+-Thư mục `MATLAB/` chứa `mstamp.m`, `mstamp_any.m`, `mstamp_par.m`,
+-`mstamp_any_par.m`, `demo.m`, các helper và `toy_data.mat`.
+-Đây là mở rộng cho dữ liệu nhiều chiều; không mặc định đưa kết quả vào cùng
+-bảng benchmark motif một chiều.
+-
+-### kNN Matrix Profile
+-
+-**Tác giả:** Tanmoy Mondal, Reza Akbarinia, Florent Masseglia.
+-**Kho:** [tanmayGIT/kNN_Matrix_Profile](https://github.com/tanmayGIT/kNN_Matrix_Profile).
+-**Bài báo:** *kNN matrix profile for knowledge discovery from time series*,
+-Data Mining and Knowledge Discovery, 2023,
+-[DOI: 10.1007/s10618-022-00883-8](https://doi.org/10.1007/s10618-022-00883-8).
+-
+-Kho có 61 file `.m`; README xác định các biến thể dùng max, sort và heap-max.
+-Đây là mở rộng từ một hàng xóm gần nhất sang k hàng xóm; hữu ích cho nghiên
+-cứu mở rộng hơn bài tìm một cặp motif.
+-
+-### SCAMP
+-
+-[SCAMP](https://github.com/zpzim/SCAMP) của Zachary Zimmerman và cộng sự là
+-một hướng cải tiến quy mô CPU/GPU, được trang UCR liên kết. README mô tả đây
+-là framework cải tiến từ GPU-STOMP. Phần thực thi chính dùng C++/CUDA và có
+-Python binding; không xếp vào danh sách mã thuật toán MATLAB thuần.
+-
+-## 6. Dataset có nguồn tác giả để bổ sung
+-
+-MIT-BIH Arrhythmia và PAMAP2 bên dưới đã tải đầy đủ. Đợt nhập hai báo cáo còn
+-thêm Long-Term ECG, Electricity Load Diagrams và Household Power. Tác giả,
+-DOI, raw/MAT và trạng thái chính xác của năm bộ trong
+-[dataset/README.md](../dataset/README.md). Các dataset khác dưới đây giữ vai
+-trò nguồn nghiên cứu, chưa nhập trừ khi hàng đó ghi đã có.
+-
+-Dataset không gắn riêng với một phiên bản thuật toán. Có thể dùng chung
+-một chuỗi và cùng độ dài motif cho MOMP, STAMP, SCRIMP/SCRIMP++ và
+-MASS-baseline sau khi chuẩn hóa quy tắc xử lý đầu vào.
+-
+-| Nguồn | Tác giả/người công bố có bằng chứng | Mức phù hợp |
+-| --- | --- | --- |
+-| [MOMP benchmark](https://drive.google.com/drive/folders/1aKjBtu88tuLpv4xaiYEfFm3ZUtfEYmh5) | Benchmark đi kèm bài của Maryam Shahcheraghi và nhóm MOMP; chưa có provenance đầy đủ cho người tạo từng chuỗi gốc | Ưu tiên cho tái lập MOMP; đã tải |
+-| [genData.m của MOMP](https://github.com/maryam-shchgh/momp/blob/699300b25b6a13ce543c0fd88106f9c02a2ddc3a/genData.m) | Script do kho tác giả Maryam Shahcheraghi cung cấp | Tạo dữ liệu tổng hợp có motif để kiểm tra; phải ghi seed/cách sinh |
+-| [Gói STAMP figure1](https://www.dropbox.com/s/gix2xhfgnf8rgg2/figure1.zip?dl=1) | Nhóm STAMP phân phối; README chỉ rõ nguồn chiller là Patnaik và cộng sự, KDD 2009 | Ví dụ tái lập có code và dữ liệu CSV |
+-| [MIT-BIH Arrhythmia Database](https://physionet.org/content/mitdb/1.0.0/) | **George Moody, Roger Mark**; trang dataset có citation gốc Moody GB, Mark RG (2001) | ECG dài, 48 bản ghi nửa giờ, hai kênh, 360 Hz; cần chọn kênh và đọc định dạng WFDB |
+-| [PAMAP2](https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring) | UCI ghi creator **Attila Reiss**; bài giới thiệu ghi Attila Reiss và D. Stricker | Chuỗi cảm biến hoạt động, dữ liệu `.dat`; cần chọn đối tượng/kênh/đoạn liên tục và xử lý NaN theo tài liệu |
+-| [UCR Time Series Classification Archive](https://www.cs.ucr.edu/~eamonn/time_series_data_2018/) | Hoang Anh Dau và nhóm UCR; trang cung cấp danh sách tác giả citation đầy đủ | Nhiều miền dữ liệu; vốn là tập chuỗi có nhãn, không tự nối các dòng thành một chuỗi dài để tìm motif |
+-| [toy_data.mat của mSTAMP](https://github.com/mcyeh/mstamp/blob/master/MATLAB/toy_data.mat) | Gói mã của Chin-Chia Michael Yeh, Nickolas Kavantzas, Eamonn Keogh | Demo motif nhiều chiều |
+-| [Quick-Matrix-Profile datasets](https://github.com/tanmayGIT/Quick-Matrix-Profile) | Xác nhận người phân phối **Tanmoy Mondal**; chưa xác minh creator gốc từng file | Có Protein, Sheep, ECG, Seismic; cần bổ sung provenance gốc nếu chọn cho báo cáo |
+-
+-MIT-BIH có [DOI dataset 10.13026/C2F305](https://doi.org/10.13026/C2F305).
+-PAMAP2 có [DOI dataset 10.24432/C5NW2H](https://doi.org/10.24432/C5NW2H).
+-
+-## 7. Gợi ý phạm vi bổ sung
+-
+-Cho bài toán hiện tại — một chuỗi, một độ dài motif, khoảng cách z-normalized —
+-ưu tiên các bản MOMP trong kho tác giả, MPX, STOMP có nguồn rõ ràng và bản
+-SCRIMP/SCRIMP++ bỏ GUI. Giữ MASS như distance-profile primitive/baseline.
+-AB-join, mSTAMP, kNN, weighted và absolute cần nhóm thí nghiệm riêng vì
+-thay đổi đầu vào, đầu ra hoặc khoảng cách.
+-
+-Trước khi kết luận “bản cải tiến nhanh hơn”, cần đối chiếu code và đo với cùng
+-exclusion zone, chuẩn hóa, xử lý đoạn hằng/NaN, điều kiện dừng, số luồng và
+-phạm vi đo thời gian. Danh mục này xác nhận nguồn và credit, không xác nhận
+-hiệu năng hay khả năng chạy độc lập của từng file.
+-
+-Các citation học thuật đã đối chiếu nằm trong [REFERENCES.bib](REFERENCES.bib).
++Khảo sát chi tiết ngày 10/09/2026 đã được lưu nguyên bản trong bản sao
++[PUBLIC_MATLAB_VARIANTS.md](../review_output/2026-11-04/stamp_cleanup/backup_214747Z/docs/PUBLIC_MATLAB_VARIANTS.md).
++Những mô tả có/chưa có ở khảo sát đó phản ánh thời điểm khảo sát.

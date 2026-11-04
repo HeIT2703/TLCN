@@ -1,0 +1,45 @@
+{
+  "status": "complete",
+  "approval": "User explicitly requested eight variants removed and approved proposals 1,2,3: retain four STAMP/MASS choices, fix candidate mask, detail help. No Git initialization.",
+  "backup": "D:\\Learning\\KLCN\\Code\\review_output\\2026-11-04\\stamp_cleanup\\backup_214747Z",
+  "removed_paths": [
+    "src/MASS/extensions/MASS_weighted.m",
+    "src/MASS/extensions/MASS_absolute.m",
+    "src/STAMP/ab_join/Time_series_Join_Fast_Parfor.m",
+    "src/STAMP/ab_join/Time_series_Join_Fast.m",
+    "src/STAMP/anytime_gui/interactiveMatrixProfile.m",
+    "src/MOMP/github_699300b/momp_v4_AB.m",
+    "src/MOMP/github_699300b/momp_v5_AB.m",
+    "src/MOMP/momp_v9_global.m"
+  ],
+  "units": [
+    {
+      "id": "scope_cleanup",
+      "status": "complete"
+    },
+    {
+      "id": "mass_mask",
+      "status": "complete"
+    },
+    {
+      "id": "stamp_help",
+      "status": "complete"
+    },
+    {
+      "id": "verification",
+      "status": "complete"
+    }
+  ],
+  "next_action": "None. Authorized scope implemented, verified, reviewed and documented; deliver the completion report.",
+  "verification": {
+    "regression": "34 passed, 0 failed, 0 incomplete; full Stator MASS V2 vs STOMP passed; 71 dataset default segments loaded",
+    "artifact": "regression_tests.json",
+    "worker": "Passed: four STAMP/MASS choices x two repeats through real native UI and child MATLAB; MAT/CSV and source dialog verified",
+    "integrity": "Passed: 86 protected source/integration hashes, 29 backup hashes, eight removals, 903 unchanged dataset metadata records, 18 integrations, 22 patches",
+    "import_policy": "Passed in isolated fixture: eight excluded names skipped and one retained source imported",
+    "visual": "Inspected six native exports at 1460x900 and 1180x780; recaptured MASS V4 after asynchronous grid layout completed",
+    "review": "Passed: complete meaningful diff, current docs, reference search and local completion links; no unrelated source changes"
+  },
+  "completed_at_utc": "2026-11-03T22:08:27.878075+00:00",
+  "completion": "COMPLETION.md"
+}

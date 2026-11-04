@@ -1,0 +1,71 @@
+{
+  "commit": "699300b25b6a13ce543c0fd88106f9c02a2ddc3a",
+  "added": [
+    "src/MOMP/github_699300b/README.md",
+    "src/MOMP/github_699300b/compile.m",
+    "src/MOMP/github_699300b/findMotifs.m",
+    "src/MOMP/github_699300b/genData.m",
+    "src/MOMP/github_699300b/ktip_v1.m",
+    "src/MOMP/github_699300b/ktip_v2.m",
+    "src/MOMP/github_699300b/momp.m",
+    "src/MOMP/github_699300b/momp_v2.m",
+    "src/MOMP/github_699300b/momp_v3.m",
+    "src/MOMP/github_699300b/momp_v4.m",
+    "src/MOMP/github_699300b/momp_v4_AB.m",
+    "src/MOMP/github_699300b/momp_v5.m",
+    "src/MOMP/github_699300b/momp_v5_AB.m",
+    "src/MOMP/github_699300b/momp_v6.m",
+    "src/MOMP/github_699300b/mpx.m",
+    "src/MOMP/github_699300b/mpx_v2_AB.m",
+    "src/STAMP/ab_join/Time_series_Join_Fast.m",
+    "src/STAMP/ab_join/Time_series_Join_Fast_Parfor.m",
+    "src/STAMP/anytime_gui/interactiveMatrixProfile.m",
+    "src/MASS/extensions/MASS_weighted.m",
+    "src/MASS/extensions/MASS_absolute.m"
+  ],
+  "duplicates": [
+    {
+      "name": "MASS_s2.m",
+      "source": "https://raw.githubusercontent.com/maryam-shchgh/momp/699300b25b6a13ce543c0fd88106f9c02a2ddc3a/MASS_s2.m",
+      "existing": "src/MOMP/MASS_s2.m",
+      "reason": "identical SHA-256"
+    },
+    {
+      "name": "cat_timeseris.m",
+      "source": "https://raw.githubusercontent.com/maryam-shchgh/momp/699300b25b6a13ce543c0fd88106f9c02a2ddc3a/cat_timeseris.m",
+      "existing": "src/MOMP/cat_timeseris.m",
+      "reason": "identical SHA-256"
+    },
+    {
+      "name": "momp_v9.m",
+      "source": "https://raw.githubusercontent.com/maryam-shchgh/momp/699300b25b6a13ce543c0fd88106f9c02a2ddc3a/momp_v9.m",
+      "existing": "src/MOMP/momp_v9.m",
+      "reason": "identical SHA-256"
+    },
+    {
+      "name": "momp_v9_global.m",
+      "source": "https://raw.githubusercontent.com/maryam-shchgh/momp/699300b25b6a13ce543c0fd88106f9c02a2ddc3a/momp_v9_global.m",
+      "existing": "src/MOMP/momp_v9_global.m",
+      "reason": "identical SHA-256"
+    },
+    {
+      "name": "mpx_v2.m",
+      "source": "https://raw.githubusercontent.com/maryam-shchgh/momp/699300b25b6a13ce543c0fd88106f9c02a2ddc3a/mpx_v2.m",
+      "existing": "src/MOMP/mpx_v2.m",
+      "reason": "identical SHA-256"
+    },
+    {
+      "name": "paa.m",
+      "source": "https://raw.githubusercontent.com/maryam-shchgh/momp/699300b25b6a13ce543c0fd88106f9c02a2ddc3a/paa.m",
+      "existing": "src/MOMP/paa.m",
+      "reason": "identical SHA-256"
+    },
+    {
+      "name": "findNN.m",
+      "source": "https://www.cs.unm.edu/~mueen/findNN.html",
+      "existing": "src/UCR_HundredQuestions/Have we ever seen a pattern that looks just like this/findNN.m",
+      "reason": "Same MATLAB source after HTML publish dash substitution and whitespace normalization."
+    }
+  ],
+  "source_reports": "User-supplied AI reports used as discovery leads; sources and attribution checked independently."
+}

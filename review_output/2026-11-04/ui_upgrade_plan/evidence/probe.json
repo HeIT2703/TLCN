@@ -1,0 +1,87 @@
+{
+  "matlab": "25.1.0.2943329 (R2025a)",
+  "dropdownItemStyle": "supported",
+  "previewSliderEnable": "off",
+  "previewToAEnable": "off",
+  "previewViewState": "Xem trước",
+  "previewWindow": 1024,
+  "previewN": 4096,
+  "single": {
+    "pair": [
+      701,
+      2801
+    ],
+    "view": [
+      1,
+      1024
+    ],
+    "AVisible": true,
+    "BVisible": false,
+    "overviewInner": [
+      55.199999999999996,
+      92.69999766542314,
+      1350.8,
+      186.80000233457685
+    ],
+    "cardInner": [
+      44.11333333333333,
+      45.77999721370071,
+      1339.8866666666668,
+      128.72000278629929
+    ]
+  },
+  "detail": {
+    "overlayLines": 2,
+    "historyLines": 1,
+    "traceN": 15,
+    "traceValidMask": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  "versions1180": {
+    "overviewInner": [
+      52.400000000000006,
+      89.899998700757223,
+      1073.6,
+      87.600001299242777
+    ],
+    "overviewOuter": [
+      1,
+      45,
+      1130,
+      137.5
+    ],
+    "overviewParentWidth": [
+      26,
+      282.5,
+      1130,
+      215.5
+    ],
+    "cardCount": 0
+  },
+  "versions1460": {
+    "overviewInner": [
+      55.199999999999996,
+      92.699998091737186,
+      1350.8,
+      144.8000019082628
+    ]
+  },
+  "sourceWindowsOpened": 2,
+  "sourceVisibleWhileAppHidden": "on",
+  "sourceWindowsAfterClose": 2
+}

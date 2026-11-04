@@ -1,0 +1,10 @@
+{
+  "report_bytes": 41985,
+  "local_links": 29,
+  "missing_links": [],
+  "additional_executions": 210,
+  "additional_statuses": [
+    "passed"
+  ],
+  "evidence_files": 13
+}

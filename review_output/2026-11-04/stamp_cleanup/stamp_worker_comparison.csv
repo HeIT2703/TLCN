@@ -1,0 +1,5 @@
+Algorithm,Version,Status,Index1,Index2,Distance,RuntimeSeconds,m,Dataset,SegmentStart
+STAMP,Self-join · tích hợp,completed,660,3280,0.948353720809234,2.3953052,180,dataset/MIT_BIH_Arrhythmia/matlab/record_100.mat,1
+STAMP,MASS V2 · exhaustive,completed,660,3280,0.948353720809234,2.3045999,180,dataset/MIT_BIH_Arrhythmia/matlab/record_100.mat,1
+STAMP,MASS V3 · exhaustive,completed,660,3280,0.948353720809234,2.5091767,180,dataset/MIT_BIH_Arrhythmia/matlab/record_100.mat,1
+STAMP,MASS V4 · exhaustive,completed,660,3280,0.948353720809234,31.6351446,180,dataset/MIT_BIH_Arrhythmia/matlab/record_100.mat,1

@@ -1,0 +1,9 @@
+# Dữ liệu gốc (~7.8 GB), provenance và SHA-256 nằm trong SOURCES.json
+/dataset/
+# Thư mục chạy worker do MOMP Lab sinh ra
+/results/
+# Cache công cụ và file tạm của MATLAB/Office
+/.codegraph/
+*.asv
+*.m~
+~$*

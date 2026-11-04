@@ -1,0 +1,2102 @@
+[
+  {
+    "n": 12,
+    "m": 4,
+    "seed": 4,
+    "kind": "white",
+    "id": "momp_v9",
+    "expected": 1.391278200850413,
+    "actual": 1.391278200850413,
+    "status": "passed"
+  },
+  {
+    "n": 12,
+    "m": 4,
+    "seed": 4,
+    "kind": "white",
+    "id": "momp_score",
+    "expected": 1.391278200850413,
+    "actual": 1.391278200850413,
+    "status": "passed"
+  },
+  {
+    "n": 12,
+    "m": 4,
+    "seed": 4,
+    "kind": "white",
+    "id": "stamp",
+    "expected": 1.391278200850413,
+    "actual": 1.391278200850413,
+    "status": "passed"
+  },
+  {
+    "n": 12,
+    "m": 4,
+    "seed": 4,
+    "kind": "white",
+    "id": "stomp",
+    "expected": 1.391278200850413,
+    "actual": 1.391278200850413,
+    "status": "passed"
+  },
+  {
+    "n": 12,
+    "m": 4,
+    "seed": 4,
+    "kind": "white",
+    "id": "mass_v2",
+    "expected": 1.391278200850413,
+    "actual": 1.391278200850413,
+    "status": "passed"
+  },
+  {
+    "n": 12,
+    "m": 4,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "momp_v9",
+    "expected": 1.4280076862697506,
+    "actual": 1.4280076862697506,
+    "status": "passed"
+  },
+  {
+    "n": 12,
+    "m": 4,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "momp_score",
+    "expected": 1.4280076862697506,
+    "actual": 1.4280076862697506,
+    "status": "passed"
+  },
+  {
+    "n": 12,
+    "m": 4,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "stamp",
+    "expected": 1.4280076862697506,
+    "actual": 1.4280076862697506,
+    "status": "passed"
+  },
+  {
+    "n": 12,
+    "m": 4,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "stomp",
+    "expected": 1.4280076862697506,
+    "actual": 1.4280076862697506,
+    "status": "passed"
+  },
+  {
+    "n": 12,
+    "m": 4,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "mass_v2",
+    "expected": 1.4280076862697506,
+    "actual": 1.4280076862697506,
+    "status": "passed"
+  },
+  {
+    "n": 12,
+    "m": 4,
+    "seed": 29,
+    "kind": "white",
+    "id": "momp_v9",
+    "expected": 1.2533409762389232,
+    "actual": 1.2533409762389232,
+    "status": "passed"
+  },
+  {
+    "n": 12,
+    "m": 4,
+    "seed": 29,
+    "kind": "white",
+    "id": "momp_score",
+    "expected": 1.2533409762389232,
+    "actual": 1.2533409762389232,
+    "status": "passed"
+  },
+  {
+    "n": 12,
+    "m": 4,
+    "seed": 29,
+    "kind": "white",
+    "id": "stamp",
+    "expected": 1.2533409762389232,
+    "actual": 1.2533409762389232,
+    "status": "passed"
+  },
+  {
+    "n": 12,
+    "m": 4,
+    "seed": 29,
+    "kind": "white",
+    "id": "stomp",
+    "expected": 1.2533409762389232,
+    "actual": 1.2533409762389232,
+    "status": "passed"
+  },
+  {
+    "n": 12,
+    "m": 4,
+    "seed": 29,
+    "kind": "white",
+    "id": "mass_v2",
+    "expected": 1.2533409762389232,
+    "actual": 1.2533409762389232,
+    "status": "passed"
+  },
+  {
+    "n": 12,
+    "m": 4,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "momp_v9",
+    "expected": 0.19807974380685095,
+    "actual": 0.19807974380685095,
+    "status": "passed"
+  },
+  {
+    "n": 12,
+    "m": 4,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "momp_score",
+    "expected": 0.19807974380685095,
+    "actual": 0.19807974380685095,
+    "status": "passed"
+  },
+  {
+    "n": 12,
+    "m": 4,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "stamp",
+    "expected": 0.19807974380685095,
+    "actual": 0.19807974380685095,
+    "status": "passed"
+  },
+  {
+    "n": 12,
+    "m": 4,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "stomp",
+    "expected": 0.19807974380685095,
+    "actual": 0.19807974380685095,
+    "status": "passed"
+  },
+  {
+    "n": 12,
+    "m": 4,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "mass_v2",
+    "expected": 0.19807974380685095,
+    "actual": 0.19807974380685095,
+    "status": "passed"
+  },
+  {
+    "n": 12,
+    "m": 4,
+    "seed": 88,
+    "kind": "white",
+    "id": "momp_v9",
+    "expected": 0.89113434556585869,
+    "actual": 0.89113434556585869,
+    "status": "passed"
+  },
+  {
+    "n": 12,
+    "m": 4,
+    "seed": 88,
+    "kind": "white",
+    "id": "momp_score",
+    "expected": 0.89113434556585869,
+    "actual": 0.89113434556585869,
+    "status": "passed"
+  },
+  {
+    "n": 12,
+    "m": 4,
+    "seed": 88,
+    "kind": "white",
+    "id": "stamp",
+    "expected": 0.89113434556585869,
+    "actual": 0.89113434556585869,
+    "status": "passed"
+  },
+  {
+    "n": 12,
+    "m": 4,
+    "seed": 88,
+    "kind": "white",
+    "id": "stomp",
+    "expected": 0.89113434556585869,
+    "actual": 0.89113434556585869,
+    "status": "passed"
+  },
+  {
+    "n": 12,
+    "m": 4,
+    "seed": 88,
+    "kind": "white",
+    "id": "mass_v2",
+    "expected": 0.89113434556585869,
+    "actual": 0.89113434556585869,
+    "status": "passed"
+  },
+  {
+    "n": 12,
+    "m": 4,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "momp_v9",
+    "expected": 0.72924418413055958,
+    "actual": 0.72924418413055958,
+    "status": "passed"
+  },
+  {
+    "n": 12,
+    "m": 4,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "momp_score",
+    "expected": 0.72924418413055958,
+    "actual": 0.72924418413055958,
+    "status": "passed"
+  },
+  {
+    "n": 12,
+    "m": 4,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "stamp",
+    "expected": 0.72924418413055958,
+    "actual": 0.72924418413055958,
+    "status": "passed"
+  },
+  {
+    "n": 12,
+    "m": 4,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "stomp",
+    "expected": 0.72924418413055958,
+    "actual": 0.72924418413055958,
+    "status": "passed"
+  },
+  {
+    "n": 12,
+    "m": 4,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "mass_v2",
+    "expected": 0.72924418413055958,
+    "actual": 0.72924418413055958,
+    "status": "passed"
+  },
+  {
+    "n": 23,
+    "m": 6,
+    "seed": 4,
+    "kind": "white",
+    "id": "momp_v9",
+    "expected": 1.2854503196454681,
+    "actual": 1.2854503196454681,
+    "status": "passed"
+  },
+  {
+    "n": 23,
+    "m": 6,
+    "seed": 4,
+    "kind": "white",
+    "id": "momp_score",
+    "expected": 1.2854503196454681,
+    "actual": 1.2854503196454681,
+    "status": "passed"
+  },
+  {
+    "n": 23,
+    "m": 6,
+    "seed": 4,
+    "kind": "white",
+    "id": "stamp",
+    "expected": 1.2854503196454681,
+    "actual": 1.2854503196454681,
+    "status": "passed"
+  },
+  {
+    "n": 23,
+    "m": 6,
+    "seed": 4,
+    "kind": "white",
+    "id": "stomp",
+    "expected": 1.2854503196454681,
+    "actual": 1.2854503196454681,
+    "status": "passed"
+  },
+  {
+    "n": 23,
+    "m": 6,
+    "seed": 4,
+    "kind": "white",
+    "id": "mass_v2",
+    "expected": 1.2854503196454681,
+    "actual": 1.2854503196454681,
+    "status": "passed"
+  },
+  {
+    "n": 23,
+    "m": 6,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "momp_v9",
+    "expected": 1.3762945216616134,
+    "actual": 1.3762945216616134,
+    "status": "passed"
+  },
+  {
+    "n": 23,
+    "m": 6,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "momp_score",
+    "expected": 1.3762945216616134,
+    "actual": 1.3762945216616134,
+    "status": "passed"
+  },
+  {
+    "n": 23,
+    "m": 6,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "stamp",
+    "expected": 1.3762945216616134,
+    "actual": 1.3762945216616134,
+    "status": "passed"
+  },
+  {
+    "n": 23,
+    "m": 6,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "stomp",
+    "expected": 1.3762945216616134,
+    "actual": 1.3762945216616134,
+    "status": "passed"
+  },
+  {
+    "n": 23,
+    "m": 6,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "mass_v2",
+    "expected": 1.3762945216616134,
+    "actual": 1.3762945216616134,
+    "status": "passed"
+  },
+  {
+    "n": 23,
+    "m": 6,
+    "seed": 29,
+    "kind": "white",
+    "id": "momp_v9",
+    "expected": 0.69019789848361679,
+    "actual": 0.69019789848361679,
+    "status": "passed"
+  },
+  {
+    "n": 23,
+    "m": 6,
+    "seed": 29,
+    "kind": "white",
+    "id": "momp_score",
+    "expected": 0.69019789848361679,
+    "actual": 0.69019789848361679,
+    "status": "passed"
+  },
+  {
+    "n": 23,
+    "m": 6,
+    "seed": 29,
+    "kind": "white",
+    "id": "stamp",
+    "expected": 0.69019789848361679,
+    "actual": 0.69019789848361679,
+    "status": "passed"
+  },
+  {
+    "n": 23,
+    "m": 6,
+    "seed": 29,
+    "kind": "white",
+    "id": "stomp",
+    "expected": 0.69019789848361679,
+    "actual": 0.69019789848361679,
+    "status": "passed"
+  },
+  {
+    "n": 23,
+    "m": 6,
+    "seed": 29,
+    "kind": "white",
+    "id": "mass_v2",
+    "expected": 0.69019789848361679,
+    "actual": 0.69019789848361679,
+    "status": "passed"
+  },
+  {
+    "n": 23,
+    "m": 6,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "momp_v9",
+    "expected": 0.56486082034080021,
+    "actual": 0.56486082034080021,
+    "status": "passed"
+  },
+  {
+    "n": 23,
+    "m": 6,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "momp_score",
+    "expected": 0.56486082034080021,
+    "actual": 0.56486082034080021,
+    "status": "passed"
+  },
+  {
+    "n": 23,
+    "m": 6,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "stamp",
+    "expected": 0.56486082034080021,
+    "actual": 0.56486082034080021,
+    "status": "passed"
+  },
+  {
+    "n": 23,
+    "m": 6,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "stomp",
+    "expected": 0.56486082034080021,
+    "actual": 0.56486082034080021,
+    "status": "passed"
+  },
+  {
+    "n": 23,
+    "m": 6,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "mass_v2",
+    "expected": 0.56486082034080021,
+    "actual": 0.56486082034080021,
+    "status": "passed"
+  },
+  {
+    "n": 23,
+    "m": 6,
+    "seed": 88,
+    "kind": "white",
+    "id": "momp_v9",
+    "expected": 1.1857380546474734,
+    "actual": 1.1857380546474734,
+    "status": "passed"
+  },
+  {
+    "n": 23,
+    "m": 6,
+    "seed": 88,
+    "kind": "white",
+    "id": "momp_score",
+    "expected": 1.1857380546474734,
+    "actual": 1.1857380546474734,
+    "status": "passed"
+  },
+  {
+    "n": 23,
+    "m": 6,
+    "seed": 88,
+    "kind": "white",
+    "id": "stamp",
+    "expected": 1.1857380546474734,
+    "actual": 1.1857380546474734,
+    "status": "passed"
+  },
+  {
+    "n": 23,
+    "m": 6,
+    "seed": 88,
+    "kind": "white",
+    "id": "stomp",
+    "expected": 1.1857380546474734,
+    "actual": 1.1857380546474734,
+    "status": "passed"
+  },
+  {
+    "n": 23,
+    "m": 6,
+    "seed": 88,
+    "kind": "white",
+    "id": "mass_v2",
+    "expected": 1.1857380546474734,
+    "actual": 1.1857380546474734,
+    "status": "passed"
+  },
+  {
+    "n": 23,
+    "m": 6,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "momp_v9",
+    "expected": 0.64961248708146324,
+    "actual": 0.64961248708146324,
+    "status": "passed"
+  },
+  {
+    "n": 23,
+    "m": 6,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "momp_score",
+    "expected": 0.64961248708146324,
+    "actual": 0.64961248708146324,
+    "status": "passed"
+  },
+  {
+    "n": 23,
+    "m": 6,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "stamp",
+    "expected": 0.64961248708146324,
+    "actual": 0.64961248708146324,
+    "status": "passed"
+  },
+  {
+    "n": 23,
+    "m": 6,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "stomp",
+    "expected": 0.64961248708146324,
+    "actual": 0.64961248708146324,
+    "status": "passed"
+  },
+  {
+    "n": 23,
+    "m": 6,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "mass_v2",
+    "expected": 0.64961248708146324,
+    "actual": 0.64961248708146324,
+    "status": "passed"
+  },
+  {
+    "n": 45,
+    "m": 10,
+    "seed": 4,
+    "kind": "white",
+    "id": "momp_v9",
+    "expected": 1.5633300171412225,
+    "actual": 1.5633300171412225,
+    "status": "passed"
+  },
+  {
+    "n": 45,
+    "m": 10,
+    "seed": 4,
+    "kind": "white",
+    "id": "momp_score",
+    "expected": 1.5633300171412225,
+    "actual": 1.5633300171412225,
+    "status": "passed"
+  },
+  {
+    "n": 45,
+    "m": 10,
+    "seed": 4,
+    "kind": "white",
+    "id": "stamp",
+    "expected": 1.5633300171412225,
+    "actual": 1.5633300171412225,
+    "status": "passed"
+  },
+  {
+    "n": 45,
+    "m": 10,
+    "seed": 4,
+    "kind": "white",
+    "id": "stomp",
+    "expected": 1.5633300171412225,
+    "actual": 1.5633300171412225,
+    "status": "passed"
+  },
+  {
+    "n": 45,
+    "m": 10,
+    "seed": 4,
+    "kind": "white",
+    "id": "mass_v2",
+    "expected": 1.5633300171412225,
+    "actual": 1.5633300171412225,
+    "status": "passed"
+  },
+  {
+    "n": 45,
+    "m": 10,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "momp_v9",
+    "expected": 1.0876833137328663,
+    "actual": 1.0876833137328663,
+    "status": "passed"
+  },
+  {
+    "n": 45,
+    "m": 10,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "momp_score",
+    "expected": 1.0876833137328663,
+    "actual": 1.0876833137328663,
+    "status": "passed"
+  },
+  {
+    "n": 45,
+    "m": 10,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "stamp",
+    "expected": 1.0876833137328663,
+    "actual": 1.0876833137328663,
+    "status": "passed"
+  },
+  {
+    "n": 45,
+    "m": 10,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "stomp",
+    "expected": 1.0876833137328663,
+    "actual": 1.0876833137328663,
+    "status": "passed"
+  },
+  {
+    "n": 45,
+    "m": 10,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "mass_v2",
+    "expected": 1.0876833137328663,
+    "actual": 1.0876833137328663,
+    "status": "passed"
+  },
+  {
+    "n": 45,
+    "m": 10,
+    "seed": 29,
+    "kind": "white",
+    "id": "momp_v9",
+    "expected": 2.1576276451176315,
+    "actual": 2.1576276451176315,
+    "status": "passed"
+  },
+  {
+    "n": 45,
+    "m": 10,
+    "seed": 29,
+    "kind": "white",
+    "id": "momp_score",
+    "expected": 2.1576276451176315,
+    "actual": 2.1576276451176315,
+    "status": "passed"
+  },
+  {
+    "n": 45,
+    "m": 10,
+    "seed": 29,
+    "kind": "white",
+    "id": "stamp",
+    "expected": 2.1576276451176315,
+    "actual": 2.1576276451176315,
+    "status": "passed"
+  },
+  {
+    "n": 45,
+    "m": 10,
+    "seed": 29,
+    "kind": "white",
+    "id": "stomp",
+    "expected": 2.1576276451176315,
+    "actual": 2.1576276451176315,
+    "status": "passed"
+  },
+  {
+    "n": 45,
+    "m": 10,
+    "seed": 29,
+    "kind": "white",
+    "id": "mass_v2",
+    "expected": 2.1576276451176315,
+    "actual": 2.1576276451176315,
+    "status": "passed"
+  },
+  {
+    "n": 45,
+    "m": 10,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "momp_v9",
+    "expected": 1.0144303958007355,
+    "actual": 1.0144303958007355,
+    "status": "passed"
+  },
+  {
+    "n": 45,
+    "m": 10,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "momp_score",
+    "expected": 1.0144303958007355,
+    "actual": 1.0144303958007355,
+    "status": "passed"
+  },
+  {
+    "n": 45,
+    "m": 10,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "stamp",
+    "expected": 1.0144303958007355,
+    "actual": 1.0144303958007355,
+    "status": "passed"
+  },
+  {
+    "n": 45,
+    "m": 10,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "stomp",
+    "expected": 1.0144303958007355,
+    "actual": 1.0144303958007355,
+    "status": "passed"
+  },
+  {
+    "n": 45,
+    "m": 10,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "mass_v2",
+    "expected": 1.0144303958007355,
+    "actual": 1.0144303958007355,
+    "status": "passed"
+  },
+  {
+    "n": 45,
+    "m": 10,
+    "seed": 88,
+    "kind": "white",
+    "id": "momp_v9",
+    "expected": 2.3392820884210437,
+    "actual": 2.3392820884210437,
+    "status": "passed"
+  },
+  {
+    "n": 45,
+    "m": 10,
+    "seed": 88,
+    "kind": "white",
+    "id": "momp_score",
+    "expected": 2.3392820884210437,
+    "actual": 2.3392820884210437,
+    "status": "passed"
+  },
+  {
+    "n": 45,
+    "m": 10,
+    "seed": 88,
+    "kind": "white",
+    "id": "stamp",
+    "expected": 2.3392820884210437,
+    "actual": 2.3392820884210437,
+    "status": "passed"
+  },
+  {
+    "n": 45,
+    "m": 10,
+    "seed": 88,
+    "kind": "white",
+    "id": "stomp",
+    "expected": 2.3392820884210437,
+    "actual": 2.3392820884210437,
+    "status": "passed"
+  },
+  {
+    "n": 45,
+    "m": 10,
+    "seed": 88,
+    "kind": "white",
+    "id": "mass_v2",
+    "expected": 2.3392820884210437,
+    "actual": 2.3392820884210437,
+    "status": "passed"
+  },
+  {
+    "n": 45,
+    "m": 10,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "momp_v9",
+    "expected": 0.76714404237360012,
+    "actual": 0.76714404237360012,
+    "status": "passed"
+  },
+  {
+    "n": 45,
+    "m": 10,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "momp_score",
+    "expected": 0.76714404237360012,
+    "actual": 0.76714404237360012,
+    "status": "passed"
+  },
+  {
+    "n": 45,
+    "m": 10,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "stamp",
+    "expected": 0.76714404237360012,
+    "actual": 0.76714404237360012,
+    "status": "passed"
+  },
+  {
+    "n": 45,
+    "m": 10,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "stomp",
+    "expected": 0.76714404237360012,
+    "actual": 0.76714404237360012,
+    "status": "passed"
+  },
+  {
+    "n": 45,
+    "m": 10,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "mass_v2",
+    "expected": 0.76714404237360012,
+    "actual": 0.76714404237360012,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 63,
+    "seed": 4,
+    "kind": "white",
+    "id": "momp_v9",
+    "expected": 9.4453256910019245,
+    "actual": 9.4453256910019245,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 63,
+    "seed": 4,
+    "kind": "white",
+    "id": "momp_score",
+    "expected": 9.4453256910019245,
+    "actual": 9.4453256910019245,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 63,
+    "seed": 4,
+    "kind": "white",
+    "id": "stamp",
+    "expected": 9.4453256910019245,
+    "actual": 9.4453256910019245,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 63,
+    "seed": 4,
+    "kind": "white",
+    "id": "stomp",
+    "expected": 9.4453256910019245,
+    "actual": 9.4453256910019245,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 63,
+    "seed": 4,
+    "kind": "white",
+    "id": "mass_v2",
+    "expected": 9.4453256910019245,
+    "actual": 9.4453256910019245,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 63,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "momp_v9",
+    "expected": 7.711041824543531,
+    "actual": 7.711041824543531,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 63,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "momp_score",
+    "expected": 7.711041824543531,
+    "actual": 7.711041824543531,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 63,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "stamp",
+    "expected": 7.711041824543531,
+    "actual": 7.711041824543531,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 63,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "stomp",
+    "expected": 7.711041824543531,
+    "actual": 7.711041824543531,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 63,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "mass_v2",
+    "expected": 7.711041824543531,
+    "actual": 7.711041824543531,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 63,
+    "seed": 29,
+    "kind": "white",
+    "id": "momp_v9",
+    "expected": 9.5398862992066071,
+    "actual": 9.5398862992066071,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 63,
+    "seed": 29,
+    "kind": "white",
+    "id": "momp_score",
+    "expected": 9.5398862992066071,
+    "actual": 9.5398862992066071,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 63,
+    "seed": 29,
+    "kind": "white",
+    "id": "stamp",
+    "expected": 9.5398862992066071,
+    "actual": 9.5398862992066071,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 63,
+    "seed": 29,
+    "kind": "white",
+    "id": "stomp",
+    "expected": 9.5398862992066071,
+    "actual": 9.5398862992066071,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 63,
+    "seed": 29,
+    "kind": "white",
+    "id": "mass_v2",
+    "expected": 9.5398862992066071,
+    "actual": 9.5398862992066071,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 63,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "momp_v9",
+    "expected": 8.8766037072022215,
+    "actual": 8.8766037072022215,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 63,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "momp_score",
+    "expected": 8.8766037072022215,
+    "actual": 8.8766037072022215,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 63,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "stamp",
+    "expected": 8.8766037072022215,
+    "actual": 8.8766037072022215,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 63,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "stomp",
+    "expected": 8.8766037072022215,
+    "actual": 8.8766037072022215,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 63,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "mass_v2",
+    "expected": 8.8766037072022215,
+    "actual": 8.8766037072022215,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 63,
+    "seed": 88,
+    "kind": "white",
+    "id": "momp_v9",
+    "expected": 9.32390502542141,
+    "actual": 9.32390502542141,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 63,
+    "seed": 88,
+    "kind": "white",
+    "id": "momp_score",
+    "expected": 9.32390502542141,
+    "actual": 9.32390502542141,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 63,
+    "seed": 88,
+    "kind": "white",
+    "id": "stamp",
+    "expected": 9.32390502542141,
+    "actual": 9.32390502542141,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 63,
+    "seed": 88,
+    "kind": "white",
+    "id": "stomp",
+    "expected": 9.32390502542141,
+    "actual": 9.32390502542141,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 63,
+    "seed": 88,
+    "kind": "white",
+    "id": "mass_v2",
+    "expected": 9.32390502542141,
+    "actual": 9.32390502542141,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 63,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "momp_v9",
+    "expected": 6.8876986158645357,
+    "actual": 6.8876986158645357,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 63,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "momp_score",
+    "expected": 6.8876986158645357,
+    "actual": 6.8876986158645357,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 63,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "stamp",
+    "expected": 6.8876986158645357,
+    "actual": 6.8876986158645357,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 63,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "stomp",
+    "expected": 6.8876986158645357,
+    "actual": 6.8876986158645357,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 63,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "mass_v2",
+    "expected": 6.8876986158645357,
+    "actual": 6.8876986158645357,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 64,
+    "seed": 4,
+    "kind": "white",
+    "id": "momp_v9",
+    "expected": 9.5427295286191889,
+    "actual": 9.5427295286191889,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 64,
+    "seed": 4,
+    "kind": "white",
+    "id": "momp_score",
+    "expected": 9.5427295286191889,
+    "actual": 9.5427295286191889,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 64,
+    "seed": 4,
+    "kind": "white",
+    "id": "stamp",
+    "expected": 9.5427295286191889,
+    "actual": 9.5427295286191889,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 64,
+    "seed": 4,
+    "kind": "white",
+    "id": "stomp",
+    "expected": 9.5427295286191889,
+    "actual": 9.5427295286191889,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 64,
+    "seed": 4,
+    "kind": "white",
+    "id": "mass_v2",
+    "expected": 9.5427295286191889,
+    "actual": 9.5427295286191889,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 64,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "momp_v9",
+    "expected": 8.0545967851564466,
+    "actual": 8.0545967851564466,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 64,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "momp_score",
+    "expected": 8.0545967851564466,
+    "actual": 8.0545967851564466,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 64,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "stamp",
+    "expected": 8.0545967851564466,
+    "actual": 8.0545967851564466,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 64,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "stomp",
+    "expected": 8.0545967851564466,
+    "actual": 8.0545967851564466,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 64,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "mass_v2",
+    "expected": 8.0545967851564466,
+    "actual": 8.0545967851564466,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 64,
+    "seed": 29,
+    "kind": "white",
+    "id": "momp_v9",
+    "expected": 9.6495664770505023,
+    "actual": 9.6495664770505023,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 64,
+    "seed": 29,
+    "kind": "white",
+    "id": "momp_score",
+    "expected": 9.6495664770505023,
+    "actual": 9.6495664770505023,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 64,
+    "seed": 29,
+    "kind": "white",
+    "id": "stamp",
+    "expected": 9.6495664770505023,
+    "actual": 9.6495664770505023,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 64,
+    "seed": 29,
+    "kind": "white",
+    "id": "stomp",
+    "expected": 9.6495664770505023,
+    "actual": 9.6495664770505023,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 64,
+    "seed": 29,
+    "kind": "white",
+    "id": "mass_v2",
+    "expected": 9.6495664770505023,
+    "actual": 9.6495664770505023,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 64,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "momp_v9",
+    "expected": 8.98304304910509,
+    "actual": 8.98304304910509,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 64,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "momp_score",
+    "expected": 8.98304304910509,
+    "actual": 8.98304304910509,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 64,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "stamp",
+    "expected": 8.98304304910509,
+    "actual": 8.98304304910509,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 64,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "stomp",
+    "expected": 8.98304304910509,
+    "actual": 8.98304304910509,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 64,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "mass_v2",
+    "expected": 8.98304304910509,
+    "actual": 8.98304304910509,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 64,
+    "seed": 88,
+    "kind": "white",
+    "id": "momp_v9",
+    "expected": 9.3363452217220875,
+    "actual": 9.3363452217220875,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 64,
+    "seed": 88,
+    "kind": "white",
+    "id": "momp_score",
+    "expected": 9.3363452217220875,
+    "actual": 9.3363452217220875,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 64,
+    "seed": 88,
+    "kind": "white",
+    "id": "stamp",
+    "expected": 9.3363452217220875,
+    "actual": 9.3363452217220875,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 64,
+    "seed": 88,
+    "kind": "white",
+    "id": "stomp",
+    "expected": 9.3363452217220875,
+    "actual": 9.3363452217220875,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 64,
+    "seed": 88,
+    "kind": "white",
+    "id": "mass_v2",
+    "expected": 9.3363452217220875,
+    "actual": 9.3363452217220875,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 64,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "momp_v9",
+    "expected": 7.574442439414784,
+    "actual": 7.574442439414784,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 64,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "momp_score",
+    "expected": 7.574442439414784,
+    "actual": 7.574442439414784,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 64,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "stamp",
+    "expected": 7.574442439414784,
+    "actual": 7.574442439414784,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 64,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "stomp",
+    "expected": 7.574442439414784,
+    "actual": 7.574442439414784,
+    "status": "passed"
+  },
+  {
+    "n": 137,
+    "m": 64,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "mass_v2",
+    "expected": 7.574442439414784,
+    "actual": 7.574442439414784,
+    "status": "passed"
+  },
+  {
+    "n": 263,
+    "m": 128,
+    "seed": 4,
+    "kind": "white",
+    "id": "momp_v9",
+    "expected": 13.948263684853165,
+    "actual": 13.948263684853165,
+    "status": "passed"
+  },
+  {
+    "n": 263,
+    "m": 128,
+    "seed": 4,
+    "kind": "white",
+    "id": "momp_score",
+    "expected": 13.948263684853165,
+    "actual": 13.948263684853165,
+    "status": "passed"
+  },
+  {
+    "n": 263,
+    "m": 128,
+    "seed": 4,
+    "kind": "white",
+    "id": "stamp",
+    "expected": 13.948263684853165,
+    "actual": 13.948263684853165,
+    "status": "passed"
+  },
+  {
+    "n": 263,
+    "m": 128,
+    "seed": 4,
+    "kind": "white",
+    "id": "stomp",
+    "expected": 13.948263684853165,
+    "actual": 13.948263684853165,
+    "status": "passed"
+  },
+  {
+    "n": 263,
+    "m": 128,
+    "seed": 4,
+    "kind": "white",
+    "id": "mass_v2",
+    "expected": 13.948263684853165,
+    "actual": 13.948263684853165,
+    "status": "passed"
+  },
+  {
+    "n": 263,
+    "m": 128,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "momp_v9",
+    "expected": 12.80587962372701,
+    "actual": 12.80587962372701,
+    "status": "passed"
+  },
+  {
+    "n": 263,
+    "m": 128,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "momp_score",
+    "expected": 12.80587962372701,
+    "actual": 12.80587962372701,
+    "status": "passed"
+  },
+  {
+    "n": 263,
+    "m": 128,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "stamp",
+    "expected": 12.80587962372701,
+    "actual": 12.80587962372701,
+    "status": "passed"
+  },
+  {
+    "n": 263,
+    "m": 128,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "stomp",
+    "expected": 12.80587962372701,
+    "actual": 12.80587962372701,
+    "status": "passed"
+  },
+  {
+    "n": 263,
+    "m": 128,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "mass_v2",
+    "expected": 12.80587962372701,
+    "actual": 12.80587962372701,
+    "status": "passed"
+  },
+  {
+    "n": 263,
+    "m": 128,
+    "seed": 29,
+    "kind": "white",
+    "id": "momp_v9",
+    "expected": 14.387526592547744,
+    "actual": 14.387526592547744,
+    "status": "passed"
+  },
+  {
+    "n": 263,
+    "m": 128,
+    "seed": 29,
+    "kind": "white",
+    "id": "momp_score",
+    "expected": 14.387526592547744,
+    "actual": 14.387526592547744,
+    "status": "passed"
+  },
+  {
+    "n": 263,
+    "m": 128,
+    "seed": 29,
+    "kind": "white",
+    "id": "stamp",
+    "expected": 14.387526592547744,
+    "actual": 14.387526592547744,
+    "status": "passed"
+  },
+  {
+    "n": 263,
+    "m": 128,
+    "seed": 29,
+    "kind": "white",
+    "id": "stomp",
+    "expected": 14.387526592547744,
+    "actual": 14.387526592547744,
+    "status": "passed"
+  },
+  {
+    "n": 263,
+    "m": 128,
+    "seed": 29,
+    "kind": "white",
+    "id": "mass_v2",
+    "expected": 14.387526592547744,
+    "actual": 14.387526592547744,
+    "status": "passed"
+  },
+  {
+    "n": 263,
+    "m": 128,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "momp_v9",
+    "expected": 12.435397767775573,
+    "actual": 12.435397767775573,
+    "status": "passed"
+  },
+  {
+    "n": 263,
+    "m": 128,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "momp_score",
+    "expected": 12.435397767775573,
+    "actual": 12.435397767775573,
+    "status": "passed"
+  },
+  {
+    "n": 263,
+    "m": 128,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "stamp",
+    "expected": 12.435397767775573,
+    "actual": 12.435397767775573,
+    "status": "passed"
+  },
+  {
+    "n": 263,
+    "m": 128,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "stomp",
+    "expected": 12.435397767775573,
+    "actual": 12.435397767775573,
+    "status": "passed"
+  },
+  {
+    "n": 263,
+    "m": 128,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "mass_v2",
+    "expected": 12.435397767775573,
+    "actual": 12.435397767775573,
+    "status": "passed"
+  },
+  {
+    "n": 263,
+    "m": 128,
+    "seed": 88,
+    "kind": "white",
+    "id": "momp_v9",
+    "expected": 13.390277434399414,
+    "actual": 13.390277434399414,
+    "status": "passed"
+  },
+  {
+    "n": 263,
+    "m": 128,
+    "seed": 88,
+    "kind": "white",
+    "id": "momp_score",
+    "expected": 13.390277434399414,
+    "actual": 13.390277434399414,
+    "status": "passed"
+  },
+  {
+    "n": 263,
+    "m": 128,
+    "seed": 88,
+    "kind": "white",
+    "id": "stamp",
+    "expected": 13.390277434399414,
+    "actual": 13.390277434399414,
+    "status": "passed"
+  },
+  {
+    "n": 263,
+    "m": 128,
+    "seed": 88,
+    "kind": "white",
+    "id": "stomp",
+    "expected": 13.390277434399414,
+    "actual": 13.390277434399414,
+    "status": "passed"
+  },
+  {
+    "n": 263,
+    "m": 128,
+    "seed": 88,
+    "kind": "white",
+    "id": "mass_v2",
+    "expected": 13.390277434399414,
+    "actual": 13.390277434399414,
+    "status": "passed"
+  },
+  {
+    "n": 263,
+    "m": 128,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "momp_v9",
+    "expected": 9.2262402807359862,
+    "actual": 9.2262402807359862,
+    "status": "passed"
+  },
+  {
+    "n": 263,
+    "m": 128,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "momp_score",
+    "expected": 9.2262402807359862,
+    "actual": 9.2262402807359862,
+    "status": "passed"
+  },
+  {
+    "n": 263,
+    "m": 128,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "stamp",
+    "expected": 9.2262402807359862,
+    "actual": 9.2262402807359862,
+    "status": "passed"
+  },
+  {
+    "n": 263,
+    "m": 128,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "stomp",
+    "expected": 9.2262402807359862,
+    "actual": 9.2262402807359862,
+    "status": "passed"
+  },
+  {
+    "n": 263,
+    "m": 128,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "mass_v2",
+    "expected": 9.2262402807359862,
+    "actual": 9.2262402807359862,
+    "status": "passed"
+  },
+  {
+    "n": 293,
+    "m": 96,
+    "seed": 4,
+    "kind": "white",
+    "id": "momp_v9",
+    "expected": 11.307962152000929,
+    "actual": 11.307962152000929,
+    "status": "passed"
+  },
+  {
+    "n": 293,
+    "m": 96,
+    "seed": 4,
+    "kind": "white",
+    "id": "momp_score",
+    "expected": 11.307962152000929,
+    "actual": 11.307962152000929,
+    "status": "passed"
+  },
+  {
+    "n": 293,
+    "m": 96,
+    "seed": 4,
+    "kind": "white",
+    "id": "stamp",
+    "expected": 11.307962152000929,
+    "actual": 11.307962152000929,
+    "status": "passed"
+  },
+  {
+    "n": 293,
+    "m": 96,
+    "seed": 4,
+    "kind": "white",
+    "id": "stomp",
+    "expected": 11.307962152000929,
+    "actual": 11.307962152000929,
+    "status": "passed"
+  },
+  {
+    "n": 293,
+    "m": 96,
+    "seed": 4,
+    "kind": "white",
+    "id": "mass_v2",
+    "expected": 11.307962152000929,
+    "actual": 11.307962152000929,
+    "status": "passed"
+  },
+  {
+    "n": 293,
+    "m": 96,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "momp_v9",
+    "expected": 7.8119371720113984,
+    "actual": 7.8119371720113984,
+    "status": "passed"
+  },
+  {
+    "n": 293,
+    "m": 96,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "momp_score",
+    "expected": 7.8119371720113984,
+    "actual": 7.8119371720113984,
+    "status": "passed"
+  },
+  {
+    "n": 293,
+    "m": 96,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "stamp",
+    "expected": 7.8119371720113984,
+    "actual": 7.8119371720113984,
+    "status": "passed"
+  },
+  {
+    "n": 293,
+    "m": 96,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "stomp",
+    "expected": 7.8119371720113984,
+    "actual": 7.8119371720113984,
+    "status": "passed"
+  },
+  {
+    "n": 293,
+    "m": 96,
+    "seed": 4,
+    "kind": "smooth",
+    "id": "mass_v2",
+    "expected": 7.8119371720113984,
+    "actual": 7.8119371720113984,
+    "status": "passed"
+  },
+  {
+    "n": 293,
+    "m": 96,
+    "seed": 29,
+    "kind": "white",
+    "id": "momp_v9",
+    "expected": 11.223983872844407,
+    "actual": 11.223983872844407,
+    "status": "passed"
+  },
+  {
+    "n": 293,
+    "m": 96,
+    "seed": 29,
+    "kind": "white",
+    "id": "momp_score",
+    "expected": 11.223983872844407,
+    "actual": 11.223983872844407,
+    "status": "passed"
+  },
+  {
+    "n": 293,
+    "m": 96,
+    "seed": 29,
+    "kind": "white",
+    "id": "stamp",
+    "expected": 11.223983872844407,
+    "actual": 11.223983872844407,
+    "status": "passed"
+  },
+  {
+    "n": 293,
+    "m": 96,
+    "seed": 29,
+    "kind": "white",
+    "id": "stomp",
+    "expected": 11.223983872844407,
+    "actual": 11.223983872844407,
+    "status": "passed"
+  },
+  {
+    "n": 293,
+    "m": 96,
+    "seed": 29,
+    "kind": "white",
+    "id": "mass_v2",
+    "expected": 11.223983872844407,
+    "actual": 11.223983872844407,
+    "status": "passed"
+  },
+  {
+    "n": 293,
+    "m": 96,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "momp_v9",
+    "expected": 9.7113192753176687,
+    "actual": 9.7113192753176687,
+    "status": "passed"
+  },
+  {
+    "n": 293,
+    "m": 96,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "momp_score",
+    "expected": 9.7113192753176687,
+    "actual": 9.7113192753176687,
+    "status": "passed"
+  },
+  {
+    "n": 293,
+    "m": 96,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "stamp",
+    "expected": 9.7113192753176687,
+    "actual": 9.7113192753176687,
+    "status": "passed"
+  },
+  {
+    "n": 293,
+    "m": 96,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "stomp",
+    "expected": 9.7113192753176687,
+    "actual": 9.7113192753176687,
+    "status": "passed"
+  },
+  {
+    "n": 293,
+    "m": 96,
+    "seed": 29,
+    "kind": "smooth",
+    "id": "mass_v2",
+    "expected": 9.7113192753176687,
+    "actual": 9.7113192753176687,
+    "status": "passed"
+  },
+  {
+    "n": 293,
+    "m": 96,
+    "seed": 88,
+    "kind": "white",
+    "id": "momp_v9",
+    "expected": 11.371716059027346,
+    "actual": 11.371716059027346,
+    "status": "passed"
+  },
+  {
+    "n": 293,
+    "m": 96,
+    "seed": 88,
+    "kind": "white",
+    "id": "momp_score",
+    "expected": 11.371716059027346,
+    "actual": 11.371716059027346,
+    "status": "passed"
+  },
+  {
+    "n": 293,
+    "m": 96,
+    "seed": 88,
+    "kind": "white",
+    "id": "stamp",
+    "expected": 11.371716059027346,
+    "actual": 11.371716059027346,
+    "status": "passed"
+  },
+  {
+    "n": 293,
+    "m": 96,
+    "seed": 88,
+    "kind": "white",
+    "id": "stomp",
+    "expected": 11.371716059027346,
+    "actual": 11.371716059027346,
+    "status": "passed"
+  },
+  {
+    "n": 293,
+    "m": 96,
+    "seed": 88,
+    "kind": "white",
+    "id": "mass_v2",
+    "expected": 11.371716059027346,
+    "actual": 11.371716059027346,
+    "status": "passed"
+  },
+  {
+    "n": 293,
+    "m": 96,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "momp_v9",
+    "expected": 6.3396336490013905,
+    "actual": 6.3396336490013905,
+    "status": "passed"
+  },
+  {
+    "n": 293,
+    "m": 96,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "momp_score",
+    "expected": 6.3396336490013905,
+    "actual": 6.3396336490013905,
+    "status": "passed"
+  },
+  {
+    "n": 293,
+    "m": 96,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "stamp",
+    "expected": 6.3396336490013905,
+    "actual": 6.3396336490013905,
+    "status": "passed"
+  },
+  {
+    "n": 293,
+    "m": 96,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "stomp",
+    "expected": 6.3396336490013905,
+    "actual": 6.3396336490013905,
+    "status": "passed"
+  },
+  {
+    "n": 293,
+    "m": 96,
+    "seed": 88,
+    "kind": "smooth",
+    "id": "mass_v2",
+    "expected": 6.3396336490013905,
+    "actual": 6.3396336490013905,
+    "status": "passed"
+  }
+]

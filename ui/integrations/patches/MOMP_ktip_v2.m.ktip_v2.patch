@@ -1,0 +1,16 @@
+--- src/MOMP/github_699300b/ktip_v2.m
++++ ui/integrations/MOMP/ktip_v2.m
+@@ -1,3 +1,5 @@
++% MOMP Lab integration of the authors' ktip_v2.m (GitHub 699300b).
++% Numerical formulas are preserved; checkpoint adds cooperative cancellation.
+ %% Similarity matrix computation based on MPX
+ %% 'minlag' is optional and is set to 0 by default
+ %% First input time series (timeSeriesA) & subsequence length are required input arguments
+@@ -62,6 +64,7 @@
+ % It is later reduced to z-normalized euclidean distance.
+ 
+ for diag = minlag + 1 : dsrate
++    motifdemo.checkpoint(diag-1,dsrate,"MOMP v6 · KTIP",[],[]);
+     cov_ = (sum((timeSeries(diag : diag + subseqLen - 1) - mu(diag)) .* (timeSeries(1 : subseqLen) - mu(1))));
+     for row = 1 : n - subseqLen - diag + 2
+         col = row + diag - 1;

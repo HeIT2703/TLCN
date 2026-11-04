@@ -1,0 +1,502 @@
+[
+  {
+    "path": "SOURCES.json",
+    "sha256": "24c1b0df0c0870245bf19c1ff589810587cd9734ea1773906bffd58c80e062a0"
+  },
+  {
+    "path": "src/MASS/MASS_V2.m",
+    "sha256": "52786c4e547803ff4df877861e786e5125579b51a5c6ef9a98a83e0a44255e06"
+  },
+  {
+    "path": "src/MASS/MASS_V3.m",
+    "sha256": "8087669cf012f7c6a27a6fb5c2ba3a7e99c1a399a9a354282f4adc4cb6394c92"
+  },
+  {
+    "path": "src/MASS/MASS_V4.m",
+    "sha256": "fa10b247a3d5e993eca5f34ab57ece93e4a09795dfd679ff8b0b1c2b96c28d89"
+  },
+  {
+    "path": "src/MASS/README.md",
+    "sha256": "3dfb0d5ed8e6d1f82c2eb903ac2a8ff99383f6954c95135e2118cdb68be1e657"
+  },
+  {
+    "path": "src/MOMP/cat_timeseris.m",
+    "sha256": "ee9e7d2d8ea21e0e5aaf427370f6fafb14430a46f29779e27b9a8a9e7314c292"
+  },
+  {
+    "path": "src/MOMP/compile.m",
+    "sha256": "69bc070495eab3834de072710e7f3aab29508b0fb5f0788f6f22bebd3e3a3a07"
+  },
+  {
+    "path": "src/MOMP/github_699300b/compile.m",
+    "sha256": "5dce5523eb6bd715745005cbadb0d16494b993478ff97236ddfbf7ea7775e727"
+  },
+  {
+    "path": "src/MOMP/github_699300b/findMotifs.m",
+    "sha256": "44655dd5b766220f2e4b5b83476b02c40f132437a5d402e6bad860e205fcbad1"
+  },
+  {
+    "path": "src/MOMP/github_699300b/genData.m",
+    "sha256": "33c2e87ab42d0a3e8c118cb4bd2e01d20d6ebdd3bc00083d6ca4ff238eb39cd3"
+  },
+  {
+    "path": "src/MOMP/github_699300b/ktip_v1.m",
+    "sha256": "faf82f7028899e39e343dbe27ce70ecc1b328fe083c459b5a5ad5ee84c93249c"
+  },
+  {
+    "path": "src/MOMP/github_699300b/ktip_v2.m",
+    "sha256": "a2810d932be3c6861be372a05b3fb7528a4348b67a3e25722259f5c37814357f"
+  },
+  {
+    "path": "src/MOMP/github_699300b/momp_v2.m",
+    "sha256": "013a09b969e4eb78f32dabd34ec6bfca9a781a368102c84c506de7efcb81a5b3"
+  },
+  {
+    "path": "src/MOMP/github_699300b/momp_v3.m",
+    "sha256": "3a749b2a638b78c89506bdca21cfda040660db69b8adda2916d5407e7e424d44"
+  },
+  {
+    "path": "src/MOMP/github_699300b/momp_v4.m",
+    "sha256": "71b96fd846c3e834b18edf7f183bc1c4bf78ecf9b4db21733d4d8a4b6483c98c"
+  },
+  {
+    "path": "src/MOMP/github_699300b/momp_v5.m",
+    "sha256": "97c1c2bb9bade9adca139173412d9bfe1a5f1299247a4582e59129eed372cbac"
+  },
+  {
+    "path": "src/MOMP/github_699300b/momp_v6.m",
+    "sha256": "ed7fb1218e253f614156ead08919ba14af4c96c7ef1ddae4e20858874f1c1210"
+  },
+  {
+    "path": "src/MOMP/github_699300b/momp.m",
+    "sha256": "d90b31417f737efb2b19c532fa0c63a2f25bc1b861bc042cf4b8da79f7f45143"
+  },
+  {
+    "path": "src/MOMP/github_699300b/mpx_v2_AB.m",
+    "sha256": "412b970498f82df3d00b74240bd35c9d85e180ac27600aad2c17669e59e40439"
+  },
+  {
+    "path": "src/MOMP/github_699300b/mpx.m",
+    "sha256": "ac538aeccfe642471f80fcdd247040dfc7498a57aab517b09a614072fa51d5c0"
+  },
+  {
+    "path": "src/MOMP/github_699300b/README.md",
+    "sha256": "e58d89727cd024da4a129f62a211445d3eec31729b57caf8c0c8275b87a17422"
+  },
+  {
+    "path": "src/MOMP/ktip_v1.m",
+    "sha256": "a141c72a0901220fd0fa3d623b31b7e826c60c46ba1157644c565c1e330280d6"
+  },
+  {
+    "path": "src/MOMP/MASS_s2.m",
+    "sha256": "4105ec837dd68c503c37d03ef89ee62f126a01df700340fca66042e831e45a99"
+  },
+  {
+    "path": "src/MOMP/momp_v9_score.m",
+    "sha256": "d5b99127ae86649bc393eea3138b34d545563ec4dd4074868ed184015a35cd3b"
+  },
+  {
+    "path": "src/MOMP/momp_v9.m",
+    "sha256": "d66e9dd3436db40487fe9df984f0ad533df720c6a686ca53efe50b5ea861a711"
+  },
+  {
+    "path": "src/MOMP/mpx_v2.m",
+    "sha256": "5fd9249a1b8cd7f922699f72e5a98876c60f31dfce66303ef4e6d8842b4f9580"
+  },
+  {
+    "path": "src/MOMP/paa.m",
+    "sha256": "6a31c00874002fbe7aef81a575ce6d015b91e9efde3818c5af0bdda96b8abc49"
+  },
+  {
+    "path": "src/MOMP/README.md",
+    "sha256": "c7cdbc5c3e699063b47061971cce69bca7a9a992e9ee1160c4cf2dcc2e94d30f"
+  },
+  {
+    "path": "src/SCRIMP_plus_plus/interactiveMatrixProfileVer3_website.m",
+    "sha256": "3e332852aca12ffff204ae09b5c4acc4a1265f9193e05036d2e926eaf474a5a2"
+  },
+  {
+    "path": "src/SCRIMP_plus_plus/README.md",
+    "sha256": "44ca32aeff762df83ba0c41652a2f772e2f10b35e2141a57533bdff86783c8a0"
+  },
+  {
+    "path": "src/STAMP/README.md",
+    "sha256": "68bb49310af0b6283c4aa916c984e99914ea2e990fa2fb3df929045cd6cd9fea"
+  },
+  {
+    "path": "src/STAMP/Time_series_Self_Join_Fast_Parfor.m",
+    "sha256": "1d0151473f82460c65dc68050f779e9993745f00548cc3de374343c19f64a66a"
+  },
+  {
+    "path": "src/STAMP/Time_series_Self_Join_Fast.m",
+    "sha256": "d4e3196c74f2ef169304b268c6a88827ff29175f5fbb36f859e86d894d04ae69"
+  },
+  {
+    "path": "src/STOMP/mstamp_par.m",
+    "sha256": "13a741f4ede370be95714193ee484b231194eb365c6b4e43fa38817bac7d5f37"
+  },
+  {
+    "path": "src/STOMP/mstamp.m",
+    "sha256": "c75187339a0f243fcf22811abc2fc10a6e372236f105fc98f681597ba40f1266"
+  },
+  {
+    "path": "src/STOMP/README.txt",
+    "sha256": "b2318b4cbb1603f013585a404b7340f564844903576b49fd9ce48b76fa4e8ad9"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/Are there any patterns that appear as time reversed versions of themselves in my data/interactiveMatrixProfileAB.m",
+    "sha256": "9d91732e301ce476798a9b7bd32d0d99c2867ee8192261cca22a27d4540616b0"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/Are there any patterns that repeat in my data, but at two distinct lengths/interactiveMatrixProfileAB.m",
+    "sha256": "9d91732e301ce476798a9b7bd32d0d99c2867ee8192261cca22a27d4540616b0"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/Are there any repeated patterns in my data/interactiveMatrixProfileVer3_website.m",
+    "sha256": "5719de9fe964cd55f75914ad00c78e07b4ab6020aa48f6a59e44b07c770776a9"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/Find the most conserved pattern that happens at least once every two days in this two week long dataset/consensus_search.m",
+    "sha256": "2af5e3da273dd8da50797c8071e224fe15f57dad58456d37bcd7799d65ca86a6"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/Find the most conserved pattern that happens at least once every two days in this two week long dataset/consensusMotifs.m",
+    "sha256": "0076e3ebfcb806f2f10fee090503cc3c3309d83dc0824c75d879c4f1fce5b674"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/Find the most conserved pattern that happens at least once every two days in this two week long dataset/divide_data.m",
+    "sha256": "34677629f2d68339831c18e1c3fdfe7a094437ebf99037e0e050e0d06d41a1e6"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/Find the most conserved pattern that happens at least once every two days in this two week long dataset/generate_example.m",
+    "sha256": "1f032938aaa17661c89cc502116be135a3636fe26df38496a64c02b5b1b03a54"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/Find the most conserved pattern that happens at least once every two days in this two week long dataset/muinvn.m",
+    "sha256": "349a0ba5086ada7415f951a064f68990295d5a968d318eca4d670038848b6ebf"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/Find the most conserved pattern that happens at least once every two days in this two week long dataset/Readme.txt",
+    "sha256": "6486466808c33773713097d3d24c15e03faf256fb7c27dbc4e543fcd11325779"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/Have we ever seen a multidimensional pattern that looks just like this/MASS_V2.m",
+    "sha256": "52786c4e547803ff4df877861e786e5125579b51a5c6ef9a98a83e0a44255e06"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/Have we ever seen a pattern that looks just like this/findNN.m",
+    "sha256": "9e66feeaa97407da7b7fe8808ff71a0f28c86c478302ea005d8c586897a26e23"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/How can I compare these time series of different lengths/MatrixProfileSplitConstraint.m",
+    "sha256": "49da906a22ef5a4975ab92256e631c657b6e1fb4edb9bc052a5a7061d0a52a9b"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/How can I compare these time series of different lengths/MPdist_Clustering.m",
+    "sha256": "2e01d02de883939f1642957b2e0622f9dc0a16b5ea4fe38cae0c2c825c7b09ec"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/How can I compare these time series of different lengths/MPdist.m",
+    "sha256": "4d5d5cbc5beab4170b912e5c78c69ce654fd6ef2f61060e7491dc6379d895d21"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/How do these two time series differ in terms of alignment/DTW.m",
+    "sha256": "16b2bb30bee1dab7c31f730482e6ef6f09d83c9da5d19ead7415016245518f6b"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/How you can find if a query that you have is happened in a large data/fastMPdist_SS.m",
+    "sha256": "884a1725fcccea1afb92e4d4a0c0f02c6bcd52114c274b081e2094276ef1943d"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/How you can find if a query that you have is happened in a large data/MASS_V4.m",
+    "sha256": "c5021d1b2582d5ab5df7925c96b327744432f7c796012334cb7daf2fc920c52b"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/How you can find if a query that you have is happened in a large data/MatrixProfileSplitConstraint.m",
+    "sha256": "34a10d5bc2566c940b8c1248ca43a25798077fcdc3fece31809880cf2fca5d3b"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/How you can find if a query that you have is happened in a large data/readme.txt",
+    "sha256": "8d9fd204496bacb2634a601b42260e5ff236758daf68e4e3598d1e27b495bff2"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/I need to find motifs faster Part I/findMotifsDiscords.m",
+    "sha256": "b3bcf8728c2264ebef48da6139122d9a1ca0626ce5fede3c6eb7762d4616a1f6"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/I need to find motifs faster Part I/maxk2.m",
+    "sha256": "9fbb52e8a06cf38ea6b73336cf69112949a99b4610d62f3cc249dc48e0a85ae6"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/I need to find motifs faster Part I/mpgui.m",
+    "sha256": "63bd6af06946e2b6146095a34880af5ed549d004e59bfaed01080ec01b099c52"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/I need to find motifs faster Part I/mpx.m",
+    "sha256": "576302e0217e2edf0439e3fc232f40d4f7330fedec13234df92a4624c734e5ef"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/If you had to summarize this long time series with just two shorter examples, what would they be/calMPdist_withoutInf.m",
+    "sha256": "f0d74b130e84f5734af6b255f7bf0bd5983387a9576fba867a4c1057e7471194"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/If you had to summarize this long time series with just two shorter examples, what would they be/calMPdist.m",
+    "sha256": "e0e40d61b23b077e7f309b680906586f4f45e97236b9d033973f8a1fd632ad85"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/If you had to summarize this long time series with just two shorter examples, what would they be/fastMPdist_SS.m",
+    "sha256": "5b6a1dd295f9eec4ccd9554aad5abd31730cceb7de1603711625008dbf0675f4"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/If you had to summarize this long time series with just two shorter examples, what would they be/MASS_V4.m",
+    "sha256": "526f594aa1a27b863c79e1b31a634a043899ccbd50ee09cc27e56add948b70b4"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/If you had to summarize this long time series with just two shorter examples, what would they be/MatrixProfileSplitConstraint.m",
+    "sha256": "34a10d5bc2566c940b8c1248ca43a25798077fcdc3fece31809880cf2fca5d3b"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/If you had to summarize this long time series with just two shorter examples, what would they be/MPdist_SS.m",
+    "sha256": "30316f0d045f03ba2e788b3684f7c4b4e6c497e464eb479471af855d2be4cab1"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/If you had to summarize this long time series with just two shorter examples, what would they be/MPdist.m",
+    "sha256": "a636f3c4505929f41c6bea3a03b549c454cd348ef072487f3eee2d9f35c724eb"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/If you had to summarize this long time series with just two shorter examples, what would they be/snippetfinder.m",
+    "sha256": "c95e82b13bb04c035282442b8d6d37c3b21f6fc380b2b2c5c6bedf2dcc86876d"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/Is there any pattern that is common to these two time series/interactiveMatrixProfileAB.m",
+    "sha256": "9d91732e301ce476798a9b7bd32d0d99c2867ee8192261cca22a27d4540616b0"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/README.md",
+    "sha256": "704992f433c4280ab3b6436f84c4299d236d963721c08d3bd64685fe16e92c60"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/What are the three most unusual days in this three month long dataset/interactiveMatrixProfileVer3_website.m",
+    "sha256": "5719de9fe964cd55f75914ad00c78e07b4ab6020aa48f6a59e44b07c770776a9"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/What is most likely to happen next/What is most likely to happen next/predicting_tool.m",
+    "sha256": "ba3b56de30cbab58d6349576c946dd1b47781808b293cacd6ddd5bf62ff4083f"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/When does the regime change in this time series/flossScore.m",
+    "sha256": "78dc271e988abd7acec00ca0b878410c496ec2adb277bcc04279687ba4395f4e"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/When does the regime change in this time series/HumanScoresonDatasets.m",
+    "sha256": "e12ece1a6a2412d330bf4407ee8ecaba0bf7a7f7d551a282dcd7623d3ee6f8ce"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/When does the regime change in this time series/Norm_crosscount_all.m",
+    "sha256": "e305e4fc2d3ef3fc8253d4b215ff09fe8689505549672e6e7d30b681ac50a533"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/When does the regime change in this time series/randomandFloss.m",
+    "sha256": "c87524fb088b7c7a93979c72d45b62c4218e7f8158501d665e0f59ea575c199a"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/When does the regime change in this time series/ReadMe.txt",
+    "sha256": "ccc7776ca5dba296787ac7d536d6952a9f46a467bb76edbc861b54f8e067de24"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/When does the regime change in this time series/RunSegmentation.m",
+    "sha256": "e4aec13c4501e6307a0c796fc45bb33225131eb55c1ac0fb0bc0091d515d0208"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/When does the regime change in this time series/SegmentTimeSeries.m",
+    "sha256": "1e3249ff0961340c4fd1347930bb45644e692ae548c43c830ed228bc312bfea0"
+  },
+  {
+    "path": "src/UCR_HundredQuestions/When does the regime change in this time series/Time_series_Self_Join_Fast.m",
+    "sha256": "d4e3196c74f2ef169304b268c6a88827ff29175f5fbb36f859e86d894d04ae69"
+  },
+  {
+    "path": "tools/excluded_variants.json",
+    "sha256": "d87882e1f2e75f86f756b91cf87c5d34fc8373d5f7d144b3c0bbe5b0be9d2621"
+  },
+  {
+    "path": "ui/+motifdemo/algorithmInfo.m",
+    "sha256": "d4edf69a972e2e310c7a99bee48e16dd9155cc0a12a4e8fa1fba618af3dd6387"
+  },
+  {
+    "path": "ui/+motifdemo/algorithmSteps.m",
+    "sha256": "b4b85089fe064fed591a26afb5818072b3c2605a9fe7fd896bf46a2d99880ab8"
+  },
+  {
+    "path": "ui/+motifdemo/catalog.m",
+    "sha256": "52a3deb1e2ca181a5e8ae23e1ec1b7f794f37220a5fd083fba11ae1687ab5202"
+  },
+  {
+    "path": "ui/+motifdemo/runAlgorithm.m",
+    "sha256": "eae22588abe1569ada9ad15dc5607bc3a00cc43c54ef22c5344de31dc0db272e"
+  },
+  {
+    "path": "ui/integrations/manifest.json",
+    "sha256": "c8263358ac0c2edb023d04ac38a2916cf71cb327e6fed16c3873833721681652"
+  },
+  {
+    "path": "ui/integrations/MASS/MASS_V2.m",
+    "sha256": "517efe579301adf31ecadd6a45ddee5e60decad5972e6ad7bcddb6e3b1114d52"
+  },
+  {
+    "path": "ui/integrations/MASS/MASS_V3.m",
+    "sha256": "d8b70b103734264535632ce72fa87a743158881d6d4b4c9b3408dbe7335afb41"
+  },
+  {
+    "path": "ui/integrations/MASS/MASS_V4.m",
+    "sha256": "5a8bc4b5b0619fffd4efbb70e4e2ae23e9581b83e8ddc30e4a2c7f76378bd9ee"
+  },
+  {
+    "path": "ui/integrations/MASS/zNorm.m",
+    "sha256": "bc1f7c67217175ff3314abb87f289a14f042fe29f82cdc2c6cd58fb88c6d8ff3"
+  },
+  {
+    "path": "ui/integrations/MOMP/ktip_v1.m",
+    "sha256": "41facb861551a64dd52827022f9338d17bd3d822a7a450cf3b19bb4a4a4bfb33"
+  },
+  {
+    "path": "ui/integrations/MOMP/ktip_v2.m",
+    "sha256": "d0aac7a98c2eefee99f7a8ad74ca7f5e77f856ab37426f1e66a546860f95051f"
+  },
+  {
+    "path": "ui/integrations/MOMP/momp_historical_ui.m",
+    "sha256": "66071f9ca4acc974d5151e06e8b98de162f7d89b9563aed2a5210c3f8bf6745a"
+  },
+  {
+    "path": "ui/integrations/MOMP/momp_v2_ui.m",
+    "sha256": "8eb64497dfb3f1d08c034de18063efe69211d1d3ad29f02d4fdfb23b2ce52b0f"
+  },
+  {
+    "path": "ui/integrations/MOMP/momp_v3_ui.m",
+    "sha256": "c94961cb4403f7197b25eab8c92ef50f1b6f9b4b044be65b3242b2b6371a551e"
+  },
+  {
+    "path": "ui/integrations/MOMP/momp_v4_ui.m",
+    "sha256": "39fb070d9bdec19eade13953da4b24da0fe7b38293168f1111afb0e5adef6f09"
+  },
+  {
+    "path": "ui/integrations/MOMP/momp_v5_ui.m",
+    "sha256": "89a838ed37521cf095a76548234dd1d1d60de8bdfb1b656edfbc507131161dc0"
+  },
+  {
+    "path": "ui/integrations/MOMP/momp_v6_ui.m",
+    "sha256": "92932a5a2c0af5d6f62c0ce1b4517b1afbc3b4952e83b92ec9312ca931156fed"
+  },
+  {
+    "path": "ui/integrations/MOMP/momp_v9_ui.m",
+    "sha256": "20ebce5558777b6bde6ef9ac8e69d83aa00f8ea271c48dc4e5d96437f7b3f570"
+  },
+  {
+    "path": "ui/integrations/MOMP/mpx_v2.m",
+    "sha256": "9cf72d821941f5fbde28b9cb02fa920c8d532eb2a3a0c4e1c506362bf335db20"
+  },
+  {
+    "path": "ui/integrations/MOMP/paa.m",
+    "sha256": "51eafcb8c7209d6f7798dcb8acbb04f12808046351b10fd804143998a67d39d4"
+  },
+  {
+    "path": "ui/integrations/patches/MASS_MASS_V2.m.MASS_V2.patch",
+    "sha256": "72f3889b6254a75b47eabe8bf6223c28b58f4c8ad935f9027769f5e11dcfba8c"
+  },
+  {
+    "path": "ui/integrations/patches/MASS_MASS_V3.m.MASS_V3.patch",
+    "sha256": "6c416e32aacc18e0a0418a0040d9c1ddf7300c3f452e21fc9522c40cf96caa27"
+  },
+  {
+    "path": "ui/integrations/patches/MASS_MASS_V4.m.MASS_V4.patch",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "ui/integrations/patches/MOMP_ktip_v1.m.ktip_v1.patch",
+    "sha256": "efcd6c87a0aa16406713c34c56b93526e45b0453584f961791c2fca51fde5112"
+  },
+  {
+    "path": "ui/integrations/patches/MOMP_ktip_v2.m.ktip_v2.patch",
+    "sha256": "2ba1e03fdb039ac96eeb3c96c927949bfd7baf45365be3f75bd23ce7a44391fd"
+  },
+  {
+    "path": "ui/integrations/patches/MOMP_momp_historical_ui.m.momp_v2.patch",
+    "sha256": "d583ce2cfce82b27c3118881725f790888e7503504a88b0845a42ab77af3fbf2"
+  },
+  {
+    "path": "ui/integrations/patches/MOMP_momp_historical_ui.m.momp_v3.patch",
+    "sha256": "19e3fedc5e31095c9ea25b294fb8cb252a006bda6f7691d27cf9444b1026d5d7"
+  },
+  {
+    "path": "ui/integrations/patches/MOMP_momp_historical_ui.m.momp_v4.patch",
+    "sha256": "4df44f8605cfa4177a9a0d4936ae78eeda0c656b14dd0f7799034c4e16eea543"
+  },
+  {
+    "path": "ui/integrations/patches/MOMP_momp_historical_ui.m.momp_v5.patch",
+    "sha256": "fe5aa384f6918bd36ef5507f41fd066cf33d6a16d5517b322943cee6622c8c01"
+  },
+  {
+    "path": "ui/integrations/patches/MOMP_momp_historical_ui.m.momp_v6.patch",
+    "sha256": "3b3a05107d26d5413e4205e6eb6807f8f5d6c8559882696d79b8edc1a0c17acd"
+  },
+  {
+    "path": "ui/integrations/patches/MOMP_momp_v2_ui.m.momp_v2.patch",
+    "sha256": "526571d1479005159181629a15f5f6ae932d1f0371ff2facfb0d0fdef34c1b94"
+  },
+  {
+    "path": "ui/integrations/patches/MOMP_momp_v3_ui.m.momp_v3.patch",
+    "sha256": "aceb5a766ef1b16265b6af55ccd712d13ba88382892cafb2213863076a98b59e"
+  },
+  {
+    "path": "ui/integrations/patches/MOMP_momp_v4_ui.m.momp_v4.patch",
+    "sha256": "c18d8c7c0f313f93929a45cce55c2f9db736c70fed8f3868b19fe0e89809a648"
+  },
+  {
+    "path": "ui/integrations/patches/MOMP_momp_v5_ui.m.momp_v5.patch",
+    "sha256": "7c390f55aef01908b0265d213cc88c9d701b3f4c4ee6a22d224f7633903edeff"
+  },
+  {
+    "path": "ui/integrations/patches/MOMP_momp_v6_ui.m.momp_v6.patch",
+    "sha256": "5bc573dc0fcec8fd1f62e971b481a344ee26f054368e1e7e886a47313a7e3cc3"
+  },
+  {
+    "path": "ui/integrations/patches/MOMP_momp_v9_ui.m.momp_v9_score.patch",
+    "sha256": "8bdc86c50ea0df87c9878b0d9e9e265e3120d6aa238cfec0cbd262fa3d62de78"
+  },
+  {
+    "path": "ui/integrations/patches/MOMP_momp_v9_ui.m.momp_v9.patch",
+    "sha256": "74ab9b11215c232d6a333a9e18acdfd0c7590dfd23bbc87e30241e77f61ba58a"
+  },
+  {
+    "path": "ui/integrations/patches/MOMP_mpx_v2.m.mpx_v2.patch",
+    "sha256": "d0585410a44b866859d08125d278f8130844fa7f70ecae370722fe98efdc3444"
+  },
+  {
+    "path": "ui/integrations/patches/MOMP_paa.m.paa.patch",
+    "sha256": "879bfbf3850814a240235938eb9965134714afcba50ad52a44fae80a54c5aac5"
+  },
+  {
+    "path": "ui/integrations/patches/SCRIMP_scrimp_core.m.interactiveMatrixProfileVer3_website.patch",
+    "sha256": "aec2955265a5522e683eac5ba56aa60ea63f66fe9cbc629351b1713d139c9bb2"
+  },
+  {
+    "path": "ui/integrations/patches/STAMP_Time_series_Self_Join_Fast.m.Time_series_Self_Join_Fast.patch",
+    "sha256": "2654fb1f4e6cf3ba46d9ad68bc46a19439ed09287b71d759c06f3667a16eaf02"
+  },
+  {
+    "path": "ui/integrations/patches/STOMP_stomp_mstamp_ui.m.mstamp.patch",
+    "sha256": "ad78376fb329bbab4cd9d3e822d80fe5b0c4a0a73b9f561ac32b0ffd26240474"
+  },
+  {
+    "path": "ui/integrations/SCRIMP/scrimp_core.m",
+    "sha256": "fa962a3b02d72bbcb54b80c3e129f75388c5c611ea02cac915140a7396c3b36a"
+  },
+  {
+    "path": "ui/integrations/STAMP/Time_series_Self_Join_Fast.m",
+    "sha256": "f7d5ff21c82f5c5e5877310601531f1245dd3ddb17cdbd0cb2353bf1fb00fa9d"
+  },
+  {
+    "path": "ui/integrations/STOMP/stomp_mstamp_ui.m",
+    "sha256": "cb05f1614bea5ae8e2c646498f185d2fbe6da95a766ef39ce6ca02b4a9f6fa88"
+  }
+]

@@ -1,0 +1,162 @@
+{
+  "verified_at_utc": "2026-09-10T09:26:26.230972+00:00",
+  "manifest_files": 983,
+  "manifest_bytes": 8357598226,
+  "hash_mismatches": 0,
+  "original_files_checked": 127,
+  "original_bytes": 3846953711,
+  "source_catalog_entries": 36,
+  "matlab_source_files": 74,
+  "roles": {
+    "matlab_dataset": 71,
+    "raw_dataset": 764,
+    "legacy_original": 126,
+    "labels": 1,
+    "original_matlab": 20,
+    "upstream_documentation": 1
+  },
+  "collections": [
+    {
+      "id": "MIT_BIH_Arrhythmia",
+      "raw_files": 705,
+      "raw_bytes": 109337739,
+      "matlab_files": 48,
+      "matlab_bytes": 53289156,
+      "rows": [
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000,
+        650000
+      ],
+      "channels": [
+        2
+      ],
+      "crc_check": "passed",
+      "publisher_hashes_checked": 704
+    },
+    {
+      "id": "MIT_BIH_Long_Term_ECG",
+      "raw_files": 38,
+      "raw_bytes": 215418763,
+      "matlab_files": 7,
+      "matlab_bytes": 119525456,
+      "rows": [
+        10828800,
+        6420480,
+        10997760,
+        9454080,
+        9753600,
+        10252800,
+        10237440
+      ],
+      "channels": [
+        2,
+        3
+      ],
+      "crc_check": "passed",
+      "publisher_hashes_checked": 37
+    },
+    {
+      "id": "Electricity_Load_Diagrams",
+      "raw_files": 1,
+      "raw_bytes": 710998915,
+      "matlab_files": 1,
+      "matlab_bytes": 238315628,
+      "rows": [
+        140256
+      ],
+      "channels": [
+        370
+      ],
+      "crc_check": "passed",
+      "publisher_hashes_checked": 0
+    },
+    {
+      "id": "Household_Power",
+      "raw_files": 1,
+      "raw_bytes": 132960755,
+      "matlab_files": 1,
+      "matlab_bytes": 36266621,
+      "rows": [
+        2075259
+      ],
+      "channels": [
+        7
+      ],
+      "crc_check": "passed",
+      "publisher_hashes_checked": 0
+    },
+    {
+      "id": "PAMAP2",
+      "raw_files": 20,
+      "raw_bytes": 1732805339,
+      "matlab_files": 14,
+      "matlab_bytes": 1161643225,
+      "rows": [
+        319352,
+        154773,
+        129963,
+        180412,
+        193472,
+        376417,
+        447000,
+        252833,
+        329576,
+        374783,
+        361817,
+        313599,
+        408031,
+        8477
+      ],
+      "channels": [
+        52
+      ],
+      "crc_check": "passed",
+      "publisher_hashes_checked": 0
+    }
+  ]
+}

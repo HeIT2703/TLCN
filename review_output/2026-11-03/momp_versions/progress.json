@@ -1,0 +1,70 @@
+{
+  "approval": "User approved the consolidated MOMP v2-v6 integration and per-variant help proposal with yes. No Git initialization.",
+  "backup": "D:\\Learning\\KLCN\\Code\\review_output\\2026-11-03\\momp_versions\\backup_124418Z",
+  "objective": "Run MOMP v2,v3,v4,v5,v6,v9 with genuine source-specific behavior and detailed clickable help; retain existing score option.",
+  "units": [
+    {
+      "id": "algorithms",
+      "status": "complete",
+      "behavior": "Version-specific adapters, runtime dispatch and independent oracle tests."
+    },
+    {
+      "id": "help_ui",
+      "status": "complete",
+      "behavior": "Detailed help, version selection and usable multi-version layout."
+    },
+    {
+      "id": "provenance",
+      "status": "complete",
+      "behavior": "Source catalog, manifest and technical docs reflect real integrations."
+    }
+  ],
+  "next_action": "None. Authorized integration, verification and consistency review are complete.",
+  "verification": [
+    {
+      "unit": "algorithms",
+      "result": "5 tests passed; 0 failed; targeted red first reproduced motifdemo:Unavailable",
+      "artifact": "algorithm_tests.json"
+    },
+    {
+      "unit": "help_ui",
+      "result": "3 tests passed, including actual native callback invocation and multi-row layout",
+      "artifact": "help_tests.json"
+    },
+    {
+      "unit": "regression",
+      "result": "28 passed; 0 failed; 0 incomplete; 71 default dataset segments loaded",
+      "artifact": "regression_tests.json"
+    },
+    {
+      "unit": "public_comparison",
+      "result": "All six MOMP versions agree on pair and distance on EOG, Penguin and MIT-BIH: 18 runs",
+      "artifact": "public_comparison.json"
+    },
+    {
+      "unit": "worker_ui",
+      "result": "Native UI -> child MATLAB -> events -> MAT -> cards: 6 jobs x 2 repeats passed; 7 native exports",
+      "artifact": "worker_ui_verification.json"
+    },
+    {
+      "unit": "static_analysis",
+      "result": "17 MATLAB files analyzed; 7 nonblocking style/performance messages; Python generator syntax valid",
+      "artifact": "static_analysis.json"
+    },
+    {
+      "unit": "integrity_review",
+      "result": "24 original MOMP files and all 11 existing integration files unchanged; all 18 integration records and 22 patches verified",
+      "artifact": "integrity_review.json"
+    }
+  ],
+  "out_of_scope": [
+    "src original sources",
+    "thesis Word/PDF",
+    "datasets",
+    "historical experiment results",
+    "MASS fixes",
+    "SCRIMP reactivation"
+  ],
+  "status": "complete",
+  "completion_record": "COMPLETION.md"
+}

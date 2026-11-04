@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "protected_source_and_integration_hashes": 86,
+  "backup_hashes": 29,
+  "removed_paths_absent": 8,
+  "source_records": 978,
+  "unchanged_dataset_metadata_records": 903,
+  "source_catalog_rows": 30,
+  "integration_records": 18,
+  "patches_verified": 22,
+  "isolated_import_policy": {
+    "skipped": 8,
+    "retained_imported": 1,
+    "fixture": "D:\\Learning\\KLCN\\Code\\review_output\\2026-11-04\\stamp_cleanup\\import_policy_fixture_20261103T220509800652Z"
+  },
+  "checked_at_utc": "2026-11-03T22:05:09.972347+00:00"
+}

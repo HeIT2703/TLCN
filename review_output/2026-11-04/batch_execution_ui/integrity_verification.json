@@ -1,0 +1,13 @@
+{
+  "protected_files_checked": 132,
+  "protected_files_changed": [],
+  "verified_backup_files": 3,
+  "changed_files": [
+    "ui/MotifDemoApp.m",
+    "ui/+motifdemo/buildMainUI.m",
+    "ui/README.md"
+  ],
+  "existing_newline_styles_preserved": true,
+  "scheduling_and_worker_files_unchanged": true,
+  "algorithm_and_integration_files_unchanged": true
+}

@@ -1,0 +1,108 @@
+--- before/ui/+motifdemo/algorithmInfo.m
++++ after/ui/+motifdemo/algorithmInfo.m
+@@ -158,12 +158,38 @@
+                 "Runtime đo bản tích hợp tuần tự; không so trực tiếp với Parfor khi chưa kiểm soát số worker và chi phí khởi tạo pool."];
+         end
+     case "STOMP"
+-        info.summary="STOMP dựa trên mSTAMP một chiều: khởi tạo tích vô hướng bằng FFT rồi cập nhật bằng truy hồi.";
+-        info.steps=["1. Tính mean và std population của cửa sổ.";"2. Khởi tạo hàng tích vô hướng bằng FFT."; ...
+-            "3. Tận dụng hàng trước để cập nhật tích vô hướng cho query tiếp theo.";"4. Tính khoảng cách, áp dụng exclusion và lưu nearest neighbor."; ...
+-            "5. Lấy cặp tốt nhất từ profile, kiểm tra lại khoảng cách."];
+-        info.differences=["Adapter rút mSTAMP đa chiều của tác giả về một chiều.";"Được ghi rõ là bản tích hợp dựa trên mSTAMP; nguồn parallel chưa bật."];
++        info.summary="STOMP từ mSTAMP một chiều: khởi tạo bằng FFT, duyệt query theo vị trí và truy hồi tích vô hướng để tìm motif.";
++        info.preparation="Tính mean và std population của từng cửa sổ. Profile khởi tạo Inf; MPI lưu vị trí láng giềng. Lớp chạy điều kiện hóa toàn chuỗi bằng một phép affine chung, bảo toàn khoảng cách z-normalized.";
++        info.schedule="Duyệt i=1 đến L=n-m+1 theo vị trí tăng dần, kể cả cập nhật trạng thái truy hồi ở query hằng. Seed không thay đổi thứ tự này; query hằng không được dùng chọn motif.";
++        info.steps=["1. Chuẩn bị: "+info.preparation; ...
++            "2. Khởi tạo bằng FFT: tính tích vô hướng của query đầu tiên với mọi cửa sổ. Trong self-join, hàng này cũng cung cấp giá trị biên đầu cho các hàng sau."; ...
++            "3. Truy hồi: "+info.schedule+" Với i,j>1, QT(i,j)=QT(i-1,j-1)-T(i-1)*T(j-1)+T(i+m-1)*T(j+m-1); không cần FFT mới cho mỗi query."; ...
++            "4. Distance profile: từ QT, mean và sigma, tính D²=2*(m-(QT-m*mu_i*mu_j)/(sigma_i*sigma_j)). Kiểm tra hữu hạn tại cửa sổ hợp lệ, rồi lấy căn sau khi chặn phần thực âm về 0 theo bản tích hợp."; ...
++            "5. Exclusion và láng giềng: loại abs(i-j)<=floor(m/2) và cửa sổ hằng; lưu min của từng hàng cùng MPI. Cập nhật cặp có khoảng cách tốt nhất đã gặp."; ...
++            "6. Hoàn tất: duyệt đủ L hàng, lấy min(profile) cùng MPI để chọn hai start; tính lại d_z trên hai đoạn dữ liệu gốc trước khi lưu kết quả. Cặp đang tính dở là tạm thời."];
++        info.differences=["So với STAMP: STOMP duyệt query theo vị trí và tái sử dụng tích vô hướng bằng truy hồi; STAMP duyệt randperm và dùng MASS/FFT cho từng query."; ...
++            "So với MOMP: bản STOMP này tính toàn bộ Matrix Profile và MPI, không có bước PAA/KTIP hay pruning theo lower bound của MOMP."; ...
++            "Nguồn mSTAMP hỗ trợ nhiều chiều và ràng buộc chọn chiều; khi rút về một cột, sắp xếp và tổng hợp theo chiều trở thành phép đồng nhất."; ...
++            "Dự án chỉ có một lựa chọn STOMP chạy trên UI. mstamp_par.m là nguồn song song tham khảo, chưa tích hợp thực thi; không tạo nhãn STOMP v1/v2 từ các sửa đổi UI."];
++        info.parameters=[info.parameters; ...
++            "n là số mẫu của đoạn được chọn, L=n-m+1 là số cửa sổ. Với file nhiều kênh, ô Cột trên UI chọn một kênh làm chuỗi đầu vào."; ...
++            "Seed được lưu theo cấu trúc kết quả chung; lõi STOMP hiện tại không lấy mẫu ngẫu nhiên và không dùng Seed để đổi lịch query."; ...
++            "Bản một chiều không có tham số khối k của MASS V3/V4, must_dim/exc_dim của mSTAMP hoặc số worker n_work của bản parallel."; ...
++            "Lõi đang chạy không gọi parfor/parpool và không cần Parallel Computing Toolbox. MATLAB con của ứng dụng phục vụ chạy nền, không tự biến lõi này thành mstamp_par."];
++        info.integration=[info.integration; ...
++            "Nguồn ghim: mcyeh/mstamp, commit b40961528493d369bf03d8b0fbc4be48201b2594, MATLAB/mstamp.m. File src/STOMP/mstamp.m và mstamp_par.m giữ nguyên byte."; ...
++            "Adapter ui/integrations/STOMP/stomp_mstamp_ui.m giữ FFT khởi tạo và truy hồi của nguồn, rút về một chiều; bỏ phần chọn/tổng hợp chiều và in tiến độ vào terminal."; ...
++            "Exclusion nguồn round(m/2) được thống nhất thành floor(m/2). Runner từ chối input NaN/Inf; cửa sổ hằng dùng mask chung thay vì thay dữ liệu lỗi bằng 0."; ...
++            "Nếu phương sai tích lũy mất thành 0 tại cửa sổ đã được xác nhận không hằng, adapter tính lại sigma bằng std(window,1). D² hiện dùng max(0,real(D²)) trước căn, không có ngưỡng từ chối âm lớn riêng như MASS."; ...
++            "Thêm checkpoint/hủy và lưu profile, profileIndex, fftRows, recurrenceRows. Trace lấy mẫu các sự kiện đo thật; phần các bước là giải thích thuật toán."; ...
++            "Cần phân biệt bài STOMP / Matrix Profile II (2016) với bài mSTAMP / Matrix Profile VI (2017). Đây là bản tích hợp từ mã mSTAMP dựa trên STOMP của tác giả, không phải release MATLAB STOMP riêng của bài năm 2016."];
++        info.author=entry.author+". Công trình gắn với kho mã: Matrix Profile VI: Meaningful Multidimensional Motif Discovery (ICDM 2017), Chin-Chia Michael Yeh, Nickolas Kavantzas và Eamonn Keogh. Header mã ghi STOMP Based mSTAMP; các helper MASS ghi nguồn Abdullah Mueen.";
++        info.source="https://github.com/mcyeh/mstamp/blob/b40961528493d369bf03d8b0fbc4be48201b2594/MATLAB/mstamp.m";
+         info.paperUrl="https://doi.org/10.1109/ICDM.2016.0085";
+-        info.limitations="Đầu vào UI là một kênh tín hiệu; không thể hiện đầy đủ chức năng tìm motif đa chiều của mSTAMP nguồn.";
++        info.limitations=["Đầu vào UI là một kênh; chưa tích hợp đầy đủ tìm motif đa chiều, ràng buộc chiều hoặc bản mstamp_par song song."; ...
++            "Chỉ xác nhận exact sau khi duyệt đủ và kiểm tra kết quả. Hủy chạy không được ghi exact; cặp đồng hạng có thể có cùng khoảng cách tối ưu."; ...
++            "FFT và truy hồi dùng số dấu phẩy động. Kiểm tra lại cặp cuối xác nhận khoảng cách của cặp đó; kiểm thử với vét cạn đánh giá thêm tính tối ưu trên các trường hợp thử, không chứng minh mọi input."; ...
++            "Runtime gồm lõi tích hợp và checkpoint, không phải số đo nguyên bản trong bài báo. Bản này không pruning như MOMP; chưa có xếp hạng nhanh nhất cho mọi dữ liệu."; ...
++            "Streaming của UI chạy lại trên prefix đã nhận. Truy hồi giữa các query trong một lượt STOMP không có nghĩa ứng dụng đã cập nhật Matrix Profile tăng dần giữa các nhịp streaming."];
+ end
+ end
+
+--- before/ui/+motifdemo/algorithmSteps.m
++++ after/ui/+motifdemo/algorithmSteps.m
+@@ -35,13 +35,9 @@
+         end
+         descriptions=info.steps;descriptions(1)=common+" "+descriptions(1);
+     case "STOMP"
++        info=motifdemo.algorithmInfo(r.id);
+         titles=["1 · Thống kê cửa sổ","2 · Khởi tạo bằng FFT","3 · Truy hồi tích vô hướng","4 · Distance profile","5 · Exclusion & nearest neighbor","6 · Chọn motif"];
+-        descriptions=[common+" Tính mean và population standard deviation cho mỗi cửa sổ."; ...
+-            "Dùng FFT để tính tích vô hướng của query đầu tiên với mọi cửa sổ. Trong self-join, các giá trị này cũng cung cấp biên đầu cho những hàng sau."; ...
+-            "Đi qua query theo thứ tự. QT(i,j)=QT(i-1,j-1)-T(i-1)T(j-1)+T(i+m-1)T(j+m-1). Tận dụng hàng trước để tránh FFT mới cho mỗi query."; ...
+-            "Từ QT, mean và sigma, tính D²=2[m-(QT-m·mu_i·mu_j)/(sigma_i·sigma_j)]. Chặn sai số âm nhỏ trước căn bậc hai."; ...
+-            "Loại trivial match và cửa sổ hằng. Lưu khoảng cách nhỏ nhất của hàng cùng vị trí láng giềng; cập nhật cặp tốt nhất toàn cục."; ...
+-            "Sau khi duyệt đủ hàng, lấy min profile. Bản tích hợp một chiều dựa trên mstamp.m của Chin-Chia Michael Yeh; kiểm tra lại cặp trên input gốc."];
++        descriptions=info.steps;descriptions(1)=common+" "+descriptions(1);
+         if isfield(r.detail,'recurrenceRows')
+             descriptions(3)=descriptions(3)+sprintf(' Run này: %d hàng FFT, %d hàng truy hồi.',r.detail.fftRows,r.detail.recurrenceRows);
+         end
+
+--- before/ui/README.md
++++ after/ui/README.md
+@@ -83,6 +83,10 @@
+ pool. Không tạo số v1/v2 cho các sửa đổi UI. Bản gốc ở src/STOMP nguyên byte;
+ adapter ở ui/integrations/STOMP. URL, commit, tác giả và SHA-256 trong
+ SOURCES.json; các thay đổi được ghi ở [INTEGRATIONS.md](INTEGRATIONS.md).
++Nút **?** của STOMP giải thích sáu bước, công thức truy hồi, vai trò Seed,
++nguồn mSTAMP, các điều chỉnh và giới hạn. Phần các bước sau khi chạy dùng
++cùng nội dung, kèm số hàng FFT/truy hồi của lượt chạy. Xem
++[STOMP trong phạm vi chuyên ngành](STOMP.md).
+ 
+ Nút **Nguồn & tác giả** có danh mục 30 mục code và nguồn dataset. Bản lưu
+ trữ/chưa tích hợp có trạng thái riêng. Ngoài sáu bản MOMP chính và v9_score
+@@ -140,6 +144,14 @@
+ hợp còn giữ và kiểm tra nhập nguồn cô lập đều đạt. Xem
+ [bản ghi tinh gọn STAMP/MASS](../review_output/2026-11-04/stamp_cleanup/COMPLETION.md).
+ 
++**Trợ giúp STOMP, ngày 04/11/2026:** đã mở rộng bốn tab và đồng bộ sáu
++bước với cửa sổ kết quả. Hai suite liên quan đạt **14/14 tests**; nút ?
++ở bốn vị trí mở đúng nội dung. Chạy MIT-BIH record 100, kênh 1, 4096 mẫu,
++m=180 trả [660, 3280], d_z=0.948353720809; profile và cặp không đổi với
++Seed 21/777. Đã xem năm ảnh native và kiểm tra 92 hash được bảo vệ.
++Không thay công thức, mã nguồn, catalog hoặc version bản tích hợp.
++Xem [bản ghi trợ giúp STOMP](../review_output/2026-11-04/stomp_help/COMPLETION.md).
++
+ Để chạy lại các kiểm tra:
+ 
+ ```matlab
+
+--- before/ui/INTEGRATIONS.md
++++ after/ui/INTEGRATIONS.md
+@@ -130,6 +130,9 @@
+ bằng std trực tiếp nếu tích lũy làm mất phương sai của cửa sổ hợp lệ, kiểm
+ tra số hữu hạn, thêm checkpoint/hủy và lưu profile cùng index. Runtime có
+ instrumentation của bản tích hợp. Bản parallel được lưu nhưng chưa bật UI.
++Trợ giúp STOMP và phần các bước sau khi chạy dùng chung metadata, giữ số
++hàng FFT/truy hồi thật trong kết quả. Phạm vi một lựa chọn chạy, nguồn
++mSTAMP, Seed, quy tắc số học và giới hạn được giải thích ở [STOMP.md](STOMP.md).
+ Kho không có license toàn kho được khai báo; giữ credit và ghi rõ trong
+ manifest, không suy ra quyền sử dụng thương mại từ việc public.
+ 

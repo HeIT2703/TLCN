@@ -1,0 +1,7 @@
+{
+  "classification": "verification_harness_input_mismatch",
+  "failure": "MotifDetailApp constructor received raw integer MAT samples and failed multiplying integer bounds by a nonscalar double vector.",
+  "evidence": "All 14 regression tests passed first. The script read stored.T directly; loadDataset.m:31 converts prepared MAT samples to double before the actual UI uses them.",
+  "repair": "Use taskApp.loadData and its exact T/Metadata for the native result popup. Application code and numerical algorithms unchanged.",
+  "rerun": "Rerun the diagnosed native verification portion; reuse the already passed regression evidence."
+}

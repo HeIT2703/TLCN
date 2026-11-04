@@ -1,0 +1,882 @@
+[
+  {
+    "ref": "4",
+    "url": "https://api.crossref.org/works/10.14778%2F3574245.3574257",
+    "items": [
+      {
+        "title": [
+          "Motiflets"
+        ],
+        "author": [
+          {
+            "given": "Patrick",
+            "family": "Schäfer",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "Humboldt-Universität zu Berlin, Berlin, Germany"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Ulf",
+            "family": "Leser",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Humboldt-Universität zu Berlin, Berlin, Germany"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Proceedings of the VLDB Endowment"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2022,
+              12
+            ]
+          ]
+        },
+        "published-online": {
+          "date-parts": [
+            [
+              2023,
+              2,
+              21
+            ]
+          ]
+        },
+        "published-print": {
+          "date-parts": [
+            [
+              2022,
+              12
+            ]
+          ]
+        },
+        "volume": "16",
+        "issue": "4",
+        "page": "725-737",
+        "DOI": "10.14778/3574245.3574257",
+        "URL": "https://doi.org/10.14778/3574245.3574257"
+      }
+    ]
+  },
+  {
+    "ref": "3",
+    "url": "https://api.crossref.org/works?query.bibliographic=Side-Length-Independent%20Motif%20SLIM%20Cartwright&rows=2",
+    "items": [
+      {
+        "title": [
+          "Side-Length-Independent Motif (SLIM): Motif Discovery and Volatility Analysis in Time Series—SAX, MDL and the Matrix Profile"
+        ],
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0002-8870-9772",
+            "authenticated-orcid": false,
+            "given": "Eoin",
+            "family": "Cartwright",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "Modelling & Scientific Computing Group (ModSci), School of Computing, Dublin City University, D09Y074 Dublin, Ireland"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-7598-3126",
+            "authenticated-orcid": false,
+            "given": "Martin",
+            "family": "Crane",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "ADAPT Centre, School of Computing, Dublin City University, D09Y074 Dublin, Ireland"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-7101-2242",
+            "authenticated-orcid": false,
+            "given": "Heather J.",
+            "family": "Ruskin",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Modelling & Scientific Computing Group (ModSci), School of Computing, Dublin City University, D09Y074 Dublin, Ireland"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Forecasting"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2022,
+              2,
+              4
+            ]
+          ]
+        },
+        "published-online": {
+          "date-parts": [
+            [
+              2022,
+              2,
+              4
+            ]
+          ]
+        },
+        "published-print": null,
+        "volume": "4",
+        "issue": "1",
+        "page": "219-237",
+        "DOI": "10.3390/forecast4010013",
+        "URL": "https://doi.org/10.3390/forecast4010013"
+      },
+      {
+        "title": [
+          "[RETRACTED] Slim Science Keto Pills [2022 Side Effects &amp;amp; Reviews] “Slim Science Keto” #Top Ranked Keto Diet Pills v1"
+        ],
+        "author": [
+          {
+            "given": "Slim",
+            "family": "Science Keto",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "container-title": null,
+        "published": {
+          "date-parts": [
+            [
+              2022,
+              4,
+              6
+            ]
+          ]
+        },
+        "published-online": null,
+        "published-print": null,
+        "volume": null,
+        "issue": null,
+        "page": null,
+        "DOI": "10.17504/protocols.io.yxmvmn96og3p/v1",
+        "URL": "https://doi.org/10.17504/protocols.io.yxmvmn96og3p/v1"
+      }
+    ]
+  },
+  {
+    "ref": "5",
+    "url": "https://api.crossref.org/works?query.bibliographic=Variable%20Length%20Motif%20Discovery%20Time%20Series%20Data%20Onsem&rows=2",
+    "items": [
+      {
+        "title": [
+          "Variable Length Motif Discovery in Time Series Data"
+        ],
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0002-3899-064X",
+            "authenticated-orcid": false,
+            "given": "M.",
+            "family": "Van Onsem",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "IDLab, Ghent University&#x2013;imec, Ghent, Belgium"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "V.",
+            "family": "Ledoux",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Skyline Communications, Izegem, Belgium"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "W.",
+            "family": "Mélange",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Skyline Communications, Izegem, Belgium"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "D.",
+            "family": "Dreesen",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Skyline Communications, Izegem, Belgium"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-7865-6793",
+            "authenticated-orcid": false,
+            "given": "S.",
+            "family": "Van Hoecke",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "IDLab, Ghent University&#x2013;imec, Ghent, Belgium"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "IEEE Access"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2023
+            ]
+          ]
+        },
+        "published-online": null,
+        "published-print": {
+          "date-parts": [
+            [
+              2023
+            ]
+          ]
+        },
+        "volume": "11",
+        "issue": null,
+        "page": "73754-73766",
+        "DOI": "10.1109/access.2023.3295995",
+        "URL": "https://doi.org/10.1109/access.2023.3295995"
+      },
+      {
+        "title": [
+          "Proper length motif discovery for time series data using MDL principle"
+        ],
+        "author": [
+          {
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Sorrachai",
+            "family": "Yingchareonthawornchai",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "container-title": null,
+        "published": null,
+        "published-online": null,
+        "published-print": null,
+        "volume": null,
+        "issue": null,
+        "page": null,
+        "DOI": "10.58837/chula.the.2012.1450",
+        "URL": "https://doi.org/10.58837/chula.the.2012.1450"
+      }
+    ]
+  },
+  {
+    "ref": "7",
+    "url": "https://api.crossref.org/works?query.bibliographic=Multidimensional%20Time%20Series%20Motif%20Group%20Discovery%20Matrix%20Profile%20Cao%20Lin&rows=2",
+    "items": [
+      {
+        "title": [
+          "Multidimensional time series motif group discovery based on matrix profile"
+        ],
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0002-9779-9466",
+            "authenticated-orcid": false,
+            "given": "Danyang",
+            "family": "Cao",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0009-0008-1528-0865",
+            "authenticated-orcid": false,
+            "given": "Zifeng",
+            "family": "Lin",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Knowledge-Based Systems"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2024,
+              11
+            ]
+          ]
+        },
+        "published-online": null,
+        "published-print": {
+          "date-parts": [
+            [
+              2024,
+              11
+            ]
+          ]
+        },
+        "volume": "304",
+        "issue": null,
+        "page": "112509",
+        "DOI": "10.1016/j.knosys.2024.112509",
+        "URL": "https://doi.org/10.1016/j.knosys.2024.112509"
+      },
+      {
+        "title": [
+          "Learnable Matrix Profile for Motif Discovery on Multivariate Time Series"
+        ],
+        "author": [
+          {
+            "given": "Mingkai",
+            "family": "Lin",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Yinke",
+            "family": "Wang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Xiaobin",
+            "family": "Hong",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Wenzhong",
+            "family": "Li",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Proceedings of the AAAI Conference on Artificial Intelligence"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2026,
+              3,
+              14
+            ]
+          ]
+        },
+        "published-online": {
+          "date-parts": [
+            [
+              2026,
+              3,
+              14
+            ]
+          ]
+        },
+        "published-print": null,
+        "volume": "40",
+        "issue": "18",
+        "page": "15252-15260",
+        "DOI": "10.1609/aaai.v40i18.38550",
+        "URL": "https://doi.org/10.1609/aaai.v40i18.38550"
+      }
+    ]
+  },
+  {
+    "ref": "8",
+    "url": "https://api.crossref.org/works?query.bibliographic=Quantitative%20Evaluation%20Motif%20Sets%20Time%20Series%20Wesenbeeck&rows=2",
+    "items": [
+      {
+        "title": [
+          "Quantitative evaluation of motif sets in time series"
+        ],
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0002-4941-5480",
+            "authenticated-orcid": false,
+            "given": "Daan",
+            "family": "Van Wesenbeeck",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-6213-5427",
+            "authenticated-orcid": false,
+            "given": "Aras",
+            "family": "Yurtman",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-9560-3872",
+            "authenticated-orcid": false,
+            "given": "Wannes",
+            "family": "Meert",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0003-0378-3699",
+            "authenticated-orcid": false,
+            "given": "Hendrik",
+            "family": "Blockeel",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Data Mining and Knowledge Discovery"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2025,
+              11,
+              15
+            ]
+          ]
+        },
+        "published-online": {
+          "date-parts": [
+            [
+              2025,
+              11,
+              15
+            ]
+          ]
+        },
+        "published-print": {
+          "date-parts": [
+            [
+              2026,
+              1
+            ]
+          ]
+        },
+        "volume": "40",
+        "issue": "1",
+        "page": null,
+        "DOI": "10.1007/s10618-025-01169-5",
+        "URL": "https://doi.org/10.1007/s10618-025-01169-5"
+      },
+      {
+        "title": [
+          "Steering the LoCoMotif: Using domain knowledge in time series motif discovery"
+        ],
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0001-6213-5427",
+            "authenticated-orcid": false,
+            "given": "Aras",
+            "family": "Yurtman",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-4941-5480",
+            "authenticated-orcid": false,
+            "given": "Daan",
+            "family": "Van Wesenbeeck",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-9560-3872",
+            "authenticated-orcid": false,
+            "given": "Wannes",
+            "family": "Meert",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0003-0378-3699",
+            "authenticated-orcid": false,
+            "given": "Hendrik",
+            "family": "Blockeel",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Data Mining and Knowledge Discovery"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2025,
+              9,
+              22
+            ]
+          ]
+        },
+        "published-online": {
+          "date-parts": [
+            [
+              2025,
+              9,
+              22
+            ]
+          ]
+        },
+        "published-print": {
+          "date-parts": [
+            [
+              2025,
+              11
+            ]
+          ]
+        },
+        "volume": "39",
+        "issue": "6",
+        "page": null,
+        "DOI": "10.1007/s10618-025-01143-1",
+        "URL": "https://doi.org/10.1007/s10618-025-01143-1"
+      }
+    ]
+  },
+  {
+    "ref": "10",
+    "url": "https://api.crossref.org/works?query.bibliographic=Time%20Series%20Motif%20Discovery%20Comprehensive%20Evaluation%20Guerrini&rows=2",
+    "items": [
+      {
+        "title": [
+          "Time Series Motif Discovery: A Comprehensive Evaluation"
+        ],
+        "author": [
+          {
+            "given": "Valerio",
+            "family": "Guerrini",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "Univ. Paris Saclay, Univ. Paris Cité, CNRS, SSA, ENS Paris Saclay, INSERM, Centre Borelli"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Thibaut",
+            "family": "Germain",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Univ. Paris Saclay, Univ. Paris Cité, CNRS, SSA, ENS Paris Saclay, INSERM, Centre Borelli"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Charles",
+            "family": "Truong",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Univ. Paris Saclay, Univ. Paris Cité, CNRS, SSA, ENS Paris Saclay, INSERM, Centre Borelli"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Laurent",
+            "family": "Oudre",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Univ. Paris Saclay, Univ. Paris Cité, CNRS, SSA, ENS Paris Saclay, INSERM, Centre Borelli"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Paul",
+            "family": "Boniol",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Inria, ENS, DIENS, CNRS, PSL"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Proceedings of the VLDB Endowment"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2025,
+              3,
+              1
+            ]
+          ]
+        },
+        "published-online": {
+          "date-parts": [
+            [
+              2025,
+              3,
+              1
+            ]
+          ]
+        },
+        "published-print": {
+          "date-parts": [
+            [
+              2025,
+              3,
+              1
+            ]
+          ]
+        },
+        "volume": "18",
+        "issue": "7",
+        "page": "2226-2239",
+        "DOI": "10.14778/3734839.3734857",
+        "URL": "https://doi.org/10.14778/3734839.3734857"
+      },
+      {
+        "title": [
+          "Proper length motif discovery for time series data using MDL principle"
+        ],
+        "author": [
+          {
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Sorrachai",
+            "family": "Yingchareonthawornchai",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "container-title": null,
+        "published": null,
+        "published-online": null,
+        "published-print": null,
+        "volume": null,
+        "issue": null,
+        "page": null,
+        "DOI": "10.58837/chula.the.2012.1450",
+        "URL": "https://doi.org/10.58837/chula.the.2012.1450"
+      }
+    ]
+  }
+]

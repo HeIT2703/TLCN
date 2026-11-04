@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "protected_hashes": 92,
+  "backup_hashes": 4,
+  "catalog_and_algorithm_math": "unchanged",
+  "runnable_stomp": "stomp only",
+  "parallel_source": "retained, source only"
+}

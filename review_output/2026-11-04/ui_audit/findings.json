@@ -1,0 +1,65 @@
+{
+  "audit_status": "complete",
+  "repairs_applied": false,
+  "repair_status": "awaiting_user_agreement",
+  "enabled_choices": 12,
+  "source_rows": 30,
+  "findings": [
+    {
+      "id": "UI-01",
+      "classification": "catalog_metadata",
+      "verified": true,
+      "title": "Four MOMP helpers have integration copies but retain the generic source-only label",
+      "root_file": "tools/refresh_public_catalogs.py",
+      "root_line": 78,
+      "affected_sources": [
+        "src/MOMP/ktip_v1.m",
+        "src/MOMP/github_699300b/ktip_v2.m",
+        "src/MOMP/mpx_v2.m",
+        "src/MOMP/paa.m"
+      ],
+      "evidence": "helper_status_mismatch.json"
+    },
+    {
+      "id": "UI-02",
+      "classification": "stale_test_assertion",
+      "verified": true,
+      "title": "smoke_imports expects 38 sources while the current native source browser and catalog have 30",
+      "root_file": "ui/tests/smoke_imports.m",
+      "root_line": 38,
+      "exact_assertion_reproduced": true,
+      "entire_original_script_rerun": false,
+      "evidence": "followups.json"
+    },
+    {
+      "id": "UI-03",
+      "classification": "stale_ui_status",
+      "verified": true,
+      "title": "Completion status persists after mode change clears the results",
+      "root_file": "ui/MotifDemoApp.m",
+      "root_line": 296,
+      "results_cleared": true,
+      "export_disabled_after_clear": true,
+      "evidence": "followups.json",
+      "screenshot": "completion-status-after-new-mode.png"
+    }
+  ],
+  "verification": {
+    "native_phases_completed": ["catalog", "batch", "stream", "stop"],
+    "batch_public_data_algorithms": ["momp_v9", "stamp", "stomp"],
+    "batch_repeats_per_algorithm": 2,
+    "batch_matching_pair": [660, 3280],
+    "batch_matching_distance": 0.9483537208092343,
+    "stream_oracle_comparisons": 40,
+    "stream_future_isolation_observations": 150,
+    "cooperative_and_force_stop_checked": true,
+    "full_test_suite_rerun": false,
+    "protected_files_checked": 63,
+    "protected_files_changed": []
+  },
+  "limitations": [
+    "Catalog/help inspected for all 12 choices; new runtime batch covers three representatives and streaming covers STOMP.",
+    "Not every dataset, parameter combination, or algorithm variant was executed in this audit.",
+    "The thesis documents were not reviewed or modified as part of this UI audit."
+  ]
+}

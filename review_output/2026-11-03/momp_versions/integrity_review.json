@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "originalMompFilesVerified": 24,
+  "originalMompUnchanged": true,
+  "preserveOnlyUnchanged": true,
+  "existingIntegrationFilesUnchanged": 11,
+  "currentIntegrationFiles": 18,
+  "allManifestHashesMatch": true,
+  "generatedPatchesVerified": 22,
+  "scrimpInactive": true,
+  "catalogChanges": [
+    {
+      "path": "src/MOMP/github_699300b/momp_v2.m",
+      "fields": [
+        "status",
+        "version"
+      ]
+    },
+    {
+      "path": "src/MOMP/github_699300b/momp_v3.m",
+      "fields": [
+        "status",
+        "version"
+      ]
+    },
+    {
+      "path": "src/MOMP/github_699300b/momp_v4.m",
+      "fields": [
+        "status",
+        "version"
+      ]
+    },
+    {
+      "path": "src/MOMP/github_699300b/momp_v5.m",
+      "fields": [
+        "status",
+        "version"
+      ]
+    },
+    {
+      "path": "src/MOMP/github_699300b/momp_v6.m",
+      "fields": [
+        "status",
+        "version"
+      ]
+    }
+  ],
+  "changedPreexistingFiles": [
+    "ui/+motifdemo/catalog.m",
+    "ui/+motifdemo/runAlgorithm.m",
+    "ui/+motifdemo/buildMainUI.m",
+    "ui/+motifdemo/algorithmSteps.m",
+    "ui/MotifDemoApp.m",
+    "ui/tests/run_checks.m",
+    "ui/INTEGRATIONS.md",
+    "ui/README.md",
+    "docs/PUBLIC_MATLAB_VARIANTS.md",
+    "SOURCE_CATALOG.json",
+    "ui/integrations/manifest.json",
+    "ui/tools/build_manifest.py",
+    "tools/refresh_public_catalogs.py",
+    "ui/integrations/patches/MASS_MASS_V2.m.MASS_V2.patch",
+    "ui/integrations/patches/MASS_MASS_V3.m.MASS_V3.patch",
+    "ui/integrations/patches/MASS_MASS_V4.m.MASS_V4.patch",
+    "ui/integrations/patches/MOMP_ktip_v1.m.ktip_v1.patch",
+    "ui/integrations/patches/MOMP_mpx_v2.m.mpx_v2.patch",
+    "ui/integrations/patches/MOMP_paa.m.paa.patch",
+    "ui/integrations/patches/SCRIMP_scrimp_core.m.interactiveMatrixProfileVer3_website.patch",
+    "ui/integrations/patches/STAMP_Time_series_Self_Join_Fast.m.Time_series_Self_Join_Fast.patch",
+    "README.md"
+  ],
+  "unchangedBackupFiles": [
+    "ui/+motifdemo/MotifDetailApp.m",
+    "ui/tests/testAlgorithms.m",
+    "ui/tests/testDataAndPublicRuns.m",
+    "ui/tests/smoke_ui.m",
+    "ui/integrations/patches/MOMP_momp_v9_ui.m.momp_v9.patch",
+    "ui/integrations/patches/MOMP_momp_v9_ui.m.momp_v9_score.patch",
+    "ui/integrations/patches/STOMP_stomp_mstamp_ui.m.mstamp.patch"
+  ],
+  "pythonGeneratorsParse": true
+}

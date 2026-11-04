@@ -1,0 +1,74 @@
+[
+  {
+    "path": "docs/images/dataset-credits.png",
+    "sha256": "fee70c4b6eea7d1ab1c02c4ec47336d3f843ff2332ad50c124247e47c470a181"
+  },
+  {
+    "path": "docs/images/momp-ecg-demo.png",
+    "sha256": "dec53e537467bcbcd222910243a76b5bceec7c2cfe624e78e133237ebdbf82a3"
+  },
+  {
+    "path": "docs/images/momp-ecg-streaming-complete.png",
+    "sha256": "ee21e53ee8cd93410a36ea4aa5afacf1606dc2841a5ef31d9eded916d3ed76bf"
+  },
+  {
+    "path": "docs/images/momp-lab.png",
+    "sha256": "9eeeb671251db67dd9e74c79f8ffa572be431b0ef4526fed8554dbebec07a00e"
+  },
+  {
+    "path": "docs/images/momp-realtime-complete-live.jpg",
+    "sha256": "cb1398794b8ddb8e05d2e97366735e282e1338faf3208ffeb010a2dac364b8f2"
+  },
+  {
+    "path": "docs/images/momp-realtime-smooth-demo.png",
+    "sha256": "148649e2c4fefc998cd396ebaa1401a0efc925dccd8be3b60b9d628b0b011f63"
+  },
+  {
+    "path": "docs/images/momp-realtime-smooth.png",
+    "sha256": "6a480f30427bd1789bf4cffbd712f8a6a95b4ec3ccc6d3f33b8def29d3607c31"
+  },
+  {
+    "path": "docs/images/momp-streaming-compact-live.jpg",
+    "sha256": "bfc4bc2a63dcb7af0c0a2b63865a73f75465e7e98de378f9bfc4e0ee05456489"
+  },
+  {
+    "path": "docs/images/momp-streaming-compact.png",
+    "sha256": "e9f279f0454386d1c23985bda6bf0e9582f894824b90e7268b3828690e772b3e"
+  },
+  {
+    "path": "docs/images/momp-streaming-ui.png",
+    "sha256": "92bd93c646c97f06e66af9ea9914a8e01dba15329665b4d53c1af606680eb685"
+  },
+  {
+    "path": "docs/images/momp-zoom-compact.png",
+    "sha256": "d65d4fa6fa9e3b405057306dbab85fa3f893c214018bbc02af45471ffd1661f4"
+  },
+  {
+    "path": "docs/images/momp-zoom-no-overlay.png",
+    "sha256": "e1cfee3334be32427387045037b3ed0592f6179bf0699069e02862693c19d957"
+  },
+  {
+    "path": "docs/images/momp-zoom-smoke.png",
+    "sha256": "f1b73cde3b8ee7783610aaf425877fa5f2b9f3b61477ca00a6ed9a4a4636cab0"
+  },
+  {
+    "path": "docs/images/motif-detail-live.jpg",
+    "sha256": "e2cb7403a64fc882f1a39c1400138ed8a9c3031661b3630743b4ac5356238cce"
+  },
+  {
+    "path": "docs/images/motif-detail.png",
+    "sha256": "343dd2d1135a62fa7c8c77557f33cc3ebaacc2f7e56547abbcd1f4d08e21e04e"
+  },
+  {
+    "path": "docs/images/source-browser.png",
+    "sha256": "4b82ebef036386898f01cbf523fb3b1f937f75e126804dd6b1d32e3029408b81"
+  },
+  {
+    "path": "thesis_output/TIEU_LUAN_CHUYEN_NGANH_Chuong4_5_xem_truoc.pdf",
+    "sha256": "709d1ffff0c3923ed014a82cccc12ddb1b097b76e51fc35fc902e1c757326a4a"
+  },
+  {
+    "path": "thesis_output/TIEU_LUAN_CHUYEN_NGANH_Chuong4_5.docx",
+    "sha256": "c16bfb4a6767a07145aaa2d343765a816af37a45b954b13055c8c6e6082578ed"
+  }
+]

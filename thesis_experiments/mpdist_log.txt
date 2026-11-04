@@ -1,0 +1,11 @@
+randomwalk bsf=6.5309 median(MP)/bsf=2.22  P10=1.35  frac(MP<=2bsf)=0.377  prune=0.276
+ECG        bsf=1.1635 median(MP)/bsf=1.48  P10=1.25  frac(MP<=2bsf)=0.830  prune=0.000
+EOG50      bsf=11.9787 median(MP)/bsf=2.04  P10=1.16  frac(MP<=2bsf)=0.456  prune=0.594
+Penguin    bsf=2.2589 median(MP)/bsf=5.58  P10=2.85  frac(MP<=2bsf)=0.044  prune=0.134
+Insect     bsf=9.3496 median(MP)/bsf=1.94  P10=1.51  frac(MP<=2bsf)=0.586  prune=0.000
+Wind       bsf=0.3235 median(MP)/bsf=52.26  P10=3.26  frac(MP<=2bsf)=0.057  prune=0.547
+CinC       bsf=2.9830 median(MP)/bsf=4.23  P10=2.55  frac(MP<=2bsf)=0.058  prune=0.607
+Stator     bsf=0.7677 median(MP)/bsf=18.47  P10=2.94  frac(MP<=2bsf)=0.073  prune=0.726
+Resp       bsf=1.3771 median(MP)/bsf=3.99  P10=1.63  frac(MP<=2bsf)=0.190  prune=0.602
+Water      bsf=0.0000 median(MP)/bsf=39439251215124040.00  P10=21842027011555440.00  frac(MP<=2bsf)=0.003  prune=0.824
+MPDIST_DONE

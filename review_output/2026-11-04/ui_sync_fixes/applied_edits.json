@@ -1,0 +1,10 @@
+{
+  "files": [
+    "tools/refresh_public_catalogs.py",
+    "ui/MotifDemoApp.m",
+    "ui/tests/smoke_imports.m",
+    "ui/tests/run_checks.m",
+    "ui/README.md"
+  ],
+  "existing_newlines_preserved": true
+}

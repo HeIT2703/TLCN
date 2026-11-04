@@ -1,0 +1,6 @@
+{
+  "classification": "hidden_native_layout_observer",
+  "failure": "Audit waited for a hidden table pixel size before rendering the hidden figure.",
+  "evidence": "Before export: figure 1120x640, tabgroup 250x210, grid 100x100, table 300x300. After exportapp: table 1074x374. Source browser data correctly has 30 rows.",
+  "repair": "Render the hidden browser with exportapp, then inspect its pixel bounds. No application change."
+}

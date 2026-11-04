@@ -1,0 +1,2 @@
+Algorithm,Version,Status,Index1,Index2,Distance,RuntimeSeconds,m,Dataset,SegmentStart,ReceivedSamples,StreamTick,LatencySeconds,PlaybackIntervalSeconds
+STOMP,mSTAMP 1D · tích hợp,completed,21,44,0.213706546623492,0.0258814,4,synthetic,1,48,48,0.192335844039917,0.15

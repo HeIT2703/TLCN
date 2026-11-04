@@ -1,0 +1,125 @@
+{
+  "integration_version": "2.0.0",
+  "files": [
+    {
+      "path": "ui/integrations/MOMP/momp_v9_ui.m",
+      "integration_sha256": "20ebce5558777b6bde6ef9ac8e69d83aa00f8ea271c48dc4e5d96437f7b3f570",
+      "sources": [
+        {
+          "path": "src/MOMP/momp_v9.m",
+          "sha256": "d66e9dd3436db40487fe9df984f0ad533df720c6a686ca53efe50b5ea861a711"
+        },
+        {
+          "path": "src/MOMP/momp_v9_score.m",
+          "sha256": "d5b99127ae86649bc393eea3138b34d545563ec4dd4074868ed184015a35cd3b"
+        }
+      ],
+      "active": true
+    },
+    {
+      "path": "ui/integrations/MOMP/mpx_v2.m",
+      "integration_sha256": "9cf72d821941f5fbde28b9cb02fa920c8d532eb2a3a0c4e1c506362bf335db20",
+      "sources": [
+        {
+          "path": "src/MOMP/mpx_v2.m",
+          "sha256": "5fd9249a1b8cd7f922699f72e5a98876c60f31dfce66303ef4e6d8842b4f9580"
+        }
+      ],
+      "active": true
+    },
+    {
+      "path": "ui/integrations/MOMP/ktip_v1.m",
+      "integration_sha256": "41facb861551a64dd52827022f9338d17bd3d822a7a450cf3b19bb4a4a4bfb33",
+      "sources": [
+        {
+          "path": "src/MOMP/ktip_v1.m",
+          "sha256": "a141c72a0901220fd0fa3d623b31b7e826c60c46ba1157644c565c1e330280d6"
+        }
+      ],
+      "active": true
+    },
+    {
+      "path": "ui/integrations/MOMP/paa.m",
+      "integration_sha256": "51eafcb8c7209d6f7798dcb8acbb04f12808046351b10fd804143998a67d39d4",
+      "sources": [
+        {
+          "path": "src/MOMP/paa.m",
+          "sha256": "6a31c00874002fbe7aef81a575ce6d015b91e9efde3818c5af0bdda96b8abc49"
+        }
+      ],
+      "active": true
+    },
+    {
+      "path": "ui/integrations/STAMP/Time_series_Self_Join_Fast.m",
+      "integration_sha256": "f7d5ff21c82f5c5e5877310601531f1245dd3ddb17cdbd0cb2353bf1fb00fa9d",
+      "sources": [
+        {
+          "path": "src/STAMP/Time_series_Self_Join_Fast.m",
+          "sha256": "d4e3196c74f2ef169304b268c6a88827ff29175f5fbb36f859e86d894d04ae69"
+        }
+      ],
+      "active": true
+    },
+    {
+      "path": "ui/integrations/SCRIMP/scrimp_core.m",
+      "integration_sha256": "fa962a3b02d72bbcb54b80c3e129f75388c5c611ea02cac915140a7396c3b36a",
+      "sources": [
+        {
+          "path": "src/SCRIMP_plus_plus/interactiveMatrixProfileVer3_website.m",
+          "sha256": "3e332852aca12ffff204ae09b5c4acc4a1265f9193e05036d2e926eaf474a5a2"
+        }
+      ],
+      "active": false
+    },
+    {
+      "path": "ui/integrations/MASS/MASS_V2.m",
+      "integration_sha256": "517efe579301adf31ecadd6a45ddee5e60decad5972e6ad7bcddb6e3b1114d52",
+      "sources": [
+        {
+          "path": "src/MASS/MASS_V2.m",
+          "sha256": "52786c4e547803ff4df877861e786e5125579b51a5c6ef9a98a83e0a44255e06"
+        }
+      ],
+      "active": true
+    },
+    {
+      "path": "ui/integrations/MASS/MASS_V3.m",
+      "integration_sha256": "d8b70b103734264535632ce72fa87a743158881d6d4b4c9b3408dbe7335afb41",
+      "sources": [
+        {
+          "path": "src/MASS/MASS_V3.m",
+          "sha256": "8087669cf012f7c6a27a6fb5c2ba3a7e99c1a399a9a354282f4adc4cb6394c92"
+        }
+      ],
+      "active": true
+    },
+    {
+      "path": "ui/integrations/MASS/MASS_V4.m",
+      "integration_sha256": "5a8bc4b5b0619fffd4efbb70e4e2ae23e9581b83e8ddc30e4a2c7f76378bd9ee",
+      "sources": [
+        {
+          "path": "src/MASS/MASS_V4.m",
+          "sha256": "fa10b247a3d5e993eca5f34ab57ece93e4a09795dfd679ff8b0b1c2b96c28d89"
+        }
+      ],
+      "active": true
+    },
+    {
+      "path": "ui/integrations/MASS/zNorm.m",
+      "integration_sha256": "bc1f7c67217175ff3314abb87f289a14f042fe29f82cdc2c6cd58fb88c6d8ff3",
+      "sources": [],
+      "active": true
+    },
+    {
+      "path": "ui/integrations/STOMP/stomp_mstamp_ui.m",
+      "sources": [
+        {
+          "path": "src/STOMP/mstamp.m",
+          "sha256": "c75187339a0f243fcf22811abc2fc10a6e372236f105fc98f681597ba40f1266"
+        }
+      ],
+      "integration_sha256": "cb05f1614bea5ae8e2c646498f185d2fbe6da95a766ef39ce6ca02b4a9f6fa88",
+      "active": true
+    }
+  ]
+}

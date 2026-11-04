@@ -1,0 +1,7 @@
+{
+  "classification": "test_fixture",
+  "failure": "The export-state regression initially passed a bare runAlgorithm result to a UI callback that consumes the worker result schema.",
+  "evidence": "batchWorker.m:27 adds dataset and globalPair before saving; exportResults.m uses globalPair for CSV indexes.",
+  "repair": "The test fixture now adds the same metadata/globalPair fields and uses the default m=128 for the export case. No product change for this fixture error.",
+  "next_action": "Rerun only the export-state test against the unchanged app to confirm the intended stale-status failure."
+}

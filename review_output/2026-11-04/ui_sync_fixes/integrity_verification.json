@@ -1,0 +1,17 @@
+{
+  "protected_files_checked": 125,
+  "protected_files_changed": [],
+  "source_and_integration_file_set_unchanged": true,
+  "verified_backup_files": 7,
+  "changed_existing_files": [
+    "tools/refresh_public_catalogs.py",
+    "SOURCE_CATALOG.json",
+    "ui/MotifDemoApp.m",
+    "ui/tests/smoke_imports.m",
+    "ui/tests/testAlgorithmHelp.m",
+    "ui/tests/run_checks.m",
+    "ui/README.md"
+  ],
+  "new_test_file": "ui/tests/testUIState.m",
+  "existing_newline_styles_preserved": true
+}

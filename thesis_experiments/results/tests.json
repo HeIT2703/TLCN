@@ -1,0 +1,30 @@
+{
+  "total": 19,
+  "passed": 19,
+  "failed": 0,
+  "incomplete": 0,
+  "seconds": 22.982241699999996,
+  "names": [
+    "testAlgorithms/testAgainstIndependentOracle",
+    "testAlgorithms/testBoundaryAndConstantWindows",
+    "testAlgorithms/testExclusionBoundary",
+    "testAlgorithms/testValidation",
+    "testAlgorithms/testPruningAndLargerLengths",
+    "testAlgorithms/testDegeneratePAAAndOffsets",
+    "testAlgorithms/testCancellation",
+    "testAlgorithms/testStompFullProfileAndTrace",
+    "testAlgorithms/testBoundedMeasuredTrace",
+    "testDataAndPublicRuns/testExplicitSegments",
+    "testDataAndPublicRuns/testDisplayEnvelopeRetainsSpikes",
+    "testDataAndPublicRuns/testPublicDatasetAgreement",
+    "testImportedDatasets/testCatalogSelectionAndOrdering",
+    "testImportedDatasets/testEveryPreparedDefaultSegment",
+    "testImportedDatasets/testECGDigitalSamplesAgainstWFDB212",
+    "testImportedDatasets/testElectricityDecimalAndClientSelection",
+    "testImportedDatasets/testMissingValuesAndSessionRowsRetained",
+    "testImportedDatasets/testPreparedBoundsAndSignalVariable",
+    "testImportedDatasets/testNewPublicDatasetAlgorithmAgreement"
+  ],
+  "date": "13/10/2026",
+  "matlab": "25.1.0.2943329 (R2025a)"
+}

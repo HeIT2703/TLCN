@@ -1,0 +1,38 @@
+[
+  {
+    "path": "src/MOMP/ktip_v1.m",
+    "version": "ktip_v1 · Drive",
+    "category": "helper",
+    "catalogStatus": "Source only · chưa tích hợp/kiểm thử trong UI",
+    "activeIntegrations": [
+      "ui/integrations/MOMP/ktip_v1.m"
+    ]
+  },
+  {
+    "path": "src/MOMP/github_699300b/ktip_v2.m",
+    "version": "ktip_v2",
+    "category": "helper",
+    "catalogStatus": "Source only · chưa tích hợp/kiểm thử trong UI",
+    "activeIntegrations": [
+      "ui/integrations/MOMP/ktip_v2.m"
+    ]
+  },
+  {
+    "path": "src/MOMP/mpx_v2.m",
+    "version": "mpx_v2",
+    "category": "helper",
+    "catalogStatus": "Source only · chưa tích hợp/kiểm thử trong UI",
+    "activeIntegrations": [
+      "ui/integrations/MOMP/mpx_v2.m"
+    ]
+  },
+  {
+    "path": "src/MOMP/paa.m",
+    "version": "paa",
+    "category": "helper",
+    "catalogStatus": "Source only · chưa tích hợp/kiểm thử trong UI",
+    "activeIntegrations": [
+      "ui/integrations/MOMP/paa.m"
+    ]
+  }
+]

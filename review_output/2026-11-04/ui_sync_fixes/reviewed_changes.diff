@@ -1,0 +1,301 @@
+--- before/tools/refresh_public_catalogs.py
++++ after/tools/refresh_public_catalogs.py
+@@ -5,6 +5,15 @@
+ from datetime import datetime,timezone
+ from import_public_datasets import ROOT,COLLECTIONS,sha256
+ from import_public_code import MOMP_AUTHORS,STAMP_AUTHORS,MASS4,MASS7,COMMIT,EXCLUDED_PATHS
++
++
++# Match provenance paths: other historical copies remain source-only.
++INTEGRATED_MOMP_HELPERS = frozenset({
++    'src/MOMP/ktip_v1.m',
++    'src/MOMP/github_699300b/ktip_v2.m',
++    'src/MOMP/mpx_v2.m',
++    'src/MOMP/paa.m',
++})
+ 
+ 
+ def main():
+@@ -76,7 +85,9 @@
+         if not p.startswith(('src/MOMP/','src/STAMP/','src/MASS/','src/STOMP/','src/SCRIMP_plus_plus/')) or not p.endswith('.m'):continue
+         group=Path(p).parts[1];family='SCRIMP++' if group=='SCRIMP_plus_plus' else 'STAMP' if group=='MASS' else group
+         variant=Path(p).stem;category='helper';priority=80;status='Source only · chưa tích hợp/kiểm thử trong UI'
+-        if group=='MOMP' and name.startswith('momp'):
++        if p in INTEGRATED_MOMP_HELPERS:
++            status='Có bản tích hợp dùng trong MOMP · hàm hỗ trợ, không chạy độc lập'
++        elif group=='MOMP' and name.startswith('momp'):
+             category='AB-join' if '_AB' in name else 'self-join';priority=40
+             if name=='momp_v9.m':priority=0;status='Có bản tích hợp UI';variant='MOMP v9 · mặc định'
+             elif name=='momp_v9_score.m':priority=1;status='Có bản tích hợp UI';variant='MOMP v9_score'
+--- before/SOURCE_CATALOG.json
++++ after/SOURCE_CATALOG.json
+@@ -372,7 +372,7 @@
+       "download_url": "https://drive.usercontent.google.com/download?id=1p5AcJv9RqYP1XKBLVkeTM-2b4jEyjlyL&export=download",
+       "commit": "",
+       "retrieval_note": "",
+-      "status": "Source only · chưa tích hợp/kiểm thử trong UI"
++      "status": "Có bản tích hợp dùng trong MOMP · hàm hỗ trợ, không chạy độc lập"
+     },
+     {
+       "family": "MOMP",
+@@ -424,7 +424,7 @@
+       "download_url": "https://raw.githubusercontent.com/maryam-shchgh/momp/699300b25b6a13ce543c0fd88106f9c02a2ddc3a/ktip_v2.m",
+       "commit": "699300b25b6a13ce543c0fd88106f9c02a2ddc3a",
+       "retrieval_note": "",
+-      "status": "Source only · chưa tích hợp/kiểm thử trong UI"
++      "status": "Có bản tích hợp dùng trong MOMP · hàm hỗ trợ, không chạy độc lập"
+     },
+     {
+       "family": "MOMP",
+@@ -504,7 +504,7 @@
+       "download_url": "https://drive.usercontent.google.com/download?id=1FpUhEOaNljZcpMKzJVwUfnav_9wtbjn9&export=download",
+       "commit": "",
+       "retrieval_note": "",
+-      "status": "Source only · chưa tích hợp/kiểm thử trong UI"
++      "status": "Có bản tích hợp dùng trong MOMP · hàm hỗ trợ, không chạy độc lập"
+     },
+     {
+       "family": "MOMP",
+@@ -556,7 +556,7 @@
+       "download_url": "https://drive.usercontent.google.com/download?id=1wFjXrxS9joBUpl-zivr-OjV9V67TgoKP&export=download",
+       "commit": "",
+       "retrieval_note": "",
+-      "status": "Source only · chưa tích hợp/kiểm thử trong UI"
++      "status": "Có bản tích hợp dùng trong MOMP · hàm hỗ trợ, không chạy độc lập"
+     },
+     {
+       "family": "STAMP",
+--- before/ui/MotifDemoApp.m
++++ after/ui/MotifDemoApp.m
+@@ -303,6 +303,8 @@
+             app.Results={};app.LiveResults={};app.CurrentResult=struct;app.JobIds=strings(0);
+             app.LastProgress=struct;app.RunData=[];app.RunMetadata=struct;app.OverviewPair=[];
+             app.ExportButton.Enable='off';app.OverviewName.Text='Chưa chạy';
++            % Completion/export messages belong to the results being cleared.
++            app.Status.Text='Chưa chạy · lựa chọn hiện tại chưa có kết quả';
+             app.createCards();app.updateNavigation();
+             if ~isempty(app.T),app.drawOverview([]);end
+         end
+--- before/ui/tests/smoke_imports.m
++++ after/ui/tests/smoke_imports.m
+@@ -1,6 +1,9 @@
+-function smoke_imports
++function smoke_imports(out)
+ % New public dataset selection -> real worker -> plots, plus the source browser.
+ root=fileparts(fileparts(fileparts(mfilename('fullpath'))));addpath(root);
++% An explicit output folder keeps verification from replacing report images.
++if nargin<1,out=fullfile(root,'docs','images');end
++if ~isfolder(out),mkdir(out);end
+ app=run_motif_demo(Visible="off");cleanup=onCleanup(@()app.close());
+ app.M.Value=180;
+ app.Dataset.Value='dataset/Electricity_Load_Diagrams/matlab/electricity_load.mat';app.onDataset();
+@@ -31,11 +34,20 @@
+     lines=findobj(app.CardAxesA{k},'Type','line');
+     assert(numel(lines)==2 && all(arrayfun(@(l)numel(l.XData)==180,lines)));
+ end
+-out=fullfile(root,'docs/images');exportapp(app.Figure,fullfile(out,'momp-ecg-demo.png'));
++exportapp(app.Figure,fullfile(out,'momp-ecg-demo.png'));
+ 
+ browser=app.showSource();browserCleanup=onCleanup(@()delete(browser));drawnow;
+ sources=findobj(browser,'Tag','source-catalog');datasets=findobj(browser,'Tag','dataset-credits');
+-assert(size(sources.Data,1)==38 && size(datasets.Data,1)==5);
++catalog=jsondecode(fileread(fullfile(root,'SOURCE_CATALOG.json')));
++manifest=jsondecode(fileread(fullfile(root,'SOURCES.json')));
++assert(size(sources.Data,1)==numel(catalog.sources) && ...
++    size(datasets.Data,1)==numel(manifest.dataset_collections));
++rows=catalog.sources;if iscell(rows),rows=[rows{:}];end
++sourcePaths=string({rows.path});
++requiredPaths=[app.Catalog([app.Catalog.enabled]).file];
++assert(all(ismember(requiredPaths,sourcePaths)),'A runnable source is missing.');
++policy=jsondecode(fileread(fullfile(root,'tools','excluded_variants.json')));
++assert(~any(ismember(string(policy.paths),sourcePaths)),'An excluded variant returned.');
+ tabs=findobj(browser,'Type','uitabgroup');library=findobj(browser,'Title','Kho mã MATLAB');
+ tabs.SelectedTab=library;
+ sources.CellSelectionCallback(sources,struct('Indices',[1 1]));drawnow;
+--- before/ui/tests/testAlgorithmHelp.m
++++ after/ui/tests/testAlgorithmHelp.m
+@@ -103,3 +103,18 @@
+ verifyTrue(testCase,isfile(fullfile(testCase.TestData.root, ...
+     'src','STAMP','Time_series_Self_Join_Fast_Parfor.m')));
+ end
++
++function testIntegratedMompHelperLabels(testCase)
++catalog=jsondecode(fileread(fullfile(testCase.TestData.root,'SOURCE_CATALOG.json')));
++rows=catalog.sources;if iscell(rows),rows=[rows{:}];end
++expected=["src/MOMP/ktip_v1.m","src/MOMP/github_699300b/ktip_v2.m", ...
++    "src/MOMP/mpx_v2.m","src/MOMP/paa.m"];
++helpers=rows(string({rows.family})=="MOMP" & string({rows.category})=="helper");
++integrated=contains(string({helpers.status}),"Có bản tích hợp");
++verifyEqual(testCase,sort(string({helpers(integrated).path})),sort(expected));
++for path=expected
++    row=rows(string({rows.path})==path);
++    assertNumElements(testCase,row,1);
++    verifyTrue(testCase,contains(row.status,"không chạy độc lập"),char(path));
++end
++end
+--- before/ui/tests/run_checks.m
++++ after/ui/tests/run_checks.m
+@@ -3,6 +3,7 @@
+ results=runtests({fullfile(root,'ui','tests','testAlgorithms.m'), ...
+     fullfile(root,'ui','tests','testMompVersions.m'), ...
+     fullfile(root,'ui','tests','testAlgorithmHelp.m'), ...
++    fullfile(root,'ui','tests','testUIState.m'), ...
+     fullfile(root,'ui','tests','testMassCandidateMask.m'), ...
+     fullfile(root,'ui','tests','testDataAndPublicRuns.m'), ...
+     fullfile(root,'ui','tests','testImportedDatasets.m')});
+--- before/ui/README.md
++++ after/ui/README.md
+@@ -57,7 +57,9 @@
+ process tree của phiên. Lượt chưa xong không được ghi exact. Realtime giữ
+ kết quả prefix hoàn tất gần nhất, ghi rõ N mẫu; lỗi/hủy lượt mới không xóa
+ kết quả đó. Nhận hết dataset sẽ tính lượt cuối rồi tự kết thúc. Đổi
+-dataset/m/bản mã hoặc chạy mới dọn popup cũ.
++dataset/m/bản mã hoặc chạy mới dọn popup cũ. Đổi chế độ, bản mã, m
++hoặc lựa chọn batch cũng xóa kết quả, khóa Xuất CSV và đặt trạng thái
++về **Chưa chạy**; thông báo hoàn tất/xuất của lượt cũ không còn hiển thị.
+ 
+ Không còn hai ô phóng to A/B, mũi tên và biểu đồ runtime trên màn hình
+ chính. Popup chứa các đồ thị chi tiết; mỗi thẻ vẫn có runtime để so sánh.
+@@ -91,7 +93,10 @@
+ Nút **Nguồn & tác giả** có danh mục 30 mục code và nguồn dataset. Bản lưu
+ trữ/chưa tích hợp có trạng thái riêng. Ngoài sáu bản MOMP chính và v9_score
+ đã liệt kê, các bản MOMP còn lại, AB-join và helper không tự được coi là
+-lựa chọn chạy. Xuất CSV giữ số liệu; result MAT
++lựa chọn chạy. Bốn nguồn helper `ktip_v1`, `ktip_v2`, `mpx_v2` và `paa`
++có bản tích hợp dùng trong MOMP được ghi nhãn riêng là hàm hỗ trợ, không
++chạy độc lập; các bản helper lịch sử khác giữ trạng thái nguồn tham khảo.
++Xuất CSV giữ số liệu; result MAT
+ có source hash, input metadata, runtime từng lần và trace. Trace của batch
+ lặp là lần cuối, có số lần và runtime riêng, không phải trace của median.
+ 
+@@ -169,7 +174,9 @@
+ public, thẻ so sánh, popup đúng m/index file, slider/stream/timer cleanup,
+ worker đơn/3 nhóm/4 bản STAMP và regression chống mất event cuối. Log hồi
+ quy hiện tại ở [realtime_regression.log](../results/realtime_regression.log).
+-Smoke UI xuất ảnh trong docs/images. Ảnh cửa sổ native 1180×780 của bản
++Smoke UI mặc định xuất ảnh trong docs/images. Riêng `smoke_imports(out)`
++nhận thư mục ảnh tùy chọn để kiểm tra mà không ghi đè ảnh báo cáo cũ.
++Ảnh cửa sổ native 1180×780 của bản
+ streaming từng mẫu ngày 13/10/2026 là
+ [momp-ecg-streaming-complete.png](../docs/images/momp-ecg-streaming-complete.png),
+ demo MIT-BIH record 100, m=8, nhịp 0,5 s/mẫu. Ảnh bản cấp nhóm mẫu cũ ở
+--- /dev/null
++++ after/ui/tests/testUIState.m
+@@ -0,0 +1,117 @@
++function tests=testUIState
++% Exercise user callbacks after completed/exported results, without a worker.
++tests=functiontests(localfunctions);
++end
++
++function setupOnce(testCase)
++root=fileparts(fileparts(fileparts(mfilename('fullpath'))));
++addpath(root,fullfile(root,'ui'));testCase.TestData.root=root;
++end
++
++function testModeChangeAfterCompletion(testCase)
++app=newFixture();cleanup=onCleanup(@()closeFixture(app));
++app.Mode.Value='families';invokeChange(app.Mode);completeSelection(app);
++verifyTrue(testCase,startsWith(string(app.Status.Text),"Hoàn tất"));
++app.Mode.Value='single';invokeChange(app.Mode);
++verifyClearedSelection(testCase,app);
++end
++
++function testVersionChangeAfterExport(testCase)
++app=newFixture();cleanup=onCleanup(@()closeFixture(app));
++completeSelection(app);
++target=string(tempname)+".csv";app.exportResults(target);
++fileCleanup=onCleanup(@()delete(target));
++verifyTrue(testCase,startsWith(string(app.Status.Text),"Đã xuất:"));
++app.Version.Value='momp_v2';invokeChange(app.Version);
++verifyClearedSelection(testCase,app);
++end
++
++function testRelatedSelectionCallbacks(testCase)
++app=newFixture();cleanup=onCleanup(@()closeFixture(app));
++completeSelection(app);app.Family.Value='STAMP';invokeChange(app.Family);
++verifyClearedSelection(testCase,app);
++completeSelection(app);app.M.Value=20;invokeChange(app.M);
++verifyClearedSelection(testCase,app);
++
++app.Mode.Value='versions';invokeChange(app.Mode);completeSelection(app);
++app.PlanChecks{2}.Value=false;invokeChange(app.PlanChecks{2});
++verifyClearedSelection(testCase,app);
++
++app.Mode.Value='families';invokeChange(app.Mode);completeSelection(app);
++app.PlanVersions{1}.Value='momp_v3';invokeChange(app.PlanVersions{1});
++verifyClearedSelection(testCase,app);
++
++app.Mode.Value='single';invokeChange(app.Mode);completeSelection(app);
++app.StreamToggle.Value=true;invokeChange(app.StreamToggle);
++verifyClearedSelection(testCase,app);
++verifyEqual(testCase,string(app.StreamInterval.Enable),"on");
++app.StreamToggle.Value=false;invokeChange(app.StreamToggle);
++verifyClearedSelection(testCase,app);
++verifyEqual(testCase,string(app.StreamInterval.Enable),"off");
++end
++
++function testBusyClearPreservesProgress(testCase)
++app=newFixture();cleanup=onCleanup(@()closeFixture(app));
++completeSelection(app);previousResults=app.Results;
++app.Running=true;app.Status.Text='Đang tính · trạng thái tiến trình';
++app.clearResults();
++verifyEqual(testCase,app.Results,previousResults);
++verifyEqual(testCase,string(app.Status.Text),"Đang tính · trạng thái tiến trình");
++app.Running=false;
++end
++
++function testDataChangeAndLoadKeepTheirStatuses(testCase)
++app=newFixture();cleanup=onCleanup(@()closeFixture(app));
++completeSelection(app);app.First.Value=2;invokeChange(app.First);
++verifyEqual(testCase,string(app.Status.Text),"Lựa chọn dữ liệu đã thay đổi");
++verifyEmpty(testCase,app.T);verifyEmpty(testCase,app.Results);
++verifyTrue(testCase,app.loadData());
++verifyTrue(testCase,startsWith(string(app.Status.Text),"Sẵn sàng"));
++verifyEqual(testCase,app.Metadata.first,2);
++end
++
++function testCancelAndErrorEventsKeepTheirStatuses(testCase)
++app=newFixture();cleanup=onCleanup(@()closeFixture(app));
++app.JobIds="momp_v9";app.Results={[]};app.createCards();
++app.consumeEvent(struct('kind',"finished",'cancelled',true));
++verifyTrue(testCase,startsWith(string(app.Status.Text),"Đã dừng"));
++verifyFalse(testCase,app.Results{1}.exact);
++app.Results={[]};app.createCards();
++app.consumeEvent(struct('kind',"fatal",'message',"Lỗi kiểm tra worker"));
++verifyEqual(testCase,string(app.Status.Text),"Lỗi worker: Lỗi kiểm tra worker");
++verifyFalse(testCase,app.Results{1}.exact);
++end
++
++function app=newFixture()
++app=run_motif_demo(Visible="off");
++app.Count.Value=512;app.M.Value=128;assert(app.loadData());
++end
++
++function completeSelection(app)
++app.JobIds=app.selectedJobs();app.RunData=app.T;app.RunMetadata=app.Metadata;
++app.Results=cell(1,numel(app.JobIds));
++for k=1:numel(app.JobIds)
++    result=motifdemo.runAlgorithm(app.T,app.M.Value,app.JobIds(k));
++    % Match batchWorker's persisted result contract for the CSV callback.
++    result.dataset=app.Metadata;result.globalPair=result.pair+app.Metadata.first-1;
++    app.Results{k}=result;
++end
++app.createCards();app.consumeEvent(struct('kind',"finished",'cancelled',false));
++end
++
++function invokeChange(control)
++callback=control.ValueChangedFcn;callback(control,[]);
++end
++
++function verifyClearedSelection(testCase,app)
++verifyEmpty(testCase,app.Results);
++verifyEmpty(testCase,fieldnames(app.CurrentResult));
++verifyEqual(testCase,string(app.ExportButton.Enable),"off");
++verifyEqual(testCase,string(app.OverviewName.Text),"Chưa chạy");
++verifyTrue(testCase,startsWith(string(app.Status.Text),"Chưa chạy"));
++end
++
++function closeFixture(app)
++% These fixtures never launch a worker; the busy guard is simulated locally.
++app.Running=false;app.close();
++end

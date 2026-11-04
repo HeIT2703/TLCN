@@ -1,0 +1,2 @@
+https://www.cs.unm.edu/~mueen/FastestSimilaritySearch.html (Code)
+https://www.cs.ucr.edu/~eamonn/MP_first_test_penguin_sample.mat (Dataset)
