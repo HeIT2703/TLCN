@@ -1,0 +1,55 @@
+UI_FINAL_EVENT_PASS=1
+UI_SMOKE_PASS=1
+SMOKE smoke_ui passed=1 36.4s
+ASYNC_STATUS=Khi ng MATLAB ú 1 s ú t ch khi runtime thut to n
+ASYNC_MODE_PASS=single JOBS=1
+ASYNC_STATUS=Khi ng MATLAB ú 3 s ú t ch khi runtime thut to n
+ASYNC_MODE_PASS=families JOBS=3
+ASYNC_STATUS=Khi ng MATLAB ú 3 s ú t ch khi runtime thut to n
+ASYNC_MODE_PASS=versions JOBS=4
+ASYNC_STATUS= dng ú ch c c job ho…n tt c so s nh
+ASYNC_CANCELLATION_PASS=1
+SMOKE smoke_async passed=1 44.2s
+FORCE_STOP_PROCESS_TREE_PASS=1 ROOT_PID=30076
+SMOKE smoke_force_stop passed=1 11.1s
+STREAMING_SINGLE_MODE_GATE_PASS=1
+STREAMING_FAMILY_PASS=MOMP PREFIXES=31
+STREAMING_FAMILY_PASS=STAMP PREFIXES=32
+STREAMING_FAMILY_PASS=STOMP PREFIXES=34
+STREAMING_PREFIX_ORACLE_PASS=97 PREFIXES=97
+STREAMING_FUTURE_DATA_ISOLATION_PASS=1
+STREAMING_WAITING_STOP_PASS=1 RECEIVED=2
+STREAMING_RESULT_STOP_PASS=1
+STREAMING_REALTIME_SMOKE_PASS=1
+SMOKE smoke_realtime passed=1 66.8s
+SMOOTHING_GRAPHICS_REUSE_PASS=1 OVERVIEW_MEDIAN=0.0446 CARDS_MEDIAN=0.0204
+SMOOTHING_REALTIME_PASS=1 INTERMEDIATE_POSITIONS=10
+SMOOTHING_SMOKE_PASS=1
+SMOKE smoke_smoothing passed=1 31.6s
+IMPORT_UI_STATUS=Khi ng MATLAB ú 2 s ú t ch khi runtime thut to n
+IMPORT_UI_SMOKE_PASS=1 RESULTS=D:\Learning\KLCN\Code\results\tp4852add8_e45f_4cd0_b763_d04611fd50b8
+SMOKE smoke_imports passed=1 26.8s
+SMOKES_DONE failed=0
+STATUS=Khi ng MATLAB ú 1 s ú t ch khi runtime thut to n
+W1_SINGLE_PASS
+STATUS=Khi ng MATLAB ú 3 s ú t ch khi runtime thut to n
+W2_FAMILIES_PASS
+STATUS=Khi ng MATLAB ú 5 s ú t ch khi runtime thut to n
+W3_VERSIONS_PASS
+{Error using assert
+overview ahead: max 6 > count 5 (received 6, streaming 1, xlim [0 1.32], n 6)
+
+Error in verify_worker_runs (line 80)
+            assert(max(line.UserData)<=count,'overview ahead: max %g > count %d (received %d, streaming %d, xlim %s, n %d)', ...
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in run (line 112)
+evalin('caller', strcat(scriptStem, ';'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in run_smokes (line 36)
+run(fullfile(here,'verify_worker_runs.m'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in run (line 112)
+evalin('caller', strcat(scriptStem, ';'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 
+ERROR: MATLAB error Exit Status: 0x00000001

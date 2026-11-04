@@ -2,9 +2,9 @@ STATUS=Khi ng MATLAB ú 2 s ú t ch khi runtime thut to n
 W1_SINGLE_PASS
 STATUS=Khi ng MATLAB ú 3 s ú t ch khi runtime thut to n
 W2_FAMILIES_PASS
-STATUS=Khi ng MATLAB ú 4 s ú t ch khi runtime thut to n
+STATUS=Khi ng MATLAB ú 5 s ú t ch khi runtime thut to n
 W3_VERSIONS_PASS
-W4_STREAM_PASS observations=32
-STATUS= dng ú ch c c job ho…n tt c so s nh
+W4_STREAM_PASS observations=44
+STATUS=STAMP ú MASS / FFT ú 178/4033 ú 0.31 s ú ln 1
 W5_STOP_PASS
 WORKER_VERIFICATION_DONE

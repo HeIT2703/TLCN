@@ -8,6 +8,8 @@ Triển khai theo [PLAN.md](../ui_upgrade_plan/PLAN.md), dùng các mặc địn
 - **D4:** cho duyệt dữ liệu trước khi chạy ở chế độ offline.
 - **D5:** không đổi schema CSV.
 
+> **Khoảng trống còn lại về "thời gian":** trong 11 nhóm dataset ★, chỉ MIT-BIH Arrhythmia, MIT-BIH Long-Term ECG và Electricity Load Diagrams có `sampling_hz` trong `SOURCES.json`. Tám bộ sau chỉ hiện chỉ số mẫu, chưa có giây: EOG sample, Penguin, CinC Challenge, EOG one hour 50 Hz, WindTurbine, stator winding, Insect EPG, Challenge2009 Respiration 500 Hz. Ứng dụng cố ý không đoán fs từ tên file. Muốn hiện giây, cần xác minh tần số từ nguồn/bài báo rồi thêm vào `SOURCES.json`; file này là hồ sơ provenance nên cần người dùng duyệt riêng.
+
 Bài toán, các thuật toán và cơ chế thực thi không đổi. Không sửa thuật toán, worker, `runAlgorithm`, adapter, dataset, catalog JSON, `thesis_output/` hay `docs/images/`.
 
 ## Trạng thái Git
@@ -81,10 +83,20 @@ Kiểm thử:
   | W5 – Dừng mềm / buộc dừng | Trạng thái `cancelled`/`not_completed`, exact = false; timer và process được dọn; thanh trượt mở lại. |
 
 - **Streaming lặp lại** (`verify_stream_ordering.m`): 3 lượt, 142 lần quan sát, 0 lần biểu đồ hay bản đồ vượt số mẫu đã nhận.
-  - Có một lần W4 thất bại ("overview ahead") rồi không tái hiện.
+  - Hai lần W4 thất bại ("overview ahead") đều do race trong kịch bản kiểm tra, không phải do UI.
+  - Lần thứ hai ghi được số liệu cụ thể: số mẫu đọc được là 5, nhưng khi đọc `UserData` thì đường vẽ có 6 chỉ số, và `ReceivedCount` lúc báo lỗi cũng đã là 6.
+  - Tức là một callback đã nhận thêm mẫu trong khoảng giữa hai lần đọc, vì kịch bản đọc số mẫu trước rồi mới đọc giá trị đồ thị.
   - Theo mã, chỉ số được vẽ luôn ≤ số mẫu tại thời điểm vẽ, và số mẫu chỉ tăng.
-  - Nguyên nhân nghi là kịch bản cũ đọc số mẫu *trước* khi truy vấn đồ thị; truy vấn có thể để callback nhận thêm mẫu. Kịch bản đã đổi sang đọc đồ thị trước.
-  - Đây là suy luận, chưa chứng minh trực tiếp.
+  - Kịch bản đã đổi sang chụp giá trị đồ thị trước rồi mới đọc số mẫu. Chạy lại W1–W5 đều đạt (W4: 44 lần quan sát).
+- **Smoke script có sẵn** (`run_smokes.m`, `smoke_results.json`, `smokes.log`): đạt 6/6.
+  - `smoke_ui`: có assertion slider đã sửa.
+  - `smoke_async`: chạy đơn, 3 nhóm, 4 bản STAMP và hủy.
+  - `smoke_force_stop`.
+  - `smoke_realtime`: oracle prefix 97/97; cách ly dữ liệu tương lai.
+  - `smoke_smoothing`: line được tái sử dụng; median khung overview 0,045 s.
+  - `smoke_imports`: ảnh ghi vào `smoke_images/`.
+  - `smoke_ui` ghi đè 3 ảnh trong `docs/images`; cả 3 đã được khôi phục bằng `git restore docs/images`, `git status` sạch.
+  - Batch phiên bản STOMP một hàng ở 1180×780: nhãn "Chạy tuần tự" không bị cắt (`screens/14-stomp-one-row-batch-1180.png`).
 - **Chiều cao vùng vẽ chính** (`layout_measurements.json`, ảnh trong `screens/`):
 
   | Kích thước · chế độ | Trước | Sau |
@@ -97,7 +109,7 @@ Kiểm thử:
 
 ## Giới hạn, chưa làm
 
-- Chưa chạy các smoke script ghi vào `docs/images` (`smoke_ui`, `smoke_imports`…).
+- Khi trình bày ở 1180×780 với batch, biểu đồ trong mỗi thẻ chỉ cao khoảng 35 px. Nên phóng to cửa sổ (≥ 1460×900); muốn xem A/B lớn thì dùng Chi tiết hoặc bảng.
 - Chưa kiểm tra DPI khác hoặc kích thước ngoài 1460×900 và 1180×780.
 - Ảnh chụp bằng `exportapp` của cửa sổ ẩn, đã đợi bố cục ổn định. `uialert` không chụp được.
 - Thời gian chỉ hiện với bộ có `samplingHz`. Các bộ MOMP benchmark, kể cả "EOG one hour 50 Hz" và "Challenge2009 Respiration 500 Hz", chỉ hiện chỉ số. Bổ sung fs cho các bộ này cần xác minh nguồn và sửa `SOURCES.json`, nên để đợt riêng.

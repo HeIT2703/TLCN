@@ -1,0 +1,49 @@
+{
+  "smokes": [
+    {
+      "name": "smoke_ui",
+      "passed": true,
+      "seconds": 36.363622,
+      "message": ""
+    },
+    {
+      "name": "smoke_async",
+      "passed": true,
+      "seconds": 44.2034763,
+      "message": ""
+    },
+    {
+      "name": "smoke_force_stop",
+      "passed": true,
+      "seconds": 11.0553333,
+      "message": ""
+    },
+    {
+      "name": "smoke_realtime",
+      "passed": true,
+      "seconds": 66.8224655,
+      "message": ""
+    },
+    {
+      "name": "smoke_smoothing",
+      "passed": true,
+      "seconds": 31.6075086,
+      "message": ""
+    },
+    {
+      "name": "smoke_imports",
+      "passed": true,
+      "seconds": 26.7638705,
+      "message": ""
+    }
+  ],
+  "stompOneRow": {
+    "batchRowHeight": 56,
+    "labelPosition": [
+      1,
+      7,
+      169,
+      26
+    ]
+  }
+}

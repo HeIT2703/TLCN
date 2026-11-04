@@ -65,21 +65,17 @@ app.startRun();started=tic;observations=0;
 while app.Running && toc(started)<180
     drawnow;pause(.1);
     if isfinite(app.StreamEpoch)
-        % Query graphics first, then the received count: a property query may
-        % let a queued callback deliver samples, which would make an earlier
-        % count stale (see verify_stream_ordering.m).
-        series=findobj(app.MiniAxes,'Tag','minimap-series');
-        line=findobj(app.OverviewAxes,'Tag','overview-series');
+        % Snapshot the drawn VALUES first, then read the received count. Any
+        % property query may let a queued callback deliver more samples, so a
+        % count read earlier could be stale (verify_stream_ordering.m).
+        series=findobj(app.MiniAxes,'Tag','minimap-series');line=findobj(app.OverviewAxes,'Tag','overview-series');
+        mini=series.XData;mini=mini(isfinite(mini));main=[];
+        if strcmp(line.Visible,'on'),main=line.UserData;end
         count=numel(app.RunData);
         allowed=motifdemo.streamPosition(48,app.PlaybackInterval,motifdemo.utcSeconds()-app.StreamEpoch);
         assert(count<=allowed && isequal(app.RunData,T(1:count)));
-        % Stricter than visibility: even a hidden map may hold no future sample.
-        drawn=series.XData(isfinite(series.XData));
-        if ~isempty(drawn),assert(max(drawn)<=count,'minimap ahead: %g > %d',max(drawn),count);end
-        if strcmp(line.Visible,'on')
-            assert(max(line.UserData)<=count,'overview ahead: max %g > count %d (received %d, streaming %d, xlim %s, n %d)', ...
-                max(line.UserData),count,app.ReceivedCount,app.Streaming,mat2str(app.OverviewAxes.XLim,4),numel(line.UserData));
-        end
+        if ~isempty(mini),assert(max(mini)<=count,'minimap ahead: %g > %d',max(mini),count);end
+        if ~isempty(main),assert(max(main)<=count,'overview ahead: %g > %d',max(main),count);end
         observations=observations+1;
     end
 end
