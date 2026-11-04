@@ -1,0 +1,3 @@
+D:\Learning\KLCN\Code\ui\MotifDemoApp.m:350 ALIGN This keyword might not be aligned with its matching END on line 352.
+D:\Learning\KLCN\Code\ui\MotifDemoApp.m:381 PROP There is a property named 'T'. Did you mean to reference it?
+D:\Learning\KLCN\Code\ui\MotifDemoApp.m:381 MSNU A Code Analyzer message was once suppressed here, but the message is no longer generated.

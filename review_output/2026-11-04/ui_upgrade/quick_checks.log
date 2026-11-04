@@ -1,0 +1,47 @@
+CHECKCODE_ISSUES=3
+    "D:\Learning\KLCN\Code\ui\MotifDemoApp.m:350 ALIGN This keyword might not be aligned with its matching END on line 352."
+    "D:\Learning\KLCN\Code\ui\MotifDemoApp.m:381 PROP There is a property named 'T'. Did you mean to reference it?"
+    "D:\Learning\KLCN\Code\ui\MotifDemoApp.m:381 MSNU A Code Analyzer message was once suppressed here, but the message is no longer generated."
+
+Running testMainView
+..........
+Done testMainView
+__________
+
+Running testUIState
+......
+Done testUIState
+__________
+
+Running testAlgorithmHelp
+......
+Done testAlgorithmHelp
+__________
+
+                              Name                               Passed    Failed    Incomplete    Duration      Details   
+    _________________________________________________________    ______    ______    __________    ________    ____________
+
+    {'testMainView/testFeaturedDatasetsAreDisplayOnly'      }    true      false       false         36.813    {11 struct}
+    {'testMainView/testSourceWindowIsOwned'                 }    true      false       false         5.0296    {11 struct}
+    {'testMainView/testHistoryLineIsContinuous'             }    true      false       false         7.4174    {11 struct}
+    {'testMainView/testPreviewCanBeBrowsed'                 }    true      false       false         3.2176    {11 struct}
+    {'testMainView/testMotifLocationOnOverview'             }    true      false       false         4.1192    {11 struct}
+    {'testMainView/testMinimapShowsOnlyReceivedData'        }    true      false       false         2.5905    {11 struct}
+    {'testMainView/testSingleCardShowsRawAandB'             }    true      false       false         3.3866    {11 struct}
+    {'testMainView/testTimeUsesManifestRateFromFileStart'   }    true      false       false       0.060514    {11 struct}
+    {'testMainView/testTableAndBatchSummary'                }    true      false       false         5.5591    {11 struct}
+    {'testMainView/testPlanPreviewAndHelp'                  }    true      false       false         3.3225    {11 struct}
+    {'testUIState/testModeChangeAfterCompletion'            }    true      false       false         4.7668    {11 struct}
+    {'testUIState/testVersionChangeAfterExport'             }    true      false       false         4.0018    {11 struct}
+    {'testUIState/testRelatedSelectionCallbacks'            }    true      false       false         10.716    {11 struct}
+    {'testUIState/testBusyClearPreservesProgress'           }    true      false       false          3.076    {11 struct}
+    {'testUIState/testDataChangeAndLoadKeepTheirStatuses'   }    true      false       false         3.5979    {11 struct}
+    {'testUIState/testCancelAndErrorEventsKeepTheirStatuses'}    true      false       false         3.3852    {11 struct}
+    {'testAlgorithmHelp/testMompHelpCompleteness'           }    true      false       false        0.24786    {11 struct}
+    {'testAlgorithmHelp/testHelpForOtherExistingFamilies'   }    true      false       false        0.02589    {11 struct}
+    {'testAlgorithmHelp/testHelpButtonsAndVersionBatch'     }    true      false       false         4.7363    {11 struct}
+    {'testAlgorithmHelp/testStampHelpCompleteness'          }    true      false       false       0.069982    {11 struct}
+    {'testAlgorithmHelp/testStampButtonsAndSelectedSources' }    true      false       false         3.6587    {11 struct}
+    {'testAlgorithmHelp/testIntegratedMompHelperLabels'     }    true      false       false       0.038175    {11 struct}
+
+PASSED=22 FAILED=0 INCOMPLETE=0

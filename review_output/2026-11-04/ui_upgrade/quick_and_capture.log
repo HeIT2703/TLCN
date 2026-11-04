@@ -1,0 +1,184 @@
+CHECKCODE_ISSUES=3
+    "D:\Learning\KLCN\Code\ui\MotifDemoApp.m:350 ALIGN This keyword might not be aligned with its matching END on line 352."
+    "D:\Learning\KLCN\Code\ui\MotifDemoApp.m:381 PROP There is a property named 'T'. Did you mean to reference it?"
+    "D:\Learning\KLCN\Code\ui\MotifDemoApp.m:381 MSNU A Code Analyzer message was once suppressed here, but the message is no longer generated."
+
+Running testMainView
+[Warning: 'SizeChangedFcn' callback will not execute while 'AutoResizeChildren' is set to 'on'.] 
+[> In motifdemo.buildMainUI (line 155)
+In MotifDemoApp/buildUI (line 151)
+In MotifDemoApp (line 145)
+In run_motif_demo (line 5)
+In testMainView>testFeaturedDatasetsAreDisplayOnly (line 13)]
+.[Warning: 'SizeChangedFcn' callback will not execute while 'AutoResizeChildren' is set to 'on'.] 
+[> In motifdemo.buildMainUI (line 155)
+In MotifDemoApp/buildUI (line 151)
+In MotifDemoApp (line 145)
+In run_motif_demo (line 5)
+In testMainView>testSourceWindowIsOwned (line 32)]
+.[Warning: 'SizeChangedFcn' callback will not execute while 'AutoResizeChildren' is set to 'on'.] 
+[> In motifdemo.buildMainUI (line 155)
+In MotifDemoApp/buildUI (line 151)
+In MotifDemoApp (line 145)
+In run_motif_demo (line 5)
+In testMainView>newFixture (line 176)
+In testMainView>testHistoryLineIsContinuous (line 42)]
+.[Warning: 'SizeChangedFcn' callback will not execute while 'AutoResizeChildren' is set to 'on'.] 
+[> In motifdemo.buildMainUI (line 155)
+In MotifDemoApp/buildUI (line 151)
+In MotifDemoApp (line 145)
+In run_motif_demo (line 5)
+In testMainView>newFixture (line 176)
+In testMainView>testPreviewCanBeBrowsed (line 53)]
+.[Warning: 'SizeChangedFcn' callback will not execute while 'AutoResizeChildren' is set to 'on'.] 
+[> In motifdemo.buildMainUI (line 155)
+In MotifDemoApp/buildUI (line 151)
+In MotifDemoApp (line 145)
+In run_motif_demo (line 5)
+In testMainView>newFixture (line 176)
+In testMainView>testMotifLocationOnOverview (line 64)]
+.[Warning: 'SizeChangedFcn' callback will not execute while 'AutoResizeChildren' is set to 'on'.] 
+[> In motifdemo.buildMainUI (line 155)
+In MotifDemoApp/buildUI (line 151)
+In MotifDemoApp (line 145)
+In run_motif_demo (line 5)
+In testMainView>newFixture (line 176)
+In testMainView>testMinimapShowsOnlyReceivedData (line 88)]
+.[Warning: 'SizeChangedFcn' callback will not execute while 'AutoResizeChildren' is set to 'on'.] 
+[> In motifdemo.buildMainUI (line 155)
+In MotifDemoApp/buildUI (line 151)
+In MotifDemoApp (line 145)
+In run_motif_demo (line 5)
+In testMainView>newFixture (line 176)
+In testMainView>testSingleCardShowsRawAandB (line 101)]
+..[Warning: 'SizeChangedFcn' callback will not execute while 'AutoResizeChildren' is set to 'on'.] 
+[> In motifdemo.buildMainUI (line 155)
+In MotifDemoApp/buildUI (line 151)
+In MotifDemoApp (line 145)
+In run_motif_demo (line 5)
+In testMainView>newFixture (line 176)
+In testMainView>testTableAndBatchSummary (line 129)]
+.[Warning: 'SizeChangedFcn' callback will not execute while 'AutoResizeChildren' is set to 'on'.] 
+[> In motifdemo.buildMainUI (line 155)
+In MotifDemoApp/buildUI (line 151)
+In MotifDemoApp (line 145)
+In run_motif_demo (line 5)
+In testMainView>newFixture (line 176)
+In testMainView>testPlanPreviewAndHelp (line 149)]
+.
+Done testMainView
+__________
+
+Running testUIState
+[Warning: 'SizeChangedFcn' callback will not execute while 'AutoResizeChildren' is set to 'on'.] 
+[> In motifdemo.buildMainUI (line 155)
+In MotifDemoApp/buildUI (line 151)
+In MotifDemoApp (line 145)
+In run_motif_demo (line 5)
+In testUIState>newFixture (line 86)
+In testUIState>testModeChangeAfterCompletion (line 12)]
+.[Warning: 'SizeChangedFcn' callback will not execute while 'AutoResizeChildren' is set to 'on'.] 
+[> In motifdemo.buildMainUI (line 155)
+In MotifDemoApp/buildUI (line 151)
+In MotifDemoApp (line 145)
+In run_motif_demo (line 5)
+In testUIState>newFixture (line 86)
+In testUIState>testVersionChangeAfterExport (line 20)]
+.[Warning: 'SizeChangedFcn' callback will not execute while 'AutoResizeChildren' is set to 'on'.] 
+[> In motifdemo.buildMainUI (line 155)
+In MotifDemoApp/buildUI (line 151)
+In MotifDemoApp (line 145)
+In run_motif_demo (line 5)
+In testUIState>newFixture (line 86)
+In testUIState>testRelatedSelectionCallbacks (line 30)]
+.[Warning: 'SizeChangedFcn' callback will not execute while 'AutoResizeChildren' is set to 'on'.] 
+[> In motifdemo.buildMainUI (line 155)
+In MotifDemoApp/buildUI (line 151)
+In MotifDemoApp (line 145)
+In run_motif_demo (line 5)
+In testUIState>newFixture (line 86)
+In testUIState>testBusyClearPreservesProgress (line 54)]
+.[Warning: 'SizeChangedFcn' callback will not execute while 'AutoResizeChildren' is set to 'on'.] 
+[> In motifdemo.buildMainUI (line 155)
+In MotifDemoApp/buildUI (line 151)
+In MotifDemoApp (line 145)
+In run_motif_demo (line 5)
+In testUIState>newFixture (line 86)
+In testUIState>testDataChangeAndLoadKeepTheirStatuses (line 64)]
+.[Warning: 'SizeChangedFcn' callback will not execute while 'AutoResizeChildren' is set to 'on'.] 
+[> In motifdemo.buildMainUI (line 155)
+In MotifDemoApp/buildUI (line 151)
+In MotifDemoApp (line 145)
+In run_motif_demo (line 5)
+In testUIState>newFixture (line 86)
+In testUIState>testCancelAndErrorEventsKeepTheirStatuses (line 74)]
+.
+Done testUIState
+__________
+
+Running testAlgorithmHelp
+..[Warning: 'SizeChangedFcn' callback will not execute while 'AutoResizeChildren' is set to 'on'.] 
+[> In motifdemo.buildMainUI (line 155)
+In MotifDemoApp/buildUI (line 151)
+In MotifDemoApp (line 145)
+In run_motif_demo (line 5)
+In testAlgorithmHelp>testHelpButtonsAndVersionBatch (line 31)]
+..[Warning: 'SizeChangedFcn' callback will not execute while 'AutoResizeChildren' is set to 'on'.] 
+[> In motifdemo.buildMainUI (line 155)
+In MotifDemoApp/buildUI (line 151)
+In MotifDemoApp (line 145)
+In run_motif_demo (line 5)
+In testAlgorithmHelp>testStampButtonsAndSelectedSources (line 78)]
+..
+Done testAlgorithmHelp
+__________
+
+                              Name                               Passed    Failed    Incomplete    Duration      Details   
+    _________________________________________________________    ______    ______    __________    ________    ____________
+
+    {'testMainView/testFeaturedDatasetsAreDisplayOnly'      }    true      false       false         11.428    {11 struct}
+    {'testMainView/testSourceWindowIsOwned'                 }    true      false       false          3.082    {11 struct}
+    {'testMainView/testHistoryLineIsContinuous'             }    true      false       false         5.6054    {11 struct}
+    {'testMainView/testPreviewCanBeBrowsed'                 }    true      false       false         3.2666    {11 struct}
+    {'testMainView/testMotifLocationOnOverview'             }    true      false       false         3.7514    {11 struct}
+    {'testMainView/testMinimapShowsOnlyReceivedData'        }    true      false       false         2.5772    {11 struct}
+    {'testMainView/testSingleCardShowsRawAandB'             }    true      false       false         3.1601    {11 struct}
+    {'testMainView/testTimeUsesManifestRateFromFileStart'   }    true      false       false       0.037512    {11 struct}
+    {'testMainView/testTableAndBatchSummary'                }    true      false       false         5.2977    {11 struct}
+    {'testMainView/testPlanPreviewAndHelp'                  }    true      false       false         3.3228    {11 struct}
+    {'testUIState/testModeChangeAfterCompletion'            }    true      false       false         4.3675    {11 struct}
+    {'testUIState/testVersionChangeAfterExport'             }    true      false       false         3.3788    {11 struct}
+    {'testUIState/testRelatedSelectionCallbacks'            }    true      false       false           9.75    {11 struct}
+    {'testUIState/testBusyClearPreservesProgress'           }    true      false       false         2.9648    {11 struct}
+    {'testUIState/testDataChangeAndLoadKeepTheirStatuses'   }    true      false       false         3.6299    {11 struct}
+    {'testUIState/testCancelAndErrorEventsKeepTheirStatuses'}    true      false       false         3.4384    {11 struct}
+    {'testAlgorithmHelp/testMompHelpCompleteness'           }    true      false       false        0.22634    {11 struct}
+    {'testAlgorithmHelp/testHelpForOtherExistingFamilies'   }    true      false       false       0.023661    {11 struct}
+    {'testAlgorithmHelp/testHelpButtonsAndVersionBatch'     }    true      false       false         4.3808    {11 struct}
+    {'testAlgorithmHelp/testStampHelpCompleteness'          }    true      false       false       0.061949    {11 struct}
+    {'testAlgorithmHelp/testStampButtonsAndSelectedSources' }    true      false       false         3.8045    {11 struct}
+    {'testAlgorithmHelp/testIntegratedMompHelperLabels'     }    true      false       false       0.031998    {11 struct}
+
+PASSED=22 FAILED=0 INCOMPLETE=0
+[Warning: 'SizeChangedFcn' callback will not execute while 'AutoResizeChildren' is set to 'on'.] 
+[> In motifdemo.buildMainUI (line 155)
+In MotifDemoApp/buildUI (line 151)
+In MotifDemoApp (line 145)
+In run_motif_demo (line 5)
+In capture_layouts (line 6)
+In run (line 112)] 
+                  name                      size        overviewInnerHeight    miniInnerHeight    cardsHeight
+    ________________________________    ____________    ___________________    _______________    ___________
+
+    {'01-single-preview-1460'      }    1460     900          215.85                  217           266.45   
+    {'02-single-ecg-after-run-1460'}    1460     900          215.85                   26           266.45   
+    {'03-single-ecg-after-run-1180'}    1180     780          153.19               25.733           211.91   
+    {'04-single-ecg-fit-AB-1460'   }    1460     900          215.85               25.733           266.45   
+    {'05-families-ecg-1460'        }    1460     900          180.94                   26           237.36   
+    {'06-families-ecg-1180'        }    1180     780          118.28               25.733           182.82   
+    {'07-families-table-1460'      }    1460     900          180.94               25.733           237.36   
+    {'08-versions-plan-1180'       }    1180     780          109.55               25.733           175.55   
+    {'09-versions-plan-1460'       }    1460     900          172.21               25.733           230.09   
+    {'10-versions-after-run-1180'  }    1180     780          109.55               25.733           175.55   
+    {'11-versions-after-run-1460'  }    1460     900          172.21               25.733           230.09   
+

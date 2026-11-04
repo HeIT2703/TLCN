@@ -51,6 +51,16 @@ classdef MotifDemoApp < handle
         CanBrowse = false
         ToA
         ToB
+        FitButton
+        MiniAxes
+        BatchSummary
+        ResultView
+        ResultTable
+        CardPanels = {}
+        CardRawA = {}
+        CardRawB = {}
+        CardWaits = {}
+        SourceWindow = []
         Cards
         CardAxesA = {}
         CardAxesB = {}
@@ -88,8 +98,8 @@ classdef MotifDemoApp < handle
     properties (Constant)
         Ink = [.13 .15 .18]
         Muted = [.39 .42 .46]
-        Red = [.85 .16 .24]
-        RedB = [.59 .12 .23]
+        Red = [.851 .161 .239]
+        BlueB = [.110 .361 .671]
     end
     properties (Access=private)
         Controls = {}
@@ -110,6 +120,19 @@ classdef MotifDemoApp < handle
         PendingFinish = ""
         StreamYLimits = []
         LastEventPoll = -Inf
+        OverviewBands = gobjects(0)
+        OverviewArrows = gobjects(0)
+        MiniLine = gobjects(0)
+        MiniView = gobjects(0)
+        MiniBands = gobjects(0)
+        MiniLabels = gobjects(0)
+        MiniNote = gobjects(0)
+        MiniKey = []
+        MiniDataKey = []
+        MiniLimits = [-1 1]
+        MiniDrawnAt = -Inf
+        TableData = {}
+        TrackedCard = 0
     end
     methods
         function app=MotifDemoApp(root,options)
@@ -176,7 +199,8 @@ classdef MotifDemoApp < handle
         function markDataDirty(app)
             app.T=[];app.Metadata=struct;app.clearResults();
             app.DataInfo.Text='Nhấn Nạp hoặc Chạy để đọc đoạn đã chọn';
-            cla(app.OverviewAxes);app.Status.Text='Lựa chọn dữ liệu đã thay đổi';
+            cla(app.OverviewAxes);cla(app.MiniAxes);app.MiniKey=[];app.MiniDataKey=[];
+            app.Status.Text='Lựa chọn dữ liệu đã thay đổi';
         end
 
         function ok=loadData(app)
@@ -190,11 +214,16 @@ classdef MotifDemoApp < handle
                 if app.StreamToggle.Value,app.WindowSize.Value=min(64,numel(app.T));
                 else,app.WindowSize.Value=min(numel(app.T),max(2*app.M.Value,min(1024,ceil(numel(app.T)/3))));end
                 app.drawOverview([]);
-                app.DataInfo.Text=sprintf('%d:%d / %d mẫu',app.Metadata.first,app.Metadata.last,app.Metadata.originalN);
+                info=string(sprintf('%d:%d / %d mẫu',app.Metadata.first,app.Metadata.last,app.Metadata.originalN));
                 if isfield(app.Metadata,'channelName')
-                    app.DataInfo.Text=app.DataInfo.Text+" · "+app.Metadata.channelName;
+                    info=info+" · "+app.Metadata.channelName;
+                    if isfield(app.Metadata,'channelUnit') && strlength(app.Metadata.channelUnit)>0
+                        info=info+" ("+app.Metadata.channelUnit+")";
+                    end
                 end
-                app.DataInfo.Tooltip=char(entry.path);
+                info=info+app.samplingText(app.Metadata,entry);
+                app.DataInfo.Text=char(info);
+                app.DataInfo.Tooltip=char(entry.path+newline+info);
                 app.Status.Text='Sẵn sàng · z-normalize từng đoạn · exclusion = floor(m/2)';
                 missing=sum(~isfinite(app.T));
                 if missing>0
@@ -279,6 +308,9 @@ classdef MotifDemoApp < handle
             if mode=="single" && app.StreamToggle.Value,app.StreamInterval.Enable='on';end
             entry=app.Catalog([app.Catalog.id]==string(app.Version.Value));
             app.Version.Tooltip=char(entry.note);
+            % In Batch thuật toán the main version picker is locked; each group
+            % has its own "?" in the plan, so the stale main "?" is locked too.
+            app.VersionHelp.Enable='on';if mode=="families",app.VersionHelp.Enable='off';end
             app.clearResults();
         end
 
@@ -475,9 +507,13 @@ classdef MotifDemoApp < handle
                 case "stream_waiting"
                     if app.Streaming,app.receiveThrough(event.n);end
                     app.Status.Text=char(event.message);
-                    for k=1:numel(app.CardStatuses),app.CardStatuses{k}.Text='Đang thu thập dữ liệu';end
+                    for k=1:numel(app.CardStatuses)
+                        app.CardStatuses{k}.Text='Đang thu thập dữ liệu';
+                        app.setCardWait(k,'Đang thu thập dữ liệu · cần ít nhất 2·m mẫu');
+                    end
                 case "started"
                     app.CardStatuses{event.job}.Text='Đang tính…';
+                    app.setCardWait(event.job,sprintf('Đang tính… · job %d/%d',event.job,numel(app.JobIds)));
                     app.Status.Text=sprintf('Đang chạy %s · job %d/%d',event.id,event.job,numel(app.JobIds));
                     if app.RealtimeMode
                         if app.Streaming,app.receiveThrough(event.n);end
@@ -498,7 +534,7 @@ classdef MotifDemoApp < handle
                             r.n=event.n;r.streamTick=event.streamTick;
                             r.streamSnapshotAt=event.streamSnapshotAt;r.executionMode="realtime";
                         end
-                        app.LiveResults{event.job}=r;app.CurrentResult=r;
+                        app.LiveResults{event.job}=r;app.CurrentResult=r;app.updateCardHighlight();
                         if app.RealtimeMode
                             app.OverviewPair=r.pair;app.PendingRefresh=true;
                         else
@@ -577,26 +613,30 @@ classdef MotifDemoApp < handle
             app.CardAxesA={};app.CardAxesB={};app.CardPlots={};app.CardTitles={};
             app.CardButtons={};app.CardPairs={};app.CardMetrics={};app.CardStatuses={};
             app.CardHelpButtons={};app.Cards.RowHeight={'1x'};app.Cards.Scrollable='off';
-            app.CardRenderKeys={};
+            app.CardPanels={};app.CardRawA={};app.CardRawB={};app.CardWaits={};
+            app.CardRenderKeys={};app.TrackedCard=0;
             if isempty(app.JobIds)
-                app.Cards.ColumnWidth={'1x'};
-                uilabel(app.Cards,'Text','Chọn thuật toán rồi Chạy để xem cặp motif', ...
-                    'HorizontalAlignment','center','FontColor',app.Muted);return;
+                % Before a run, show the planned jobs instead of an empty block.
+                app.createPlanPreview();app.refreshTable();return;
             end
-            columns=min(3,numel(app.JobIds));rows=ceil(numel(app.JobIds)/columns);
+            total=numel(app.JobIds);single=total==1;
+            columns=min(3,total);rows=ceil(total/columns);
             app.Cards.ColumnWidth=repmat({'1x'},1,columns);
             if rows>1
                 app.Cards.RowHeight=repmat({240},1,rows);app.Cards.Scrollable='on';
             end
-            for k=1:numel(app.JobIds)
+            colors=motifdemo.palette();
+            for k=1:total
                 entry=app.Catalog([app.Catalog.id]==app.JobIds(k));
                 panel=uipanel(app.Cards,'BackgroundColor','white','BorderType','line', ...
-                    'HighlightColor',[.87 .89 .91]);
+                    'HighlightColor',colors.border);
                 panel.Layout.Row=ceil(k/columns);panel.Layout.Column=mod(k-1,columns)+1;
+                app.CardPanels{k}=panel;
                 grid=uigridlayout(panel,[5 1],'RowHeight',{27,18,'1x',20,18}, ...
                     'Padding',[10 6 10 6],'RowSpacing',2,'BackgroundColor','white');
                 head=uigridlayout(grid,[1 3],'ColumnWidth',{'1x',25,62}, ...
                     'Padding',[0 0 0 0],'BackgroundColor','white');
+                head.Layout.Row=1;
                 app.CardTitles{k}=uilabel(head,'Text',char(entry.family+" · "+erase(entry.version," · tích hợp")), ...
                     'FontSize',13,'FontWeight','bold','FontColor',app.Ink);
                 app.CardTitles{k}.Tooltip=char(entry.version);
@@ -606,19 +646,114 @@ classdef MotifDemoApp < handle
                     'ButtonPushedFcn',@(~,~)app.showAlgorithmHelp(id));
                 app.CardButtons{k}=uibutton(head,'Text','Chi tiết','Enable','off', ...
                     'ButtonPushedFcn',@(~,~)app.inspectResult(k));
-                app.CardPairs{k}=uilabel(grid,'Text','A —     B —','FontSize',10,'FontColor',app.Muted);
-                plots=uigridlayout(grid,[1 2],'ColumnWidth',{'1x',0}, ...
-                    'Padding',[0 0 0 0],'ColumnSpacing',6,'BackgroundColor','white');
-                app.CardPlots{k}=plots;
-                app.CardAxesA{k}=uiaxes(plots);app.CardAxesB{k}=uiaxes(plots);
-                for ax=[app.CardAxesA{k},app.CardAxesB{k}]
-                    app.styleAxes(ax);ax.FontSize=10;ax.Toolbar.Visible='off';
-                    disableDefaultInteractivity(ax);
+                app.CardPairs{k}=uilabel(grid,'Text','A —     B —','FontSize',11,'FontColor',app.Ink);
+                app.CardPairs{k}.Layout.Row=2;
+                if single
+                    % One job: raw A, raw B and the aligned overlay side by side.
+                    plots=uigridlayout(grid,[1 4],'ColumnWidth',{'1x','1x','1.2x',0}, ...
+                        'Padding',[0 0 0 0],'ColumnSpacing',14,'BackgroundColor','white');
+                    app.CardRawA{k}=uiaxes(plots);app.CardRawB{k}=uiaxes(plots);
+                    extra=[app.CardRawA{k},app.CardRawB{k}];
+                else
+                    plots=uigridlayout(grid,[1 2],'ColumnWidth',{'1x',0}, ...
+                        'Padding',[0 0 0 0],'ColumnSpacing',6,'BackgroundColor','white');
+                    extra=[];
                 end
-                app.CardAxesB{k}.Visible='off';
+                plots.Layout.Row=3;app.CardPlots{k}=plots;
+                app.CardAxesA{k}=uiaxes(plots);app.CardAxesB{k}=uiaxes(plots);
+                for ax=[extra,app.CardAxesA{k},app.CardAxesB{k}]
+                    app.styleAxes(ax);ax.FontSize=10;ax.Toolbar.Visible='off';
+                    disableDefaultInteractivity(ax);ax.Visible='off';
+                end
+                app.CardWaits{k}=uilabel(grid,'Text',sprintf('Chờ chạy · job %d/%d · chạy tuần tự',k,total), ...
+                    'HorizontalAlignment','center','FontSize',12,'FontColor',app.Muted,'Tag','card-wait');
+                app.CardWaits{k}.Layout.Row=3;
                 app.CardMetrics{k}=uilabel(grid,'Text','d_z —     r —     — s','FontSize',11,'FontColor',app.Muted);
+                app.CardMetrics{k}.Layout.Row=4;
                 app.CardStatuses{k}=uilabel(grid,'Text','Chờ chạy','FontSize',10,'FontColor',app.Muted);
+                app.CardStatuses{k}.Layout.Row=5;
             end
+            app.refreshTable();
+        end
+
+        function createPlanPreview(app)
+            try
+                ids=app.selectedJobs();
+            catch exception
+                app.Cards.ColumnWidth={'1x'};
+                uilabel(app.Cards,'Text',exception.message,'HorizontalAlignment','center','FontColor',app.Muted);
+                return;
+            end
+            total=numel(ids);columns=min(4,total);rows=ceil(total/columns);
+            app.Cards.ColumnWidth=repmat({'1x'},1,columns);
+            if rows==1
+                app.Cards.RowHeight={22,'1x'};
+            else
+                app.Cards.RowHeight=[{22},repmat({84},1,rows)];app.Cards.Scrollable='on';
+            end
+            guide=sprintf(['Kế hoạch: %d job, chạy tuần tự (trái → phải, trên → dưới)   ·   ' ...
+                '① chọn dữ liệu và m  →  ② Nạp để xem dữ liệu  →  ③ ▶ Chạy  →  ④ đọc vị trí A/B trên biểu đồ, thẻ và bảng'],total);
+            header=uilabel(app.Cards,'Text',guide,'FontSize',11,'FontColor',app.Ink,'Tag','plan-guide');
+            header.Layout.Row=1;if columns>1,header.Layout.Column=[1 columns];end
+            colors=motifdemo.palette();background=[.985 .986 .99];
+            for k=1:total
+                entry=app.Catalog([app.Catalog.id]==ids(k));
+                panel=uipanel(app.Cards,'BackgroundColor',background,'BorderType','line', ...
+                    'HighlightColor',colors.border,'Tag','plan-preview');
+                panel.Layout.Row=1+ceil(k/columns);panel.Layout.Column=mod(k-1,columns)+1;
+                grid=uigridlayout(panel,[2 2],'RowHeight',{22,'1x'},'ColumnWidth',{'1x',26}, ...
+                    'Padding',[10 6 10 6],'RowSpacing',2,'BackgroundColor',background);
+                uilabel(grid,'Text',sprintf('%d/%d · %s · %s · Chờ chạy',k,total,entry.family, ...
+                    erase(entry.version," · tích hợp")),'FontWeight','bold','FontColor',app.Ink);
+                id=entry.id;
+                uibutton(grid,'Text','?','FontWeight','bold','Tag',char("plan-help-"+id), ...
+                    'Tooltip','Giải thích bản mã này','ButtonPushedFcn',@(~,~)app.showAlgorithmHelp(id));
+                note=string(entry.note);
+                if total==1
+                    note=note+newline+newline+"Sau khi chạy, thẻ này hiện A gốc, B gốc và A/B chồng lên nhau. " + ...
+                        "Vị trí A/B được tô trên biểu đồ phía trên; vị trí và thời gian (nếu có fs) nằm trên thẻ và trong bảng.";
+                end
+                text=uilabel(grid,'Text',char(note),'WordWrap','on','FontSize',11, ...
+                    'FontColor',app.Muted,'VerticalAlignment','top');
+                text.Layout.Row=2;text.Layout.Column=[1 2];
+            end
+        end
+
+        function setCardWait(app,k,text)
+            % A placeholder never covers a pair that is already drawn.
+            if k>numel(app.CardWaits) || ~isgraphics(app.CardWaits{k}),return;end
+            drawn=k<=numel(app.CardRenderKeys) && ~isempty(app.CardRenderKeys{k});
+            if isempty(text) || (drawn && ~startsWith(string(text),"Không có"))
+                app.CardWaits{k}.Visible='off';
+            else
+                app.CardWaits{k}.Text=char(text);app.CardWaits{k}.Visible='on';
+            end
+        end
+
+        function raw=cardRawAxes(app,k)
+            raw=[];
+            if k<=numel(app.CardRawA) && ~isempty(app.CardRawA{k}) && isgraphics(app.CardRawA{k})
+                raw=[app.CardRawA{k},app.CardRawB{k}];
+            end
+        end
+
+        function text=pairText(app,g,m)
+            fs=app.samplingHz();tA=motifdemo.sampleTime(g(1),fs);tB=motifdemo.sampleTime(g(2),fs);
+            if isscalar(app.JobIds)
+                text=string(sprintf('A %d–%d   ·   B %d–%d   ·   cách %d mẫu',g(1),g(1)+m-1,g(2),g(2)+m-1,g(2)-g(1)));
+                if strlength(tA)>0,text=text+"   ·   t_A "+tA+"   ·   t_B "+tB+" (từ đầu file)";end
+            elseif strlength(tA)>0
+                text=string(sprintf('A %d–%d · %s    B %d–%d · %s',g(1),g(1)+m-1,tA,g(2),g(2)+m-1,tB));
+            else
+                text=string(sprintf('A %d–%d    B %d–%d    cách %d mẫu',g(1),g(1)+m-1,g(2),g(2)+m-1,g(2)-g(1)));
+            end
+            text=char(text);
+        end
+
+        function fs=samplingHz(app)
+            fs=NaN;meta=app.RunMetadata;
+            if isempty(fieldnames(meta)),meta=app.Metadata;end
+            if isfield(meta,'samplingHz'),fs=meta.samplingHz;end
         end
 
         function refreshResults(app)
@@ -632,15 +767,16 @@ classdef MotifDemoApp < handle
                     app.renderCard(k,app.LiveResults{k});
                 end
             end
+            app.refreshTable();app.updateCardHighlight();
         end
 
         function renderCard(app,k,r)
             if k>numel(app.CardAxesA),return;end
-            axA=app.CardAxesA{k};axB=app.CardAxesB{k};
+            axA=app.CardAxesA{k};axB=app.CardAxesB{k};raw=app.cardRawAxes(k);
             completed=string(r.status)=="completed";
             app.CardButtons{k}.Enable='off';
             if ~completed && string(r.status)~="partial"
-                cla(axA);cla(axB);legend(axA,'off');legend(axB,'off');
+                for ax=[axA axB raw],cla(ax);legend(ax,'off');ax.Visible='off';end
                 app.CardStatuses{k}.Text='Chưa hoàn tất';
                 if string(r.status)=="error",app.CardStatuses{k}.Text='Lỗi · xem thông tin';end
                 if isfield(r,'message')
@@ -648,6 +784,7 @@ classdef MotifDemoApp < handle
                     app.CardButtons{k}.Enable='on';app.CardButtons{k}.Text='Lý do';
                 end
                 app.CardRenderKeys{k}=[];
+                app.setCardWait(k,'Không có kết quả exact cho job này');
                 app.CardPairs{k}.Text='A —     B —';app.CardMetrics{k}.Text='Không có kết quả exact';return;
             end
             pair=r.pair;m=r.m;g=pair+app.RunMetadata.first-1;
@@ -656,16 +793,38 @@ classdef MotifDemoApp < handle
             key=[pair(:)' m app.Overlay.Value app.Normalized.Value];
             if k>numel(app.CardRenderKeys) || ~isequal(app.CardRenderKeys{k},key)
                 a=app.RunData(pair(1):pair(1)+m-1);b=app.RunData(pair(2):pair(2)+m-1);
+                single=~isempty(raw);
                 if app.Overlay.Value
-                    app.CardPlots{k}.ColumnWidth={'1x',0};axB.Visible='off';
+                    widths={'1x',0};if single,widths={'1x','1x','1.2x',0};end
+                    axB.Visible='off';
                 else
-                    app.CardPlots{k}.ColumnWidth={'1x','1x'};axB.Visible='on';
+                    widths={'1x','1x'};if single,widths={'1x','1x','1x','1x'};end
+                    axB.Visible='on';
                 end
+                app.CardPlots{k}.ColumnWidth=widths;axA.Visible='on';
                 callback=@(~,~)app.inspectResult(k);
                 motifdemo.plotPair(axA,axB,a,b,app.Overlay.Value,app.Normalized.Value,callback);
-                app.CardRenderKeys{k}=key;
+                if single
+                    colors=motifdemo.palette();fs=app.samplingHz();
+                    limits=app.motifLimits([a(:);b(:)]);heads=strings(1,2);
+                    for j=1:2
+                        heads(j)=sprintf('%c gốc · %d–%d',char('A'+j-1),g(j),g(j)+m-1);
+                        when=motifdemo.sampleTime(g(j),fs);
+                        if strlength(when)>0,heads(j)=heads(j)+" · "+when;end
+                    end
+                    raw(1).Visible='on';raw(2).Visible='on';
+                    motifdemo.plotRaw(raw(1),g(1):g(1)+m-1,a,colors.A,'-',limits,heads(1),callback);
+                    motifdemo.plotRaw(raw(2),g(2):g(2)+m-1,b,colors.B,'--',limits,heads(2),callback);
+                    if app.Overlay.Value
+                        title(axA,'Chồng A/B · căn theo vị trí 1:m','FontWeight','normal','FontSize',10);
+                    else
+                        title(axA,'A · so sánh','FontWeight','normal','FontSize',10);
+                        title(axB,'B · so sánh','FontWeight','normal','FontSize',10);
+                    end
+                end
+                app.CardRenderKeys{k}=key;app.setCardWait(k,'');
             end
-            app.CardPairs{k}.Text=sprintf('A %d:%d    B %d:%d',g(1),g(1)+m-1,g(2),g(2)+m-1);
+            app.CardPairs{k}.Text=app.pairText(g,m);
             if completed
                 app.CardButtons{k}.Enable='on';app.CardButtons{k}.Text='Chi tiết';
                 app.CardMetrics{k}.Text=sprintf('d_z %.5g  ·  r %.5f  ·  %.4f s',r.distance,r.correlation,r.runtime);
@@ -706,9 +865,12 @@ classdef MotifDemoApp < handle
             r=app.Results{k};app.CurrentResult=r;
             app.OverviewName.Text=char(r.family);
             app.OverviewName.Tooltip=char(r.family+" · "+r.version);
+            app.updateCardHighlight();
             if app.RealtimeMode && app.Updating
                 app.OverviewPair=r.pair;app.PendingRefresh=true;return;
             end
+            % Bring the motif into view; the live strip chart keeps following data.
+            if ~app.Streaming,app.focusPair(r.pair,r.m);end
             app.drawOverview(r.pair);app.plotMotifs();app.updateNavigation();
         end
 
@@ -760,12 +922,13 @@ classdef MotifDemoApp < handle
             if isempty(data)
                 app.OverviewLine.Visible='off';
                 app.StreamTip.Visible='off';
-                set([app.OverviewMotifs app.SelectionBoxes app.OverviewLabels],'Visible','off');
+                set([app.OverviewMotifs app.SelectionBoxes app.OverviewLabels app.OverviewBands app.OverviewArrows],'Visible','off');
                 if live
                     app.OverviewAxes.XLim=[0 round(app.WindowSize.Value)-1]*app.PlaybackInterval;
                     xlabel(app.OverviewAxes,'Thời gian trong cửa sổ (s)');
                 end
                 app.ViewRange.Text=sprintf('Đã nhận 0/%d mẫu · 1 mẫu mỗi %g s',numel(app.RunSource),app.PlaybackInterval);
+                app.drawMinimap(data,[],m,[1 1]);
                 app.updateNavigation();return;
             end
             n=numel(data);w=min(n,max(4,round(app.WindowSize.Value)));
@@ -781,6 +944,7 @@ classdef MotifDemoApp < handle
             x=app.overviewX(indices,meta);
             set(app.OverviewLine,'XData',x,'YData',y,'UserData',indices,'Visible','on');
             xlim(app.OverviewAxes,app.overviewX([range(1),max(range(1)+1,range(2))],meta));
+            fs=NaN;if isfield(meta,'samplingHz'),fs=meta.samplingHz;end
             if app.RealtimeMode
                 if live
                     xlabel(app.OverviewAxes,'Thời gian trong cửa sổ (s)');
@@ -788,16 +952,17 @@ classdef MotifDemoApp < handle
                     xlabel(app.OverviewAxes,'Thời gian phát (s)');
                 end
             else
-                xlabel(app.OverviewAxes,'Chỉ số mẫu theo file');
+                xlabel(app.OverviewAxes,app.indexAxisLabel(fs));
             end
+            colors=motifdemo.palette();
             if live
-                set(app.OverviewLine,'Color',[.12 .39 .37],'LineWidth',1.3);
+                set(app.OverviewLine,'Color',colors.stream,'LineWidth',1.3);
                 app.OverviewAxes.XGrid='on';
                 head=range(2);i=floor(head);j=min(n,i+1);
                 tip=data(i)+(head-i)*(data(j)-data(i));
                 set(app.StreamTip,'XData',app.overviewX(head,meta),'YData',tip,'Visible','on');
             else
-                set(app.OverviewLine,'Color',[.61 .65 .70],'LineWidth',.9);
+                set(app.OverviewLine,'Color',colors.series,'LineWidth',.9);
                 app.OverviewAxes.XGrid='off';
             end
             limits=app.motifLimits(data(local));
@@ -805,30 +970,192 @@ classdef MotifDemoApp < handle
             % leaving the view does not repeatedly stretch the waveform.
             if app.RealtimeMode && app.Running && ~isempty(app.StreamYLimits),limits=app.StreamYLimits;end
             ylim(app.OverviewAxes,limits);
+            xl=app.OverviewAxes.XLim;span=diff(xl);stacked=[0 0];
             for k=1:2
+                handles=[app.OverviewMotifs(k) app.SelectionBoxes(k) app.OverviewLabels(k) app.OverviewBands(k)];
+                app.OverviewArrows(k).Visible='off';
                 if k>numel(pair)
-                    set([app.OverviewMotifs(k) app.SelectionBoxes(k) app.OverviewLabels(k)],'Visible','off');continue;
+                    set(handles,'Visible','off');continue;
                 end
-                idx=pair(k):pair(k)+m-1;
+                idx=pair(k):pair(k)+m-1;g=pair(k)+meta.first-1;letter=char('A'+k-1);
                 visible=idx(idx>=local(1) & idx<=local(end));
                 if isempty(visible)
-                    set([app.OverviewMotifs(k) app.SelectionBoxes(k) app.OverviewLabels(k)],'Visible','off');continue;
+                    % Outside the view: point to the side where the motif lies.
+                    set(handles,'Visible','off');
+                    side=1+(idx(1)>local(end));row=stacked(side);stacked(side)=row+1;
+                    y=limits(2)-row*.14*diff(limits);
+                    if side==1
+                        set(app.OverviewArrows(k),'Position',[xl(1) y 0],'HorizontalAlignment','left', ...
+                            'String',sprintf('← %c %d',letter,g),'Visible','on');
+                    else
+                        set(app.OverviewArrows(k),'Position',[xl(2) y 0],'HorizontalAlignment','right', ...
+                            'String',sprintf('%c %d →',letter,g),'Visible','on');
+                    end
+                    continue;
                 end
                 set(app.OverviewMotifs(k),'XData',app.overviewX(visible,meta),'YData',data(visible),'Visible','on');
                 bounds=app.overviewX([visible(1),visible(end)],meta);
                 set(app.SelectionBoxes(k),'Position', ...
                     [bounds(1),limits(1),max(eps,bounds(2)-bounds(1)),diff(limits)],'Visible','on');
-                set(app.OverviewLabels(k),'Position',[mean(bounds) limits(2) 0],'Visible','on');
+                set(app.OverviewBands(k),'XData',[bounds(1) bounds(2) bounds(2) bounds(1)], ...
+                    'YData',[limits(1) limits(1) limits(2) limits(2)],'Visible','on');
+                label=string(sprintf('%c · %d–%d',letter,g,g+m-1));
+                if ~app.RealtimeMode
+                    when=motifdemo.sampleTime(g,fs);if strlength(when)>0,label=label+" · "+when;end
+                end
+                % Keep each label inside the plot near either edge.
+                centre=mean(bounds);align='center';xPos=centre;
+                if centre<xl(1)+.15*span,align='left';xPos=max(xl(1),bounds(1));
+                elseif centre>xl(2)-.15*span,align='right';xPos=min(xl(2),bounds(2));end
+                yPos=limits(2);
+                if k==2 && strcmp(app.OverviewLabels(1).Visible,'on') && ...
+                        abs(app.OverviewLabels(1).Position(1)-xPos)<.3*span
+                    yPos=limits(2)-.14*diff(limits);
+                end
+                set(app.OverviewLabels(k),'Position',[xPos yPos 0],'HorizontalAlignment',align, ...
+                    'String',label,'Visible','on');
             end
             app.ViewSlider.Limits=[1,max(2,n-w+1)];
             app.ViewSlider.Value=max(1,min(app.ViewSlider.Limits(2),app.ViewStart));
-            app.ViewRange.Text=sprintf('Đang xem %d:%d  ·  %d mẫu / %d mẫu đã chọn', ...
-                meta.first+local(1)-1,meta.first+local(end)-1,w,n);
+            first=meta.first+local(1)-1;last=meta.first+local(end)-1;
+            app.ViewRange.Text=sprintf('Đang xem %d:%d  ·  %d / %d mẫu đã chọn',first,last,w,n);
+            tFirst=motifdemo.sampleTime(first,fs);
+            if strlength(tFirst)>0
+                app.ViewRange.Text=char(string(app.ViewRange.Text)+"  ·  "+tFirst+" → "+motifdemo.sampleTime(last,fs));
+            end
             if app.RealtimeMode
                 app.ViewRange.Text=sprintf('Đã nhận %d/%d mẫu · 1 mẫu mỗi %g s · đang xem mẫu %d:%d', ...
-                    n,numel(app.RunSource),app.PlaybackInterval,meta.first+local(1)-1,meta.first+local(end)-1);
+                    n,numel(app.RunSource),app.PlaybackInterval,first,last);
             end
+            app.drawMinimap(data,pair,m,range);
             app.updateNavigation();
+        end
+
+        function text=indexAxisLabel(~,fs)
+            text='Chỉ số mẫu theo file';
+            if isfinite(fs) && fs>0
+                if fs>=1
+                    text=sprintf('Chỉ số mẫu theo file  ·  fs = %g Hz, t = (i − 1)/fs',fs);
+                else
+                    text=char("Chỉ số mẫu theo file  ·  1 mẫu / "+motifdemo.sampleTime(1,fs,"count")+", t = (i − 1)/fs");
+                end
+            end
+        end
+
+        function text=samplingText(~,meta,entry)
+            text="";fs=NaN;if isfield(meta,'samplingHz'),fs=meta.samplingHz;end
+            if isfinite(fs) && fs>0
+                if fs>=1,rate=string(sprintf('%g Hz',fs));else,rate="1 mẫu / "+motifdemo.sampleTime(1,fs,"count");end
+                text=" · "+rate+" · đoạn dài "+motifdemo.sampleTime(meta.n,fs,"count");
+            elseif string(entry.path)~="synthetic"
+                text=" · fs chưa có trong manifest (chỉ hiện chỉ số)";
+            end
+        end
+
+        function drawMinimap(app,data,pair,m,range)
+            app.ensureMiniGraphics();
+            live=app.RealtimeMode && app.Streaming;now=motifdemo.utcSeconds();
+            key=[reshape(pair,1,[]) m];
+            % Live streaming redraws at most once per second unless the pair moves;
+            % the map may lag the received data but never runs ahead of it.
+            if live && now-app.MiniDrawnAt<1 && isequal(key,app.MiniKey),return;end
+            app.MiniKey=key;app.MiniDrawnAt=now;
+            items=[app.MiniLine app.MiniView app.MiniBands app.MiniLabels];
+            if ~app.RealtimeMode && app.StreamToggle.Value
+                set(items,'Visible','off');app.MiniDataKey=[];
+                set(app.MiniLine,'XData',NaN,'YData',NaN);
+                set(app.MiniNote,'String','Streaming: bản đồ chỉ vẽ phần dữ liệu đã nhận sau khi bắt đầu phát','Visible','on');
+                return;
+            end
+            if isempty(data)
+                % Drop the drawn samples too, so a hidden map never holds data
+                % that a later state could reveal before it is redrawn.
+                set(items,'Visible','off');set(app.MiniNote,'String','','Visible','off');
+                set(app.MiniLine,'XData',NaN,'YData',NaN);app.MiniDataKey=[];return;
+            end
+            app.MiniNote.Visible='off';if ~live,app.fitMinimap();end
+            % Only received/selected data is drawn. In streaming the x range is
+            % the source length, so the drawn part grows from left to right.
+            n=numel(data);total=n;if app.RealtimeMode,total=max(n,numel(app.RunSource));end
+            dataKey=[n data(1) data(end) total];
+            if ~isequaln(dataKey,app.MiniDataKey)
+                [x,y]=motifdemo.envelope(data,1500);
+                set(app.MiniLine,'XData',x,'YData',y,'Visible','on');
+                app.MiniDataKey=dataKey;app.MiniLimits=app.motifLimits(y);
+                xlim(app.MiniAxes,[1 max(2,total)]);ylim(app.MiniAxes,app.MiniLimits);
+            end
+            lo=app.MiniLimits(1);hi=app.MiniLimits(2);
+            v=[max(1,range(1)) min(n,range(2))];
+            set(app.MiniView,'XData',[v(1) v(2) v(2) v(1)],'YData',[lo lo hi hi],'Visible','on');
+            width=max(m,.004*total);
+            for k=1:2
+                if k>numel(pair),set([app.MiniBands(k) app.MiniLabels(k)],'Visible','off');continue;end
+                x0=pair(k);x1=pair(k)+width-1;
+                set(app.MiniBands(k),'XData',[x0 x1 x1 x0],'YData',[lo lo hi hi],'Visible','on');
+                set(app.MiniLabels(k),'Position',[x1+.004*total hi 0],'Visible','on');
+            end
+        end
+
+        function fitMinimap(app)
+            % Align the map's plot box with the main chart's plot box.
+            if isempty(app.MiniAxes) || ~isgraphics(app.MiniAxes),return;end
+            holder=app.MiniAxes.Parent;p=holder.Position;inner=app.OverviewAxes.InnerPosition;
+            if p(3)<20 || p(4)<6,return;end
+            x=inner(1)-p(1);w=inner(3);
+            if w<20 || x<0 || x+w>p(3)+1,x=2;w=p(3)-4;end
+            % Normalized units: the box keeps filling the panel when it resizes.
+            target=[x/p(3) 2/p(4) w/p(3) (p(4)-4)/p(4)];
+            if any(abs(app.MiniAxes.InnerPosition-target)>.003),app.MiniAxes.InnerPosition=target;end
+        end
+
+        function ensureMiniGraphics(app)
+            if ~isempty(app.MiniLine) && isgraphics(app.MiniLine),return;end
+            ax=app.MiniAxes;cla(ax);colors=motifdemo.palette();
+            app.MiniView=patch(ax,'XData',[0 0 0 0],'YData',[0 0 0 0],'FaceColor',colors.view, ...
+                'FaceAlpha',.6,'EdgeColor',colors.muted,'LineWidth',.75,'HitTest','off', ...
+                'Visible','off','Tag','minimap-view');
+            app.MiniLine=line(ax,'XData',NaN,'YData',NaN,'Color',colors.series,'LineWidth',.75, ...
+                'HitTest','off','Tag','minimap-series');
+            app.MiniBands=gobjects(1,2);app.MiniLabels=gobjects(1,2);
+            for k=1:2
+                color=colors.A;if k==2,color=colors.B;end
+                app.MiniBands(k)=patch(ax,'XData',[0 0 0 0],'YData',[0 0 0 0],'FaceColor',color, ...
+                    'FaceAlpha',.85,'EdgeColor','none','HitTest','off','Visible','off', ...
+                    'Tag',sprintf('minimap-band-%c',char('A'+k-1)));
+                app.MiniLabels(k)=text(ax,0,0,char('A'+k-1),'FontSize',9,'FontWeight','bold', ...
+                    'Color',colors.ink,'VerticalAlignment','top','HitTest','off','Clipping','on', ...
+                    'Visible','off');
+            end
+            app.MiniNote=text(ax,.5,.5,'','Units','normalized','HorizontalAlignment','center', ...
+                'FontSize',10,'Color',colors.muted,'HitTest','off','Visible','off');
+            app.MiniDataKey=[];app.MiniKey=[];
+        end
+
+        function onMiniClick(app,event)
+            if ~app.canBrowseNow(),return;end
+            data=app.overviewData();n=numel(data);if n==0,return;end
+            w=min(n,max(4,round(app.WindowSize.Value)));
+            app.ViewStart=max(1,min(n-w+1,round(event.IntersectionPoint(1)-w/2)));
+            app.drawOverview(app.OverviewPair);
+        end
+
+        function focusPair(app,pair,m)
+            % Both motifs when they fit in the current window, otherwise A;
+            % the window size itself is never changed automatically.
+            data=app.overviewData();n=numel(data);
+            if n==0 || numel(pair)~=2,return;end
+            w=min(n,max(4,round(app.WindowSize.Value)));
+            s=min(pair);e=max(pair)+m-1;
+            if e-s+1<=w,start=round((s+e)/2-w/2);else,start=pair(1)-floor((w-m)/2);end
+            app.ViewStart=max(1,min(n-w+1,start));
+        end
+
+        function fitPair(app)
+            if ~app.canBrowseNow() || ~isfield(app.CurrentResult,'pair'),return;end
+            data=app.overviewData();n=numel(data);m=app.CurrentResult.m;p=app.CurrentResult.pair;
+            s=min(p);e=max(p)+m-1;margin=max(m,round(.05*(e-s+1)));
+            w=min(n,e-s+1+2*margin);app.WindowSize.Value=max(4,w);
+            app.ViewStart=max(1,min(n-w+1,s-margin));app.drawOverview(app.CurrentResult.pair);
         end
 
         function x=overviewX(app,indices,meta)
@@ -843,22 +1170,34 @@ classdef MotifDemoApp < handle
 
         function ensureOverviewGraphics(app)
             if ~isempty(app.OverviewLine) && isgraphics(app.OverviewLine),return;end
-            ax=app.OverviewAxes;cla(ax);
-            app.OverviewLine=line(ax,'XData',NaN,'YData',NaN, ...
-                'Color',[.61 .65 .70],'LineWidth',.9,'Tag','overview-series');
-            app.StreamTip=line(ax,'XData',NaN,'YData',NaN,'LineStyle','none', ...
-                'Marker','o','MarkerSize',5,'Color',[.12 .55 .43], ...
-                'MarkerFaceColor',[.12 .55 .43],'HitTest','off','Tag','stream-tip','Visible','off');
-            app.OverviewMotifs=gobjects(1,2);app.OverviewLabels=gobjects(1,2);
-            app.SelectionBoxes=gobjects(1,2);
+            ax=app.OverviewAxes;cla(ax);colors=motifdemo.palette();
+            app.OverviewBands=gobjects(1,2);
             for k=1:2
-                color=app.Red;style='-';if k==2,color=app.RedB;style='--';end
+                color=colors.A;if k==2,color=colors.B;end
+                app.OverviewBands(k)=patch(ax,'XData',[0 0 0 0],'YData',[0 0 0 0],'FaceColor',color, ...
+                    'FaceAlpha',.10,'EdgeColor','none','HitTest','off','Visible','off', ...
+                    'Tag',sprintf('overview-band-%c',char('A'+k-1)));
+            end
+            app.OverviewLine=line(ax,'XData',NaN,'YData',NaN, ...
+                'Color',colors.series,'LineWidth',.9,'Tag','overview-series');
+            app.StreamTip=line(ax,'XData',NaN,'YData',NaN,'LineStyle','none', ...
+                'Marker','o','MarkerSize',5,'Color',colors.streamTip, ...
+                'MarkerFaceColor',colors.streamTip,'HitTest','off','Tag','stream-tip','Visible','off');
+            app.OverviewMotifs=gobjects(1,2);app.OverviewLabels=gobjects(1,2);
+            app.SelectionBoxes=gobjects(1,2);app.OverviewArrows=gobjects(1,2);
+            for k=1:2
+                color=colors.A;style='-';if k==2,color=colors.B;style='--';end
+                letter=char('A'+k-1);
                 app.OverviewMotifs(k)=line(ax,'XData',NaN,'YData',NaN,'Color',color, ...
-                    'LineStyle',style,'LineWidth',2,'Tag',sprintf('overview-motif-%c',char('A'+k-1)));
+                    'LineStyle',style,'LineWidth',2,'Tag',sprintf('overview-motif-%c',letter));
                 app.SelectionBoxes(k)=rectangle(ax,'Position',[1 0 1 1], ...
                     'EdgeColor',color,'LineStyle',style,'LineWidth',.9,'HitTest','off');
-                app.OverviewLabels(k)=text(ax,1,0,char('A'+k-1), ...
-                    'Color',color,'FontWeight','bold','VerticalAlignment','top','HorizontalAlignment','center');
+                app.OverviewLabels(k)=text(ax,1,0,letter,'Color',colors.ink,'FontWeight','bold', ...
+                    'FontSize',10,'VerticalAlignment','top','HorizontalAlignment','center', ...
+                    'Tag',sprintf('overview-label-%c',letter));
+                app.OverviewArrows(k)=text(ax,1,0,'','Color',colors.ink,'FontWeight','bold', ...
+                    'FontSize',10,'VerticalAlignment','top','Visible','off','HitTest','off', ...
+                    'Tag',sprintf('overview-arrow-%c',letter));
             end
             ax.XAxis.Exponent=0;
         end
@@ -882,34 +1221,128 @@ classdef MotifDemoApp < handle
         end
 
         function moveView(app,value)
-            if app.Running || app.Streaming || ~app.CanBrowse,return;end
+            if ~app.canBrowseNow(),return;end
             app.ViewStart=round(value);app.drawOverview(app.OverviewPair);
         end
 
         function goToMotif(app,k)
-            if app.Running || app.Streaming || ~app.CanBrowse || ~isfield(app.CurrentResult,'pair'),return;end
+            if ~app.canBrowseNow() || ~isfield(app.CurrentResult,'pair'),return;end
             app.ViewStart=max(1,app.CurrentResult.pair(k)-floor((app.WindowSize.Value-app.CurrentResult.m)/2));
             app.drawOverview(app.CurrentResult.pair);
         end
 
+        function ok=canBrowseNow(app)
+            % Offline data can be browsed right after Nạp; streaming data only
+            % after its session ends, so the future is never shown early.
+            ok=~app.Running && ~app.Streaming && (app.CanBrowse || app.previewBrowse());
+        end
+
+        function ok=previewBrowse(app)
+            ok=~app.RealtimeMode && ~app.StreamToggle.Value && ~isempty(app.T);
+        end
+
         function updateNavigation(app)
-            browse=app.CanBrowse && ~app.Running && ~app.Streaming;
-            app.ViewSlider.Enable='off';app.ToA.Enable='off';app.ToB.Enable='off';
+            browse=app.canBrowseNow();
+            app.ViewSlider.Enable='off';app.ToA.Enable='off';app.ToB.Enable='off';app.FitButton.Enable='off';
             if browse
-                if numel(app.RunData)>round(app.WindowSize.Value),app.ViewSlider.Enable='on';end
+                data=app.overviewData();
+                if numel(data)>round(app.WindowSize.Value),app.ViewSlider.Enable='on';end
                 if isfield(app.CurrentResult,'pair') && string(app.CurrentResult.status)=="completed"
-                    app.ToA.Enable='on';app.ToB.Enable='on';
+                    app.ToA.Enable='on';app.ToB.Enable='on';app.FitButton.Enable='on';
                 end
             end
             if app.Streaming
                 app.ViewState.Text=sprintf('1 mẫu / %g s',app.PlaybackInterval);
             elseif app.Running
                 app.ViewState.Text='Đang tính';
-            elseif app.CanBrowse
+            elseif browse
                 app.ViewState.Text='Kéo để xem';
             else
                 app.ViewState.Text='Xem trước';
             end
+        end
+
+        function updateCardHighlight(app)
+            tracked=0;
+            if isfield(app.CurrentResult,'id') && ~isempty(app.JobIds)
+                hit=find(app.JobIds==string(app.CurrentResult.id),1);if ~isempty(hit),tracked=hit;end
+            end
+            if tracked==app.TrackedCard,return;end
+            app.TrackedCard=tracked;colors=motifdemo.palette();
+            for k=1:numel(app.CardPanels)
+                if ~isgraphics(app.CardPanels{k}),continue;end
+                if k==tracked && numel(app.CardPanels)>1
+                    app.CardPanels{k}.HighlightColor=colors.ink;app.CardPanels{k}.BorderWidth=2;
+                else
+                    app.CardPanels{k}.HighlightColor=colors.border;app.CardPanels{k}.BorderWidth=1;
+                end
+            end
+        end
+
+        function refreshTable(app)
+            if isempty(app.ResultTable) || ~isgraphics(app.ResultTable),return;end
+            if isempty(app.JobIds)
+                try
+                    ids=app.selectedJobs();
+                catch
+                    ids=strings(0);
+                end
+                entries=cell(1,numel(ids));meta=app.Metadata;m=app.M.Value;
+                for k=1:numel(ids),entries{k}=app.waitingEntry(ids(k));end
+            else
+                entries=cell(1,numel(app.JobIds));meta=app.RunMetadata;m=app.RunLength;
+                for k=1:numel(app.JobIds)
+                    live=k<=numel(app.LiveResults) && ~isempty(app.LiveResults{k});
+                    done=k<=numel(app.Results) && ~isempty(app.Results{k});
+                    if live && ((app.RealtimeMode && app.Running) || ~done)
+                        entries{k}=app.LiveResults{k};
+                    elseif done
+                        entries{k}=app.Results{k};
+                    else
+                        entries{k}=app.waitingEntry(app.JobIds(k));
+                    end
+                end
+            end
+            [rows,summary,tip]=motifdemo.resultRows(entries,meta,m);
+            if ~isequal(rows,app.TableData),app.ResultTable.Data=rows;app.TableData=rows;end
+            app.BatchSummary.Text=char(summary);app.BatchSummary.Tooltip=char(tip);
+        end
+
+        function entry=waitingEntry(app,id)
+            row=app.Catalog([app.Catalog.id]==string(id));
+            entry=struct('id',row.id,'family',row.family,'version',row.version,'status',"waiting");
+        end
+
+        function onResultView(app)
+            table=string(app.ResultView.Value)=="table";
+            app.ResultTable.Visible=matlab.lang.OnOffSwitchState(table);
+            app.Cards.Visible=matlab.lang.OnOffSwitchState(~table);
+            app.refreshTable();
+        end
+
+        function onTableSelect(app,event)
+            if app.Updating || isempty(event.Indices),return;end
+            k=event.Indices(1,1);
+            if k<=numel(app.Results) && ~isempty(app.Results{k}) && string(app.Results{k}.status)=="completed"
+                app.showResult(k);
+            end
+        end
+
+        function topic=compareTopic(app)
+            topic="compare";if string(app.ResultView.Value)=="table",topic="table";end
+        end
+
+        function window=showConceptHelp(app,topic)
+            id="concept-"+string(topic);
+            app.HelpWindows=app.HelpWindows(cellfun(@(w)isgraphics(w),app.HelpWindows));
+            for k=1:numel(app.HelpWindows)
+                data=app.HelpWindows{k}.UserData;
+                if isstruct(data) && isfield(data,'id') && string(data.id)==id
+                    window=app.HelpWindows{k};window.Visible=app.Figure.Visible;return;
+                end
+            end
+            window=motifdemo.conceptHelp(string(topic),string(app.Figure.Visible));
+            app.HelpWindows{end+1}=window;
         end
 
         function startStream(app)
@@ -985,7 +1418,17 @@ classdef MotifDemoApp < handle
                 "Nguồn gốc: "+entry.file;"";"Bản tích hợp của MOMP Lab · xem ui/INTEGRATIONS.md"; ...
                 "MASS V2/V3/V4 nằm trong nhóm STAMP; baseline exhaustive của dự án."];
             if ~isempty(fieldnames(app.Metadata)),lines=[lines;"";"Dataset: "+app.Metadata.path;app.Metadata.source];end
-            window=motifdemo.sourceBrowser(app.Root,lines);
+            % One owned window: reused, follows the app visibility, closed with the app.
+            if ~isempty(app.SourceWindow) && isgraphics(app.SourceWindow)
+                window=app.SourceWindow;
+                current=findobj(window,'Tag','source-current');
+                if ~isempty(current),current.Value=cellstr(lines);end
+                window.Visible=app.Figure.Visible;
+                if string(window.Visible)=="on",figure(window);end
+                return;
+            end
+            window=motifdemo.sourceBrowser(app.Root,lines,string(app.Figure.Visible));
+            app.SourceWindow=window;
         end
 
         function exportResults(app,targetPath)
@@ -1029,6 +1472,8 @@ classdef MotifDemoApp < handle
                 if isgraphics(app.HelpWindows{k}),delete(app.HelpWindows{k});end
             end
             app.HelpWindows={};
+            if ~isempty(app.SourceWindow) && isgraphics(app.SourceWindow),delete(app.SourceWindow);end
+            app.SourceWindow=[];
             if app.Running
                 fclose(fopen(fullfile(app.RunFolder,'cancel'),'w'));
                 app.terminateWorker();

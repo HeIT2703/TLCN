@@ -1,0 +1,4 @@
+Algorithm,Version,Status,Index1,Index2,Distance,RuntimeSeconds,m,Dataset,SegmentStart
+MOMP,v9 · tích hợp,completed,660,3280,0.948353720809234,0.7436506,180,dataset/MIT_BIH_Arrhythmia/matlab/record_100.mat,1
+STAMP,Self-join · tích hợp,completed,660,3280,0.948353720809234,2.497241,180,dataset/MIT_BIH_Arrhythmia/matlab/record_100.mat,1
+STOMP,mSTAMP 1D · tích hợp,completed,660,3280,0.948353720809234,1.3197158,180,dataset/MIT_BIH_Arrhythmia/matlab/record_100.mat,1

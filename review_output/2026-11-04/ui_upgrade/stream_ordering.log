@@ -1,0 +1,4 @@
+RUN 1 obs=21 aheadOfBefore=0 aheadOfAfter=0
+RUN 2 obs=66 aheadOfBefore=0 aheadOfAfter=0
+RUN 3 obs=55 aheadOfBefore=0 aheadOfAfter=0
+STREAM_ORDERING_PASS

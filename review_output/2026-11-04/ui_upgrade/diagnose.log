@@ -1,0 +1,5 @@
+BAD=0 ROWS=56
+    "t=1.83 epoch=0 streaming=0 realtime=1 count=0 received=0 miniMax=-Inf lineVisible=off lineMax=12 view=[5001 5012]"
+    "t=2.47 epoch=0 streaming=0 realtime=1 count=0 received=0 miniMax=-Inf lineVisible=off lineMax=12 view=[5001 5012]"
+    "t=2.67 epoch=0 streaming=0 realtime=1 count=0 received=0 miniMax=-Inf lineVisible=off lineMax=12 view=[5001 5012]"
+

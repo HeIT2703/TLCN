@@ -1,11 +1,14 @@
-function fig=sourceBrowser(root,currentInfo)
+function fig=sourceBrowser(root,currentInfo,visible)
 %SOURCEBROWSER Inspect downloaded variants without confusing them with releases.
-fig=uifigure('Name','Nguồn & tác giả','Position',[150 130 1120 640],'Color','white');
+% The caller owns the returned window: it reuses it and closes it with the app.
+if nargin<3,visible="on";end
+fig=uifigure('Name','Nguồn & tác giả','Position',[150 130 1120 640],'Color','white', ...
+    'Visible',visible,'Tag','source-browser');
 grid=uigridlayout(fig,[1 1],'Padding',[12 12 12 12],'BackgroundColor','white');
 tabs=uitabgroup(grid);
 current=uitab(tabs,'Title','Kết quả đang xem');
 infoGrid=uigridlayout(current,[1 1]);uitextarea(infoGrid,'Value',cellstr(currentInfo), ...
-    'Editable','off','FontName','Segoe UI','FontSize',13);
+    'Editable','off','FontName','Segoe UI','FontSize',13,'Tag','source-current');
 library=uitab(tabs,'Title','Kho mã MATLAB');
 layout=uigridlayout(library,[3 1],'RowHeight',{32,'1x',145},'BackgroundColor','white');
 head=uigridlayout(layout,[1 2],'ColumnWidth',{'1x',160},'Padding',[0 0 0 0]);

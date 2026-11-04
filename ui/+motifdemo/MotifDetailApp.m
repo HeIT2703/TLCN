@@ -118,12 +118,16 @@ classdef MotifDetailApp < handle
             pair=sort(pair);m=app.Result.m;g=pair+app.Metadata.first-1;
             a=app.Data(pair(1):pair(1)+m-1);b=app.Data(pair(2):pair(2)+m-1);
             bounds=[min([a(:);b(:)]),max([a(:);b(:)])];bounds=bounds+[-1 1]*max(.01,.1*diff(bounds));
-            axes=[app.AxesA app.AxesB];values={a,b};
+            axes=[app.AxesA app.AxesB];values={a,b};colors=motifdemo.palette();
+            fs=NaN;if isfield(app.Metadata,'samplingHz'),fs=app.Metadata.samplingHz;end
             for k=1:2
-                ax=axes(k);style='-';color=[.85 .16 .24];if k==2,style='--';color=[.59 .12 .23];end
+                ax=axes(k);style='-';color=colors.A;if k==2,style='--';color=colors.B;end
                 plot(ax,g(k):g(k)+m-1,values{k},'Color',color,'LineStyle',style,'LineWidth',1.8,'Tag','detail-raw');
                 app.style(ax);
-                title(ax,sprintf('%c · %d:%d',char('A'+k-1),g(k),g(k)+m-1));
+                heading=sprintf('%c · %d:%d',char('A'+k-1),g(k),g(k)+m-1);
+                when=motifdemo.sampleTime(g(k),fs);
+                if strlength(when)>0,heading=heading+" · t = "+when;end
+                title(ax,heading);
                 xlim(ax,[g(k),g(k)+m-1]);ylim(ax,bounds);ax.XAxis.Exponent=0;
                 xlabel(ax,'Chỉ số mẫu theo file');ylabel(ax,'Biên độ gốc');
             end
@@ -149,7 +153,11 @@ classdef MotifDetailApp < handle
                 e=app.Trace{k};
                 if isscalar(e.distance) && isfinite(e.distance) && numel(e.pair)==2,values(k)=e.distance;end
             end
-            plot(app.ProgressAxes,elapsed,values,'-o','Color',[.85 .16 .24],'MarkerSize',3,'LineWidth',1.4);
+            % Checkpoints without a valid pair carry no distance. Plot only the
+            % measured points so the convergence line is continuous.
+            valid=isfinite(values);
+            plot(app.ProgressAxes,elapsed(valid),values(valid),'-o','Color',motifdemo.palette().A, ...
+                'MarkerSize',4,'LineWidth',1.4,'Tag','detail-history');
             app.style(app.ProgressAxes);app.ProgressAxes.Toolbar.Visible='off';
             disableDefaultInteractivity(app.ProgressAxes);
             xlabel(app.ProgressAxes,'Elapsed tại checkpoint (s)');ylabel(app.ProgressAxes,'Khoảng cách tốt nhất d_z');

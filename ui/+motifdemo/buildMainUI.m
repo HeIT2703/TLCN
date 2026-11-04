@@ -1,32 +1,48 @@
 function controls=buildMainUI(app,visible)
 %BUILDMAINUI White chart-led layout; one comparison card per selected job.
+% Every new panel carries a "?" with a plain-language explanation for
+% presenting the screen to readers who do not know the thesis.
 app.Figure=uifigure('Name','MOMP Lab · Motif discovery', ...
     'Position',[70 70 1460 900],'Color','white','Visible',visible);
 app.Figure.CloseRequestFcn=@(~,~)app.close();
 app.MainGrid=uigridlayout(app.Figure,[7 1], ...
-    'RowHeight',{45,62,44,0,'1x','1x',28}, ...
-    'Padding',[25 14 25 12],'RowSpacing',12,'BackgroundColor','white');
-header=uigridlayout(app.MainGrid,[1 4],'ColumnWidth',{'1x',180,130,110}, ...
-    'Padding',[0 0 0 0],'BackgroundColor','white');
+    'RowHeight',{45,62,44,0,'1.2x','1x',26}, ...
+    'Padding',[25 12 25 10],'RowSpacing',8,'BackgroundColor','white');
+header=uigridlayout(app.MainGrid,[1 6],'ColumnWidth',{165,'fit',28,'1x',130,110}, ...
+    'Padding',[0 0 0 0],'ColumnSpacing',10,'BackgroundColor','white');
 brand=uilabel(header,'Text','MOMP  Lab','FontSize',25,'FontWeight','bold','FontColor',app.Ink);
 brand.Tooltip='MOMP · STAMP (MASS) · STOMP';
-uilabel(header,'Text','FIXED-LENGTH MOTIF','FontSize',11,'FontColor',app.Muted);
-uibutton(header,'Text','Nguồn & tác giả','ButtonPushedFcn',@(~,~)app.showSource());
+problem=uilabel(header,'Text','Tìm cặp đoạn con dài m giống nhau nhất trong một chuỗi (self-join · Euclid sau z-normalize)', ...
+    'FontSize',12,'FontColor',app.Muted,'Tag','problem-statement');
+problem.Tooltip='Bấm ? để đọc định nghĩa bài toán, d_z, r và exclusion zone.';
+helpButton(app,header,"problem",'Bài toán là gì? d_z, r, exclusion zone');
+sourceButton=uibutton(header,'Text','Nguồn & tác giả','ButtonPushedFcn',@(~,~)app.showSource());
+sourceButton.Layout.Column=5;
 app.ExportButton=uibutton(header,'Text','Xuất CSV','Enable','off','ButtonPushedFcn',@(~,~)app.exportResults());
+app.ExportButton.Layout.Column=6;
 fields=uigridlayout(app.MainGrid,[2 7], ...
-    'RowHeight',{18,34},'ColumnWidth',{'1.5x',70,175,125,'1.4x',112,105}, ...
+    'RowHeight',{18,34},'ColumnWidth',{'1.5x',100,175,125,'1.4x',112,105}, ...
     'ColumnSpacing',12,'RowSpacing',4,'Padding',[0 0 0 0],'BackgroundColor','white');
-names={'Dataset','Độ dài m','Chế độ','Thuật toán','Bản mã','',''};
+names={'Dataset   ·   ★ = ưu tiên trình bày','Độ dài m','Chế độ','Thuật toán','Bản mã','',''};
 for k=1:7
     label=uilabel(fields,'Text',names{k},'FontSize',11,'FontColor',app.Muted);
     label.Layout.Row=1;label.Layout.Column=k;
 end
-app.Dataset=uidropdown(fields,'Items',cellstr([app.DatasetCatalog.label]), ...
+% Stars are display-only: ItemsData (paths), catalog order and labels stay.
+items=[app.DatasetCatalog.label];featured=motifdemo.featuredDatasets([app.DatasetCatalog.path]);
+items(featured)="★ "+items(featured);
+app.Dataset=uidropdown(fields,'Items',cellstr(items), ...
     'ItemsData',cellstr([app.DatasetCatalog.path]),'ValueChangedFcn',@(~,~)app.onDataset());
 app.Dataset.Layout.Row=2;app.Dataset.Layout.Column=1;
-app.M=uieditfield(fields,'numeric','Value',128,'Limits',[4 Inf], ...
+if any(featured)
+    addStyle(app.Dataset,uistyle('FontWeight','bold','FontColor',app.Ink),'item',find(featured));
+end
+mBox=uigridlayout(fields,[1 2],'ColumnWidth',{'1x',26}, ...
+    'Padding',[0 0 0 0],'ColumnSpacing',4,'BackgroundColor','white');
+mBox.Layout.Row=2;mBox.Layout.Column=2;
+app.M=uieditfield(mBox,'numeric','Value',128,'Limits',[4 Inf], ...
     'RoundFractionalValues','on','ValueChangedFcn',@(~,~)app.clearResults());
-app.M.Layout.Row=2;app.M.Layout.Column=2;
+helpButton(app,mBox,"m",'Độ dài motif m là gì? Chọn thế nào?');
 app.Mode=uidropdown(fields,'Items',{'Chạy đơn','Batch thuật toán','Batch phiên bản'}, ...
     'ItemsData',{'single','families','versions'},'ValueChangedFcn',@(~,~)app.onMode());
 app.Mode.Layout.Row=2;app.Mode.Layout.Column=3;
@@ -44,8 +60,8 @@ app.RunButton=uibutton(fields,'Text','▶  Chạy','BackgroundColor',app.Ink, ..
 app.RunButton.Layout.Row=2;app.RunButton.Layout.Column=6;
 app.StopButton=uibutton(fields,'Text','Dừng tính','Enable','off','ButtonPushedFcn',@(~,~)app.stopRun());
 app.StopButton.Layout.Row=2;app.StopButton.Layout.Column=7;
-dataControls=uigridlayout(app.MainGrid,[1 14], ...
-    'ColumnWidth',{30,125,25,45,25,75,95,75,40,65,35,45,70,'1x'}, ...
+dataControls=uigridlayout(app.MainGrid,[1 15], ...
+    'ColumnWidth',{30,125,25,45,25,75,95,75,40,65,35,45,70,26,'1x'}, ...
     'ColumnSpacing',7,'Padding',[0 5 0 5],'BackgroundColor','white');
 uilabel(dataControls,'Text','Biến','FontColor',app.Muted);
 app.Variable=uidropdown(dataControls,'Items',{'T'},'ValueChangedFcn',@(~,~)app.markDataDirty());
@@ -63,7 +79,8 @@ app.Seed=uieditfield(dataControls,'numeric','Value',21,'Limits',[0 2^32-1],'Roun
 uilabel(dataControls,'Text','Lặp','FontColor',app.Muted,'FontSize',11);
 app.Repeats=uieditfield(dataControls,'numeric','Value',1,'Limits',[1 20],'RoundFractionalValues','on');
 app.LoadButton=uibutton(dataControls,'Text','Nạp','ButtonPushedFcn',@(~,~)app.loadData());
-app.DataInfo=uilabel(dataControls,'Text','','FontSize',11,'FontColor',app.Muted);
+helpButton(app,dataControls,"data",'Biến, Cột, Từ, n, fs và thời gian nghĩa là gì?');
+app.DataInfo=uilabel(dataControls,'Text','','FontSize',11,'FontColor',app.Muted,'WordWrap','on');
 app.BatchGrid=uigridlayout(app.MainGrid,[1 2],'ColumnWidth',{200,'1x'}, ...
     'Padding',[0 0 0 0],'BackgroundColor','white','Visible','off');
 batchInfo=uigridlayout(app.BatchGrid,[2 2],'ColumnWidth',{'1x',26}, ...
@@ -92,19 +109,22 @@ app.Plan=uigridlayout(app.BatchGrid,[2 4],'RowHeight',{19,31}, ...
     'ColumnWidth',{'1x','1x','1x','1x'},'Padding',[0 0 0 0], ...
     'RowSpacing',4,'ColumnSpacing',14,'BackgroundColor','white');
 
-overview=uigridlayout(app.MainGrid,[4 1],'RowHeight',{30,'1x',18,18}, ...
+overview=uigridlayout(app.MainGrid,[4 1],'RowHeight',{30,'1x',30,20}, ...
     'Padding',[0 0 0 0],'RowSpacing',4,'BackgroundColor','white');overview.Layout.Row=5;
-bar=uigridlayout(overview,[1 10], ...
-    'ColumnWidth',{'1x',100,60,75,48,85,100,95,60,60}, ...
+bar=uigridlayout(overview,[1 14], ...
+    'ColumnWidth',{'fit',26,'1x',100,26,60,75,48,85,110,100,60,60,80}, ...
     'ColumnSpacing',8,'Padding',[0 0 0 0],'BackgroundColor','white');
 uilabel(bar,'Text','Chuỗi thời gian','FontSize',16,'FontWeight','bold','FontColor',app.Ink);
+helpButton(app,bar,"overview",'Cách đọc biểu đồ, vùng A/B, mũi tên và bản đồ toàn chuỗi');
 app.StreamToggle=uicheckbox(bar,'Text','Streaming','Value',false, ...
     'ValueChangedFcn',@(~,~)app.onStreamToggle());
+app.StreamToggle.Layout.Column=4;
 app.StreamToggle.Tooltip='Chỉ Chạy đơn. Phát lần lượt từng mẫu và tìm motif trên toàn bộ dữ liệu đã nhận.';
-uilabel(bar,'Text','Nhịp (s)','FontSize',11,'FontColor',app.Muted);
+streamHelp=helpButton(app,bar,"streaming",'Streaming hoạt động thế nào? Vì sao phải chờ 2m mẫu?');
+rateLabel=uilabel(bar,'Text','Nhịp (s)','FontSize',11,'FontColor',app.Muted);
 app.StreamInterval=uieditfield(bar,'numeric','Value',.5,'Limits',[.01 Inf],'Enable','off');
 app.StreamInterval.Tooltip='Thời gian giữa hai phần tử dataset; mặc định 0,5 s/mẫu. Chỉnh trước khi Chạy, không đổi sampling rate gốc.';
-uilabel(bar,'Text','Cửa sổ','FontSize',11,'FontColor',app.Muted);
+windowLabel=uilabel(bar,'Text','Cửa sổ','FontSize',11,'FontColor',app.Muted);
 app.WindowSize=uieditfield(bar,'numeric','Value',1024,'Limits',[4 Inf], ...
     'RoundFractionalValues','on','ValueChangedFcn',@(~,~)app.changeWindow());
 app.WindowSize.Tooltip='Số mẫu hiển thị; không thay đổi dataset dùng để tìm motif.';
@@ -112,27 +132,69 @@ app.OverviewName=uilabel(bar,'Text','Chưa chạy','FontSize',11,'FontColor',app
 app.ViewState=uilabel(bar,'Text','Xem trước','FontSize',11,'FontColor',app.Muted);
 app.ToA=uibutton(bar,'Text','Tới A','Enable','off','ButtonPushedFcn',@(~,~)app.goToMotif(1));
 app.ToB=uibutton(bar,'Text','Tới B','Enable','off','ButtonPushedFcn',@(~,~)app.goToMotif(2));
+app.FitButton=uibutton(bar,'Text','Xem A+B','Enable','off','Tag','fit-pair', ...
+    'Tooltip','Chỉnh Cửa sổ vừa đủ để thấy cả A và B (chỉ đổi cách xem)', ...
+    'ButtonPushedFcn',@(~,~)app.fitPair());
+% Column 3 is an empty spacer; place the rest explicitly after it.
+barItems={streamHelp,rateLabel,app.StreamInterval,windowLabel,app.WindowSize, ...
+    app.OverviewName,app.ViewState,app.ToA,app.ToB,app.FitButton};
+for k=1:numel(barItems),barItems{k}.Layout.Column=4+k;end
 app.OverviewAxes=uiaxes(overview);app.styleAxes(app.OverviewAxes);
 xlabel(app.OverviewAxes,'Chỉ số mẫu theo file');ylabel(app.OverviewAxes,'Biên độ');
 disableDefaultInteractivity(app.OverviewAxes);app.OverviewAxes.Toolbar.Visible='off';
-app.ViewSlider=uislider(overview,'Limits',[1 2],'Value',1,'MajorTicks',[], ...
+% Whole-selection map: received data only, view box and A/B marks. It sits in
+% a plain panel so its plot box can span the row (a grid cell would reserve
+% tick-label insets) and line up with the plot box of the main chart.
+miniHolder=uipanel(overview,'BorderType','none','BackgroundColor','white', ...
+    'AutoResizeChildren','off','Tag','minimap-holder');
+app.MiniAxes=uiaxes(miniHolder,'Tag','overview-minimap');
+app.MiniAxes.Color=[.985 .986 .99];app.MiniAxes.Box='off';
+app.MiniAxes.XAxis.Visible='off';app.MiniAxes.YAxis.Visible='off';
+disableDefaultInteractivity(app.MiniAxes);app.MiniAxes.Toolbar.Visible='off';
+app.MiniAxes.ButtonDownFcn=@(~,event)app.onMiniClick(event);
+app.MiniAxes.PositionConstraint='innerposition';
+% Normalized units keep the plot box filling the panel before the first fit.
+app.MiniAxes.Units='normalized';app.MiniAxes.InnerPosition=[.04 .07 .95 .86];
+miniHolder.SizeChangedFcn=@(~,~)app.fitMinimap();
+navigation=uigridlayout(overview,[1 2],'ColumnWidth',{'1x',430}, ...
+    'Padding',[0 0 0 0],'ColumnSpacing',12,'BackgroundColor','white');
+app.ViewSlider=uislider(navigation,'Limits',[1 2],'Value',1,'MajorTicks',[], ...
     'MinorTicks',[],'Enable','off','ValueChangingFcn',@(~,e)app.moveView(e.Value), ...
     'ValueChangedFcn',@(~,e)app.moveView(e.Value));
-app.ViewSlider.Tooltip='Kéo xem lại dữ liệu đã nhận sau khi phiên tính kết thúc hoặc đã dừng.';
-app.ViewRange=uilabel(overview,'Text','','FontSize',11,'FontColor',app.Muted);
+app.ViewSlider.Tooltip='Kéo để xem dữ liệu (sau khi Nạp, hoặc sau khi phiên tính kết thúc/đã dừng).';
+app.ViewRange=uilabel(navigation,'Text','','FontSize',11,'FontColor',app.Muted, ...
+    'HorizontalAlignment','right');
 
 comparisons=uigridlayout(app.MainGrid,[2 1],'RowHeight',{28,'1x'}, ...
     'Padding',[0 0 0 0],'RowSpacing',6,'BackgroundColor','white');comparisons.Layout.Row=6;
-toggles=uigridlayout(comparisons,[1 3],'ColumnWidth',{'1x',120,115}, ...
-    'Padding',[0 0 0 0],'BackgroundColor','white');
+toggles=uigridlayout(comparisons,[1 6],'ColumnWidth',{330,'1x',210,105,105,26}, ...
+    'Padding',[0 0 0 0],'ColumnSpacing',10,'BackgroundColor','white');
 uilabel(toggles,'Text','So sánh motif · bấm biểu đồ để xem các bước', ...
     'FontSize',14,'FontWeight','bold','FontColor',app.Ink);
+app.BatchSummary=uilabel(toggles,'Text','','FontSize',11,'FontColor',app.Ink,'Tag','batch-summary');
+app.ResultView=uidropdown(toggles,'Items',{'Xem: Thẻ so sánh','Xem: Bảng vị trí & thời gian'}, ...
+    'ItemsData',{'cards','table'},'Tag','result-view','ValueChangedFcn',@(~,~)app.onResultView());
 app.Overlay=uicheckbox(toggles,'Text','Chồng A/B','Value',true,'ValueChangedFcn',@(~,~)app.plotMotifs());
 app.Normalized=uicheckbox(toggles,'Text','Z-normalize','Value',true,'ValueChangedFcn',@(~,~)app.plotMotifs());
 app.Normalized.Tooltip='Đổi cách vẽ so sánh; phép tìm motif luôn dùng z-normalize.';
+uibutton(toggles,'Text','?','FontWeight','bold','Tag','concept-help-compare', ...
+    'Tooltip','Cách đọc thẻ so sánh / bảng vị trí & thời gian', ...
+    'ButtonPushedFcn',@(~,~)app.showConceptHelp(app.compareTopic()));
 app.Cards=uigridlayout(comparisons,[1 1],'Padding',[0 0 0 0], ...
     'ColumnSpacing',15,'BackgroundColor','white');
+app.Cards.Layout.Row=2;app.Cards.Layout.Column=1;
+app.ResultTable=uitable(comparisons,'ColumnName',{'#','Thuật toán · bản','Trạng thái', ...
+    'A (đầu–cuối)','B (đầu–cuối)','Cách (mẫu)','t_A (từ đầu file)','t_B (từ đầu file)', ...
+    'd_z','r','Runtime (s)'},'RowName',{},'Visible','off','Tag','result-table', ...
+    'ColumnWidth',{32,175,165,105,105,80,120,120,80,80,'auto'}, ...
+    'CellSelectionCallback',@(~,event)app.onTableSelect(event));
+app.ResultTable.Layout.Row=2;app.ResultTable.Layout.Column=1;
 app.Status=uilabel(app.MainGrid,'Text','Sẵn sàng','FontSize',12,'FontColor',app.Muted);app.Status.Layout.Row=7;
 controls={app.Dataset,app.Variable,app.Column,app.First,app.Count,app.M, ...
     app.Seed,app.Repeats,app.Mode,app.Family,app.Version,app.LoadButton,app.StreamToggle,app.StreamInterval,app.WindowSize};
+end
+
+function button=helpButton(app,parent,topic,tooltip)
+button=uibutton(parent,'Text','?','FontWeight','bold','Tag',char("concept-help-"+topic), ...
+    'Tooltip',tooltip,'ButtonPushedFcn',@(~,~)app.showConceptHelp(topic));
 end

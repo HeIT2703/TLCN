@@ -10,10 +10,11 @@ saved=getappdata(axA,'motifdemoPair');
 fresh=isempty(saved) || ~isgraphics(saved.a) || ~isgraphics(saved.b);
 if fresh
     cla(axA);cla(axB);
-    saved.a=line(axA,'XData',1:m,'YData',a,'Color',[.85 .16 .24], ...
+    colors=motifdemo.palette();
+    saved.a=line(axA,'XData',1:m,'YData',a,'Color',colors.A, ...
         'LineWidth',1.8,'DisplayName','A');
     saved.b=line(axA,'XData',1:m,'YData',b,'LineStyle','--', ...
-        'Color',[.59 .12 .23],'LineWidth',1.6,'DisplayName','B');
+        'Color',colors.B,'LineWidth',1.6,'DisplayName','B');
     saved.overlay=[];
 end
 lineA=saved.a;lineB=saved.b;

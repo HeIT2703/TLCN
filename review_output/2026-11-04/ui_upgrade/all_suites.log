@@ -1,0 +1,112 @@
+CHECKCODE_ISSUES=3
+    "D:\Learning\KLCN\Code\ui\MotifDemoApp.m:350 ALIGN This keyword might not be aligned with its matching END on line 352."
+    "D:\Learning\KLCN\Code\ui\MotifDemoApp.m:381 PROP There is a property named 'T'. Did you mean to reference it?"
+    "D:\Learning\KLCN\Code\ui\MotifDemoApp.m:381 MSNU A Code Analyzer message was once suppressed here, but the message is no longer generated."
+
+Running testAlgorithms
+.........
+Done testAlgorithms
+__________
+
+Running testMompVersions
+......
+Done testMompVersions
+__________
+
+Running testAlgorithmHelp
+......
+Done testAlgorithmHelp
+__________
+
+Running testUIState
+......
+Done testUIState
+__________
+
+Running testMainView
+..........
+Done testMainView
+__________
+
+Running testMassCandidateMask
+...MASS_STATOR_REGRESSION pair=[361 30815] distance=0.767746828348054 runtime=41.656
+.
+Done testMassCandidateMask
+__________
+
+Running testDataAndPublicRuns
+..PUBLIC_RUN=eog_sample momp_v9 m=400 pair=[1617 2562] distance=9.707335142 runtime=0.2316
+PUBLIC_RUN=eog_sample stamp m=400 pair=[1617 2562] distance=9.707335142 runtime=1.0703
+PUBLIC_RUN=eog_sample stomp m=400 pair=[1617 2562] distance=9.707335142 runtime=0.2579
+PUBLIC_RUN=penguin_sample momp_v9 m=800 pair=[2199 3226] distance=22.09071556 runtime=0.0889
+PUBLIC_RUN=penguin_sample stamp m=800 pair=[2199 3226] distance=22.09071556 runtime=0.6743
+PUBLIC_RUN=penguin_sample stomp m=800 pair=[2199 3226] distance=22.09071556 runtime=0.1805
+.
+Done testDataAndPublicRuns
+__________
+
+Running testImportedDatasets
+.PREPARED_DEFAULT_SEGMENTS_PASS=71
+.....ECG_PUBLIC_RUN=momp_v9 pair=[660 3280] distance=0.948353720809 runtime=0.24667
+ECG_PUBLIC_RUN=stamp pair=[660 3280] distance=0.948353720809 runtime=0.98121
+ECG_PUBLIC_RUN=stomp pair=[660 3280] distance=0.948353720809 runtime=0.27682
+.
+Done testImportedDatasets
+__________
+
+                                  Name                                   Passed    Failed    Incomplete    Duration      Details   
+    _________________________________________________________________    ______    ______    __________    ________    ____________
+
+    {'testAlgorithms/testAgainstIndependentOracle'                  }    true      false       false         13.811    {11 struct}
+    {'testAlgorithms/testBoundaryAndConstantWindows'                }    true      false       false          1.773    {11 struct}
+    {'testAlgorithms/testExclusionBoundary'                         }    true      false       false        0.26224    {11 struct}
+    {'testAlgorithms/testValidation'                                }    true      false       false        0.16164    {11 struct}
+    {'testAlgorithms/testPruningAndLargerLengths'                   }    true      false       false        0.68092    {11 struct}
+    {'testAlgorithms/testDegeneratePAAAndOffsets'                   }    true      false       false          1.675    {11 struct}
+    {'testAlgorithms/testCancellation'                              }    true      false       false        0.17012    {11 struct}
+    {'testAlgorithms/testStompFullProfileAndTrace'                  }    true      false       false        0.17795    {11 struct}
+    {'testAlgorithms/testBoundedMeasuredTrace'                      }    true      false       false        0.10228    {11 struct}
+    {'testMompVersions/testAllSixAgainstOracle'                     }    true      false       false         2.8638    {11 struct}
+    {'testMompVersions/testTailMotifAndConstantWindows'             }    true      false       false        0.47065    {11 struct}
+    {'testMompVersions/testVersionSpecificExecution'                }    true      false       false        0.68736    {11 struct}
+    {'testMompVersions/testDegenerateProjectionAndLargeOffset'      }    true      false       false        0.74302    {11 struct}
+    {'testMompVersions/testPruningRetainsOriginalWindows'           }    true      false       false        0.60131    {11 struct}
+    {'testMompVersions/testSeedAndCancellation'                     }    true      false       false         0.9638    {11 struct}
+    {'testAlgorithmHelp/testMompHelpCompleteness'                   }    true      false       false        0.11956    {11 struct}
+    {'testAlgorithmHelp/testHelpForOtherExistingFamilies'           }    true      false       false       0.053289    {11 struct}
+    {'testAlgorithmHelp/testHelpButtonsAndVersionBatch'             }    true      false       false         13.889    {11 struct}
+    {'testAlgorithmHelp/testStampHelpCompleteness'                  }    true      false       false       0.063636    {11 struct}
+    {'testAlgorithmHelp/testStampButtonsAndSelectedSources'         }    true      false       false          3.997    {11 struct}
+    {'testAlgorithmHelp/testIntegratedMompHelperLabels'             }    true      false       false       0.040877    {11 struct}
+    {'testUIState/testModeChangeAfterCompletion'                    }    true      false       false         5.8652    {11 struct}
+    {'testUIState/testVersionChangeAfterExport'                     }    true      false       false         4.4091    {11 struct}
+    {'testUIState/testRelatedSelectionCallbacks'                    }    true      false       false         11.244    {11 struct}
+    {'testUIState/testBusyClearPreservesProgress'                   }    true      false       false         3.3941    {11 struct}
+    {'testUIState/testDataChangeAndLoadKeepTheirStatuses'           }    true      false       false         4.4782    {11 struct}
+    {'testUIState/testCancelAndErrorEventsKeepTheirStatuses'        }    true      false       false         3.4069    {11 struct}
+    {'testMainView/testFeaturedDatasetsAreDisplayOnly'              }    true      false       false         3.4554    {11 struct}
+    {'testMainView/testSourceWindowIsOwned'                         }    true      false       false         2.7357    {11 struct}
+    {'testMainView/testHistoryLineIsContinuous'                     }    true      false       false         4.5546    {11 struct}
+    {'testMainView/testPreviewCanBeBrowsed'                         }    true      false       false         3.0213    {11 struct}
+    {'testMainView/testMotifLocationOnOverview'                     }    true      false       false          3.665    {11 struct}
+    {'testMainView/testMinimapShowsOnlyReceivedData'                }    true      false       false         2.6647    {11 struct}
+    {'testMainView/testSingleCardShowsRawAandB'                     }    true      false       false         3.4543    {11 struct}
+    {'testMainView/testTimeUsesManifestRateFromFileStart'           }    true      false       false       0.048088    {11 struct}
+    {'testMainView/testTableAndBatchSummary'                        }    true      false       false         5.4452    {11 struct}
+    {'testMainView/testPlanPreviewAndHelp'                          }    true      false       false          3.746    {11 struct}
+    {'testMassCandidateMask/testExcludedErrorsDoNotAbort'           }    true      false       false        0.14233    {11 struct}
+    {'testMassCandidateMask/testEligibleNegativeStillFails'         }    true      false       false        0.10254    {11 struct}
+    {'testMassCandidateMask/testEligibleNonfiniteStillFails'        }    true      false       false        0.16543    {11 struct}
+    {'testMassCandidateMask/testStatorFullSelfJoin'                 }    true      false       false         52.132    {11 struct}
+    {'testDataAndPublicRuns/testExplicitSegments'                   }    true      false       false        0.11794    {11 struct}
+    {'testDataAndPublicRuns/testDisplayEnvelopeRetainsSpikes'       }    true      false       false       0.012288    {11 struct}
+    {'testDataAndPublicRuns/testPublicDatasetAgreement'             }    true      false       false         2.8331    {11 struct}
+    {'testImportedDatasets/testCatalogSelectionAndOrdering'         }    true      false       false        0.11563    {11 struct}
+    {'testImportedDatasets/testEveryPreparedDefaultSegment'         }    true      false       false        0.84814    {11 struct}
+    {'testImportedDatasets/testECGDigitalSamplesAgainstWFDB212'     }    true      false       false       0.073526    {11 struct}
+    {'testImportedDatasets/testElectricityDecimalAndClientSelection'}    true      false       false       0.071316    {11 struct}
+    {'testImportedDatasets/testMissingValuesAndSessionRowsRetained' }    true      false       false        0.46717    {11 struct}
+    {'testImportedDatasets/testPreparedBoundsAndSignalVariable'     }    true      false       false       0.049242    {11 struct}
+    {'testImportedDatasets/testNewPublicDatasetAlgorithmAgreement'  }    true      false       false         1.6758    {11 struct}
+
+PASSED=51 FAILED=0 INCOMPLETE=0

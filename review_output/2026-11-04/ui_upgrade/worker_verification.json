@@ -1,0 +1,85 @@
+{
+  "single": {
+    "runFolder": "D:\\Learning\\KLCN\\Code\\results\\tp0b595c03_3a8c_42c2_8d23_bb3103fabfaf",
+    "pair": [
+      660,
+      3280
+    ],
+    "distance": 0.9483537208092343,
+    "runtime": 0.6979547,
+    "tableRow": [
+      1,
+      "MOMP · v9",
+      "Exact",
+      "660–839",
+      "3280–3459",
+      "2620",
+      "1.831 s",
+      "9.108 s",
+      "0.94835",
+      "0.99750",
+      "0.6980"
+    ],
+    "csvColumns": [
+      "Algorithm",
+      "Version",
+      "Status",
+      "Index1",
+      "Index2",
+      "Distance",
+      "RuntimeSeconds",
+      "m",
+      "Dataset",
+      "SegmentStart"
+    ]
+  },
+  "families": {
+    "runFolder": "D:\\Learning\\KLCN\\Code\\results\\tpf92f16a7_95fc_4698_be1a_e1c1f0de314b",
+    "summary": "3/3 exact · cùng cặp A 660 · B 3280",
+    "runtimes": [
+      0.7436506,
+      2.497241,
+      1.3197158
+    ]
+  },
+  "versions": {
+    "runFolder": "D:\\Learning\\KLCN\\Code\\results\\tp7c57c292_1158_4842_b2ac_c5fbb00a8df2",
+    "summary": "7/7 exact · cùng cặp A 701 · B 2801",
+    "distances": [
+      0.18194644816987937,
+      0.18194644816987937,
+      0.18194644816987937,
+      0.18194644816987937,
+      0.18194644816987937,
+      0.18194644816987937,
+      0.18194644816987937
+    ],
+    "overviewInnerHeight": 109.55454545454543
+  },
+  "stream": {
+    "runFolder": "D:\\Learning\\KLCN\\Code\\results\\tp4496697b_60a6_4000_a5db_ab56783e7bb2",
+    "observations": 32,
+    "pair": [
+      5041,
+      5045
+    ],
+    "distance": 0,
+    "tableRow": [
+      1,
+      "STOMP · mSTAMP 1D",
+      "Exact trên 48 mẫu",
+      "5041–5044",
+      "5045–5048",
+      "4",
+      "—",
+      "—",
+      "0",
+      "1.00000",
+      "0.0145"
+    ]
+  },
+  "stop": {
+    "soft": "cancelled",
+    "hard": "not_completed"
+  }
+}

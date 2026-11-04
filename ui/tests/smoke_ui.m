@@ -2,7 +2,8 @@ root=fileparts(fileparts(fileparts(mfilename('fullpath'))));addpath(root,fullfil
 app=run_motif_demo(Visible="off");cleanup=onCleanup(@()app.close());drawnow;
 assert(numel(app.T)==4096);
 assert(isequal(app.Family.Items,{'MOMP','STAMP','STOMP'}));
-assert(diff(app.OverviewAxes.XLim)<numel(app.T)-1 && strcmp(app.ViewSlider.Enable,'off'));
+% Offline preview can be browsed right after Nạp (UI upgrade 04/11/2026).
+assert(diff(app.OverviewAxes.XLim)<numel(app.T)-1 && strcmp(app.ViewSlider.Enable,'on'));
 app.Mode.Value='families';app.onMode();assert(numel(app.selectedJobs())==3);
 app.Mode.Value='versions';app.Family.Value='STAMP';app.onFamily();assert(numel(app.selectedJobs())==4);
 app.Mode.Value='families';app.onMode();app.M.Value=128;

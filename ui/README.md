@@ -14,6 +14,12 @@ nguồn và kết quả lịch sử vẫn được giữ.
 
 1. Chọn dataset, biến MAT và cột/kênh; chọn Từ và n. Mặc định n=4096 là
    đoạn demo có ghi rõ. n=0 đọc từ Từ tới hết file, không tự lấy mẫu ít hơn.
+   Các bộ **★ in đậm** là bộ ưu tiên khi trình bày (danh sách trong
+   `+motifdemo/featuredDatasets.m`); dấu ★ chỉ là hiển thị, không đổi
+   `SOURCES.json`, thứ tự hay dữ liệu. Sau khi **Nạp**, dòng thông tin ghi
+   đoạn đã chọn, kênh/đơn vị và, nếu manifest có `samplingHz`, tần số lấy
+   mẫu và độ dài đoạn. Có thể kéo thanh trượt hoặc bấm bản đồ toàn chuỗi để
+   xem dữ liệu ngay khi chưa chạy (chế độ offline).
 2. Nhập m, chọn Chạy đơn / Batch thuật toán / Batch phiên bản. Batch thuật
    toán chọn một bản mỗi nhóm; mặc định MOMP, STAMP, STOMP. Batch phiên bản
    có MOMP v2/v3/v4/v5/v6/v9 và v9_score bổ sung, hoặc STAMP
@@ -36,20 +42,38 @@ nguồn và kết quả lịch sử vẫn được giữ.
    Nét nối được vẽ dần sau khi hai mẫu đã đến, nên đầu nét trễ tối đa một
    nhịp so với số mẫu đã nhận; không đọc mẫu tương lai. Dữ liệu tìm motif
    luôn giữ nguyên giá trị. Nét vẽ được tái sử dụng để hạn chế giật.
-4. Nhấn Chạy. Mỗi job có thẻ A/B riêng và trạng thái Chờ/Đang tính/Exact.
+4. Trước khi chạy, vùng thẻ liệt kê các job sẽ chạy theo thứ tự tuần tự,
+   kèm ghi chú bản mã và nút **?**. Nhấn Chạy. Mỗi job có thẻ A/B riêng và
+   trạng thái Chờ/Đang tính/Exact. Dòng đầu thẻ ghi vị trí A/B theo file,
+   khoảng cách B − A và thời gian t = (chỉ số − 1)/fs tính từ đầu file khi
+   manifest có fs (không đoán fs từ tên file). **Chạy đơn**: thẻ có ba ô
+   *A gốc*, *B gốc* (cùng thang biên độ, trục chỉ số theo file) và *Chồng
+   A/B* căn 1:m. Thẻ đang được biểu đồ theo dõi có viền đậm. Dòng tóm tắt
+   cho biết số job exact và các job có cùng cặp A/B hay không. Ô **Xem: Bảng
+   vị trí & thời gian** đổi sang bảng: thuật toán, trạng thái, A, B, khoảng
+   cách, t_A, t_B, d_z, r, runtime; chọn một hàng để biểu đồ chuyển tới cặp
+   đó.
    Cặp hiện trong lúc tính là tạm thời. Khi xong, thẻ ghi vị trí A/B,
    d_z, tương quan r và runtime (median nếu lặp). Runtime worker startup,
    nạp dữ liệu và vẽ UI được tách khỏi runtime tính. Realtime ghi rõ
    **Exact trên N mẫu**, nhịp và độ trễ; exact áp dụng cho prefix đó.
    Streaming chỉ có một job. Nếu thời gian tính dài hơn nhịp phát, lượt
    sau dùng prefix mới nhất đã đến, không tích lũy hàng đợi các mốc cũ.
-5. Bật/tắt **Chồng A/B** và **Z-normalize** để đổi cách vẽ trên tất cả thẻ.
+5. A là đường **đỏ nét liền**, B là đường **xanh đậm nét đứt** (màu và kiểu
+   nét cùng phân biệt; cặp màu đã kiểm tra cho người mù màu).
+   Bật/tắt **Chồng A/B** và **Z-normalize** để đổi cách vẽ trên tất cả thẻ.
    Khi tắt chồng, thẻ vẫn có A và B tách riêng, cùng thang biên độ. Phép tìm
    motif luôn dùng z-normalize, không thay theo checkbox hiển thị.
-6. Khi phiên tính kết thúc hoặc đã dừng, kéo thanh ngang để xem chuỗi
-   theo từng cửa sổ. **Cửa sổ** là số mẫu nhìn thấy, không đổi input. Bấm
-   **Tới A / Tới B** để xem vùng motif của thẻ đang chọn. Chỉ phần motif
-   nằm trong cửa sổ hiện tại được tô đỏ.
+6. Khi có kết quả, biểu đồ chuỗi thời gian tự canh khung: thấy cả A và B
+   nếu vừa Cửa sổ, nếu không thì canh giữa A. Vùng motif được tô nền (A
+   đỏ, B xanh) kèm nhãn vị trí và thời gian; motif nằm ngoài khung có mũi
+   tên ở mép (ví dụ **B 2801 →**). Dải **bản đồ toàn chuỗi** dưới biểu đồ
+   vẽ toàn bộ đoạn đã chọn, ô xám là phần đang xem, hai vạch là A và B;
+   bấm vào dải để nhảy tới vị trí đó. Kéo thanh ngang để xem theo từng cửa
+   sổ (sau khi Nạp ở chế độ offline, hoặc khi phiên tính kết thúc/đã dừng).
+   **Cửa sổ** là số mẫu nhìn thấy, không đổi input. **Tới A / Tới B** đưa
+   khung xem tới từng motif; **Xem A+B** chỉnh Cửa sổ vừa đủ thấy cả hai.
+   Streaming chỉ vẽ phần dữ liệu đã nhận, kể cả trên bản đồ toàn chuỗi.
 7. Bấm biểu đồ hoặc **Chi tiết** của thẻ: popup riêng của bản mã đó hiện A,
    B trên chỉ số theo file, overlay căn 1:m, các bước thuật toán và lịch sử
    checkpoint đo thực. Chọn bước để đọc giải thích; kéo mốc để xem cặp tạm
@@ -66,8 +90,19 @@ dataset/m/bản mã hoặc chạy mới dọn popup cũ. Đổi chế độ, b�
 hoặc lựa chọn batch cũng xóa kết quả, khóa Xuất CSV và đặt trạng thái
 về **Chưa chạy**; thông báo hoàn tất/xuất của lượt cũ không còn hiển thị.
 
-Không còn hai ô phóng to A/B, mũi tên và biểu đồ runtime trên màn hình
-chính. Popup chứa các đồ thị chi tiết; mỗi thẻ vẫn có runtime để so sánh.
+Màn hình chính không có biểu đồ runtime (dễ bị đọc như benchmark); mỗi thẻ
+và bảng có runtime của lượt chạy. Popup Chi tiết vẫn chứa A gốc, B gốc,
+chồng A/B, các bước và đường lịch sử checkpoint (chỉ nối các mốc có cặp
+hợp lệ).
+
+### Nút ? để giải trình
+
+Ngoài **?** của từng bản mã, mỗi vùng có một nút **?** mở cửa sổ giải thích
+bằng tiếng Việt (`+motifdemo/conceptHelp.m`): bài toán (self-join,
+z-normalize, exclusion floor(m/2), d_z, r, d_z² = 2m(1 − r)), độ dài m, chọn
+dữ liệu/thời gian, cách đọc biểu đồ, so sánh A/B, bảng vị trí & thời gian và
+streaming. Cửa sổ được dùng lại theo chủ đề và đóng cùng ứng dụng; cửa sổ
+**Nguồn & tác giả** cũng chỉ mở một lần và đóng cùng ứng dụng.
 
 ## Bản tích hợp và nguồn
 
@@ -161,6 +196,15 @@ m=180 trả [660, 3280], d_z=0.948353720809; profile và cặp không đổi v�
 Seed 21/777. Đã xem năm ảnh native và kiểm tra 92 hash được bảo vệ.
 Không thay công thức, mã nguồn, catalog hoặc version bản tích hợp.
 Xem [bản ghi trợ giúp STOMP](../review_output/2026-11-04/stomp_help/COMPLETION.md).
+
+**Nâng cấp trình bày, ngày 04/11/2026:** dải tô và mũi tên chỉ vị trí A/B,
+bản đồ toàn chuỗi, Xem A+B, thẻ Chạy đơn ba ô (A gốc, B gốc, chồng), bảng vị
+trí & thời gian, dataset ★, các nút ? giải thích khái niệm; sửa vòng đời cửa
+sổ Nguồn & tác giả và đường lịch sử đo trong popup. 8 suite đạt **51/51**
+(thêm `testMainView`); worker thật cho MIT-BIH record 100, m=180 vẫn trả
+[660, 3280], d_z=0.948353720809; streaming, dừng và buộc dừng đạt. Không
+đổi thuật toán, worker, catalog hay schema CSV. Xem
+[bản ghi nâng cấp UI](../review_output/2026-11-04/ui_upgrade/COMPLETION.md).
 
 Để chạy lại các kiểm tra:
 

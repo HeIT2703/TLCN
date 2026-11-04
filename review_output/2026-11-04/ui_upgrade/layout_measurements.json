@@ -1,0 +1,112 @@
+[
+  {
+    "name": "01-single-preview-1460",
+    "size": [
+      1460,
+      900
+    ],
+    "overviewInnerHeight": 215.84545454545452,
+    "miniInnerHeight": 29.457013574660632,
+    "cardsHeight": 266.45454545454544
+  },
+  {
+    "name": "02-single-ecg-after-run-1460",
+    "size": [
+      1460,
+      900
+    ],
+    "overviewInnerHeight": 215.84545454545452,
+    "miniInnerHeight": 26,
+    "cardsHeight": 266.45454545454544
+  },
+  {
+    "name": "03-single-ecg-after-run-1180",
+    "size": [
+      1180,
+      780
+    ],
+    "overviewInnerHeight": 153.19090909090912,
+    "miniInnerHeight": 26,
+    "cardsHeight": 211.90909090909091
+  },
+  {
+    "name": "04-single-ecg-fit-AB-1460",
+    "size": [
+      1460,
+      900
+    ],
+    "overviewInnerHeight": 215.84545454545452,
+    "miniInnerHeight": 26,
+    "cardsHeight": 266.45454545454544
+  },
+  {
+    "name": "05-families-ecg-1460",
+    "size": [
+      1460,
+      900
+    ],
+    "overviewInnerHeight": 180.93636363636364,
+    "miniInnerHeight": 26,
+    "cardsHeight": 237.36363636363637
+  },
+  {
+    "name": "06-families-ecg-1180",
+    "size": [
+      1180,
+      780
+    ],
+    "overviewInnerHeight": 118.28181818181818,
+    "miniInnerHeight": 26,
+    "cardsHeight": 182.81818181818181
+  },
+  {
+    "name": "07-families-table-1460",
+    "size": [
+      1460,
+      900
+    ],
+    "overviewInnerHeight": 180.93636363636364,
+    "miniInnerHeight": 26,
+    "cardsHeight": 237.36363636363637
+  },
+  {
+    "name": "08-versions-plan-1180",
+    "size": [
+      1180,
+      780
+    ],
+    "overviewInnerHeight": 109.55454545454543,
+    "miniInnerHeight": 26,
+    "cardsHeight": 175.54545454545453
+  },
+  {
+    "name": "09-versions-plan-1460",
+    "size": [
+      1460,
+      900
+    ],
+    "overviewInnerHeight": 172.20909090909089,
+    "miniInnerHeight": 26,
+    "cardsHeight": 230.09090909090907
+  },
+  {
+    "name": "10-versions-after-run-1180",
+    "size": [
+      1180,
+      780
+    ],
+    "overviewInnerHeight": 109.55454545454543,
+    "miniInnerHeight": 26,
+    "cardsHeight": 175.54545454545453
+  },
+  {
+    "name": "11-versions-after-run-1460",
+    "size": [
+      1460,
+      900
+    ],
+    "overviewInnerHeight": 172.20909090909089,
+    "miniInnerHeight": 26,
+    "cardsHeight": 230.09090909090907
+  }
+]
