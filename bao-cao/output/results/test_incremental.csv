@@ -1,0 +1,8 @@
+name,passed,failed,duration_s
+testEveryPrefixMatchesOracle,1,0,1.2495021
+testBatchAppendEqualsSingleSamples,1,0,0.0899809
+testProfileMatchesBruteForce,1,0,0.0702528
+testConstantWindowsResyncAndOffset,1,0,0.1112586
+testLongSeriesAgainstStomp,1,0,0.4920085
+testInputGuards,1,0,0.1324834
+testUIIncrementalStreaming,1,0,19.5317796

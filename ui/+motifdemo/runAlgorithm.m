@@ -19,7 +19,7 @@ root=fileparts(fileparts(fileparts(mfilename('fullpath'))));
 integration=fullfile(root,'ui','integrations',entry.family);
 if startsWith(string(id),"mass_"), integration=fullfile(root,'ui','integrations','MASS'); end
 previousPath=path; cleanupPath=onCleanup(@()path(previousPath));
-addpath(integration,'-begin');
+if isfolder(integration), addpath(integration,'-begin'); end
 previousRng=rng; cleanupRng=onCleanup(@()rng(previousRng)); rng(options.Seed,'twister');
 c=struct('cancelFile',options.CancelFile,'sink',options.Sink,'clock',tic,'last',-inf, ...
     'phase',"",'trace',{{}},'traceCompactions',0);
@@ -46,6 +46,12 @@ switch string(id)
     case "stomp"
         [P,I,detail]=stomp_mstamp_ui(T,m,valid);
         P(~valid)=inf;[distance,i]=min(P);pair=[i,I(i)];
+    case "stream_incr"
+        % Replay the whole input through the streaming engine, sample by sample.
+        engine=motifdemo.IncrementalMotif(m,numel(T));
+        for s=1:numel(T),engine.append(T(s));end
+        distance=engine.Best;pair=engine.Pair;
+        detail=struct('updates',engine.Updates,'resyncs',engine.Resyncs,'maxDrift',engine.MaxDrift);
 end
 runtime=toc(started);
 pair=sort(pair(:)');

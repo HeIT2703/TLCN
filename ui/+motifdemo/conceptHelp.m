@@ -94,9 +94,10 @@ switch topic
         title="Streaming · mô phỏng dữ liệu đến dần";
         lines=[
             "Ứng dụng phát lại dataset đã chọn: mỗi Nhịp (giây) đến thêm đúng một mẫu. Không nối cảm biến thật."
-            "Mỗi lượt, thuật toán tính lại trên toàn bộ phần dữ liệu đã nhận (prefix); đây không phải cập nhật incremental từng mẫu."
-            "Cần ít nhất 2·m mẫu mới bắt đầu tìm motif. Ví dụ m = 128, nhịp 0.5 s: khoảng 128 s chỉ để thu 256 mẫu."
-            "Nếu tính lâu hơn nhịp, lượt sau lấy prefix mới nhất, không xếp hàng các prefix cũ."
+            "Cơ chế mặc định “Gia tăng chính xác”: mỗi mẫu mới chỉ tính khoảng cách của đoạn mới tới các đoạn cũ (O(n) mỗi mẫu) ngay trong giao diện; motif luôn exact trên phần đã nhận."
+            "Vì sao đúng: thêm một mẫu chỉ sinh một đoạn mới, các cặp cũ không đổi khoảng cách, nên motif mới = min(motif cũ, cặp tốt nhất có đoạn mới). Vẫn phải giữ dữ liệu thô để so đoạn mới với mọi đoạn cũ."
+            "Cơ chế “Tính lại bằng worker”: một MATLAB con chạy lại thuật toán đã chọn trên toàn bộ prefix mỗi lượt; nếu tính lâu hơn nhịp, lượt sau lấy prefix mới nhất. Dùng để kiểm chứng với MOMP/STAMP/STOMP."
+            "Cần đủ m + floor(m/2) + 1 mẫu mới có cặp hợp lệ đầu tiên (chế độ worker chờ 2·m mẫu)."
             "“Exact trên N mẫu” là kết quả đúng cho N mẫu đầu, chưa phải cho toàn bộ dataset. Trễ: thời gian từ lúc prefix đến tới lúc có kết quả."
             "Trục thời gian là thời gian phát demo, không phải thời gian đo thật của tín hiệu (ECG, PAMAP2…)."
             "Biểu đồ và bản đồ toàn chuỗi chỉ vẽ dữ liệu đã nhận; không lộ mẫu tương lai."

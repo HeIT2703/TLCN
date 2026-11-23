@@ -41,5 +41,13 @@ switch string(r.family)
         if isfield(r.detail,'recurrenceRows')
             descriptions(3)=descriptions(3)+sprintf(' Run này: %d hàng FFT, %d hàng truy hồi.',r.detail.fftRows,r.detail.recurrenceRows);
         end
+    case "STREAM"
+        info=motifdemo.algorithmInfo(r.id);
+        titles=["1 · Lưu mẫu & thống kê","2 · Đoạn mới","3 · Cập nhật hiệp phương sai","4 · Khoảng cách tới đoạn cũ","5 · Best-so-far","6 · Chống trôi số"];
+        descriptions=info.steps;descriptions(1)=common+" "+descriptions(1);
+        if isfield(r,'detail') && isfield(r.detail,'updates')
+            descriptions(6)=descriptions(6)+sprintf(' Lượt này: %d lần cập nhật, %d lần tính lại, độ trôi lớn nhất %.2g (đơn vị tương quan).', ...
+                r.detail.updates,r.detail.resyncs,r.detail.maxDrift);
+        end
 end
 end

@@ -35,6 +35,10 @@ classdef MotifDemoApp < handle
         SelectionBoxes = gobjects(0)
         StreamToggle
         StreamInterval
+        StreamEngine
+        Engine = []
+        IncrementalMode = false
+        EngineCost = zeros(1,3)   % [mẫu đã xử lý, tổng giây, giây của lần gần nhất]
         StreamTimer = []
         Streaming = false
         RealtimeMode = false
@@ -304,8 +308,8 @@ classdef MotifDemoApp < handle
                     end
                 end
             end
-            app.StreamInterval.Enable='off';
-            if mode=="single" && app.StreamToggle.Value,app.StreamInterval.Enable='on';end
+            app.StreamInterval.Enable='off';app.StreamEngine.Enable='off';
+            if mode=="single" && app.StreamToggle.Value,app.StreamInterval.Enable='on';app.StreamEngine.Enable='on';end
             entry=app.Catalog([app.Catalog.id]==string(app.Version.Value));
             app.Version.Tooltip=char(entry.note);
             % In Batch thuật toán the main version picker is locked; each group
@@ -319,9 +323,9 @@ classdef MotifDemoApp < handle
             if string(app.Mode.Value)~="single",app.StreamToggle.Value=false;end
             if app.StreamToggle.Value
                 app.PreviewWindow=app.WindowSize.Value;app.WindowSize.Value=64;
-                app.StreamInterval.Enable='on';
+                app.StreamInterval.Enable='on';app.StreamEngine.Enable='on';
             else
-                app.WindowSize.Value=app.PreviewWindow;app.StreamInterval.Enable='off';
+                app.WindowSize.Value=app.PreviewWindow;app.StreamInterval.Enable='off';app.StreamEngine.Enable='off';
             end
             app.clearResults();
         end
@@ -330,6 +334,7 @@ classdef MotifDemoApp < handle
             if app.Running,return;end
             app.stopStream();app.closeDetails();app.CanBrowse=false;app.ViewStart=1;
             app.RealtimeMode=false;app.StreamEpoch=NaN;app.ReceivedCount=0;
+            app.IncrementalMode=false;app.Engine=[];app.EngineCost=zeros(1,3);
             app.StreamYLimits=[];app.ViewRangeNow=[1 1];app.PendingFinish="";
             app.PendingOverview=false;
             app.RunSource=[];app.StreamErrors={};
@@ -367,6 +372,8 @@ classdef MotifDemoApp < handle
                 if app.StreamToggle.Value && (string(app.Mode.Value)~="single" || numel(ids)~=1)
                     error('motifdemo:StreamSingle','Streaming chỉ hỗ trợ chế độ Chạy đơn với một bản mã.');
                 end
+                incremental=app.StreamToggle.Value && string(app.StreamEngine.Value)=="incremental";
+                if incremental,ids="stream_incr";end
                 if isempty(app.T) && ~app.loadData(),return;end
                 motifdemo.validateInput(app.T,app.M.Value);
                 app.clearResults();app.JobIds=ids;app.Results=cell(1,numel(ids));
@@ -376,6 +383,7 @@ classdef MotifDemoApp < handle
                 if app.RealtimeMode
                     app.RunData=app.RunSource(1:0);app.RunMetadata.n=0;app.RunMetadata.last=app.RunMetadata.first-1;
                 end
+                if incremental,app.startIncremental();return;end
                 runRoot=fullfile(app.Root,'results');if ~isfolder(runRoot),mkdir(runRoot);end
                 app.RunFolder=string(tempname(runRoot));mkdir(app.RunFolder);
                 T=app.RunSource;meta=app.Metadata; %#ok<NASGU>
@@ -407,6 +415,58 @@ classdef MotifDemoApp < handle
             end
         end
 
+        function startIncremental(app)
+            % Exact incremental streaming inside the UI process: no worker,
+            % no files. Every received sample updates the Top-1 motif in O(n).
+            app.IncrementalMode=true;app.RunFolder="";app.Process=[];
+            app.Engine=motifdemo.IncrementalMotif(app.RunLength,numel(app.RunSource));
+            app.EngineCost=zeros(1,3);
+            app.Running=true;app.RunClock=tic;app.EventCount=0;
+            app.LastProgress=struct;app.setBusy(true);app.LastEventPoll=-Inf;
+            app.StreamEpoch=motifdemo.utcSeconds();
+            app.Status.Text=sprintf(['Streaming gia tăng · 1 mẫu mỗi %g s · mỗi mẫu mới chỉ tính khoảng cách ' ...
+                'của đoạn mới tới các đoạn cũ · motif exact trên phần đã nhận'],app.PlaybackInterval);
+            app.refreshResults();
+            for k=1:numel(app.CardStatuses)
+                app.CardStatuses{k}.Text='Đang thu thập dữ liệu';
+                app.setCardWait(k,sprintf('Đang thu thập · cần ít nhất %d mẫu cho cặp đầu tiên', ...
+                    app.RunLength+floor(app.RunLength/2)+1));
+            end
+            app.startStream();
+            app.PollTimer=timer('ExecutionMode','fixedRate','Period',.05,'BusyMode','drop', ...
+                'TimerFcn',@(~,~)app.poll(false),'ErrorFcn',@(~,event)app.timerFailed(event));
+            start(app.PollTimer);
+        end
+
+        function ingestIncremental(app,previous,count)
+            % Feed the newly arrived samples to the engine and publish the
+            % exact result for the received prefix.
+            started=tic;app.Engine.append(app.RunSource(previous+1:count));cost=toc(started);
+            app.EngineCost=[app.EngineCost(1)+count-previous,app.EngineCost(2)+cost,cost];
+            if ~app.Engine.hasPair(),return;end
+            m=app.RunLength;pair=sort(app.Engine.Pair);
+            za=motifdemo.normalize(app.RunSource(pair(1):pair(1)+m-1));
+            zb=motifdemo.normalize(app.RunSource(pair(2):pair(2)+m-1));
+            entry=app.Catalog([app.Catalog.id]=="stream_incr");
+            snapshot=app.StreamEpoch+count*app.PlaybackInterval;
+            perSample=app.EngineCost(2)/max(1,app.EngineCost(1));
+            r=struct('id',entry.id,'family',entry.family,'version',entry.version, ...
+                'author',entry.author,'source',entry.source,'sourceFile',entry.file, ...
+                'status',"completed",'exact',true,'pair',pair,'distance',norm(za-zb), ...
+                'algorithmDistance',app.Engine.Best,'correlation',dot(za,zb)/m,'runtime',cost, ...
+                'n',count,'m',m,'exclusionZone',floor(m/2),'seed',NaN, ...
+                'detail',struct('updates',app.Engine.Updates,'resyncs',app.Engine.Resyncs, ...
+                'maxDrift',app.Engine.MaxDrift,'costPerSample',perSample),'trace',{{}}, ...
+                'streamTick',count,'streamStartedAt',app.StreamEpoch,'streamSnapshotAt',snapshot, ...
+                'streamSourceN',numel(app.RunSource),'streamSamplesPerTick',1, ...
+                'streamInterval',app.PlaybackInterval,'executionMode',"incremental", ...
+                'streamComputedAt',motifdemo.utcSeconds(),'streamLatency',cost, ...
+                'globalPair',pair+app.RunMetadata.first-1);
+            r.dataset=app.RunMetadata;
+            app.Results{1}=r;app.CurrentResult=r;
+            app.OverviewPair=pair;app.OverviewName.Text=char(entry.family+" · "+entry.version);
+        end
+
         function setBusy(app,busy)
             value='on';if busy,value='off';end
             for k=1:numel(app.Controls),app.Controls{k}.Enable=value;end
@@ -419,10 +479,10 @@ classdef MotifDemoApp < handle
             else
                 app.StopButton.Enable='off';
                 if string(app.Mode.Value)~="single",app.Version.Enable='off';end
-                app.StreamToggle.Enable='off';app.StreamInterval.Enable='off';
+                app.StreamToggle.Enable='off';app.StreamInterval.Enable='off';app.StreamEngine.Enable='off';
                 if string(app.Mode.Value)=="single"
                     app.StreamToggle.Enable='on';
-                    if app.StreamToggle.Value,app.StreamInterval.Enable='on';end
+                    if app.StreamToggle.Value,app.StreamInterval.Enable='on';app.StreamEngine.Enable='on';end
                 end
                 if string(app.Mode.Value)=="families",app.Family.Enable='off';end
                 [~,~,ext]=fileparts(app.Dataset.Value);
@@ -436,6 +496,14 @@ classdef MotifDemoApp < handle
             if ~app.Running,return;end
             if app.Updating,app.PendingStops=app.PendingStops+1;return;end
             app.Updating=true;cleanup=onCleanup(@()app.endUpdate());
+            if app.IncrementalMode
+                if app.Streaming,app.streamTick();app.stopStream();end
+                message='Đã dừng streaming gia tăng · chưa nhận mẫu nào có cặp hợp lệ';
+                if ~isempty(app.Results) && ~isempty(app.Results{1})
+                    message=sprintf('Đã dừng streaming gia tăng · giữ motif exact trên %d mẫu đã nhận',app.Results{1}.n);
+                end
+                app.finishRun(message);return;
+            end
             file=fullfile(app.RunFolder,'cancel');
             if ~isfile(file)
                 fclose(fopen(file,'w'));
@@ -469,6 +537,8 @@ classdef MotifDemoApp < handle
                     app.finishRun(app.PendingFinish);return;
                 end
             end
+            % The incremental engine runs in this process: no worker, no log.
+            if app.IncrementalMode,return;end
             % Animation and ingestion share one timer. Disk/process polling
             % stays at 4 Hz instead of being repeated at every visual frame.
             if ~force && now-app.LastEventPoll<.25,return;end
@@ -832,7 +902,14 @@ classdef MotifDemoApp < handle
                 if isfield(r,'runtimes') && numel(r.runtimes)>1
                     app.CardStatuses{k}.Text=sprintf('Exact · median của %d lần · bấm để xem',numel(r.runtimes));
                 end
-                if isfield(r,'streamTick')
+                if isfield(r,'executionMode') && string(r.executionMode)=="incremental"
+                    app.CardMetrics{k}.Text=sprintf('d_z %.5g  ·  r %.5f  ·  %.3f ms/mẫu',r.distance,r.correlation, ...
+                        1000*r.detail.costPerSample);
+                    app.CardStatuses{k}.Text=sprintf('Exact trên %d mẫu · cập nhật gia tăng',r.n);
+                    app.CardStatuses{k}.Tooltip=sprintf(['Motif chính xác trên %d mẫu đã nhận (tới mẫu %d của file). ' ...
+                        'Lần cập nhật gần nhất %.3f ms; %d lần tính lại chống trôi, độ trôi lớn nhất %.2g.'], ...
+                        r.n,app.RunMetadata.first+r.n-1,1000*r.runtime,r.detail.resyncs,r.detail.maxDrift);
+                elseif isfield(r,'streamTick')
                     age=r.streamLatency;
                     if app.Running,age=max(0,motifdemo.utcSeconds()-r.streamSnapshotAt);end
                     app.CardStatuses{k}.Text=sprintf('Exact trên %d mẫu · nhịp %d · trễ %.1f s',r.n,r.streamTick,age);
@@ -1347,7 +1424,7 @@ classdef MotifDemoApp < handle
 
         function startStream(app)
             if ~app.Running || ~app.RealtimeMode || ~isfinite(app.StreamEpoch),return;end
-            if isfile(fullfile(app.RunFolder,'cancel')),return;end
+            if strlength(string(app.RunFolder))>0 && isfile(fullfile(app.RunFolder,'cancel')),return;end
             app.stopStream();app.ViewStart=1;app.Streaming=true;
             [app.ViewRangeNow,~]=motifdemo.streamViewport(0,round(app.WindowSize.Value),0,app.PlaybackInterval);
             app.drawOverview(app.OverviewPair);
@@ -1372,6 +1449,15 @@ classdef MotifDemoApp < handle
             else,app.StreamYLimits=[min(app.StreamYLimits(1),newLimits(1)) max(app.StreamYLimits(2),newLimits(2))];end
             app.ReceivedCount=count;app.RunData=app.RunSource(1:count);
             app.RunMetadata.n=count;app.RunMetadata.last=app.RunMetadata.first+count-1;
+            if app.IncrementalMode && ~isempty(app.Engine)
+                app.ingestIncremental(previous,count);
+                if count==numel(app.RunSource) && strlength(app.PendingFinish)==0
+                    app.PendingFinish=string(sprintf(['Hoàn tất streaming gia tăng · %d mẫu · trung bình %.3f ms/mẫu ' ...
+                        '· motif exact trên toàn bộ dữ liệu đã nhận'],count, ...
+                        1000*app.EngineCost(2)/max(1,app.EngineCost(1))));
+                    if ~app.Streaming,app.finishRun(app.PendingFinish);return;end
+                end
+            end
             if ~app.Streaming,app.ViewStart=max(1,count-round(app.WindowSize.Value)+1);end
             % Age and processed-prefix labels must follow data arrival even
             % while a slower algorithm is still working on an older prefix.
@@ -1474,7 +1560,7 @@ classdef MotifDemoApp < handle
             app.HelpWindows={};
             if ~isempty(app.SourceWindow) && isgraphics(app.SourceWindow),delete(app.SourceWindow);end
             app.SourceWindow=[];
-            if app.Running
+            if app.Running && strlength(string(app.RunFolder))>0
                 fclose(fopen(fullfile(app.RunFolder,'cancel'),'w'));
                 app.terminateWorker();
             end

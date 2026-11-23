@@ -27,7 +27,7 @@ T(3:6)=q;T(9:12)=q+.05*randn(4,1);T(41:44)=later;T(45:48)=later;
 checked=0;rounds=0;
 for family=["MOMP","STAMP","STOMP"]
     app.Mode.Value='single';app.Family.Value=char(family);app.onFamily();app.M.Value=4;
-    fixture(app,T);app.StreamToggle.Value=true;app.StreamInterval.Value=.12;
+    fixture(app,T);app.StreamToggle.Value=true;app.StreamEngine.Value='worker';app.StreamInterval.Value=.12;
     app.startRun();assert(app.Running && app.RealtimeMode && isempty(app.RunData));
     assert(isscalar(app.JobIds) && isempty(app.StreamTimer));
     waitFor(app,120,T);
@@ -68,7 +68,7 @@ assert(oracle(T(1:min(prefixes)),4)>1e-4 && oracle(T,4)<1e-8);
 fprintf('STREAMING_PREFIX_ORACLE_PASS=%d PREFIXES=%d\nSTREAMING_FUTURE_DATA_ISOLATION_PASS=1\n',checked,rounds);
 % Stop during collection: no fabricated motif, reception stays frozen.
 app.Mode.Value='single';app.Family.Value='MOMP';app.onFamily();app.M.Value=8;
-fixture(app,T);app.StreamToggle.Value=true;app.StreamInterval.Value=.5;app.startRun();started=tic;
+fixture(app,T);app.StreamToggle.Value=true;app.StreamEngine.Value='worker';app.StreamInterval.Value=.5;app.startRun();started=tic;
 while app.ReceivedCount<2 && app.Running && toc(started)<60,drawnow;pause(.02);end
 assert(app.Running && app.ReceivedCount<16 && isempty(app.Results{1}));
 app.stopRun();frozen=app.ReceivedCount;waitFor(app,30,T);
@@ -77,7 +77,7 @@ assert(~app.Results{1}.exact && isempty(app.StreamTimer) && isempty(app.PollTime
 fprintf('STREAMING_WAITING_STOP_PASS=1 RECEIVED=%d\n',frozen);
 % Stop after an exact result, before reaching the end of the dataset.
 app.M.Value=4;app.clearResults();fixture(app,T);
-app.StreamToggle.Value=true;app.StreamInterval.Value=.2;app.startRun();started=tic;
+app.StreamToggle.Value=true;app.StreamEngine.Value='worker';app.StreamInterval.Value=.2;app.startRun();started=tic;
 while app.Running && toc(started)<60
     drawnow;pause(.02);
     if ~isempty(app.Results{1}) && app.Results{1}.status=="completed",break;end

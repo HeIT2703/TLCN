@@ -1,0 +1,137 @@
+[exp10] EOG50    top1    n=  1024  median 0.009 ms  p95 0.012 ms  d=21.22285183  |err|=3.6e-15
+[exp10] EOG50    top1    n=  4096  median 0.120 ms  p95 0.227 ms  d=10.62816813  |err|=1.2e-14
+[exp10] EOG50    top1    n= 16384  median 0.116 ms  p95 0.179 ms  d=7.69247654  |err|=9.4e-14
+[exp10] EOG50    top1    n= 65536  median 0.473 ms  p95 0.672 ms  d=4.44171028  |err|=8.9e-14
+[exp10] EOG50    profile n=  1024  median 0.012 ms  p95 0.013 ms  d=21.22285183  |err|=3.6e-15
+[exp10] EOG50    profile n=  4096  median 0.075 ms  p95 0.485 ms  d=10.62816813  |err|=1.2e-14
+[exp10] EOG50    profile n= 16384  median 0.146 ms  p95 0.252 ms  d=7.69247654  |err|=9.4e-14
+[exp10] EOG50    profile n= 65536  median 0.577 ms  p95 0.842 ms  d=4.44171028  |err|=8.9e-14
+[exp10] MITDB100 top1    n=  1024  median 0.008 ms  p95 0.010 ms  d=7.27108967  |err|=8.9e-16
+[exp10] MITDB100 top1    n=  4096  median 0.065 ms  p95 0.189 ms  d=3.76296625  |err|=2.6e-14
+[exp10] MITDB100 top1    n= 16384  median 0.121 ms  p95 0.209 ms  d=3.19619513  |err|=2.2e-15
+[exp10] MITDB100 top1    n= 65536  median 0.505 ms  p95 0.769 ms  d=2.19132113  |err|=4.0e-13
+[exp10] MITDB100 profile n=  1024  median 0.010 ms  p95 0.011 ms  d=7.27108967  |err|=8.9e-16
+[exp10] MITDB100 profile n=  4096  median 0.050 ms  p95 0.169 ms  d=3.76296625  |err|=2.6e-14
+[exp10] MITDB100 profile n= 16384  median 0.121 ms  p95 0.205 ms  d=3.19619513  |err|=2.2e-15
+[exp10] MITDB100 profile n= 65536  median 0.601 ms  p95 1.077 ms  d=2.19132113  |err|=4.0e-13
+[exp10] t¡nh li c prefix: EOG50 n = 1024
+  momp_v9   run 1/5:     0.110 s  (44,346) d=21.22285183 prune=0.0000
+  momp_v9   run 2/5:     0.040 s  (44,346) d=21.22285183 prune=0.0000
+  momp_v9   run 3/5:     0.022 s  (44,346) d=21.22285183 prune=0.0000
+  momp_v9   run 4/5:     0.021 s  (44,346) d=21.22285183 prune=0.0000
+  momp_v9   run 5/5:     0.028 s  (44,346) d=21.22285183 prune=0.0000
+  mpx_full  run 1/5:     0.008 s  (44,346) d=21.22285183 prune=NaN
+  mpx_full  run 2/5:     0.004 s  (44,346) d=21.22285183 prune=NaN
+  mpx_full  run 3/5:     0.004 s  (44,346) d=21.22285183 prune=NaN
+  mpx_full  run 4/5:     0.004 s  (44,346) d=21.22285183 prune=NaN
+  mpx_full  run 5/5:     0.004 s  (44,346) d=21.22285183 prune=NaN
+  stomp     run 1/5:     0.032 s  (44,346) d=21.22285183 prune=NaN
+  stomp     run 2/5:     0.012 s  (44,346) d=21.22285183 prune=NaN
+  stomp     run 3/5:     0.011 s  (44,346) d=21.22285183 prune=NaN
+  stomp     run 4/5:     0.011 s  (44,346) d=21.22285183 prune=NaN
+  stomp     run 5/5:     0.015 s  (44,346) d=21.22285183 prune=NaN
+[exp10] t¡nh li c prefix: EOG50 n = 4096
+  momp_v9   run 1/5:     0.136 s  (933,2963) d=10.62816813 prune=0.5840
+  momp_v9   run 2/5:     0.080 s  (933,2963) d=10.62816813 prune=0.5840
+  momp_v9   run 3/5:     0.071 s  (933,2963) d=10.62816813 prune=0.5840
+  momp_v9   run 4/5:     0.063 s  (933,2963) d=10.62816813 prune=0.5840
+  momp_v9   run 5/5:     0.065 s  (933,2963) d=10.62816813 prune=0.5840
+  mpx_full  run 1/5:     0.051 s  (933,2963) d=10.62816813 prune=NaN
+  mpx_full  run 2/5:     0.045 s  (933,2963) d=10.62816813 prune=NaN
+  mpx_full  run 3/5:     0.052 s  (933,2963) d=10.62816813 prune=NaN
+  mpx_full  run 4/5:     0.045 s  (933,2963) d=10.62816813 prune=NaN
+  mpx_full  run 5/5:     0.046 s  (933,2963) d=10.62816813 prune=NaN
+  stomp     run 1/5:     0.295 s  (933,2963) d=10.62816813 prune=NaN
+  stomp     run 2/5:     0.246 s  (933,2963) d=10.62816813 prune=NaN
+  stomp     run 3/5:     0.202 s  (933,2963) d=10.62816813 prune=NaN
+  stomp     run 4/5:     0.222 s  (933,2963) d=10.62816813 prune=NaN
+  stomp     run 5/5:     0.241 s  (933,2963) d=10.62816813 prune=NaN
+[exp10] t¡nh li c prefix: EOG50 n = 16384
+  momp_v9   run 1/5:     0.512 s  (2978,14835) d=7.69247654 prune=0.6400
+  momp_v9   run 2/5:     0.506 s  (2978,14835) d=7.69247654 prune=0.6400
+  momp_v9   run 3/5:     0.517 s  (2978,14835) d=7.69247654 prune=0.6400
+  momp_v9   run 4/5:     0.502 s  (2978,14835) d=7.69247654 prune=0.6400
+  momp_v9   run 5/5:     0.607 s  (2978,14835) d=7.69247654 prune=0.6400
+  mpx_full  run 1/5:     0.761 s  (2978,14835) d=7.69247654 prune=NaN
+  mpx_full  run 2/5:     0.749 s  (2978,14835) d=7.69247654 prune=NaN
+  mpx_full  run 3/5:     0.761 s  (2978,14835) d=7.69247654 prune=NaN
+  mpx_full  run 4/5:     0.720 s  (2978,14835) d=7.69247654 prune=NaN
+  mpx_full  run 5/5:     0.738 s  (2978,14835) d=7.69247654 prune=NaN
+  stomp     run 1/5:     2.467 s  (2978,14835) d=7.69247654 prune=NaN
+  stomp     run 2/5:     2.649 s  (2978,14835) d=7.69247654 prune=NaN
+  stomp     run 3/5:     2.673 s  (2978,14835) d=7.69247654 prune=NaN
+  stomp     run 4/5:     2.666 s  (2978,14835) d=7.69247654 prune=NaN
+  stomp     run 5/5:     2.762 s  (2978,14835) d=7.69247654 prune=NaN
+[exp10] t¡nh li c prefix: EOG50 n = 65536
+  momp_v9   run 1/5:     4.949 s  (946,62969) d=4.44171028 prune=0.7081
+  momp_v9   run 2/5:     4.907 s  (946,62969) d=4.44171028 prune=0.7081
+  momp_v9   run 3/5:     4.829 s  (946,62969) d=4.44171028 prune=0.7081
+  momp_v9   run 4/5:     4.934 s  (946,62969) d=4.44171028 prune=0.7081
+  momp_v9   run 5/5:     4.753 s  (946,62969) d=4.44171028 prune=0.7081
+  mpx_full  run 1/3:    12.618 s  (946,62969) d=4.44171028 prune=NaN
+  mpx_full  run 2/3:    12.206 s  (946,62969) d=4.44171028 prune=NaN
+  mpx_full  run 3/3:    12.338 s  (946,62969) d=4.44171028 prune=NaN
+  stomp     run 1/3:    37.279 s  (946,62969) d=4.44171028 prune=NaN
+  stomp     run 2/3:    37.097 s  (946,62969) d=4.44171028 prune=NaN
+  stomp     run 3/3:    35.171 s  (946,62969) d=4.44171028 prune=NaN
+[exp10] t¡nh li c prefix: MITDB100 n = 1024
+  momp_v9   run 1/5:     0.025 s  (62,355) d=7.27108967 prune=0.0000
+  momp_v9   run 2/5:     0.032 s  (62,355) d=7.27108967 prune=0.0000
+  momp_v9   run 3/5:     0.028 s  (62,355) d=7.27108967 prune=0.0000
+  momp_v9   run 4/5:     0.034 s  (62,355) d=7.27108967 prune=0.0000
+  momp_v9   run 5/5:     0.028 s  (62,355) d=7.27108967 prune=0.0000
+  mpx_full  run 1/5:     0.005 s  (62,355) d=7.27108967 prune=NaN
+  mpx_full  run 2/5:     0.005 s  (62,355) d=7.27108967 prune=NaN
+  mpx_full  run 3/5:     0.004 s  (62,355) d=7.27108967 prune=NaN
+  mpx_full  run 4/5:     0.004 s  (62,355) d=7.27108967 prune=NaN
+  mpx_full  run 5/5:     0.005 s  (62,355) d=7.27108967 prune=NaN
+  stomp     run 1/5:     0.013 s  (62,355) d=7.27108967 prune=NaN
+  stomp     run 2/5:     0.010 s  (62,355) d=7.27108967 prune=NaN
+  stomp     run 3/5:     0.010 s  (62,355) d=7.27108967 prune=NaN
+  stomp     run 4/5:     0.009 s  (62,355) d=7.27108967 prune=NaN
+  stomp     run 5/5:     0.010 s  (62,355) d=7.27108967 prune=NaN
+[exp10] t¡nh li c prefix: MITDB100 n = 4096
+  momp_v9   run 1/5:     0.117 s  (386,3006) d=3.76296625 prune=0.0000
+  momp_v9   run 2/5:     0.106 s  (386,3006) d=3.76296625 prune=0.0000
+  momp_v9   run 3/5:     0.116 s  (386,3006) d=3.76296625 prune=0.0000
+  momp_v9   run 4/5:     0.111 s  (386,3006) d=3.76296625 prune=0.0000
+  momp_v9   run 5/5:     0.102 s  (386,3006) d=3.76296625 prune=0.0000
+  mpx_full  run 1/5:     0.060 s  (386,3006) d=3.76296625 prune=NaN
+  mpx_full  run 2/5:     0.044 s  (386,3006) d=3.76296625 prune=NaN
+  mpx_full  run 3/5:     0.055 s  (386,3006) d=3.76296625 prune=NaN
+  mpx_full  run 4/5:     0.048 s  (386,3006) d=3.76296625 prune=NaN
+  mpx_full  run 5/5:     0.046 s  (386,3006) d=3.76296625 prune=NaN
+  stomp     run 1/5:     0.320 s  (386,3006) d=3.76296625 prune=NaN
+  stomp     run 2/5:     0.286 s  (386,3006) d=3.76296625 prune=NaN
+  stomp     run 3/5:     0.261 s  (386,3006) d=3.76296625 prune=NaN
+  stomp     run 4/5:     0.355 s  (386,3006) d=3.76296625 prune=NaN
+  stomp     run 5/5:     0.349 s  (386,3006) d=3.76296625 prune=NaN
+[exp10] t¡nh li c prefix: MITDB100 n = 16384
+  momp_v9   run 1/5:     1.228 s  (4255,8328) d=3.19619513 prune=0.0000
+  momp_v9   run 2/5:     1.422 s  (4255,8328) d=3.19619513 prune=0.0000
+  momp_v9   run 3/5:     1.307 s  (4255,8328) d=3.19619513 prune=0.0000
+  momp_v9   run 4/5:     1.207 s  (4255,8328) d=3.19619513 prune=0.0000
+  momp_v9   run 5/5:     1.386 s  (4255,8328) d=3.19619513 prune=0.0000
+  mpx_full  run 1/5:     0.773 s  (4255,8328) d=3.19619513 prune=NaN
+  mpx_full  run 2/5:     0.820 s  (4255,8328) d=3.19619513 prune=NaN
+  mpx_full  run 3/5:     0.776 s  (4255,8328) d=3.19619513 prune=NaN
+  mpx_full  run 4/5:     0.774 s  (4255,8328) d=3.19619513 prune=NaN
+  mpx_full  run 5/5:     0.787 s  (4255,8328) d=3.19619513 prune=NaN
+  stomp     run 1/5:     3.303 s  (4255,8328) d=3.19619513 prune=NaN
+  stomp     run 2/5:     2.850 s  (4255,8328) d=3.19619513 prune=NaN
+  stomp     run 3/5:     2.266 s  (4255,8328) d=3.19619513 prune=NaN
+  stomp     run 4/5:     2.318 s  (4255,8328) d=3.19619513 prune=NaN
+  stomp     run 5/5:     2.474 s  (4255,8328) d=3.19619513 prune=NaN
+[exp10] t¡nh li c prefix: MITDB100 n = 65536
+  momp_v9   run 1/3:    18.075 s  (8468,34799) d=2.19132113 prune=0.0000
+  momp_v9   run 2/3:    17.310 s  (8468,34799) d=2.19132113 prune=0.0000
+  momp_v9   run 3/3:    17.486 s  (8468,34799) d=2.19132113 prune=0.0000
+  mpx_full  run 1/3:    11.726 s  (8468,34799) d=2.19132113 prune=NaN
+  mpx_full  run 2/3:    11.824 s  (8468,34799) d=2.19132113 prune=NaN
+  mpx_full  run 3/3:    11.789 s  (8468,34799) d=2.19132113 prune=NaN
+  stomp     run 1/3:    38.076 s  (8468,34799) d=2.19132113 prune=NaN
+  stomp     run 2/3:    41.893 s  (8468,34799) d=2.19132113 prune=NaN
+  stomp     run 3/3:    36.905 s  (8468,34799) d=2.19132113 prune=NaN
+[exp10-ui] worker      kt qu u 14.69 s (d liu  l£c 6.40 s), 226 lt, tr trung v 0.120 s
+[exp10-ui] incremental kt qu u 5.54 s (d liu  l£c 4.85 s), 399 lt, tr trung v 0.023 s
+EXIT=0

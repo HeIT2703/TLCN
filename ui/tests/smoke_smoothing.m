@@ -48,7 +48,7 @@ app.clearResults();app.Mode.Value='single';app.onMode();app.M.Value=4;
 rng(133);T=randn(32,1);T(25:28)=T(17:20);
 app.T=T;app.Metadata.first=5001;app.Metadata.last=5032;
 app.Metadata.n=32;app.Metadata.originalN=5032;app.Metadata.label="Smoothing regression";
-app.WindowSize.Value=12;app.StreamInterval.Value=.5;app.StreamToggle.Value=true;
+app.WindowSize.Value=12;app.StreamInterval.Value=.5;app.StreamToggle.Value=true;app.StreamEngine.Value='worker';
 app.startRun();assert(app.PollTimer.Period==.05 && isempty(app.StreamTimer));
 started=tic;counts=[];left=[];times=[];receivedAt=[];
 while app.Running && toc(started)<120

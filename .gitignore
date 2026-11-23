@@ -7,3 +7,6 @@
 *.asv
 *.m~
 ~$*
+# Bộ nhớ đệm của Python (trình dựng báo cáo)
+__pycache__/
+*.pyc

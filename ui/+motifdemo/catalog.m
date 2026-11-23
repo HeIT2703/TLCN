@@ -16,6 +16,7 @@ rows={
     "mass_v4","STAMP","MASS V4 · exhaustive","Sheng Zhong và Abdullah Mueen","https://www.cs.unm.edu/~mueen/FastestSimilaritySearch.html","src/MASS/MASS_V4.m",false
     "stomp","STOMP","mSTAMP 1D · tích hợp","Chin-Chia Michael Yeh · code mSTAMP; Yan Zhu và cộng sự · STOMP","https://github.com/mcyeh/mstamp","src/STOMP/mstamp.m",true
     "stamp_parallel","STAMP","Self-join Parfor · nguồn gốc","Chin-Chia Michael Yeh và cộng sự","https://sites.google.com/site/icdmstamp","src/STAMP/Time_series_Self_Join_Fast_Parfor.m",false
+    "stream_incr","STREAM","Gia tăng · exact","Nhóm thực hiện (ý tưởng STAMPI của Chin-Chia Michael Yeh và cộng sự; công thức cập nhật theo đường chéo của MPX, Kaveh Kamgar)","https://sites.google.com/site/icdmstamp","ui/+motifdemo/IncrementalMotif.m",false
     };
 catalog=repmat(base,1,size(rows,1));
 for k=1:size(rows,1)
@@ -39,6 +40,8 @@ for k=1:size(notes,1),catalog([catalog.id]==notes{k,1}).note=notes{k,2};end
 index=find([catalog.id]=="stomp");
 catalog(index).note="STOMP-based mSTAMP của Chin-Chia Michael Yeh, tích hợp một chiều; không phải release STOMP MATLAB riêng của Matrix Profile II.";
 catalog(index).author="Chin-Chia Michael Yeh (mã mSTAMP); STOMP: Yan Zhu, Zachary Zimmerman, Nader Shakibay Senobari, Chin-Chia Michael Yeh, Gareth Funning, Abdullah Mueen, Philip Brisk, Eamonn Keogh";
+index=find([catalog.id]=="stream_incr");
+catalog(index).note="Bộ máy streaming của nhóm: mỗi mẫu mới chỉ tính khoảng cách của đoạn mới tới các đoạn cũ (O(n) mỗi mẫu); motif luôn exact trên phần đã nhận. Không chọn được trong nhóm MOMP/STAMP/STOMP.";
 index=find([catalog.id]=="stamp_parallel");
 catalog(index).enabled=false;
 catalog(index).note="Chưa tích hợp thực thi Parfor; nguồn được giữ để tham khảo. Không chạy lồng parfor trong worker.";
