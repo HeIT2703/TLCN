@@ -1,0 +1,35 @@
+ tng hp kt qu v…o D:/Learning/KLCN/Code/bao-cao/output/results_v3
+== make_figures
+   v ch4_flowchart
+   v ch4_prune_schematic
+   v ch4_lbmp_check
+   v ch4_illus
+   v ch5_time_n
+   v ch5_prune_n
+   v ch5_time_m
+   v ch5_noise
+   v ch5_distributions
+   v ch5_cost_model
+   v ch5_anytime
+   v ch5_real
+   v ch5_real_motifs
+== make_figures_v2
+   v ch4_architecture
+   v ch4_eog50_pair
+   v ch4_distance_profile
+   v ch4_paa_levels
+   v ch4_mass_pipeline
+   v ch4_mass_error_time
+   v ch4_mp_orders
+   v ch4_momp_versions
+   v ch4_ktip_compare
+   v ch4_lbmp_eog50
+   v ch4_streaming_arch
+   v ch5_workflow
+   v ch5_star_thumbs
+   v ch5_eog50_scaling
+   v ch5_streaming
+== make_figures_v3
+   v ch5_time_n_gpu
+   v ch5_real_v3
+   v ch5_window_trace

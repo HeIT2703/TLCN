@@ -1,0 +1,22 @@
+
+===== 2026-11-24 01:34:53 khá»Ÿi cháº¡y (láº§n 1) =====
+[run_step_v3] exp13_window bt u 24-Nov-2026 01:35:47, kt qu: D:\Learning\KLCN\Code\bao-cao\output\results_v3
+==== Khi ng: mt ln cho mi thut to n ====
+  khi ng momp_v9   1.29 s
+  khi ng mpx_full  0.40 s
+  khi ng stomp     0.90 s
+  khi ng stamp     3.18 s
+  khi ng momp_v9_gpu 23.57 s
+  khi ng mpx_gpu_full 0.22 s
+  khi ng baseline_mass_v1 2.39 s
+  khi ng baseline_mass_v1_gpu 1.65 s
+  khi ng diag_gpu  0.19 s
+[exp13] MITDB100 n=650000 m=512 W=10000, kim tra ti [330000 650000]
+  mu 330000: ca s [320001,330000] m y (320786,323139) 2.925848 | baseline_mass_v1_gpu (320786,323139) 2.925848 -> MATCH
+  mu 650000: ca s [640001,650000] m y (640896,642883) 4.419863 | baseline_mass_v1_gpu (640896,642883) 4.419863 -> MATCH
+  W=10000: trung v 0.295 ms/mu, p95 0.374 ms, b nh 1.4 MB (kh“ng i: 1), 201 s
+[exp13] MITDB100 n=650000 m=512 W=100000, kim tra ti [375000 650000]
+  mu 375000: ca s [275001,375000] m y (282380,346175) 2.377513 | baseline_mass_v1_gpu (282380,346175) 2.377513 -> MATCH
+  mu 650000: ca s [550001,650000] m y (616526,627826) 2.110850 | baseline_mass_v1_gpu (616526,627826) 2.110850 -> MATCH
+  W=100000: trung v 2.827 ms/mu, p95 3.248 ms, b nh 13.9 MB (kh“ng i: 1), 1826 s
+[exp13] RW n=1100000 m=512 W=1000000, kim tra ti [1050000 1100000]

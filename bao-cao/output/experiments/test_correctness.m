@@ -5,7 +5,8 @@
 %   Tiêu chí đạt: |d_thuật toán - d_brute force| < 1e-6. Nếu cặp (i,j) khác
 %   đáp án nhưng khoảng cách bằng nhau trong ngưỡng thì ghi nhận là "đồng hạng".
 momp_paths();
-outRes = fullfile(fileparts(fileparts(mfilename('fullpath'))),'results');
+outRes = getenv('MOMP_RESDIR');   % lần chạy results_v3 đặt biến này; mặc định results/
+if isempty(outRes), outRes = fullfile(fileparts(fileparts(mfilename('fullpath'))),'results'); end
 tolD = 1e-6;
 cfg = {};
 for seed = 1:10

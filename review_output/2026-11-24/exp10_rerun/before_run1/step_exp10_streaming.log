@@ -1,0 +1,150 @@
+
+===== 2026-11-24 07:34:54 khá»Ÿi cháº¡y (láº§n 1) =====
+[run_step_v3] exp10_streaming bt u 24-Nov-2026 07:35:00, kt qu: D:\Learning\KLCN\Code\bao-cao\output\results_v3
+==== Khi ng: mt ln cho mi thut to n ====
+  khi ng momp_v9   1.78 s
+  khi ng mpx_full  0.87 s
+  khi ng stomp     2.22 s
+  khi ng stamp     7.73 s
+  khi ng momp_v9_gpu 18.83 s
+  khi ng mpx_gpu_full 0.55 s
+  khi ng baseline_mass_v1 6.69 s
+  khi ng baseline_mass_v1_gpu 1.55 s
+  khi ng diag_gpu  0.46 s
+[exp10] EOG50    top1    n=  1024  median 0.041 ms  p95 0.127 ms  d=21.22285183  |err|=3.6e-15
+[exp10] EOG50    top1    n=  4096  median 0.150 ms  p95 0.379 ms  d=10.62816813  |err|=1.2e-14
+[exp10] EOG50    top1    n= 16384  median 0.274 ms  p95 0.434 ms  d=7.69247654  |err|=9.4e-14
+[exp10] EOG50    top1    n= 65536  median 1.065 ms  p95 1.306 ms  d=4.44171028  |err|=8.9e-14
+[exp10] EOG50    profile n=  1024  median 0.044 ms  p95 0.049 ms  d=21.22285183  |err|=3.6e-15
+[exp10] EOG50    profile n=  4096  median 0.165 ms  p95 0.578 ms  d=10.62816813  |err|=1.2e-14
+[exp10] EOG50    profile n= 16384  median 0.363 ms  p95 0.605 ms  d=7.69247654  |err|=9.4e-14
+[exp10] EOG50    profile n= 65536  median 1.319 ms  p95 1.577 ms  d=4.44171028  |err|=8.9e-14
+[exp10] MITDB100 top1    n=  1024  median 0.031 ms  p95 0.035 ms  d=7.27108967  |err|=8.9e-16
+[exp10] MITDB100 top1    n=  4096  median 0.121 ms  p95 0.386 ms  d=3.76296625  |err|=2.6e-14
+[exp10] MITDB100 top1    n= 16384  median 0.275 ms  p95 0.416 ms  d=3.19619513  |err|=2.2e-15
+[exp10] MITDB100 top1    n= 65536  median 1.132 ms  p95 1.322 ms  d=2.19132113  |err|=4.0e-13
+[exp10] MITDB100 profile n=  1024  median 0.041 ms  p95 0.044 ms  d=7.27108967  |err|=8.9e-16
+[exp10] MITDB100 profile n=  4096  median 0.157 ms  p95 0.553 ms  d=3.76296625  |err|=2.6e-14
+[exp10] MITDB100 profile n= 16384  median 0.335 ms  p95 0.460 ms  d=3.19619513  |err|=2.2e-15
+[exp10] MITDB100 profile n= 65536  median 1.499 ms  p95 1.702 ms  d=2.19132113  |err|=4.0e-13
+[exp10] t¡nh li c prefix: EOG50 n = 1024
+  momp_v9   run 1/5:     0.124 s  (44,346) d=21.22285183 prune=0.0000
+  momp_v9   run 2/5:     0.074 s  (44,346) d=21.22285183 prune=0.0000
+  momp_v9   run 3/5:     0.061 s  (44,346) d=21.22285183 prune=0.0000
+  momp_v9   run 4/5:     0.058 s  (44,346) d=21.22285183 prune=0.0000
+  momp_v9   run 5/5:     0.054 s  (44,346) d=21.22285183 prune=0.0000
+  mpx_full  run 1/5:     0.021 s  (44,346) d=21.22285183 prune=NaN
+  mpx_full  run 2/5:     0.018 s  (44,346) d=21.22285183 prune=NaN
+  mpx_full  run 3/5:     0.011 s  (44,346) d=21.22285183 prune=NaN
+  mpx_full  run 4/5:     0.015 s  (44,346) d=21.22285183 prune=NaN
+  mpx_full  run 5/5:     0.019 s  (44,346) d=21.22285183 prune=NaN
+  stomp     run 1/5:     0.056 s  (44,346) d=21.22285183 prune=NaN
+  stomp     run 2/5:     0.040 s  (44,346) d=21.22285183 prune=NaN
+  stomp     run 3/5:     0.038 s  (44,346) d=21.22285183 prune=NaN
+  stomp     run 4/5:     0.051 s  (44,346) d=21.22285183 prune=NaN
+  stomp     run 5/5:     0.036 s  (44,346) d=21.22285183 prune=NaN
+[exp10] t¡nh li c prefix: EOG50 n = 4096
+  momp_v9   run 1/5:     0.317 s  (933,2963) d=10.62816813 prune=0.5840
+  momp_v9   run 2/5:     0.182 s  (933,2963) d=10.62816813 prune=0.5840
+  momp_v9   run 3/5:     0.159 s  (933,2963) d=10.62816813 prune=0.5840
+  momp_v9   run 4/5:     0.161 s  (933,2963) d=10.62816813 prune=0.5840
+  momp_v9   run 5/5:     0.173 s  (933,2963) d=10.62816813 prune=0.5840
+  mpx_full  run 1/5:     0.149 s  (933,2963) d=10.62816813 prune=NaN
+  mpx_full  run 2/5:     0.157 s  (933,2963) d=10.62816813 prune=NaN
+  mpx_full  run 3/5:     0.168 s  (933,2963) d=10.62816813 prune=NaN
+  mpx_full  run 4/5:     0.143 s  (933,2963) d=10.62816813 prune=NaN
+  mpx_full  run 5/5:     0.116 s  (933,2963) d=10.62816813 prune=NaN
+  stomp     run 1/5:     0.691 s  (933,2963) d=10.62816813 prune=NaN
+  stomp     run 2/5:     0.681 s  (933,2963) d=10.62816813 prune=NaN
+  stomp     run 3/5:     0.691 s  (933,2963) d=10.62816813 prune=NaN
+  stomp     run 4/5:     0.687 s  (933,2963) d=10.62816813 prune=NaN
+  stomp     run 5/5:     0.685 s  (933,2963) d=10.62816813 prune=NaN
+[exp10] t¡nh li c prefix: EOG50 n = 16384
+  momp_v9   run 1/5:     1.288 s  (2978,14835) d=7.69247654 prune=0.6400
+  momp_v9   run 2/5:     1.211 s  (2978,14835) d=7.69247654 prune=0.6400
+  momp_v9   run 3/5:     1.256 s  (2978,14835) d=7.69247654 prune=0.6400
+  momp_v9   run 4/5:     1.299 s  (2978,14835) d=7.69247654 prune=0.6400
+  momp_v9   run 5/5:     1.112 s  (2978,14835) d=7.69247654 prune=0.6400
+  mpx_full  run 1/5:     1.740 s  (2978,14835) d=7.69247654 prune=NaN
+  mpx_full  run 2/5:     1.774 s  (2978,14835) d=7.69247654 prune=NaN
+  mpx_full  run 3/5:     1.711 s  (2978,14835) d=7.69247654 prune=NaN
+  mpx_full  run 4/5:     1.782 s  (2978,14835) d=7.69247654 prune=NaN
+  mpx_full  run 5/5:     1.804 s  (2978,14835) d=7.69247654 prune=NaN
+  stomp     run 1/5:     6.280 s  (2978,14835) d=7.69247654 prune=NaN
+  stomp     run 2/5:     6.232 s  (2978,14835) d=7.69247654 prune=NaN
+  stomp     run 3/5:     6.304 s  (2978,14835) d=7.69247654 prune=NaN
+  stomp     run 4/5:     6.301 s  (2978,14835) d=7.69247654 prune=NaN
+  stomp     run 5/5:     6.248 s  (2978,14835) d=7.69247654 prune=NaN
+[exp10] t¡nh li c prefix: EOG50 n = 65536
+  momp_v9   run 1/5:     9.439 s  (946,62969) d=4.44171028 prune=0.7081
+  momp_v9   run 2/5:     9.384 s  (946,62969) d=4.44171028 prune=0.7081
+  momp_v9   run 3/5:     9.372 s  (946,62969) d=4.44171028 prune=0.7081
+  momp_v9   run 4/5:     9.765 s  (946,62969) d=4.44171028 prune=0.7081
+  momp_v9   run 5/5:     9.585 s  (946,62969) d=4.44171028 prune=0.7081
+  mpx_full  run 1/3:    26.602 s  (946,62969) d=4.44171028 prune=NaN
+  mpx_full  run 2/3:    26.746 s  (946,62969) d=4.44171028 prune=NaN
+  mpx_full  run 3/3:    26.452 s  (946,62969) d=4.44171028 prune=NaN
+  stomp     run 1/3:    84.584 s  (946,62969) d=4.44171028 prune=NaN
+  stomp     run 2/3:    85.118 s  (946,62969) d=4.44171028 prune=NaN
+  stomp     run 3/3:    83.010 s  (946,62969) d=4.44171028 prune=NaN
+[exp10] t¡nh li c prefix: MITDB100 n = 1024
+  momp_v9   run 1/5:     0.066 s  (62,355) d=7.27108967 prune=0.0000
+  momp_v9   run 2/5:     0.059 s  (62,355) d=7.27108967 prune=0.0000
+  momp_v9   run 3/5:     0.055 s  (62,355) d=7.27108967 prune=0.0000
+  momp_v9   run 4/5:     0.063 s  (62,355) d=7.27108967 prune=0.0000
+  momp_v9   run 5/5:     0.061 s  (62,355) d=7.27108967 prune=0.0000
+  mpx_full  run 1/5:     0.012 s  (62,355) d=7.27108967 prune=NaN
+  mpx_full  run 2/5:     0.011 s  (62,355) d=7.27108967 prune=NaN
+  mpx_full  run 3/5:     0.012 s  (62,355) d=7.27108967 prune=NaN
+  mpx_full  run 4/5:     0.016 s  (62,355) d=7.27108967 prune=NaN
+  mpx_full  run 5/5:     0.012 s  (62,355) d=7.27108967 prune=NaN
+  stomp     run 1/5:     0.033 s  (62,355) d=7.27108967 prune=NaN
+  stomp     run 2/5:     0.034 s  (62,355) d=7.27108967 prune=NaN
+  stomp     run 3/5:     0.033 s  (62,355) d=7.27108967 prune=NaN
+  stomp     run 4/5:     0.039 s  (62,355) d=7.27108967 prune=NaN
+  stomp     run 5/5:     0.035 s  (62,355) d=7.27108967 prune=NaN
+[exp10] t¡nh li c prefix: MITDB100 n = 4096
+  momp_v9   run 1/5:     0.281 s  (386,3006) d=3.76296625 prune=0.0000
+  momp_v9   run 2/5:     0.304 s  (386,3006) d=3.76296625 prune=0.0000
+  momp_v9   run 3/5:     0.267 s  (386,3006) d=3.76296625 prune=0.0000
+  momp_v9   run 4/5:     0.287 s  (386,3006) d=3.76296625 prune=0.0000
+  momp_v9   run 5/5:     0.291 s  (386,3006) d=3.76296625 prune=0.0000
+  mpx_full  run 1/5:     0.133 s  (386,3006) d=3.76296625 prune=NaN
+  mpx_full  run 2/5:     0.121 s  (386,3006) d=3.76296625 prune=NaN
+  mpx_full  run 3/5:     0.149 s  (386,3006) d=3.76296625 prune=NaN
+  mpx_full  run 4/5:     0.158 s  (386,3006) d=3.76296625 prune=NaN
+  mpx_full  run 5/5:     0.156 s  (386,3006) d=3.76296625 prune=NaN
+  stomp     run 1/5:     0.681 s  (386,3006) d=3.76296625 prune=NaN
+  stomp     run 2/5:     0.688 s  (386,3006) d=3.76296625 prune=NaN
+  stomp     run 3/5:     0.691 s  (386,3006) d=3.76296625 prune=NaN
+  stomp     run 4/5:     0.632 s  (386,3006) d=3.76296625 prune=NaN
+  stomp     run 5/5:     0.677 s  (386,3006) d=3.76296625 prune=NaN
+[exp10] t¡nh li c prefix: MITDB100 n = 16384
+  momp_v9   run 1/5:     2.790 s  (4255,8328) d=3.19619513 prune=0.0000
+  momp_v9   run 2/5:     2.754 s  (4255,8328) d=3.19619513 prune=0.0000
+  momp_v9   run 3/5:     2.710 s  (4255,8328) d=3.19619513 prune=0.0000
+  momp_v9   run 4/5:     2.814 s  (4255,8328) d=3.19619513 prune=0.0000
+  momp_v9   run 5/5:     2.792 s  (4255,8328) d=3.19619513 prune=0.0000
+  mpx_full  run 1/5:     1.703 s  (4255,8328) d=3.19619513 prune=NaN
+  mpx_full  run 2/5:     1.763 s  (4255,8328) d=3.19619513 prune=NaN
+  mpx_full  run 3/5:     1.791 s  (4255,8328) d=3.19619513 prune=NaN
+  mpx_full  run 4/5:     1.728 s  (4255,8328) d=3.19619513 prune=NaN
+  mpx_full  run 5/5:     1.742 s  (4255,8328) d=3.19619513 prune=NaN
+  stomp     run 1/5:     6.310 s  (4255,8328) d=3.19619513 prune=NaN
+  stomp     run 2/5:     6.150 s  (4255,8328) d=3.19619513 prune=NaN
+  stomp     run 3/5:     6.244 s  (4255,8328) d=3.19619513 prune=NaN
+  stomp     run 4/5:     6.207 s  (4255,8328) d=3.19619513 prune=NaN
+  stomp     run 5/5:     6.201 s  (4255,8328) d=3.19619513 prune=NaN
+[exp10] t¡nh li c prefix: MITDB100 n = 65536
+  momp_v9   run 1/3:    37.041 s  (8468,34799) d=2.19132113 prune=0.0000
+  momp_v9   run 2/3:    37.333 s  (8468,34799) d=2.19132113 prune=0.0000
+  momp_v9   run 3/3:    37.609 s  (8468,34799) d=2.19132113 prune=0.0000
+  mpx_full  run 1/3:    26.018 s  (8468,34799) d=2.19132113 prune=NaN
+  mpx_full  run 2/3:    26.986 s  (8468,34799) d=2.19132113 prune=NaN
+  mpx_full  run 3/3:    26.201 s  (8468,34799) d=2.19132113 prune=NaN
+  stomp     run 1/3:    83.819 s  (8468,34799) d=2.19132113 prune=NaN
+  stomp     run 2/3:    83.859 s  (8468,34799) d=2.19132113 prune=NaN
+  stomp     run 3/3:    84.796 s  (8468,34799) d=2.19132113 prune=NaN
+[exp10-ui] worker      kt qu u 18.79 s (d liu  l£c 6.40 s), 129 lt, tr trung v 0.187 s
+[exp10-ui] incremental kt qu u 6.73 s (d liu  l£c 4.85 s), 42 lt, tr trung v 0.025 s
+[run_step_v3] exp10_streaming xong sau 22.4 ph£t

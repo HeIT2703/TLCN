@@ -208,11 +208,11 @@ saveFig(f, figDir, "ch4_mp_orders");
 end
 
 function figStreamingArch(figDir)
-% Kiến trúc streaming của MOMP Lab trước và sau khi có bộ máy gia tăng.
+% Hai chế độ streaming của MOMP Lab: worker và cập nhật gia tăng.
 f = newFig(16, 11); ax = axes(f,'Position',[0 0 1 1]); axis(ax,[0 100 0 70]); axis(ax,'off'); hold(ax,'on');
 c1 = [0.93 0.95 0.99]; c2 = [0.99 0.94 0.90]; c3 = [0.92 0.97 0.92]; c4 = [0.96 0.96 0.96];
-text(ax,25,67,'(a) Trước: tính lại bằng worker','FontWeight','bold','HorizontalAlignment','center','Interpreter','none');
-text(ax,75,67,'(b) Sau: cập nhật gia tăng trong giao diện','FontWeight','bold','HorizontalAlignment','center','Interpreter','none');
+text(ax,25,67,'(a) Worker: tính lại cả tiền tố','FontWeight','bold','HorizontalAlignment','center','Interpreter','none');
+text(ax,75,67,'(b) Gia tăng: cập nhật trong giao diện','FontWeight','bold','HorizontalAlignment','center','Interpreter','none');
 drawBox(ax,25,58,44,7,{'Giao diện: đồng hồ phát 1 mẫu/nhịp'},c1);
 drawBox(ax,25,46,44,9,{'Khởi động MATLAB con (matlab -batch)','một lần cho mỗi lượt Chạy'},c4);
 drawBox(ax,25,33,44,9,{'Mỗi lượt: runAlgorithm trên toàn bộ','prefix 1..N (MOMP/STAMP/STOMP)'},c2);
@@ -233,14 +233,14 @@ function figWorkflow(figDir)
 % Quy trình đo của Chương 5 và đường đi của đáp án vét cạn.
 f = newFig(16, 9.5); ax = axes(f,'Position',[0 0 1 1]); axis(ax,[0 100 0 60]); axis(ax,'off'); hold(ax,'on');
 c1 = [0.93 0.95 0.99]; c2 = [0.99 0.94 0.90]; c3 = [0.92 0.97 0.92];
-drawBox(ax,12.5,50,23,8,{'maxNumCompThreads(4)','ghi env.txt'},c1);
-drawBox(ax,38,50,22,8,{'Khởi động JIT','1 lần/thuật toán'},c1);
+drawBox(ax,12.5,50,23,8,{'run\_v3.py: mỗi TN một','phiên MATLAB, 4 luồng'},c1);
+drawBox(ax,38,50,22,8,{'Khởi động JIT + GPU','1 lần/thuật toán'},c1);
 drawBox(ax,63,50,22,8,{'Lần đo 1','(tic/toc quanh lời gọi)'},c2);
 drawDiamond(ax,88,50,20,10,'< 10 s ?');
 drawBox(ax,88,34,20,9,{'đúng: 5 lần','sai: 3 lần'},c2);
-drawBox(ax,61,34,24,9,{'Mỗi lần: 1 dòng CSV','+ log anytime (.mat)'},c2);
-drawBox(ax,25,34,38,9,{'summarize\_results: trung vị, min–max,','S_A, GM, ngoại suy (*)'},c3);
-drawBox(ax,22,14,34,10,{'bf\_reference: vét cạn mọi','cấu hình n ≤ 2^{17} → TN1'},c3);
+drawBox(ax,61,34,24,9,{'Mỗi lần: 1 dòng CSV, log,','timeout, RAM/VRAM'},c2);
+drawBox(ax,25,34,38,9,{'summarize\_results, summarize\_v3:','trung vị, S, GM, ngoại suy (*)'},c3);
+drawBox(ax,22,14,34,10,{'Baseline MASS v1 mỗi cấu hình','→ MATCH/TIE/MISMATCH (TN1)'},c3);
 drawBox(ax,72,14,46,10,{'build\_report: bảng/hình đọc summary\_*.csv,','chú thích ghi file và script nguồn'},c1);
 arrow(ax,24,50,26.8,50); arrow(ax,49,50,51.8,50); arrow(ax,74,50,77.8,50); arrow(ax,88,45,88,38.7);
 arrow(ax,78,34,73.2,34); arrow(ax,49,34,44.2,34); arrow(ax,22,19,22,29.3); arrow(ax,36,29.5,60,19.2);

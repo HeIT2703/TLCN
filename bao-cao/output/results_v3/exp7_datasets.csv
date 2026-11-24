@@ -1,0 +1,12 @@
+key,label,path,variable,column,first,last,total_n,sampling_hz,source
+EOG,"EOG (eye movement)",dataset/EOG/eog_sample.mat,eog_sample,1,1,65536,360000,NaN,UCR 100 Time Series Data Mining Questions
+PENGUIN,"Penguin (diving)",dataset/Penguin/MP_first_test_penguin_sample.mat,penguin_sample,1,1,65536,109842,NaN,UCR Matrix Profile (Penguin sample)
+CINC,"EEG CinC Challenge",dataset/MOMP/CinC_Challenge/CinC_Challenge.mat,CinC_Challenge,1,1,65536,6375000,NaN,MOMP benchmark datasets
+EOG50,"EOG one hour 50 Hz",dataset/MOMP/EOG_one_hour_50_Hz/EOG_one_hour_50_Hz.mat,EOG_one_hour_50_Hz,1,1,65536,180000,NaN,MOMP benchmark datasets
+WIND,"Wind Turbine",dataset/MOMP/WindTurbine/WindTurbine.mat,WindTurbine,1,1,65536,5231008,NaN,MOMP benchmark datasets
+STATOR,"Stator Winding",dataset/MOMP/stator_winding/stator_winding.mat,stator_winding,1,1,65536,1330816,NaN,MOMP benchmark datasets
+INSECT,"Insect EPG (voltage)",dataset/InsectEPG/insectVolts.mat,insectvolts,1,1,65536,700001,NaN,UCR 100 Time Series Data Mining Questions
+RESP,"Respiration (Challenge 2009)",dataset/MOMP/Challenge2009Respiration500HZ/Challenge2009Respiration500HZ.mat,Challenge2009Respiration500HZ,1,1,65536,1799997,NaN,MOMP benchmark datasets
+ELEC,"Electricity Load (MT_182)",dataset/Electricity_Load_Diagrams/matlab/electricity_load.mat,T,182,1,65536,140256,0.00111111111111111,UCI ElectricityLoadDiagrams20112014
+MITDB100,"MIT-BIH Arrhythmia, record 100 (MLII)",dataset/MIT_BIH_Arrhythmia/matlab/record_100.mat,T,1,1,65536,650000,360,PhysioNet MIT-BIH Arrhythmia
+LTDB14046,"MIT-BIH Long-Term ECG, record 14046 (ECG1)",dataset/MIT_BIH_Long_Term_ECG/matlab/record_14046.mat,T,1,1,65536,10828800,128,PhysioNet MIT-BIH Long-Term ECG

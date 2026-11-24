@@ -1,0 +1,19 @@
+step,status,minutes,timestamp
+env,OK,0.4,2026-11-23 19:59:55
+tests,OK,3.8,2026-11-23 20:06:18
+bf_reference,OK,30.7,2026-11-23 20:36:58
+exp0_mass_versions,OK,11.1,2026-11-23 20:48:01
+ex_canonical,OK,1.0,2026-11-23 20:48:58
+exp9_stamp_variants,OK,16.1,2026-11-23 21:05:04
+exp8_momp_versions,OK,17.6,2026-11-23 21:22:38
+exp_eog50,OK,70.4,2026-11-23 22:33:02
+illus_momp_trace,OK,1.9,2026-11-23 22:34:58
+exp6_anytime,OK,4.7,2026-11-23 22:39:42
+exp3_m,OK,23.3,2026-11-23 23:03:00
+exp4_noise,OK,23.7,2026-11-23 23:26:44
+exp7_real,OK,128.2,2026-11-24 01:34:53
+exp13_window,STEP_TIMEOUT,360.0,2026-11-24 07:34:54
+exp10_streaming,OK,22.6,2026-11-24 07:57:29
+exp7_mp_stats,OK,6.9,2026-11-24 08:04:23
+capture_ui,OK,2.9,2026-11-24 08:07:17
+exp2_n,BUDGET,175.2,2026-11-24 11:02:29

@@ -14,6 +14,8 @@ def build(c):
     b += sec445(c)
     b += sec446(c)
     b += sec447(c)
+    import content_ch4_new
+    b += content_ch4_new.gpu(c)
     b += sec45(c)
     b += sec46(c)
     b += sec47(c)
@@ -138,7 +140,7 @@ def sec447(c):
                 'nhóm điều chỉnh để bảo đảm tính đúng khi ghép nối (4–8).')]
     rows = [
         ['1. dsr khởi đầu', 'm/32; số vòng log₂(m/32)', 'Mã gốc v9 ghi đè dsr = 64; bản tích hợp: min(64, m/2), luôn 6 mức thô + 1 bước chính xác khi m ≥ 128', 'Giữ hành vi mã của tác giả; ảnh hưởng được đo ở mục 5.4'],
-        ['2. MP ở bước cuối', 'SCAMP (C++, có GPU)', 'MPX (mpx_v2), MATLAB, CPU', 'Mã gốc dùng MPX; cùng họ cập nhật theo đường chéo'],
+        ['2. MP ở bước cuối', 'SCAMP (bản MATLAB, CPU)', 'MPX (mpx_v2), MATLAB, CPU', 'Mã gốc dùng MPX; cùng họ cập nhật theo đường chéo'],
         ['3. Hệ số của AMP', 'Nhân hệ số bù giảm mẫu (Định nghĩa 6)', 'Nhân √dsr (như mã gốc)', 'Đúng tỷ lệ của khoảng cách Euclid trên PAA'],
         ['4. Đệm khi n không chia hết dsr', 'Không nêu', 'Lặp lại điểm cuối (mã gốc đệm randn)', 'Kết quả xác định, không sinh dữ liệu giả'],
         ['5. Tinh chỉnh bsf', 'MP trên hai đoạn ghép', 'Khoảng cách trực tiếp trên chuỗi gốc, chỉ cặp hợp lệ', 'Tránh đoạn nhân tạo qua chỗ ghép làm bsf sai'],
@@ -166,8 +168,8 @@ def sec45(c):
     U = X.rows('test_units.csv')
     b = [D.heading2('4.5. Kiểm thử tính đúng đắn.'),
          D.body('Kiểm thử được chia làm ba mức: từng hàm chức năng (4.5.1), tính chất cận dưới của lbMP (4.5.2) và kết quả '
-                'motif cuối cùng (4.5.3). Mọi bài kiểm thử nằm trong thư mục experiments (test_*.m), được run_all.m gọi '
-                'đầu tiên và ghi kết quả vào results/test_*.csv.'),
+                'motif cuối cùng (4.5.3). Mọi bài kiểm thử nằm trong thư mục experiments (test_*.m), được run_v3.py gọi '
+                'đầu tiên và ghi kết quả vào results_v3/test_*.csv.'),
          D.heading3('4.5.1. Kiểm thử đơn vị các hàm chức năng.'),
          D.body('Lời mở đầu (mục 4c) cam kết đối chiếu các hàm với ví dụ tính tay. Nhóm chọn chuỗi T = [1 3 2 5 1 3 2 6] '
                 'với m = 4. Chuỗi có 5 đoạn con S1 = [1 3 2 5], S2 = [3 2 5 1], S3 = [2 5 1 3], S4 = [5 1 3 2], '
@@ -403,8 +405,14 @@ def sec48(c):
                    'hạ nhanh bsf, các mức mịn thực hiện phần lớn việc cắt tỉa.'),
             D.body('Về lựa chọn cài đặt, các phiên bản MASS được đối chiếu với distance profile tính theo định nghĩa trên '
                    'nhiều cấu hình, có đo cả phần tiền xử lý; các phiên bản MOMP v2–v9 được đo trên cùng hợp đồng dữ liệu để '
-                   'lựa chọn v9 có căn cứ định lượng. Cuối cùng, chế độ streaming của MOMP Lab được bổ sung bộ máy cập nhật '
+                   'lựa chọn v9 có căn cứ định lượng. Cuối cùng, chế độ streaming của MOMP Lab có bộ máy cập nhật '
                    'gia tăng chính xác: nhờ nhận xét rằng mỗi mẫu mới chỉ sinh một đoạn con mới và các cặp cũ không đổi '
-                   'khoảng cách, motif của tiền tố được duy trì với chi phí O(N) mỗi mẫu thay vì tính lại cả tiền tố. Với '
-                   'chương trình đã được kiểm chứng này, Chương 5 tiến hành đo đạc và so sánh hiệu năng.'),
+                   'khoảng cách, motif của tiền tố được duy trì với chi phí O(N) mỗi mẫu thay vì tính lại cả tiền tố; chế độ '
+                   'cửa sổ trượt giữ W mẫu gần nhất với chi phí O(W) mỗi mẫu và bộ nhớ cố định, dùng cho dòng dữ liệu kéo '
+                   'dài vô hạn.'),
+            D.body('Để mọi so sánh có một đáp án chung, nhóm xây dựng Baseline vét cạn dùng MASS v1 với bước kiểm chứng số '
+                   'học và danh sách cặp đồng hạng; chế độ Batch của MOMP Lab luôn chạy Baseline trước và đối chiếu từng '
+                   'thuật toán với nó. Để tham khảo và để có đáp án Baseline ở n lớn, bước MPX của MOMP, MPX và Baseline có thêm bản chạy trên GPU (số thực độ chính xác '
+                   'kép), cùng công thức với bản CPU, có cơ chế quay về CPU và tách riêng thời gian chép dữ liệu với thời '
+                   'gian tính. Với chương trình đã được kiểm chứng này, Chương 5 tiến hành đo đạc và so sánh hiệu năng.'),
             ]

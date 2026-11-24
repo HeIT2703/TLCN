@@ -1,0 +1,14 @@
+
+===== 2026-11-23 22:33:02 khá»Ÿi cháº¡y (láº§n 1) =====
+[run_step_v3] illus_momp_trace bt u 23-Nov-2026 22:33:07, kt qu: D:\Learning\KLCN\Code\bao-cao\output\results_v3
+==== Khi ng: mt ln cho mi thut to n ====
+  khi ng momp_v9   0.70 s
+  khi ng mpx_full  0.33 s
+  khi ng stomp     0.78 s
+  khi ng stamp     2.69 s
+  khi ng momp_v9_gpu 11.53 s
+  khi ng mpx_gpu_full 0.22 s
+  khi ng baseline_mass_v1 2.47 s
+  khi ng baseline_mass_v1_gpu 0.73 s
+  khi ng diag_gpu  0.19 s
+[run_step_v3] illus_momp_trace xong sau 1.8 ph£t

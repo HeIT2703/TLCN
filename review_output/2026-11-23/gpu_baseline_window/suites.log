@@ -1,0 +1,91 @@
+STREAMING_SINGLE_MODE_GATE_PASS=1
+STREAMING_FAMILY_PASS=MOMP PREFIXES=38
+STREAMING_FAMILY_PASS=STAMP PREFIXES=39
+STREAMING_FAMILY_PASS=STOMP PREFIXES=39
+STREAMING_PREFIX_ORACLE_PASS=116 PREFIXES=116
+STREAMING_FUTURE_DATA_ISOLATION_PASS=1
+STREAMING_WAITING_STOP_PASS=1 RECEIVED=2
+STREAMING_RESULT_STOP_PASS=1
+STREAMING_REALTIME_SMOKE_PASS=1
+[smoke_realtime] passed=1 (68.2 s) 
+SMOOTHING_GRAPHICS_REUSE_PASS=1 OVERVIEW_MEDIAN=0.0431 CARDS_MEDIAN=0.0197
+SMOOTHING_REALTIME_PASS=1 INTERMEDIATE_POSITIONS=11
+SMOOTHING_SMOKE_PASS=1
+[smoke_smoothing] passed=1 (30.1 s) 
+Running testAlgorithms
+.D:\Learning\KLCN\Code\ui\integrations\GPU\motif_gpu.py:122: ComplexWarning: Casting complex values to real discards the imaginary part
+  return np.ascontiguousarray(np.asarray(x, dtype=np.float64).ravel())
+........
+Done testAlgorithms
+__________
+
+Running testMompVersions
+......
+Done testMompVersions
+__________
+
+Running testAlgorithmHelp
+......
+Done testAlgorithmHelp
+__________
+
+Running testUIState
+......
+Done testUIState
+__________
+
+Running testMainView
+..........
+Done testMainView
+__________
+
+Running testMassCandidateMask
+...MASS_STATOR_REGRESSION pair=[361 30815] distance=0.767746828348054 runtime=40.539
+.
+Done testMassCandidateMask
+__________
+
+Running testDataAndPublicRuns
+..PUBLIC_RUN=eog_sample momp_v9 m=400 pair=[1617 2562] distance=9.707335142 runtime=0.2119
+PUBLIC_RUN=eog_sample stamp m=400 pair=[1617 2562] distance=9.707335142 runtime=0.9273
+PUBLIC_RUN=eog_sample stomp m=400 pair=[1617 2562] distance=9.707335142 runtime=0.3139
+PUBLIC_RUN=penguin_sample momp_v9 m=800 pair=[2199 3226] distance=22.09071556 runtime=0.0817
+PUBLIC_RUN=penguin_sample stamp m=800 pair=[2199 3226] distance=22.09071556 runtime=0.7470
+PUBLIC_RUN=penguin_sample stomp m=800 pair=[2199 3226] distance=22.09071556 runtime=0.2738
+.
+Done testDataAndPublicRuns
+__________
+
+Running testImportedDatasets
+.PREPARED_DEFAULT_SEGMENTS_PASS=71
+.....ECG_PUBLIC_RUN=momp_v9 pair=[660 3280] distance=0.948353720809 runtime=0.24026
+ECG_PUBLIC_RUN=stamp pair=[660 3280] distance=0.948353720809 runtime=0.99870
+ECG_PUBLIC_RUN=stomp pair=[660 3280] distance=0.948353720809 runtime=0.30503
+.
+Done testImportedDatasets
+__________
+
+Running testIncrementalMotif
+.......... ..
+Done testIncrementalMotif
+__________
+
+Running testBaselineGpu
+......
+Done testBaselineGpu
+__________
+
+  169 TestResult array with properties:
+
+    Name
+    Passed
+    Failed
+    Incomplete
+    Duration
+    Details
+
+Totals:
+   69 Passed, 0 Failed, 0 Incomplete.
+   203.2512 seconds testing time.
+
+SUITES passed=69 failed=0 incomplete=0 total=69

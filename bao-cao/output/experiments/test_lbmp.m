@@ -7,7 +7,8 @@
 %   Đầu ra: results/test_lbmp.csv (tỷ lệ vi phạm, vi phạm lớn nhất, TLB) và
 %   results/logs/lbmp_profiles.mat (dữ liệu vẽ hình).
 momp_paths();
-outRes = fullfile(fileparts(fileparts(mfilename('fullpath'))),'results');
+outRes = getenv('MOMP_RESDIR');   % lần chạy results_v3 đặt biến này; mặc định results/
+if isempty(outRes), outRes = fullfile(fileparts(fileparts(mfilename('fullpath'))),'results'); end
 cases = {};
 for seed = 1:3
     rng(seed,'twister'); T = cumsum(randn(2^14,1));

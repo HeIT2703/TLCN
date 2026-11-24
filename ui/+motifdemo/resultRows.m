@@ -4,16 +4,21 @@ function [rows,summary,tip]=resultRows(entries,meta,m)
 %   optionally status/pair/distance/correlation/runtime/runtimes/n (or []).
 %   meta: run metadata (first, samplingHz). Pairs are local, 1-based.
 %   Only "completed" rows are exact; "partial" rows stay labelled tạm thời.
+%   Cột 12-13 đối chiếu với Baseline (vét cạn MASS v1) khi Batch có kết quả Baseline:
+%   "Khớp" khi cùng cặp {i, j}; "Khớp (đồng hạng)" khi cặp thuộc nhóm đồng hạng của
+%   Baseline; "Khác" kèm chênh lệch d_z. Speedup = runtime Baseline / runtime của dòng.
 if nargin<3,m=NaN;end
 fs=NaN;if isfield(meta,'samplingHz'),fs=meta.samplingHz;end
 first=1;if isfield(meta,'first'),first=meta.first;end
-rows=cell(numel(entries),11);exact=false(1,numel(entries));pairs=nan(numel(entries),2);
+rows=cell(numel(entries),13);exact=false(1,numel(entries));pairs=nan(numel(entries),2);
 distances=nan(1,numel(entries));names=strings(1,numel(entries));
 for k=1:numel(entries)
     r=entries{k};
-    rows(k,:)={k,'','Chờ chạy','—','—','—','—','—','—','—','—'};
+    rows(k,:)={k,'','Chờ chạy','—','—','—','—','—','—','—','—','—','—'};
     if isempty(r),continue;end
-    name=string(r.family)+" · "+erase(string(r.version)," · tích hợp");names(k)=name;
+    name=string(r.family)+" · "+erase(string(r.version)," · tích hợp");
+    dev=deviceNote(r);if dev~="",name=name+" "+dev;end
+    names(k)=name;
     rows{k,2}=char(name);
     status=string(r.status);
     switch status
@@ -40,6 +45,34 @@ for k=1:numel(entries)
         exact(k)=true;pairs(k,:)=g;distances(k)=r.distance;
     end
 end
+% ---- đối chiếu với Baseline ----
+base=0;
+for k=1:numel(entries)
+    r=entries{k};
+    if ~isempty(r) && isfield(r,'family') && string(r.family)=="BASELINE" && exact(k),base=k;break;end
+end
+matched=0;compared=0;
+if base>0
+    rb=entries{base};pb=sort(reshape(rb.pair,1,[]));db=rb.distance;tb=rb.runtime;
+    ties=zeros(0,2);
+    if isfield(rb,'detail') && isstruct(rb.detail) && isfield(rb.detail,'tiePairs'),ties=rb.detail.tiePairs;end
+    for k=find(exact)
+        r=entries{k};p=sort(reshape(r.pair,1,[]));
+        if k==base
+            rows(k,12:13)={'Mốc','1×'};continue;
+        end
+        compared=compared+1;
+        if isequal(p,pb)
+            label='Khớp';matched=matched+1;
+        elseif ~isempty(ties) && ismember(p,ties,'rows')
+            label='Khớp (đồng hạng)';matched=matched+1;
+        else
+            label=sprintf('Khác · Δd=%.2g',r.distance-db);
+        end
+        rows{k,12}=label;
+        if isfinite(tb) && r.runtime>0,rows{k,13}=sprintf('%.3g×',tb/r.runtime);end
+    end
+end
 summary="";tip="";
 total=numel(entries);done=nnz(exact);
 if total==0 || done==0
@@ -58,5 +91,24 @@ else
     spread=max(distances(exact))-best;
     tip=sprintf("Chênh lệch d_z giữa các job exact: %.3g. Khi chênh lệch ≈ 0, các cặp khác nhau là đồng hạng (cùng khoảng cách tối ưu).",spread);
 end
+if compared>0
+    summary=string(summary)+sprintf(" · khớp Baseline %d/%d",matched,compared);
+end
 summary=string(summary);tip=string(tip);
+end
+
+function s=deviceNote(r)
+% Nhãn thiết bị thực tế của bản GPU: rỗng khi chạy đúng trên GPU (hoặc bản CPU).
+s="";
+if ~isfield(r,'detail') || ~isstruct(r.detail),return;end
+d=r.detail;
+if isfield(d,'device') && isfield(d,'fallback') && strlength(string(d.fallback))>0
+    s="→ CPU (dự phòng)";                     % Baseline GPU không chạy được trên GPU
+elseif isfield(d,'gpu') && isstruct(d.gpu) && isfield(d.gpu,'gpuCalls')
+    if strlength(string(d.gpu.reason))>0
+        s="→ CPU (dự phòng)";                 % MOMP v9 GPU gặp lỗi GPU
+    elseif d.gpu.gpuCalls==0
+        s="→ CPU (chuỗi ngắn)";               % mọi bước MPX đều dưới ngưỡng dùng GPU
+    end
+end
 end

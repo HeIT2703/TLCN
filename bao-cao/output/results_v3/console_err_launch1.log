@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "D:\Learning\KLCN\Code\bao-cao\output\experiments\run_v3.py", line 325, in main
+    st = run_step(res, a.resdir, step, minutes, deadline, a.min_timeout, t_all)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Learning\KLCN\Code\bao-cao\output\experiments\run_v3.py", line 265, in run_step
+    write_progress(res, {"step": step, "restarts": restarts, "current": cur and cur[0],
+  File "D:\Learning\KLCN\Code\bao-cao\output\experiments\run_v3.py", line 211, in write_progress
+    os.replace(tmp, os.path.join(res, "progress.json"))
+PermissionError: [WinError 5] Access is denied: 'D:\\Learning\\KLCN\\Code\\bao-cao\\output\\results_v3\\progress.json.tmp' -> 'D:\\Learning\\KLCN\\Code\\bao-cao\\output\\results_v3\\progress.json'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Learning\KLCN\Code\bao-cao\output\experiments\run_v3.py", line 338, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "D:\Learning\KLCN\Code\bao-cao\output\experiments\run_v3.py", line 332, in main
+    write_progress(res, {"step": None, "finished": now(),
+  File "D:\Learning\KLCN\Code\bao-cao\output\experiments\run_v3.py", line 211, in write_progress
+    os.replace(tmp, os.path.join(res, "progress.json"))
+PermissionError: [WinError 5] Access is denied: 'D:\\Learning\\KLCN\\Code\\bao-cao\\output\\results_v3\\progress.json.tmp' -> 'D:\\Learning\\KLCN\\Code\\bao-cao\\output\\results_v3\\progress.json'

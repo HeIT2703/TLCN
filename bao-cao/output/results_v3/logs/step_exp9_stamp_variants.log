@@ -1,0 +1,57 @@
+
+===== 2026-11-23 20:48:58 khá»Ÿi cháº¡y (láº§n 1) =====
+[run_step_v3] exp9_stamp_variants bt u 23-Nov-2026 20:49:03, kt qu: D:\Learning\KLCN\Code\bao-cao\output\results_v3
+==== Khi ng: mt ln cho mi thut to n ====
+  khi ng momp_v9   0.70 s
+  khi ng mpx_full  0.35 s
+  khi ng stomp     0.79 s
+  khi ng stamp     2.77 s
+  khi ng momp_v9_gpu 11.72 s
+  khi ng mpx_gpu_full 0.22 s
+  khi ng baseline_mass_v1 2.49 s
+  khi ng baseline_mass_v1_gpu 0.72 s
+  khi ng diag_gpu  0.20 s
+[exp9] EOG50 n = 2^14, m = 512
+  stamp     run 1/5:     9.282 s  (2978,14835) d=7.69247654 prune=NaN
+  stamp     run 2/5:     9.095 s  (2978,14835) d=7.69247654 prune=NaN
+  stamp     run 3/5:     9.002 s  (2978,14835) d=7.69247654 prune=NaN
+  stamp     run 4/5:     9.006 s  (2978,14835) d=7.69247654 prune=NaN
+  stamp     run 5/5:     9.044 s  (2978,14835) d=7.69247654 prune=NaN
+  mass_v2   run 1/5:     9.548 s  (2978,14835) d=7.69247654 prune=NaN
+  mass_v2   run 2/5:     9.555 s  (2978,14835) d=7.69247654 prune=NaN
+  mass_v2   run 3/5:     9.564 s  (2978,14835) d=7.69247654 prune=NaN
+  mass_v2   run 4/5:     9.559 s  (2978,14835) d=7.69247654 prune=NaN
+  mass_v2   run 5/5:     9.532 s  (2978,14835) d=7.69247654 prune=NaN
+  mass_v3   run 1/3:    11.501 s  (2978,14835) d=7.69247654 prune=NaN
+  mass_v3   run 2/3:    11.407 s  (2978,14835) d=7.69247654 prune=NaN
+  mass_v3   run 3/3:    11.397 s  (2978,14835) d=7.69247654 prune=NaN
+  baseline_mass_v1 run 1/5:     8.193 s  (2978,14835) d=7.69247654 prune=NaN
+  baseline_mass_v1 run 2/5:     8.186 s  (2978,14835) d=7.69247654 prune=NaN
+  baseline_mass_v1 run 3/5:     8.163 s  (2978,14835) d=7.69247654 prune=NaN
+  baseline_mass_v1 run 4/5:     8.132 s  (2978,14835) d=7.69247654 prune=NaN
+  baseline_mass_v1 run 5/5:     8.140 s  (2978,14835) d=7.69247654 prune=NaN
+  baseline_mass_v1_gpu run 1/5:     2.001 s  (2978,14835) d=7.69247654 prune=NaN
+  baseline_mass_v1_gpu run 2/5:     1.650 s  (2978,14835) d=7.69247654 prune=NaN
+  baseline_mass_v1_gpu run 3/5:     1.648 s  (2978,14835) d=7.69247654 prune=NaN
+  baseline_mass_v1_gpu run 4/5:     1.653 s  (2978,14835) d=7.69247654 prune=NaN
+  baseline_mass_v1_gpu run 5/5:     1.653 s  (2978,14835) d=7.69247654 prune=NaN
+  mass_v4   run 1/1:   222.456 s  (2978,14835) d=7.69247654 prune=NaN
+[exp9] EOG50 n = 2^15, m = 512
+  stamp     run 1/3:    47.035 s  (22115,26833) d=5.06047007 prune=NaN
+  stamp     run 2/3:    46.615 s  (22115,26833) d=5.06047007 prune=NaN
+  stamp     run 3/3:    46.871 s  (22115,26833) d=5.06047007 prune=NaN
+  mass_v2   run 1/3:    33.267 s  (22115,26833) d=5.06047007 prune=NaN
+  mass_v2   run 2/3:    33.180 s  (22115,26833) d=5.06047007 prune=NaN
+  mass_v2   run 3/3:    33.277 s  (22115,26833) d=5.06047007 prune=NaN
+  mass_v3   run 1/3:    42.695 s  (22115,26833) d=5.06047007 prune=NaN
+  mass_v3   run 2/3:    42.635 s  (22115,26833) d=5.06047007 prune=NaN
+  mass_v3   run 3/3:    42.546 s  (22115,26833) d=5.06047007 prune=NaN
+  baseline_mass_v1 run 1/3:    44.280 s  (22115,26833) d=5.06047007 prune=NaN
+  baseline_mass_v1 run 2/3:    44.301 s  (22115,26833) d=5.06047007 prune=NaN
+  baseline_mass_v1 run 3/3:    44.453 s  (22115,26833) d=5.06047007 prune=NaN
+  baseline_mass_v1_gpu run 1/5:     6.697 s  (22115,26833) d=5.06047007 prune=NaN
+  baseline_mass_v1_gpu run 2/5:     6.370 s  (22115,26833) d=5.06047007 prune=NaN
+  baseline_mass_v1_gpu run 3/5:     6.393 s  (22115,26833) d=5.06047007 prune=NaN
+  baseline_mass_v1_gpu run 4/5:     6.398 s  (22115,26833) d=5.06047007 prune=NaN
+  baseline_mass_v1_gpu run 5/5:     6.394 s  (22115,26833) d=5.06047007 prune=NaN
+[run_step_v3] exp9_stamp_variants xong sau 16.0 ph£t

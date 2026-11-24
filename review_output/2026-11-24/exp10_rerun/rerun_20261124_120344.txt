@@ -1,0 +1,10 @@
+start=2026-11-24 12:03:44
+end=2026-11-24 12:13:41 (dòng cuối của bộ đếm CPU; log MATLAB: "exp10_streaming xong sau 9.9 phút")
+matlab: kết thúc bình thường (results_v3/logs/step_exp10_streaming.log)
+cpu_counters=cpu_counters_20261124_120344.csv (119 mẫu, 5 giây/mẫu; % Processor Performance trung vị 92,9 %, % Processor Time trung vị 18 %)
+ghi chú: lần chạy đầu của script bao bị lỗi ở bước dọn dẹp cuối (máy không có wmic) nên file này được viết tay;
+         bước dọn MATLABWindow.exe mồ côi đã làm bằng tay, script đã sửa sang PowerShell.
+so sánh (n = 65.536, trung vị):
+  bộ máy gia tăng Top-1: EOG50 0,447 ms/mẫu, MIT-BIH 100 0,421 ms/mẫu (lần chạy đầu trong đợt 15 giờ: 1,065 / 1,132; results/ cũ: 0,473 / 0,505)
+  MPX tính lại cả prefix: EOG50 11,32 s, MIT-BIH 100 11,27 s (lần đầu: 26,60 / 26,20; TN7 cùng cấu hình: 11,18 / 11,22)
+  16/16 điểm kiểm tra cùng cặp với vét cạn của tiền tố.

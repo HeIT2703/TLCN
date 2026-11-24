@@ -1,0 +1,3 @@
+dataset,fs,m,window,n,per_sample_median_ms,per_sample_p95_ms,per_sample_max_ms,steady_samples,budget_ms,memory_mb_full,memory_mb_end,compactions,resyncs,max_drift,wall_s
+MITDB100,360,512,10000,650000,0.295200,0.374200,7.118300,640000,2.7778,1.392,1.392,63,634,0.000e+00,200.6
+MITDB100,360,512,100000,650000,2.826700,3.248100,13.421600,550000,2.7778,13.924,13.924,5,634,0.000e+00,1826.0

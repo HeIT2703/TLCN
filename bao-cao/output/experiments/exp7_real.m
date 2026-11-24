@@ -17,6 +17,11 @@ for k = 1:numel(L)
     bench_config(csv, spec, T, m, ["momp_v9","mpx_full"], struct('logDir',logDir));
     bench_config(csv, spec, T, m, "stomp", struct('logDir',logDir,'runs',containers.Map({'stomp'},{3})));
     bench_config(csv, spec, T, m, "stamp", struct('logDir',logDir,'runs',containers.Map({'stamp'},{1})));
+    % Bổ sung (results_v3): bản GPU; Baseline MASS v1 trên CPU và GPU (1 lần mỗi bộ).
+    bench_config(csv, spec, T, m, ["momp_v9_gpu","mpx_gpu_full"], struct('logDir',logDir));
+    bench_config(csv, spec, T, m, "baseline_mass_v1_gpu", struct('logDir',logDir, ...
+        'runs',containers.Map({'baseline_mass_v1_gpu'},{1})));
+    bench_config(csv, spec, T, m, "baseline_mass_v1", struct('logDir',logDir,'runs',containers.Map({'baseline_mass_v1'},{1})));
 end
 writetable(cell2table(info,'VariableNames',{'key','label','path','variable','column','first','last', ...
     'total_n','sampling_hz','source'}), fullfile(resDir,'exp7_datasets.csv'));

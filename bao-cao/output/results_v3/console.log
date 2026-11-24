@@ -1,0 +1,40 @@
+[2026-11-23 20:02:28] Bắt đầu: 18 bước, ngân sách 15.0 giờ, thư mục D:\Learning\KLCN\Code\bao-cao\output\results_v3
+[2026-11-23 20:02:28] env: đã xong trước đó, bỏ qua
+[2026-11-23 20:02:28] tests: bắt đầu
+[2026-11-23 20:06:18] tests: OK sau 3.8 phút
+[2026-11-23 20:06:18] bf_reference: bắt đầu
+[2026-11-23 20:36:58] bf_reference: OK sau 30.7 phút
+[2026-11-23 20:36:58] exp0_mass_versions: bắt đầu
+[2026-11-23 20:48:01] exp0_mass_versions: OK sau 11.1 phút
+[2026-11-23 20:48:01] ex_canonical: bắt đầu
+[2026-11-23 20:48:58] ex_canonical: OK sau 1.0 phút
+[2026-11-23 20:48:58] exp9_stamp_variants: bắt đầu
+[2026-11-23 21:05:04] exp9_stamp_variants: OK sau 16.1 phút
+[2026-11-23 21:05:04] exp8_momp_versions: bắt đầu
+[2026-11-23 21:22:38] exp8_momp_versions: OK sau 17.6 phút
+[2026-11-23 21:22:38] exp_eog50: bắt đầu
+[2026-11-23 22:33:02] exp_eog50: OK sau 70.4 phút
+[2026-11-23 22:33:02] illus_momp_trace: bắt đầu
+[2026-11-23 22:34:58] illus_momp_trace: OK sau 1.9 phút
+[2026-11-23 22:34:58] exp6_anytime: bắt đầu
+[2026-11-23 22:39:42] exp6_anytime: OK sau 4.7 phút
+[2026-11-23 22:39:42] exp3_m: bắt đầu
+[2026-11-23 23:03:00] exp3_m: OK sau 23.3 phút
+[2026-11-23 23:03:00] exp4_noise: bắt đầu
+[2026-11-23 23:26:44] exp4_noise: OK sau 23.7 phút
+[2026-11-23 23:26:44] exp7_real: bắt đầu
+[2026-11-24 01:34:53] exp7_real: OK sau 128.2 phút
+[2026-11-24 01:34:53] exp13_window: bắt đầu
+[2026-11-24 07:34:54] exp13_window: STEP_TIMEOUT
+[2026-11-24 07:34:54] exp13_window: STEP_TIMEOUT sau 360.0 phút
+[2026-11-24 07:34:54] exp10_streaming: bắt đầu
+[2026-11-24 07:57:29] dừng MATLABWindow.exe mồ côi (PID 29928)
+[2026-11-24 07:57:29] exp10_streaming: OK sau 22.6 phút
+[2026-11-24 07:57:29] exp7_mp_stats: bắt đầu
+[2026-11-24 08:04:23] exp7_mp_stats: OK sau 6.9 phút
+[2026-11-24 08:04:23] capture_ui: bắt đầu
+[2026-11-24 08:07:17] capture_ui: OK sau 2.9 phút
+[2026-11-24 08:07:17] exp2_n: bắt đầu
+[2026-11-24 11:02:29] exp2_n: BUDGET
+[2026-11-24 11:02:29] exp2_n: BUDGET sau 175.2 phút
+[2026-11-24 11:02:29] Hoàn tất sau 15.00 giờ

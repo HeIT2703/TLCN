@@ -8,7 +8,7 @@ Cách chạy (Python 3, chỉ dùng thư viện chuẩn):
 - Nội dung chèn NGAY TRƯỚC tiêu đề "TÀI LIỆU THAM KHẢO"; tài liệu mới đánh số tiếp
   từ [19] sau mục [18]. Không sửa Lời mở đầu, Chương 1-3 và metadata tác giả.
 - Hình/Bảng/Đoạn mã đánh số tự động theo thứ tự xuất hiện: Hình từ 53,
-  Bảng từ 7, Đoạn mã từ 1. Số liệu đọc từ bao-cao/output/results/*.csv.
+  Bảng từ 7, Đoạn mã từ 1. Số liệu đọc từ bao-cao/output/results_v3/*.csv.
 """
 import os
 import re
@@ -27,8 +27,8 @@ BASE = os.path.dirname(OUT_DIR)                      # bao-cao/output
 PROJECT = os.path.dirname(os.path.dirname(BASE))     # thư mục gốc dự án
 SRC_DOCX = os.path.join(os.path.dirname(BASE), 'input', 'TIỂU LUẬN CHUYÊN NGÀNH.docx')
 OUT_DOCX = os.path.join(OUT_DIR, 'TIEU_LUAN_CHUYEN_NGANH_CH4_CH5.docx')
-FIG_DIR = os.path.join(BASE, 'figures')
-RES_DIR = os.path.join(BASE, 'results')
+FIG_DIR = os.path.join(BASE, 'figures_v3')
+RES_DIR = os.path.join(BASE, 'results_v3')
 
 FIG_START, TAB_START, CODE_START = 53, 7, 1
 EMU_PER_CM = 360000
@@ -153,6 +153,32 @@ def check_first_reference(xml):
     return problems
 
 
+def check_table_analysis(blocks):
+    """Quy tắc trình bày bảng: câu dẫn (kiểm ở check_first_reference) – bảng – đoạn phân tích ngay sau bảng.
+
+    Khối ngay sau bảng (bỏ qua đoạn trống) phải là một đoạn văn thường: không phải tiêu đề, chú thích hình/bảng,
+    hình, bảng hay khối mã. Bảng phân tích mã (khóa an_*) và bảng ký hiệu là nội dung tự đủ, không cần đoạn sau.
+    """
+    problems = []
+    for i, blk in enumerate(blocks):
+        m = re.search('«TABDEF:([^»]+)»', blk)
+        if not m:
+            continue
+        key = m.group(1)
+        if key.startswith('an_') or key in ('glossary',):
+            continue
+        j = i + 2                                   # chú thích, bảng, rồi các khối sau
+        while j < len(blocks) and not plain_text(blocks[j]).strip() and '<w:drawing' not in blocks[j] \
+                and '<w:tbl>' not in blocks[j]:
+            j += 1
+        nxt = blocks[j] if j < len(blocks) else ''
+        bad = (not nxt or '<w:tbl>' in nxt or '<w:drawing' in nxt or 'TABDEF:' in nxt or 'FIGDEF:' in nxt
+               or re.search(r'w:pStyle w:val="(Heading|heading|\d)', nxt) is not None)
+        if bad:
+            problems.append(key)
+    return problems
+
+
 def split_body(doc):
     """Tách phần thân thành các phần tử con cấp cao nhất (đoạn, bảng, sectPr)."""
     i0 = doc.index('<w:body>') + len('<w:body>')
@@ -192,6 +218,9 @@ def main():
     blocks += content_ch4.build(ctx)
     blocks += content_ch5.build(ctx)
     blocks += content_kl.build(ctx)
+    loose = check_table_analysis(blocks)
+    if loose:
+        print('CẢNH BÁO - bảng không có đoạn phân tích ngay sau:', loose)
     new_xml = ''.join(blocks)
     late = check_first_reference(new_xml)
     if late:

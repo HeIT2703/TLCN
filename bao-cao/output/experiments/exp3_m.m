@@ -13,6 +13,14 @@ for m = mList
     fprintf('[exp3] n = 2^16, m = %d\n', m);
     bench_config(csv, spec, T, m, ["momp_v9","mpx_full"], struct('logDir',logDir));
     bench_config(csv, spec, T, m, "stomp", struct('logDir',logDir,'runs',containers.Map({'stomp'},{1})));
+    % Bổ sung (results_v3): bản GPU; Baseline GPU (đáp án mọi m); Baseline CPU ở hai đầu
+    % m = 128 và 2048 để kiểm chứng thời gian MASS v1 hầu như không phụ thuộc m.
+    bench_config(csv, spec, T, m, ["momp_v9_gpu","mpx_gpu_full"], struct('logDir',logDir));
+    bench_config(csv, spec, T, m, "baseline_mass_v1_gpu", struct('logDir',logDir, ...
+        'runs',containers.Map({'baseline_mass_v1_gpu'},{1})));
+    if m == mList(1) || m == mList(end)
+        bench_config(csv, spec, T, m, "baseline_mass_v1", struct('logDir',logDir,'runs',containers.Map({'baseline_mass_v1'},{1})));
+    end
 end
 % ---- Phần 2: dsr khởi đầu ----
 outA = fullfile(resDir,'exp3_dsr_ablation.csv'); outL = fullfile(resDir,'exp3_dsr_levels.csv');

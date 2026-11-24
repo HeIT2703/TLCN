@@ -1,0 +1,380 @@
+STREAMING_SINGLE_MODE_GATE_PASS=1
+STREAMING_FAMILY_PASS=MOMP PREFIXES=37
+STREAMING_FAMILY_PASS=STAMP PREFIXES=39
+STREAMING_FAMILY_PASS=STOMP PREFIXES=39
+STREAMING_PREFIX_ORACLE_PASS=115 PREFIXES=115
+STREAMING_FUTURE_DATA_ISOLATION_PASS=1
+STREAMING_WAITING_STOP_PASS=1 RECEIVED=2
+STREAMING_RESULT_STOP_PASS=1
+STREAMING_REALTIME_SMOKE_PASS=1
+[smoke_realtime] passed=1 (66.2 s) 
+SMOOTHING_GRAPHICS_REUSE_PASS=1 OVERVIEW_MEDIAN=0.0437 CARDS_MEDIAN=0.0213
+SMOOTHING_REALTIME_PASS=1 INTERMEDIATE_POSITIONS=11
+SMOOTHING_SMOKE_PASS=1
+[smoke_smoothing] passed=1 (28.8 s) 
+Running testAlgorithms
+.D:\Learning\KLCN\Code\ui\integrations\GPU\motif_gpu.py:122: ComplexWarning: Casting complex values to real discards the imaginary part
+  return np.ascontiguousarray(np.asarray(x, dtype=np.float64).ravel())
+........
+Done testAlgorithms
+__________
+
+Running testMompVersions
+......
+Done testMompVersions
+__________
+
+Running testAlgorithmHelp
+..
+================================================================================
+Verification failed in testAlgorithmHelp/testHelpButtonsAndVersionBatch.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> Failure table:
+            Actual    Expected    Error      RelativeError  
+            ______    ________    _____    _________________
+                                                            
+              9          7          2      0.285714285714286
+    
+    Actual Value:
+         9
+    Expected Value:
+         7
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\Learning\KLCN\Code\ui\tests\testAlgorithmHelp.m (testHelpButtonsAndVersionBatch) at 41
+================================================================================
+
+================================================================================
+Error occurred in testAlgorithmHelp/testHelpButtonsAndVersionBatch and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:ui:DropDown:valueNotInItemsData'
+    --------------
+    Error Details:
+    --------------
+    Error using matlab.ui.control.internal.model.ExactlyOneSelectionStrategy/validateValuePresentInItemsData (line 238)
+    'Value' must be an element defined in the 'ItemsData' property.
+    
+    Error in matlab.ui.control.internal.model.SelectedDataValueStrategy/validateValue (line 34)
+                value = obj.Component.SelectionStrategy.validateValuePresentInItemsData(newValue);
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Error in matlab.ui.control.internal.model.AbstractStateComponent/set.Value (line 142)
+    			value = obj.ValueStrategy.validateValue(newValue);
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Error in testAlgorithmHelp>testHelpButtonsAndVersionBatch (line 48)
+    app.Mode.Value='families';app.onMode();app.PlanVersions{1}.Value='momp_v3';
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+================================================================================
+..
+================================================================================
+Verification failed in testAlgorithmHelp/testStampButtonsAndSelectedSources.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> Sizes do not match.
+        
+        Actual size:
+             1     5
+        Expected size:
+             1     4
+    
+    Actual Value:
+      15 string array
+    
+        "baseline_mass_v1"    "stamp"    "mass_v2"    "mass_v3"    "mass_v4"
+    Expected Value:
+      14 string array
+    
+        "stamp"    "mass_v2"    "mass_v3"    "mass_v4"
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\Learning\KLCN\Code\ui\tests\testAlgorithmHelp.m (testStampButtonsAndSelectedSources) at 84
+================================================================================
+..
+Done testAlgorithmHelp
+__________
+
+Running testUIState
+..
+================================================================================
+Error occurred in testUIState/testRelatedSelectionCallbacks and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:ui:DropDown:valueNotInItemsData'
+    --------------
+    Error Details:
+    --------------
+    Error using matlab.ui.control.internal.model.ExactlyOneSelectionStrategy/validateValuePresentInItemsData (line 238)
+    'Value' must be an element defined in the 'ItemsData' property.
+    
+    Error in matlab.ui.control.internal.model.SelectedDataValueStrategy/validateValue (line 34)
+                value = obj.Component.SelectionStrategy.validateValuePresentInItemsData(newValue);
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Error in matlab.ui.control.internal.model.AbstractStateComponent/set.Value (line 142)
+    			value = obj.ValueStrategy.validateValue(newValue);
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Error in testUIState>testRelatedSelectionCallbacks (line 41)
+    app.PlanVersions{1}.Value='momp_v3';invokeChange(app.PlanVersions{1});
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+================================================================================
+....
+Done testUIState
+__________
+
+Running testMainView
+........
+================================================================================
+Verification failed in testMainView/testTableAndBatchSummary.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> Failure table:
+            Actual    Expected    Error      RelativeError  
+            ______    ________    _____    _________________
+                                                            
+              4          3          1      0.333333333333333
+    
+    Actual Value:
+         4
+    Expected Value:
+         3
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\Learning\KLCN\Code\ui\tests\testMainView.m (testTableAndBatchSummary) at 131
+================================================================================
+
+================================================================================
+Verification failed in testMainView/testTableAndBatchSummary.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> Sizes do not match.
+        
+        Actual size:
+             1     4
+        Expected size:
+             1     3
+    
+    Actual Value:
+      14 string array
+    
+        "Ch chy"    "Ch chy"    "Ch chy"    "Ch chy"
+    Expected Value:
+      13 string array
+    
+        "Ch chy"    "Ch chy"    "Ch chy"
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\Learning\KLCN\Code\ui\tests\testMainView.m (testTableAndBatchSummary) at 132
+================================================================================
+
+================================================================================
+Verification failed in testMainView/testTableAndBatchSummary.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> Sizes do not match.
+        
+        Actual size:
+             1     4
+        Expected size:
+             1     3
+    
+    Actual Value:
+      14 string array
+    
+        "Exact"    "Exact"    "Exact"    "Exact"
+    Expected Value:
+      13 string array
+    
+        "Exact"    "Exact"    "Exact"
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\Learning\KLCN\Code\ui\tests\testMainView.m (testTableAndBatchSummary) at 135
+================================================================================
+
+================================================================================
+Verification failed in testMainView/testTableAndBatchSummary.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> Sizes do not match.
+        
+        Actual size:
+             1     4
+        Expected size:
+             1     3
+    
+    Actual Value:
+      14 string array
+    
+        "701828"    "701828"    "701828"    "701828"
+    Expected Value:
+      13 string array
+    
+        "701828"    "701828"    "701828"
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\Learning\KLCN\Code\ui\tests\testMainView.m (testTableAndBatchSummary) at 136
+================================================================================
+
+================================================================================
+Verification failed in testMainView/testTableAndBatchSummary.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\Learning\KLCN\Code\ui\tests\testMainView.m (testTableAndBatchSummary) at 137
+================================================================================
+.
+================================================================================
+Verification failed in testMainView/testPlanPreviewAndHelp.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyNumElements failed.
+    --> The value did not have the correct number of elements.
+        
+        Actual Number of Elements:
+             9
+        Expected Number of Elements:
+             7
+    
+    Actual Value:
+      91 Panel array:
+    
+      Panel    (plan-preview)
+      Panel    (plan-preview)
+      Panel    (plan-preview)
+      Panel    (plan-preview)
+      Panel    (plan-preview)
+      Panel    (plan-preview)
+      Panel    (plan-preview)
+      Panel    (plan-preview)
+      Panel    (plan-preview)
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\Learning\KLCN\Code\ui\tests\testMainView.m (testPlanPreviewAndHelp) at 152
+================================================================================
+
+================================================================================
+Verification failed in testMainView/testPlanPreviewAndHelp.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyNumElements failed.
+    --> The value did not have the correct number of elements.
+        
+        Actual Number of Elements:
+             4
+        Expected Number of Elements:
+             3
+    
+    Actual Value:
+      41 Panel array:
+    
+      Panel    (plan-preview)
+      Panel    (plan-preview)
+      Panel    (plan-preview)
+      Panel    (plan-preview)
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\Learning\KLCN\Code\ui\tests\testMainView.m (testPlanPreviewAndHelp) at 154
+================================================================================
+.
+Done testMainView
+__________
+
+Running testMassCandidateMask
+...MASS_STATOR_REGRESSION pair=[361 30815] distance=0.767746828348054 runtime=35.699
+.
+Done testMassCandidateMask
+__________
+
+Running testDataAndPublicRuns
+..PUBLIC_RUN=eog_sample momp_v9 m=400 pair=[1617 2562] distance=9.707335142 runtime=0.2046
+PUBLIC_RUN=eog_sample stamp m=400 pair=[1617 2562] distance=9.707335142 runtime=0.7888
+PUBLIC_RUN=eog_sample stomp m=400 pair=[1617 2562] distance=9.707335142 runtime=0.2329
+PUBLIC_RUN=penguin_sample momp_v9 m=800 pair=[2199 3226] distance=22.09071556 runtime=0.0794
+PUBLIC_RUN=penguin_sample stamp m=800 pair=[2199 3226] distance=22.09071556 runtime=0.6055
+PUBLIC_RUN=penguin_sample stomp m=800 pair=[2199 3226] distance=22.09071556 runtime=0.1777
+.
+Done testDataAndPublicRuns
+__________
+
+Running testImportedDatasets
+.PREPARED_DEFAULT_SEGMENTS_PASS=71
+.....ECG_PUBLIC_RUN=momp_v9 pair=[660 3280] distance=0.948353720809 runtime=0.21600
+ECG_PUBLIC_RUN=stamp pair=[660 3280] distance=0.948353720809 runtime=0.88091
+ECG_PUBLIC_RUN=stomp pair=[660 3280] distance=0.948353720809 runtime=0.26297
+.
+Done testImportedDatasets
+__________
+
+Running testIncrementalMotif
+.......... ..
+Done testIncrementalMotif
+__________
+
+Running testBaselineGpu
+......
+Done testBaselineGpu
+__________
+
+Failure Summary:
+
+     Name                                                  Failed  Incomplete  Reason(s)
+    ===================================================================================================
+     testAlgorithmHelp/testHelpButtonsAndVersionBatch        X         X       Failed by verification.
+                                                                               Errored.
+    ---------------------------------------------------------------------------------------------------
+     testAlgorithmHelp/testStampButtonsAndSelectedSources    X                 Failed by verification.
+    ---------------------------------------------------------------------------------------------------
+     testUIState/testRelatedSelectionCallbacks               X         X       Errored.
+    ---------------------------------------------------------------------------------------------------
+     testMainView/testTableAndBatchSummary                   X                 Failed by verification.
+    ---------------------------------------------------------------------------------------------------
+     testMainView/testPlanPreviewAndHelp                     X                 Failed by verification.
+  169 TestResult array with properties:
+
+    Name
+    Passed
+    Failed
+    Incomplete
+    Duration
+    Details
+
+Totals:
+   64 Passed, 5 Failed, 2 Incomplete.
+   191.6281 seconds testing time.
+
+SUITES passed=64 failed=5 incomplete=2 total=69

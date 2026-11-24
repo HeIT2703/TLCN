@@ -9,7 +9,8 @@ ENGINE = 'ui/+motifdemo/IncrementalMotif.m'
 
 
 def build(c):
-    return sec47(c) + sec474(c)
+    import content_ch4_new
+    return sec47(c) + sec474(c) + content_ch4_new.window(c) + content_ch4_new.batch(c)
 
 
 # =====================================================================
@@ -29,16 +30,17 @@ def sec47(c):
                 'và trong báo cáo là một. Ở chế độ chạy theo lô, mỗi lần chạy được thực hiện trong một tiến trình MATLAB '
                 'riêng, nên giao diện không bị treo khi tính và có thể dừng giữa chừng. Các hình trong mục này được chụp '
                 'tự động bằng script capture_ui.m (hàm exportapp của MATLAB) trên ví dụ xuyên suốt EOG50; kết quả của lần '
-                'chạy dùng để chụp được ghi vào results/ui_capture.csv.'),
+                'chạy dùng để chụp được ghi vào results_v3/ui_capture.csv.'),
          D.heading3('4.7.1. Bố cục và chức năng chính.'),
-         D.body(f'{c.H("ui_main")} là màn hình chính sau khi chạy cả ba thuật toán ở chế độ "Batch thuật toán" trên '
+         D.body(f'{c.H("ui_main")} là màn hình chính sau khi chạy Baseline và ba thuật toán ở chế độ "Batch thuật toán" trên '
                 f'{X.integer(r0["n"])} mẫu đầu của bộ ★ EOG one hour 50 Hz, m = {r0["m"]}.')]
     b += c.figure('ui_main', 'ui_main.png',
-                  'Màn hình chính của MOMP Lab sau khi chạy MOMP, STAMP, STOMP trên EOG50.', width_cm=15.5)
+                  'Màn hình chính của MOMP Lab sau khi chạy Baseline, MOMP, STAMP, STOMP trên EOG50.', width_cm=15.5)
     b.append(D.body('Hàng trên cùng chứa các lựa chọn: bộ dữ liệu (các bộ ★ được đánh dấu sao và in đậm), độ dài m, chế độ '
                     'chạy (Chạy đơn, Batch thuật toán, Batch phiên bản), thuật toán và bản mã, nút Chạy và Dừng tính. Hàng '
                     'thứ hai chọn biến, kênh, điểm bắt đầu và số mẫu n, seed, số lần lặp, kèm dòng thông tin đoạn dữ liệu. '
-                    'Ở chế độ Batch thuật toán, mỗi thuật toán có một ô chọn bản mã riêng. Biểu đồ lớn là chuỗi thời gian '
+                    'Ở chế độ Batch thuật toán, mỗi thuật toán có một ô chọn bản mã riêng (bản CPU hoặc GPU), và Baseline '
+                    'luôn được chọn, chạy đầu tiên (mục 4.7.6). Biểu đồ lớn là chuỗi thời gian '
                     'với vùng motif được tô nền và nhãn vị trí; dải bản đồ toàn chuỗi bên dưới cho biết đoạn đang xem và vị '
                     'trí của A, B; các nút "Tới A", "Tới B", "Xem A+B" di chuyển nhanh tới motif. Phía dưới là một thẻ kết quả '
                     'cho mỗi thuật toán, gồm vị trí của A, B, ô chồng A/B sau chuẩn hóa Z, khoảng cách d_{z}, hệ số tương quan '
@@ -47,20 +49,22 @@ def sec47(c):
     b.append(D.heading3('4.7.2. Xem vị trí, thời gian và so sánh cặp motif.'))
     b.append(D.body(f'Chế độ xem "Bảng vị trí & thời gian" ({c.H("ui_table")}) liệt kê cho từng thuật toán: vị trí đầu – cuối '
                     'của A và B theo chỉ số trong file, khoảng cách giữa hai vị trí, thời điểm t_{A}, t_{B} (chỉ khi tệp mô tả '
-                    'dữ liệu có tần số lấy mẫu), khoảng cách d_{z}, hệ số tương quan r và thời gian chạy.'))
+                    'dữ liệu có tần số lấy mẫu), khoảng cách d_{z}, hệ số tương quan r, thời gian chạy, và hai cột đối chiếu '
+                    'với Baseline: khớp cặp và speedup (mục 4.7.6).'))
     b += c.figure('ui_table', 'ui_table.png', 'Bảng vị trí và thời gian của cặp motif theo từng thuật toán trên MOMP Lab (EOG50).',
                   width_cm=15.5)
     gap = r0['motif_j'] - r0['motif_i']
     txt = ('Trong lần chạy này, '
-           + (f'cả ba thuật toán trả về cùng cặp A = {X.integer(r0["motif_i"])}, B = {X.integer(r0["motif_j"])} (cách nhau '
+           + (f'cả {len(bt)} dòng (Baseline và ba thuật toán) trả về cùng cặp A = {X.integer(r0["motif_i"])}, B = '
+              f'{X.integer(r0["motif_j"])} (cách nhau '
               f'{X.integer(gap)} mẫu) với cùng d_{{z}} = {X.num(r0["distance"], 4)} và r = {X.num(r0["correlation"], 5)} – cách '
               'trình bày trực quan của kết quả kiểm chứng ở mục 4.5.3. ' if same else
               'các thuật toán không trả về cùng một cặp. '))
     txt += ('Vì SOURCES.json không ghi tần số lấy mẫu của EOG50, cột t_{A}, t_{B} trên giao diện để trống: chương trình không '
             'tự suy ra tần số từ tên tệp. Theo quy ước 50 Hz của báo cáo, A bắt đầu ở giây '
             f'{X.num((r0["motif_i"] - 1) / fs, 2)} và B ở giây {X.num((r0["motif_j"] - 1) / fs, 2)}. Thời gian chạy hiển '
-            f'thị là của một lần chạy đơn lẻ (MOMP {X.num(tm["MOMP"], 2)} s, STAMP {X.num(tm["STAMP"], 2)} s, STOMP '
-            f'{X.num(tm["STOMP"], 2)} s) và chỉ để minh họa; số liệu so sánh của báo cáo là các phép đo có lặp lại ở '
+            f'thị là của một lần chạy đơn lẻ (Baseline {X.num(tm.get("BASELINE", float("nan")), 2)} s, MOMP '
+            f'{X.num(tm["MOMP"], 2)} s, STAMP {X.num(tm["STAMP"], 2)} s, STOMP {X.num(tm["STOMP"], 2)} s) và chỉ để minh họa; số liệu so sánh của báo cáo là các phép đo có lặp lại ở '
             f'Chương 5. Nhấn nút Chi tiết trên thẻ mở cửa sổ riêng của từng thuật toán ({c.H("ui_detail")}).')
     b.append(D.body(txt))
     b += c.figure('ui_detail', 'ui_detail.png',
@@ -80,7 +84,7 @@ def sec47(c):
                       'trình bày ở mục 4.7.4.'))
     b.append(D.bullet('**Tính lại bằng worker**: một tiến trình MATLAB con chạy lại thuật toán đã chọn (MOMP, STAMP hoặc STOMP) '
                       'trên toàn bộ phần đã nhận ở mỗi lượt; nếu tính lâu hơn nhịp phát, lượt sau dùng phần dữ liệu mới nhất. '
-                      'Cơ chế này được giữ để kiểm chứng chéo với các thuật toán theo lô.'))
+                      'Cơ chế này dùng để kiểm chứng chéo với các thuật toán theo lô.'))
     eng = 'gia tăng chính xác' if str(st.get('engine', '')) == 'incremental' else 'tính lại bằng worker'
     b.append(D.body(f'{c.H("ui_stream")} là giao diện trong lúc phát dữ liệu với cơ chế {eng}: {X.integer(st["n"])} mẫu đã nhận '
                     f'của EOG50, nhịp 0,02 giây/mẫu, m = {X.integer(st["m"])}, Cửa sổ chỉnh thành 512 mẫu trước khi Chạy '
@@ -91,9 +95,9 @@ def sec47(c):
     b.append(D.body(f'Ở thời điểm chụp, thẻ ghi "Exact trên {X.integer(st["n"])} mẫu": trên tiền tố đó cặp motif bắt đầu tại '
                     f'{X.integer(st["motif_i"])} và {X.integer(st["motif_j"])} với d = {X.num(st["distance"], 4)}. Dòng trạng '
                     'thái của thẻ ghi thời gian xử lý trung bình cho mỗi mẫu; chú thích khi rê chuột ghi số lần tính lại chống '
-                    'trôi số và độ trôi lớn nhất. Khác với bản trước của chương trình (chỉ có cơ chế worker), kết quả không '
-                    'còn bị trễ một lượt tính lại cả tiền tố: mỗi mẫu đến là có ngay motif của tiền tố mới. So sánh định '
-                    'lượng hai cơ chế ở mục 5.9.'))
+                    'trôi số và độ trôi lớn nhất. Khác với chế độ worker (tính lại cả tiền tố mỗi lượt), kết quả không bị trễ '
+                    'một lượt tính lại: mỗi mẫu đến là có ngay motif của tiền tố mới. So sánh định lượng hai chế độ ở '
+                    'mục 5.9.'))
     return b
 
 
@@ -109,7 +113,7 @@ def sec474(c):
                       'thì mỗi lượt chậm dần và có thể dài hơn nhịp phát; khi đó các mẫu ở giữa bị bỏ qua và kết quả luôn '
                       'trễ hơn dữ liệu.'))
     b.append(D.bullet('Mỗi lượt ghi hai file MAT và một dòng nhật ký; giao diện đọc lại toàn bộ nhật ký bốn lần mỗi giây.'))
-    b.append(D.body('Hướng khắc phục được giảng viên gợi ý là "chỉ giữ motif của quá khứ": khi có dữ liệu mới thì không tính '
+    b.append(D.body('Một hướng khắc phục tự nhiên là "chỉ giữ motif của quá khứ": khi có dữ liệu mới thì không tính '
                     'lại từ đầu mà chỉ so phần mới với kết quả đã có. Nhóm phân tích tính chính xác của ý tưởng này như sau. '
                     'Thêm một mẫu chỉ sinh đúng một đoạn con mới, bắt đầu tại k = N + 1 − m + 1. Chuẩn hóa Z của một đoạn chỉ '
                     'phụ thuộc vào chính đoạn đó, nên mọi cặp đoạn cũ giữ nguyên khoảng cách. Do đó:'))
@@ -159,26 +163,25 @@ def sec474(c):
         ['Tính lại cả tiền tố (worker cũ)', 'Có', 'O(N²) mỗi lượt (STAMP: O(N² log N))', 'Toàn bộ', 'Trễ tăng theo N; bỏ qua mẫu khi chậm'],
         ['STAMPI [15]', 'Có (cả MP)', 'O(N log N) mỗi mẫu (MASS cho đoạn mới)', 'Toàn bộ', 'Thêm hàng và cột mới của MP'],
         ['Gia tăng theo đường chéo (nhóm)', 'Có (Top-1; cả MP nếu bật)', 'O(N) mỗi mẫu', 'Toàn bộ', 'Cùng công thức với MPX; tính lại định kỳ'],
-        ['Cửa sổ trượt [28]', 'Có, trong cửa sổ W', 'Phụ thuộc W, không phụ thuộc N', 'W mẫu gần nhất', 'Không còn là motif của cả tiền tố'],
+        ['Cửa sổ trượt [28] (nhóm, mục 4.7.5)', 'Có, trong cửa sổ W', 'O(W) mỗi mẫu, không phụ thuộc N', 'W mẫu gần nhất', 'Motif của W mẫu gần nhất; bộ nhớ cố định'],
         ['Chỉ giữ motif quá khứ', 'Không', 'O(1) mỗi mẫu', 'Không giữ', 'Có thể bỏ sót motif (phản ví dụ ở trên)'],
     ]
     b += c.table('streamcmp', 'So sánh các hướng giải bài toán motif trên dữ liệu dòng.',
                  ['Cách làm', 'Chính xác trên tiền tố', 'Chi phí', 'Dữ liệu giữ lại', 'Ghi chú'], rows,
                  [2150, 1450, 2100, 1250, 1800], sz=18, align=['left', 'left', 'left', 'left', 'left'])
     b.append(D.body('Cửa sổ trượt của Mueen và Keogh [28] giải một bài toán khác: duy trì motif chính xác trong W mẫu gần nhất, '
-                    'chấp nhận quên dữ liệu cũ để giới hạn bộ nhớ. Nhóm không dùng cách này cho MOMP Lab vì yêu cầu của chương '
-                    'trình là motif của toàn bộ phần đã nhận, nhưng đây là hướng phù hợp khi dòng dữ liệu kéo dài vô hạn '
-                    f'(nêu ở phần Hướng phát triển). {c.H("streamarch")} so sánh kiến trúc của chế độ streaming trước và sau '
-                    'khi có bộ máy gia tăng.'))
+                    'chấp nhận quên dữ liệu cũ để giới hạn bộ nhớ. MOMP Lab có cả hai: mặc định là motif của toàn bộ phần đã '
+                    'nhận (mục này), và khi dòng dữ liệu kéo dài vô hạn thì bật cửa sổ trượt (mục 4.7.5). '
+                    f'{c.H("streamarch")} so sánh kiến trúc của chế độ worker và chế độ gia tăng.'))
     b += c.figure('streamarch', 'ch4_streaming_arch.png',
-                  'Kiến trúc chế độ streaming của MOMP Lab: (a) trước – tính lại bằng worker; (b) sau – cập nhật gia tăng '
-                  'trong giao diện.')
+                  'Hai chế độ streaming của MOMP Lab: (a) worker – tính lại cả tiền tố trong tiến trình phụ; (b) gia tăng – '
+                  'cập nhật trong giao diện.')
     T = X.rows('test_incremental.csv')
     npass = sum(1 for r in T if r['passed'])
-    b.append(D.body('Ở kiến trúc mới, giao diện tự đưa mỗi mẫu vừa đến vào bộ máy trong cùng vòng hẹn giờ dùng để vẽ, nên '
-                    'không còn tiến trình phụ, file trung gian hay bước đọc nhật ký; cơ chế worker vẫn được giữ để kiểm chứng '
-                    f'chéo. Bộ kiểm thử ui/tests/testIncrementalMotif.m ({npass}/{len(T)} kiểm thử đạt, kết quả ghi ở '
-                    'results/test_incremental.csv) kiểm tra: (1) sau mỗi mẫu, motif khớp đáp án vét cạn của tiền tố; (2) nạp '
+    b.append(D.body('Ở chế độ gia tăng, giao diện tự đưa mỗi mẫu vừa đến vào bộ máy trong cùng vòng hẹn giờ dùng để vẽ, '
+                    'nên không cần tiến trình phụ, file trung gian hay bước đọc nhật ký; chế độ worker dùng để kiểm '
+                    f'chứng chéo. Bộ kiểm thử ui/tests/testIncrementalMotif.m ({npass}/{len(T)} kiểm thử đạt, kết quả ghi ở '
+                    'results_v3/test_incremental.csv) kiểm tra: (1) sau mỗi mẫu, motif khớp đáp án vét cạn của tiền tố; (2) nạp '
                     'từng mẫu hay nạp theo khối cho cùng kết quả; (3) Matrix Profile duy trì gia tăng khớp MP vét cạn; (4) '
                     'đoạn hằng, tính lại rất thường xuyên và chuỗi có mức nền 10⁶ không làm sai kết quả – chuỗi thử có một '
                     'cặp hình bậc thang với d = 0 đúng, và tại đó căn bậc hai trong d = √(2m(1 − r)) khuếch đại sai số làm '

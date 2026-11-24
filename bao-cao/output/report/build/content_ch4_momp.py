@@ -10,8 +10,9 @@ TOL = 1e-6
 # =====================================================================
 def versions(c):
     """Các phiên bản MOMP có trong mã nguồn tác giả và lý do dùng v9 (exp8_momp_versions.m)."""
-    S = X.rows('summary_exp8_momp_versions.csv')
     order = ['momp_v2', 'momp_v3', 'momp_v4', 'momp_v5', 'momp_v6', 'momp_v9', 'momp_score']
+    # exp8 còn đo momp_v9_gpu và Baseline GPU làm đáp án; bảng này chỉ so các phiên bản CPU của tác giả.
+    S = [x for x in X.rows('summary_exp8_momp_versions.csv') if x['algorithm'] in order]
     label = {'momp_v2': 'v2', 'momp_v3': 'v3', 'momp_v4': 'v4', 'momp_v5': 'v5', 'momp_v6': 'v6', 'momp_v9': 'v9',
              'momp_score': 'v9_score'}
     src = {k: 'GitHub (commit 699300b)' for k in order[:5]}
@@ -43,9 +44,6 @@ def versions(c):
                  'khoảng cách lệch đáp án vét cạn quá 10⁻⁶.',
                  ['Bản', 'Nguồn'] + [sname[d] for d in sets] + ['Đúng'], rows,
                  [900, 2300, 1050, 1050, 1050, 1050, 900], sz=19, align=['center', 'left'] + ['center'] * 5)
-    b += c.figure('mompver', 'ch4_momp_versions.png',
-                  'Thời gian của các phiên bản MOMP trên bốn bộ dữ liệu (thang logarit); dấu × đánh dấu kết quả lệch đáp '
-                  'án vét cạn.')
     ratio = {}
     for v in order:
         rs = [x['ratio_to_base'] for x in S if x['algorithm'] == v]
@@ -88,6 +86,9 @@ def versions(c):
     else:
         txt += 'Không bản nào nhanh hơn v9 theo trung bình nhân, nên lựa chọn v9 vừa khớp README vừa được số liệu ủng hộ.'
     b.append(D.body(txt))
+    b += c.figure('mompver', 'ch4_momp_versions.png',
+                  'Thời gian của các phiên bản MOMP trên bốn bộ dữ liệu (thang logarit); dấu × đánh dấu kết quả lệch đáp '
+                  'án vét cạn.')
     return b
 
 

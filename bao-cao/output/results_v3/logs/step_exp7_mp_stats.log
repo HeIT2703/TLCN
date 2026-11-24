@@ -1,0 +1,25 @@
+
+===== 2026-11-24 07:57:29 khá»Ÿi cháº¡y (láº§n 1) =====
+[run_step_v3] exp7_mp_stats bt u 24-Nov-2026 07:57:35, kt qu: D:\Learning\KLCN\Code\bao-cao\output\results_v3
+==== Khi ng: mt ln cho mi thut to n ====
+  khi ng momp_v9   1.66 s
+  khi ng mpx_full  0.67 s
+  khi ng stomp     2.19 s
+  khi ng stamp     7.91 s
+  khi ng momp_v9_gpu 16.02 s
+  khi ng mpx_gpu_full 0.52 s
+  khi ng baseline_mass_v1 6.84 s
+  khi ng baseline_mass_v1_gpu 1.34 s
+  khi ng diag_gpu  0.51 s
+[exp7_mp_stats] EOG        bsf=8.4653 median=15.8720 contrast=1.87 lb2>bsf=0.101
+[exp7_mp_stats] PENGUIN    bsf=4.8399 median=19.5837 contrast=4.05 lb2>bsf=0.801
+[exp7_mp_stats] CINC       bsf=0.6179 median=3.9378 contrast=6.37 lb2>bsf=0.995
+[exp7_mp_stats] EOG50      bsf=4.4417 median=12.0086 contrast=2.70 lb2>bsf=0.971
+[exp7_mp_stats] WIND       bsf=0.3235 median=16.3839 contrast=50.65 lb2>bsf=0.943
+[exp7_mp_stats] STATOR     bsf=0.5784 median=12.1366 contrast=20.98 lb2>bsf=0.964
+[exp7_mp_stats] INSECT     bsf=5.8140 median=16.3348 contrast=2.81 lb2>bsf=0.048
+[exp7_mp_stats] RESP       bsf=0.3036 median=2.6243 contrast=8.64 lb2>bsf=0.999
+[exp7_mp_stats] ELEC       bsf=0.5705 median=7.7017 contrast=13.50 lb2>bsf=0.000
+[exp7_mp_stats] MITDB100   bsf=2.1913 median=4.0237 contrast=1.84 lb2>bsf=0.011
+[exp7_mp_stats] LTDB14046  bsf=3.1874 median=10.4484 contrast=3.28 lb2>bsf=0.001
+[run_step_v3] exp7_mp_stats xong sau 6.8 ph£t

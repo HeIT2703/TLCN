@@ -102,9 +102,9 @@ missing = []
 for table in (P.TAB, P.FIG):
     for key, (files, script) in table.items():
         for f in [x.strip() for x in files.split(',')]:
-            if not f.startswith('results/') and '/' not in f and not f.endswith(('.csv', '.mat', '.txt')):
+            if not f.startswith('results_v3/') and '/' not in f and not f.endswith(('.csv', '.mat', '.txt')):
                 continue
-            rel = f if f.startswith('results/') else 'results/' + f
+            rel = f if f.startswith('results_v3/') else 'results_v3/' + f
             if '*' in rel:
                 import glob
                 if not glob.glob(os.path.join(B.BASE, rel)):

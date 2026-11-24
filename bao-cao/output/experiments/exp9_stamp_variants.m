@@ -13,6 +13,8 @@ for e = 14:15
     T = load_star_dataset("EOG50", 2^e, 1);
     fprintf('[exp9] EOG50 n = 2^%d, m = %d\n', e, m);
     bench_config(csv, spec, T, m, ["stamp","mass_v2","mass_v3"], struct('logDir',logDir));
+    % Bổ sung (results_v3): Baseline vét cạn MASS v1 (CPU và GPU), cùng quy tắc 3/5 lần.
+    bench_config(csv, spec, T, m, ["baseline_mass_v1","baseline_mass_v1_gpu"], struct('logDir',logDir));
     if e == 14
         bench_config(csv, spec, T, m, "mass_v4", struct('logDir',logDir,'runs',containers.Map({'mass_v4'},{1})));
     end

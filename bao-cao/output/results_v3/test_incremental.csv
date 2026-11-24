@@ -1,0 +1,13 @@
+name,passed,failed,duration_s
+testEveryPrefixMatchesOracle,1,0,1.3018363
+testBatchAppendEqualsSingleSamples,1,0,0.0653452
+testProfileMatchesBruteForce,1,0,0.0626844
+testConstantWindowsResyncAndOffset,1,0,0.0998069
+testLongSeriesAgainstStomp,1,0,0.3224429
+testInputGuards,1,0,0.1639486
+testSlidingWindowMatchesOracle,1,0,1.9333748
+testSlidingWindowMemoryIsFlat,1,0,0.5989391
+testSlidingWindowLongDriftingStream,1,0,2.0014411
+testWindowLargerThanStreamEqualsUnlimited,1,0,0.033812
+testSlidingWindowGuards,1,0,0.0493469
+testUIIncrementalStreaming,1,0,20.9757767

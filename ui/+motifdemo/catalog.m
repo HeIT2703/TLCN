@@ -3,12 +3,15 @@ function catalog = catalog()
 base=struct('id',"",'family',"",'version',"",'author',"",'source',"", ...
     'file',"",'enabled',true,'note',"",'default',false);
 rows={
+    "baseline_mass_v1","BASELINE","Vét cạn · MASS v1","Nhóm thực hiện (MASS v1: Abdullah Mueen; mã fastfindNN trong STAMP: Chin-Chia Michael Yeh và cộng sự)","https://www.cs.unm.edu/~mueen/FastestSimilaritySearch.html","src/STAMP/Time_series_Self_Join_Fast.m",true
+    "baseline_mass_v1_gpu","BASELINE","Vét cạn · MASS v1 · GPU","Nhóm thực hiện (MASS v1: Abdullah Mueen; mã fastfindNN trong STAMP: Chin-Chia Michael Yeh và cộng sự)","https://www.cs.unm.edu/~mueen/FastestSimilaritySearch.html","src/STAMP/Time_series_Self_Join_Fast.m",false
     "momp_v2","MOMP","v2 · tích hợp","Maryam Shahcheraghi và cộng sự","https://github.com/maryam-shchgh/momp","src/MOMP/github_699300b/momp_v2.m",false
     "momp_v3","MOMP","v3 · tích hợp","Maryam Shahcheraghi và cộng sự","https://github.com/maryam-shchgh/momp","src/MOMP/github_699300b/momp_v3.m",false
     "momp_v4","MOMP","v4 · tích hợp","Maryam Shahcheraghi và cộng sự","https://github.com/maryam-shchgh/momp","src/MOMP/github_699300b/momp_v4.m",false
     "momp_v5","MOMP","v5 · tích hợp","Maryam Shahcheraghi và cộng sự","https://github.com/maryam-shchgh/momp","src/MOMP/github_699300b/momp_v5.m",false
     "momp_v6","MOMP","v6 · tích hợp","Maryam Shahcheraghi và cộng sự","https://github.com/maryam-shchgh/momp","src/MOMP/github_699300b/momp_v6.m",false
     "momp_v9","MOMP","v9 · tích hợp","Maryam Shahcheraghi và cộng sự","https://github.com/maryam-shchgh/momp","src/MOMP/momp_v9.m",true
+    "momp_v9_gpu","MOMP","v9 · GPU","Maryam Shahcheraghi và cộng sự","https://github.com/maryam-shchgh/momp","src/MOMP/momp_v9.m",false
     "momp_score","MOMP","v9_score · tích hợp","Maryam Shahcheraghi và cộng sự","https://sites.google.com/view/momp2024","src/MOMP/momp_v9_score.m",false
     "stamp","STAMP","Self-join · tích hợp","Chin-Chia Michael Yeh và cộng sự","https://sites.google.com/site/icdmstamp","src/STAMP/Time_series_Self_Join_Fast.m",true
     "mass_v2","STAMP","MASS V2 · exhaustive","Abdullah Mueen, Yan Zhu, Michael Yeh, Kaveh Kamgar, Krishnamurthy Viswanathan, Chetan Kumar Gupta, Eamonn Keogh","https://www.cs.unm.edu/~mueen/FastestSimilaritySearch.html","src/MASS/MASS_V2.m",false
@@ -35,6 +38,9 @@ notes={
     "momp_v6","v6: lịch như v5; dùng ktip_v2; UI dùng mặc định memory_efficient=0 của nguồn."
     "momp_v9","v9: mặc định theo README tác giả; hệ số giảm tối đa 64, BSF vô cùng; xem ? để đọc chi tiết."
     "momp_score","v9_score: BSF ban đầu hữu hạn, hệ số giảm tối đa 512; hỗ trợ nghiên cứu hội tụ."
+    "momp_v9_gpu","v9 · GPU: giữ nguyên thuật toán v9, bước MPX chạy trên GPU (float64, CuPy); chuỗi ngắn và máy không có GPU dùng CPU."
+    "baseline_mass_v1","Baseline: duyệt mọi đoạn làm truy vấn, khoảng cách tính bằng MASS v1; chuẩn đối chiếu độ chính xác và mốc tính speedup. Luôn chạy đầu tiên trong Batch."
+    "baseline_mass_v1_gpu","Baseline trên GPU: cùng công thức MASS v1, FFT float64 theo lô truy vấn; tự quay về CPU khi không có GPU hoặc tràn VRAM."
     };
 for k=1:size(notes,1),catalog([catalog.id]==notes{k,1}).note=notes{k,2};end
 index=find([catalog.id]=="stomp");

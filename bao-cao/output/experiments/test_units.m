@@ -2,7 +2,8 @@
 %   Mỗi dòng kết quả: mã, hàm, đầu vào, kỳ vọng, thực tế, sai số, đạt/không.
 %   Giá trị kỳ vọng của các ví dụ nhỏ được nhóm tính tay (xem chú thích).
 root = momp_paths();
-outRes = fullfile(fileparts(fileparts(mfilename('fullpath'))),'results');
+outRes = getenv('MOMP_RESDIR');   % lần chạy results_v3 đặt biến này; mặc định results/
+if isempty(outRes), outRes = fullfile(fileparts(fileparts(mfilename('fullpath'))),'results'); end
 tmp = fullfile(tempdir, 'momp_unit_extract'); if isfolder(tmp), rmdir(tmp,'s'); end
 tol = 1e-4;              % sai số cho số tính tay (làm tròn 4 chữ số)
 rows = {};

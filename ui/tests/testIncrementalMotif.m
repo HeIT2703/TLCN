@@ -80,6 +80,67 @@ verifyError(testCase,@()e.append(1),'motifdemo:Capacity');
 verifyError(testCase,@()e.profile(),'motifdemo:NoProfile');
 end
 
+function testSlidingWindowMatchesOracle(testCase)
+% Cửa sổ trượt W: sau mỗi mẫu, motif bằng đáp án vét cạn trên đúng W mẫu mới nhất,
+% với chỉ số toàn cục. Bộ đệm 2W nên dữ liệu đi qua nhiều lần dồn bộ đệm.
+for seed=[4 17]
+    rng(seed);T=randn(700,1)+cumsum(randn(700,1))*.3;
+    for cfg=[10 60; 13 41]'
+        m=cfg(1);W=cfg(2);
+        e=motifdemo.IncrementalMotif(m,Inf,Window=W);
+        for N=1:numel(T)
+            e.append(T(N));
+            if N<m+floor(m/2)+1,verifyFalse(testCase,e.hasPair());continue;end
+            if mod(N,7)==0 || N==numel(T)
+                a=max(1,N-W+1);[best,pair]=oracle(T(a:N),m);
+                verifyEqual(testCase,e.Best^2,best^2,'AbsTol',1e-8,sprintf('seed=%d m=%d W=%d N=%d',seed,m,W,N));
+                verifyEqual(testCase,sort(e.Pair),pair+a-1,sprintf('seed=%d m=%d W=%d N=%d',seed,m,W,N));
+                verifyEqual(testCase,e.windowRange(),[a N]);
+            end
+        end
+        verifyGreaterThan(testCase,e.Compactions,3);
+    end
+end
+end
+
+function testSlidingWindowMemoryIsFlat(testCase)
+% Bộ nhớ nội bộ cố định (2W mẫu) dù dòng dữ liệu dài gấp nhiều lần W.
+rng(6);m=32;W=500;e=motifdemo.IncrementalMotif(m,Inf,Window=W);
+e.append(randn(W,1));bytes=e.memoryBytes();
+for k=1:40,e.append(randn(W,1));end
+verifyEqual(testCase,e.memoryBytes(),bytes);
+verifyEqual(testCase,e.N,41*W);
+verifyGreaterThanOrEqual(testCase,e.Compactions,39);
+verifyEqual(testCase,e.windowRange(),[40*W+1 41*W]);
+verifyGreaterThan(testCase,min(e.Pair),40*W);
+end
+
+function testSlidingWindowLongDriftingStream(testCase)
+% Chuỗi trôi xa (random walk + xu hướng 50 mỗi mẫu, tới 1,5 triệu): mốc trừ được neo lại mỗi
+% lần dồn bộ đệm nên cặp cuối vẫn đúng như vét cạn trên cửa sổ cuối.
+rng(9);n=30000;m=24;W=1500;
+T=cumsum(randn(n,1))+50*(1:n)';
+e=motifdemo.IncrementalMotif(m,Inf,Window=W,ResyncEvery=512);e.append(T);
+a=n-W+1;[best,pair]=gramOracle(T(a:n),m);
+verifyEqual(testCase,sort(e.Pair),pair+a-1);
+verifyEqual(testCase,e.Best^2,best^2,'AbsTol',1e-7);
+verifyLessThan(testCase,e.MaxDrift,1e-8);
+end
+
+function testWindowLargerThanStreamEqualsUnlimited(testCase)
+rng(10);T=cumsum(randn(900,1));m=20;
+a=motifdemo.IncrementalMotif(m,900);a.append(T);
+b=motifdemo.IncrementalMotif(m,Inf,Window=5000);b.append(T);
+verifyEqual(testCase,b.Pair,a.Pair);verifyEqual(testCase,b.Best,a.Best,'AbsTol',1e-12);
+verifyEqual(testCase,b.Compactions,0);
+end
+
+function testSlidingWindowGuards(testCase)
+verifyError(testCase,@()motifdemo.IncrementalMotif(16,Inf,Window=20),'motifdemo:Window');
+verifyError(testCase,@()motifdemo.IncrementalMotif(16,Inf,Window=100,TrackProfile=true),'motifdemo:WindowProfile');
+verifyError(testCase,@()motifdemo.IncrementalMotif(16,Inf),'motifdemo:Capacity');
+end
+
 function testUIIncrementalStreaming(testCase)
 % The default streaming engine runs inside the UI: no worker, no run folder,
 % exact answer on every published prefix, never ahead of the data clock.
@@ -131,6 +192,18 @@ for i=1:numel(T)-m+1
         d=norm(a-(b-mean(b))/sb);if d<best,best=d;pair=[i j];end
     end
 end
+end
+
+function [best,pair]=gramOracle(T,m)
+% Vét cạn theo định nghĩa bằng ma trận Gram (cho đoạn dài hơn, cùng quy ước với oracle).
+L=numel(T)-m+1;Z=zeros(m,L);ok=false(1,L);
+for i=1:L
+    a=T(i:i+m-1);if all(a==a(1)),continue;end
+    a=a-mean(a);Z(:,i)=a/norm(a)*sqrt(m);ok(i)=true;
+end
+D2=max(0,2*m-2*(Z'*Z));
+[I,J]=ndgrid(1:L,1:L);D2(J-I<=floor(m/2))=inf;D2(~ok,:)=inf;D2(:,~ok)=inf;
+[v,k]=min(D2(:));[i,j]=ind2sub([L L],k);best=sqrt(v);pair=[i j];
 end
 
 function P=bruteProfile(T,m)

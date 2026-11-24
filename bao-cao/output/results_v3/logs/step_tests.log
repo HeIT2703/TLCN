@@ -1,0 +1,148 @@
+
+===== 2026-11-23 19:59:55 khá»Ÿi cháº¡y (láº§n 1) =====
+[run_step_v3] tests bt u 23-Nov-2026 20:00:00, kt qu: D:\Learning\KLCN\Code\bao-cao\output\results_v3
+      test_id                     function                                                    actual                                        error       pass 
+    ____________    ____________________________________    __________________________________________________________________________    __________    _____
+
+    "U1"            "motifdemo.normalize"                   "[-1.3416 -0.44721 0.44721 1.3416]"                                           4.0786e-05    true 
+    "U2.1"          "zED"                                   "0.000000"                                                                             0    true 
+    "U2.2"          "zED"                                   "4.000000"                                                                             0    true 
+    "U2.3"          "zED"                                   "1.264911"                                                                             0    true 
+    "U2.4"          "motifdemo.normalize"                   "b o li=true"                                                                         0    true 
+    "U3.1"          "paa"                                   "[1.5 3.5 5.5 7.5]"                                                                    0    true 
+    "U3.2"          "paa + m im cui"                   "[2.5 6.5 9.75]"                                                                       0    true 
+    "U4"            "repelem (upsample)"                    "[0.5 0.5 0.5 0.5 0.7 0.7]"                                                            0    true 
+    "U5.0"          "brute_force_motif"                     "(1,5); 0.221654"                                                             4.6093e-05    true 
+    "U5.stamp"      "stamp"                                 "(1,5); 0.221654"                                                             4.6093e-05    true 
+    "U5.stomp"      "stomp"                                 "(1,5); 0.221654"                                                             4.6093e-05    true 
+    "U5.momp_v9"    "momp_v9"                               "(1,5); 0.221654"                                                             4.6093e-05    true 
+    "U6.1"          "fastfindNN (MASS trong STAMP)"         "[0 3.7033 2.1381 3.7033 0.22165]"                                            4.6093e-05    true 
+    "U6.2"          "MASS_V2"                               "[0 3.7033 2.1381 3.7033 0.22165]"                                            4.6093e-05    true 
+    "U7"            "ktip_v1"                               "sai lch ln nht"                                                           1.5987e-13    true 
+    "U8"            "lbMP (compLB)"                         "[1.7 3.5 0.7 5.6]"                                                                    0    true 
+    "U9"            "mpx_v2 (MPX)"                          "sai lch ln nht"                                                           9.3259e-14    true 
+    "U10"           "stomp_mstamp_ui"                       "sai lch ln nht"                                                           1.1088e-11    true 
+    "U11"           "Time_series_Self_Join_Fast (STAMP)"    "sai lch ln nht"                                                           1.1194e-11    true 
+    "U12"           "v—ng loi tr"                         "0 vi phm"                                                                            0    true 
+    "U13"           "refineOriginal"                        "(393,1507); 7.198099"                                                                 0    true 
+    "U14.1"         "pruneOriginal (ch s gc)"            "[3 4 5 6 7 8 9 10 11 12 13 14 15 16 18 19 20 21 22 23 24 25 26 27 28 29]"             0    true 
+    "U14.2"         "pruneOriginal (gi  tr sau gh‚p)"      "[3 4 5 6 7 8 9 10 11 12 13 14 15 16 16 17 18 19 20 21 22 23 24 25 26 27]"             0    true 
+
+t 23/23
+RW s=1 m= 256 dsr=64 | AMP>MP 0.09% | lbMP>MP 0.0000% (max -14.9) TLB 0.000 | cht: vi phm 0.0000% TLB 0.000 | lb ti motif -24.105 vs d* 3.108
+RW s=1 m= 256 dsr=32 | AMP>MP 1.58% | lbMP>MP 0.0000% (max -10.4) TLB 0.000 | cht: vi phm 0.0000% TLB 0.000 | lb ti motif -9.895 vs d* 3.108
+RW s=1 m= 256 dsr=16 | AMP>MP 1.72% | lbMP>MP 0.0000% (max -7.39) TLB 0.000 | cht: vi phm 0.0000% TLB 0.000 | lb ti motif -5.797 vs d* 3.108
+RW s=1 m= 256 dsr= 8 | AMP>MP 1.53% | lbMP>MP 0.0000% (max -5.09) TLB 0.000 | cht: vi phm 0.0000% TLB 0.000 | lb ti motif -2.984 vs d* 3.108
+RW s=1 m= 256 dsr= 4 | AMP>MP 1.40% | lbMP>MP 0.0000% (max -3.69) TLB 0.099 | cht: vi phm 0.0000% TLB 0.000 | lb ti motif -0.935 vs d* 3.108
+RW s=1 m= 256 dsr= 2 | AMP>MP 1.31% | lbMP>MP 0.0000% (max -2.04) TLB 0.476 | cht: vi phm 0.0000% TLB 0.005 | lb ti motif 0.902 vs d* 3.108
+RW s=1 m=1024 dsr=64 | AMP>MP 7.00% | lbMP>MP 0.0000% (max -17.1) TLB 0.000 | cht: vi phm 0.0000% TLB 0.000 | lb ti motif -12.219 vs d* 7.415
+RW s=1 m=1024 dsr=32 | AMP>MP 6.20% | lbMP>MP 0.0000% (max -12.5) TLB 0.001 | cht: vi phm 0.0000% TLB 0.000 | lb ti motif -7.456 vs d* 7.415
+RW s=1 m=1024 dsr=16 | AMP>MP 5.33% | lbMP>MP 0.0000% (max -8.8) TLB 0.141 | cht: vi phm 0.0000% TLB 0.000 | lb ti motif -2.910 vs d* 7.415
+RW s=1 m=1024 dsr= 8 | AMP>MP 4.51% | lbMP>MP 0.0000% (max -5.96) TLB 0.406 | cht: vi phm 0.0000% TLB 0.010 | lb ti motif 0.295 vs d* 7.415
+RW s=1 m=1024 dsr= 4 | AMP>MP 3.81% | lbMP>MP 0.0000% (max -3.84) TLB 0.613 | cht: vi phm 0.0000% TLB 0.171 | lb ti motif 2.781 vs d* 7.415
+RW s=1 m=1024 dsr= 2 | AMP>MP 3.42% | lbMP>MP 0.0000% (max -2.21) TLB 0.778 | cht: vi phm 0.0000% TLB 0.474 | lb ti motif 4.766 vs d* 7.415
+RW s=2 m= 256 dsr=64 | AMP>MP 0.02% | lbMP>MP 0.0000% (max -15.8) TLB 0.000 | cht: vi phm 0.0000% TLB 0.000 | lb ti motif -18.375 vs d* 3.494
+RW s=2 m= 256 dsr=32 | AMP>MP 0.95% | lbMP>MP 0.0000% (max -12.6) TLB 0.000 | cht: vi phm 0.0000% TLB 0.000 | lb ti motif -10.705 vs d* 3.494
+RW s=2 m= 256 dsr=16 | AMP>MP 1.64% | lbMP>MP 0.0000% (max -8.87) TLB 0.000 | cht: vi phm 0.0000% TLB 0.000 | lb ti motif -5.787 vs d* 3.494
+RW s=2 m= 256 dsr= 8 | AMP>MP 1.07% | lbMP>MP 0.0000% (max -6.46) TLB 0.000 | cht: vi phm 0.0000% TLB 0.000 | lb ti motif -3.482 vs d* 3.494
+RW s=2 m= 256 dsr= 4 | AMP>MP 0.97% | lbMP>MP 0.0000% (max -4.38) TLB 0.067 | cht: vi phm 0.0000% TLB 0.000 | lb ti motif -1.147 vs d* 3.494
+RW s=2 m= 256 dsr= 2 | AMP>MP 0.99% | lbMP>MP 0.0000% (max -2.56) TLB 0.440 | cht: vi phm 0.0000% TLB 0.023 | lb ti motif 0.754 vs d* 3.494
+RW s=2 m=1024 dsr=64 | AMP>MP 3.44% | lbMP>MP 0.0000% (max -19.5) TLB 0.000 | cht: vi phm 0.0000% TLB 0.000 | lb ti motif -14.139 vs d* 7.018
+RW s=2 m=1024 dsr=32 | AMP>MP 2.91% | lbMP>MP 0.0000% (max -13.1) TLB 0.001 | cht: vi phm 0.0000% TLB 0.000 | lb ti motif -7.698 vs d* 7.018
+RW s=2 m=1024 dsr=16 | AMP>MP 2.73% | lbMP>MP 0.0000% (max -9.15) TLB 0.068 | cht: vi phm 0.0000% TLB 0.000 | lb ti motif -3.578 vs d* 7.018
+RW s=2 m=1024 dsr= 8 | AMP>MP 2.37% | lbMP>MP 0.0000% (max -6.19) TLB 0.323 | cht: vi phm 0.0000% TLB 0.000 | lb ti motif -0.207 vs d* 7.018
+RW s=2 m=1024 dsr= 4 | AMP>MP 2.17% | lbMP>MP 0.0000% (max -4.16) TLB 0.553 | cht: vi phm 0.0000% TLB 0.078 | lb ti motif 2.297 vs d* 7.018
+RW s=2 m=1024 dsr= 2 | AMP>MP 2.27% | lbMP>MP 0.0000% (max -2.47) TLB 0.742 | cht: vi phm 0.0000% TLB 0.387 | lb ti motif 4.255 vs d* 7.018
+RW s=3 m= 256 dsr=64 | AMP>MP 0.00% | lbMP>MP 0.0000% (max -15.2) TLB 0.000 | cht: vi phm 0.0000% TLB 0.000 | lb ti motif -13.174 vs d* 2.781
+RW s=3 m= 256 dsr=32 | AMP>MP 1.56% | lbMP>MP 0.0000% (max -9.31) TLB 0.000 | cht: vi phm 0.0000% TLB 0.000 | lb ti motif -7.325 vs d* 2.781
+RW s=3 m= 256 dsr=16 | AMP>MP 1.95% | lbMP>MP 0.0000% (max -6.81) TLB 0.000 | cht: vi phm 0.0000% TLB 0.000 | lb ti motif -4.329 vs d* 2.781
+RW s=3 m= 256 dsr= 8 | AMP>MP 1.29% | lbMP>MP 0.0000% (max -4.88) TLB 0.000 | cht: vi phm 0.0000% TLB 0.000 | lb ti motif -2.150 vs d* 2.781
+RW s=3 m= 256 dsr= 4 | AMP>MP 1.21% | lbMP>MP 0.0000% (max -3.12) TLB 0.117 | cht: vi phm 0.0000% TLB 0.000 | lb ti motif -0.372 vs d* 2.781
+RW s=3 m= 256 dsr= 2 | AMP>MP 0.98% | lbMP>MP 0.0000% (max -1.78) TLB 0.489 | cht: vi phm 0.0000% TLB 0.018 | lb ti motif 0.888 vs d* 2.781
+RW s=3 m=1024 dsr=64 | AMP>MP 4.13% | lbMP>MP 0.0000% (max -20.5) TLB 0.000 | cht: vi phm 0.0000% TLB 0.000 | lb ti motif -15.921 vs d* 8.195
+RW s=3 m=1024 dsr=32 | AMP>MP 4.11% | lbMP>MP 0.0000% (max -13) TLB 0.007 | cht: vi phm 0.0000% TLB 0.000 | lb ti motif -9.017 vs d* 8.195
+RW s=3 m=1024 dsr=16 | AMP>MP 4.12% | lbMP>MP 0.0000% (max -9.2) TLB 0.120 | cht: vi phm 0.0000% TLB 0.000 | lb ti motif -3.865 vs d* 8.195
+RW s=3 m=1024 dsr= 8 | AMP>MP 3.39% | lbMP>MP 0.0000% (max -6.24) TLB 0.373 | cht: vi phm 0.0000% TLB 0.008 | lb ti motif -0.087 vs d* 8.195
+RW s=3 m=1024 dsr= 4 | AMP>MP 2.99% | lbMP>MP 0.0000% (max -3.86) TLB 0.597 | cht: vi phm 0.0000% TLB 0.161 | lb ti motif 2.897 vs d* 8.195
+RW s=3 m=1024 dsr= 2 | AMP>MP 2.55% | lbMP>MP 0.0000% (max -2.18) TLB 0.771 | cht: vi phm 0.0000% TLB 0.484 | lb ti motif 5.203 vs d* 8.195
+EOG        xong
+PENGUIN    xong
+CINC       xong
+EOG50      xong
+WIND       xong
+STATOR     xong
+INSECT     xong
+RESP       xong
+ELEC       xong
+MITDB100   xong
+LTDB14046  xong
+RW    n= 16384 m= 256 gc (4159,8291) ghi vt (4159,8291) lch s tr—ng=1 => 1
+RW    n= 16384 m=1024 gc (7065,11451) ghi vt (7065,11451) lch s tr—ng=1 => 1
+
+===== 2026-11-23 20:02:28 khá»Ÿi cháº¡y (láº§n 1) =====
+[run_step_v3] tests bt u 23-Nov-2026 20:02:33, kt qu: D:\Learning\KLCN\Code\bao-cao\output\results_v3
+RW    n= 16384 m= 256 gc (4159,8291) ghi vt (4159,8291) lch s tr—ng=1 => 1
+RW    n= 16384 m=1024 gc (7065,11451) ghi vt (7065,11451) lch s tr—ng=1 => 1
+RW    n= 32768 m= 512 gc (21551,24437) ghi vt (21551,24437) lch s tr—ng=1 => 1
+PLANT n=  8192 m= 256 gc (3182,4182) ghi vt (3182,4182) lch s tr—ng=1 => 1
+SINE  n=  8192 m= 256 gc (3324,5124) ghi vt (3324,5124) lch s tr—ng=1 => 1
+NOISE n=  8192 m= 256 gc (2467,7480) ghi vt (2467,7480) lch s tr—ng=1 => 1
+Tng ng 6/6
+RW    s= 1 n= 4096 m=128  p  n (644,1679) d=2.22230140
+RW    s= 1 n= 4096 m=256  p  n (1559,3618) d=3.34983443
+RW    s= 1 n= 8192 m=128  p  n (644,1679) d=2.22230140
+RW    s= 1 n= 8192 m=256  p  n (1559,3618) d=3.34983443
+RW    s= 2 n= 4096 m=128  p  n (777,1800) d=2.65582928
+RW    s= 2 n= 4096 m=256  p  n (1933,2343) d=5.84652044
+RW    s= 2 n= 8192 m=128  p  n (771,4025) d=2.18584028
+RW    s= 2 n= 8192 m=256  p  n (1750,7363) d=3.90299832
+RW    s= 3 n= 4096 m=128  p  n (1763,2227) d=2.51019987
+RW    s= 3 n= 4096 m=256  p  n (1398,1936) d=4.94394231
+RW    s= 3 n= 8192 m=128  p  n (5108,8044) d=2.06642931
+RW    s= 3 n= 8192 m=256  p  n (1932,7496) d=3.84316172
+RW    s= 4 n= 4096 m=128  p  n (688,3246) d=2.82084343
+RW    s= 4 n= 4096 m=256  p  n (2603,3531) d=4.83756293
+RW    s= 4 n= 8192 m=128  p  n (688,3246) d=2.82084343
+RW    s= 4 n= 8192 m=256  p  n (1869,6277) d=4.40525260
+RW    s= 5 n= 4096 m=128  p  n (1106,1676) d=1.82402229
+RW    s= 5 n= 4096 m=256  p  n (1045,2970) d=4.17869312
+RW    s= 5 n= 8192 m=128  p  n (1106,1676) d=1.82402229
+RW    s= 5 n= 8192 m=256  p  n (1021,3983) d=3.97149795
+RW    s= 6 n= 4096 m=128  p  n (658,2262) d=2.99008014
+RW    s= 6 n= 4096 m=256  p  n (1491,2673) d=4.90193817
+RW    s= 6 n= 8192 m=128  p  n (4774,7624) d=2.44922234
+RW    s= 6 n= 8192 m=256  p  n (2667,4780) d=4.37551458
+RW    s= 7 n= 4096 m=128  p  n (1257,1835) d=2.24946670
+RW    s= 7 n= 4096 m=256  p  n (1804,2293) d=4.83747679
+RW    s= 7 n= 8192 m=128  p  n (1257,1835) d=2.24946670
+RW    s= 7 n= 8192 m=256  p  n (2033,6470) d=3.77170078
+RW    s= 8 n= 4096 m=128  p  n (1978,2934) d=2.70427430
+RW    s= 8 n= 4096 m=256  p  n (256,3625) d=3.79101042
+RW    s= 8 n= 8192 m=128  p  n (3630,5800) d=2.21521591
+RW    s= 8 n= 8192 m=256  p  n (256,3625) d=3.79101042
+RW    s= 9 n= 4096 m=128  p  n (1701,3284) d=2.35526006
+RW    s= 9 n= 4096 m=256  p  n (1580,1823) d=3.69018238
+RW    s= 9 n= 8192 m=128  p  n (1701,3284) d=2.35526006
+RW    s= 9 n= 8192 m=256  p  n (2030,7260) d=3.32916295
+RW    s=10 n= 4096 m=128  p  n (908,2113) d=2.50043130
+RW    s=10 n= 4096 m=256  p  n (414,3457) d=5.35401527
+RW    s=10 n= 8192 m=128  p  n (5069,6917) d=2.23794473
+RW    s=10 n= 8192 m=256  p  n (2049,6697) d=3.40249621
+PLANT s= 1 n= 8192 m=256  p  n (3182,4182) d=0.02486947
+PLANT s= 2 n= 8192 m=256  p  n (2751,5169) d=0.02043540
+PLANT s= 3 n= 8192 m=256  p  n (2584,4656) d=0.02642042
+PLANT s= 4 n= 8192 m=256  p  n (3835,6103) d=0.03505059
+PLANT s= 5 n= 8192 m=256  p  n (960,6508) d=0.01646796
+SINE  s= 1 n= 8192 m=256  p  n (3324,5124) d=0.25532259
+NOISE s= 1 n= 8192 m=256  p  n (2467,7480) d=18.94868299
+
+t khong c ch: 188/188; tr—ng cp: 188/188; sai s ln nht 0
+Sai lch gia khong c ch ni b v… khong c ch t¡nh li: ln nht 2.8e-09
+PLANT:  p  n tr—ng v tr¡ cy: 5/5
+Running testIncrementalMotif
+.......... ..
+Done testIncrementalMotif
+__________
+
+[test_incremental] 12/12 t
+[run_step_v3] tests xong sau 3.4 ph£t

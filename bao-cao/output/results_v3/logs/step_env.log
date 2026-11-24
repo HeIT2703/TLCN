@@ -1,0 +1,15 @@
+
+===== 2026-11-23 19:59:31 khá»Ÿi cháº¡y (láº§n 1) =====
+[run_step_v3] env bt u 23-Nov-2026 19:59:36, kt qu: D:\Learning\KLCN\Code\bao-cao\output\results_v3
+Ng…y ghi: 2026-11-23 19:59
+CPU: 12th Gen Intel(R) Core(TM) i5-12500H
+S nhƒn/lung: 12 nhƒn vt l / 16 lung logic
+RAM: 23.6 GB
+H iu h…nh: Microsoft Windows 11 Home Single Language 10.0.26200 64-bit
+MATLAB: 25.1.0.2943329 (R2025a)
+Toolbox: MATLAB 25.1; Signal Processing Toolbox 25.1
+maxNumCompThreads (d—ng chung cho mi thut to n): 4
+feature numcores: 12
+GPU: NVIDIA GeForce RTX 3050 Laptop GPU (compute capability 8.6, 16 SM, VRAM 4.0 GB); driver 610.62; CUDA runtime 12.9; CuPy 14.2.0; s thc float64
+Python (cho GPU): 3.11 ti D:\Learning\KLCN\Code\.venv-gpu\Scripts\python.exe
+[run_step_v3] env xong sau 0.3 ph£t

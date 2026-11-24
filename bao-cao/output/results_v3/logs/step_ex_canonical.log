@@ -1,0 +1,15 @@
+
+===== 2026-11-23 20:48:01 khá»Ÿi cháº¡y (láº§n 1) =====
+[run_step_v3] ex_canonical bt u 23-Nov-2026 20:48:05, kt qu: D:\Learning\KLCN\Code\bao-cao\output\results_v3
+==== Khi ng: mt ln cho mi thut to n ====
+  khi ng momp_v9   0.67 s
+  khi ng mpx_full  0.35 s
+  khi ng stomp     0.80 s
+  khi ng stamp     2.73 s
+  khi ng momp_v9_gpu 11.78 s
+  khi ng mpx_gpu_full 0.23 s
+  khi ng baseline_mass_v1 2.50 s
+  khi ng baseline_mass_v1_gpu 0.69 s
+  khi ng diag_gpu  0.19 s
+[ex] EOG50: A=946 B=62969 d=4.441710 (c“ng thc 4.441710) r=0.980734 NN=62969
+[run_step_v3] ex_canonical xong sau 0.8 ph£t

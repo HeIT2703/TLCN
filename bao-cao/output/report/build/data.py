@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Đọc kết quả thực nghiệm (results/*.csv) và định dạng số theo kiểu Việt Nam.
+"""Đọc kết quả thực nghiệm (results_v3/*.csv) và định dạng số theo kiểu Việt Nam.
 
 Mọi con số đưa vào văn bản/bảng của Chương 4-5 đều đi qua module này, nên luôn
 truy ngược được về file CSV và script MATLAB đã tạo ra nó.
@@ -9,7 +9,7 @@ import math
 import os
 import re
 
-RES = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'results')
+RES = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'results_v3')
 
 
 def rows(name):

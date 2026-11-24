@@ -10,3 +10,5 @@
 # Bộ nhớ đệm của Python (trình dựng báo cáo)
 __pycache__/
 *.pyc
+# Môi trường Python riêng cho phần GPU (CuPy + thư viện CUDA từ pip)
+/.venv-gpu/

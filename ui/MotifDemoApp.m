@@ -36,6 +36,7 @@ classdef MotifDemoApp < handle
         StreamToggle
         StreamInterval
         StreamEngine
+        StreamLimit
         Engine = []
         IncrementalMode = false
         EngineCost = zeros(1,3)   % [mẫu đã xử lý, tổng giây, giây của lần gần nhất]
@@ -274,6 +275,9 @@ classdef MotifDemoApp < handle
                     app.MainGrid.RowHeight{4}=max(56,rows*34+4);
                     app.PlanIds=[entries.id];app.Family.Enable='on';
                     app.BatchLabel.Text='Các phiên bản sẽ chạy';
+                    if string(app.Family.Value)~="BASELINE"
+                        app.BatchLabel.Text='Các phiên bản sẽ chạy · Baseline chạy trước để đối chiếu';
+                    end
                     for k=1:numel(entries)
                         choice=uigridlayout(app.Plan,[1 2],'ColumnWidth',{'1x',26}, ...
                             'Padding',[0 0 0 0],'ColumnSpacing',4,'BackgroundColor','white');
@@ -286,14 +290,19 @@ classdef MotifDemoApp < handle
                             'ButtonPushedFcn',@(~,~)app.showAlgorithmHelp(id));
                     end
                 else
-                    families=["MOMP","STAMP","STOMP"];app.Family.Enable='off';
+                    % Baseline (vét cạn MASS v1) luôn được chọn và chạy đầu tiên làm chuẩn đối chiếu.
+                    families=["BASELINE","MOMP","STAMP","STOMP"];app.Family.Enable='off';
                     app.Plan.ColumnWidth=repmat({'1x'},1,numel(families));
                     app.Plan.RowHeight={19,31};
-                    app.BatchLabel.Text='Các thuật toán sẽ chạy';
+                    app.BatchLabel.Text='Các thuật toán sẽ chạy · Baseline luôn chạy đầu';
                     for k=1:numel(families)
                         entries=app.Catalog([app.Catalog.enabled] & [app.Catalog.family]==families(k));
                         box=uicheckbox(app.Plan,'Text',char(families(k)),'Value',true, ...
                             'ValueChangedFcn',@(~,~)app.clearResults());
+                        if families(k)=="BASELINE"
+                            box.Text='Baseline (chạy đầu)';box.Enable='off';
+                            box.Tooltip='Vét cạn dùng MASS v1: chuẩn đối chiếu độ chính xác và mốc speedup, luôn chạy trước.';
+                        end
                         box.Layout.Row=1;box.Layout.Column=k;app.PlanChecks{k}=box;
                         choice=uigridlayout(app.Plan,[1 2],'ColumnWidth',{'1x',26}, ...
                             'Padding',[0 0 0 0],'ColumnSpacing',4,'BackgroundColor','white');
@@ -308,8 +317,8 @@ classdef MotifDemoApp < handle
                     end
                 end
             end
-            app.StreamInterval.Enable='off';app.StreamEngine.Enable='off';
-            if mode=="single" && app.StreamToggle.Value,app.StreamInterval.Enable='on';app.StreamEngine.Enable='on';end
+            app.StreamInterval.Enable='off';app.StreamEngine.Enable='off';app.StreamLimit.Enable='off';
+            if mode=="single" && app.StreamToggle.Value,app.StreamInterval.Enable='on';app.StreamEngine.Enable='on';app.StreamLimit.Enable='on';end
             entry=app.Catalog([app.Catalog.id]==string(app.Version.Value));
             app.Version.Tooltip=char(entry.note);
             % In Batch thuật toán the main version picker is locked; each group
@@ -323,9 +332,9 @@ classdef MotifDemoApp < handle
             if string(app.Mode.Value)~="single",app.StreamToggle.Value=false;end
             if app.StreamToggle.Value
                 app.PreviewWindow=app.WindowSize.Value;app.WindowSize.Value=64;
-                app.StreamInterval.Enable='on';app.StreamEngine.Enable='on';
+                app.StreamInterval.Enable='on';app.StreamEngine.Enable='on';app.StreamLimit.Enable='on';
             else
-                app.WindowSize.Value=app.PreviewWindow;app.StreamInterval.Enable='off';app.StreamEngine.Enable='off';
+                app.WindowSize.Value=app.PreviewWindow;app.StreamInterval.Enable='off';app.StreamEngine.Enable='off';app.StreamLimit.Enable='off';
             end
             app.clearResults();
         end
@@ -357,6 +366,15 @@ classdef MotifDemoApp < handle
                 else,ids=app.PlanIds(selected);end
             end
             if isempty(ids),error('motifdemo:Selection','Chọn ít nhất một bản mã.');end
+            if mode~="single"
+                % Baseline luôn đứng đầu Batch để làm chuẩn đối chiếu; Batch phiên bản của
+                % nhóm khác cũng được thêm Baseline CPU ở đầu.
+                isBase=startsWith(ids,"baseline_");
+                base=ids(isBase);
+                if isempty(base),base="baseline_mass_v1";end
+                if mode=="versions" && string(app.Family.Value)=="BASELINE",base=ids(isBase);end
+                ids=[reshape(base,1,[]),reshape(ids(~isBase),1,[])];
+            end
             if string(app.Mode.Value)=="families"
                 entries=app.Catalog(ismember([app.Catalog.id],ids));
                 if numel(unique([entries.family]))~=numel(entries)
@@ -415,17 +433,33 @@ classdef MotifDemoApp < handle
             end
         end
 
+        function limit=streamLimit(app)
+            % Giới hạn mẫu của cửa sổ trượt: Inf khi "Không giới hạn", ngược lại số nguyên N.
+            text=strtrim(string(app.StreamLimit.Value));
+            if text=="Không giới hạn" || text=="" ,limit=Inf;return;end
+            limit=str2double(erase(text,[".",","," "]));
+            minimum=app.M.Value+floor(app.M.Value/2)+2;
+            if ~isfinite(limit) || limit~=floor(limit) || limit<minimum
+                error('motifdemo:Window','Giới hạn mẫu phải là số nguyên ≥ %d (m + m/2 + 2) hoặc Không giới hạn.',minimum);
+            end
+        end
+
         function startIncremental(app)
             % Exact incremental streaming inside the UI process: no worker,
             % no files. Every received sample updates the Top-1 motif in O(n).
             app.IncrementalMode=true;app.RunFolder="";app.Process=[];
-            app.Engine=motifdemo.IncrementalMotif(app.RunLength,numel(app.RunSource));
+            limit=app.streamLimit();
+            app.Engine=motifdemo.IncrementalMotif(app.RunLength,numel(app.RunSource),Window=limit);
             app.EngineCost=zeros(1,3);
             app.Running=true;app.RunClock=tic;app.EventCount=0;
             app.LastProgress=struct;app.setBusy(true);app.LastEventPoll=-Inf;
             app.StreamEpoch=motifdemo.utcSeconds();
             app.Status.Text=sprintf(['Streaming gia tăng · 1 mẫu mỗi %g s · mỗi mẫu mới chỉ tính khoảng cách ' ...
                 'của đoạn mới tới các đoạn cũ · motif exact trên phần đã nhận'],app.PlaybackInterval);
+            if isfinite(limit)
+                app.Status.Text=sprintf(['Streaming gia tăng · cửa sổ trượt %d mẫu mới nhất · 1 mẫu mỗi %g s · ' ...
+                    'motif exact trong cửa sổ, mẫu cũ hơn bị loại'],limit,app.PlaybackInterval);
+            end
             app.refreshResults();
             for k=1:numel(app.CardStatuses)
                 app.CardStatuses{k}.Text='Đang thu thập dữ liệu';
@@ -456,7 +490,9 @@ classdef MotifDemoApp < handle
                 'algorithmDistance',app.Engine.Best,'correlation',dot(za,zb)/m,'runtime',cost, ...
                 'n',count,'m',m,'exclusionZone',floor(m/2),'seed',NaN, ...
                 'detail',struct('updates',app.Engine.Updates,'resyncs',app.Engine.Resyncs, ...
-                'maxDrift',app.Engine.MaxDrift,'costPerSample',perSample),'trace',{{}}, ...
+                'maxDrift',app.Engine.MaxDrift,'costPerSample',perSample,'window',app.Engine.Window, ...
+                'windowRange',app.Engine.windowRange(),'compactions',app.Engine.Compactions, ...
+                'memoryBytes',app.Engine.memoryBytes()),'trace',{{}}, ...
                 'streamTick',count,'streamStartedAt',app.StreamEpoch,'streamSnapshotAt',snapshot, ...
                 'streamSourceN',numel(app.RunSource),'streamSamplesPerTick',1, ...
                 'streamInterval',app.PlaybackInterval,'executionMode',"incremental", ...
@@ -479,10 +515,10 @@ classdef MotifDemoApp < handle
             else
                 app.StopButton.Enable='off';
                 if string(app.Mode.Value)~="single",app.Version.Enable='off';end
-                app.StreamToggle.Enable='off';app.StreamInterval.Enable='off';app.StreamEngine.Enable='off';
+                app.StreamToggle.Enable='off';app.StreamInterval.Enable='off';app.StreamEngine.Enable='off';app.StreamLimit.Enable='off';
                 if string(app.Mode.Value)=="single"
                     app.StreamToggle.Enable='on';
-                    if app.StreamToggle.Value,app.StreamInterval.Enable='on';app.StreamEngine.Enable='on';end
+                    if app.StreamToggle.Value,app.StreamInterval.Enable='on';app.StreamEngine.Enable='on';app.StreamLimit.Enable='on';end
                 end
                 if string(app.Mode.Value)=="families",app.Family.Enable='off';end
                 [~,~,ext]=fileparts(app.Dataset.Value);

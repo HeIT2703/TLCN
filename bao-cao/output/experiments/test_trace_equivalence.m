@@ -2,7 +2,8 @@
 %   So sánh cặp motif, khoảng cách và lịch sử [dsr, số mẫu còn lại, bsf]
 %   (bỏ cột thời gian) trên nhiều chuỗi. Đạt thì mới dùng bản ghi vết để vẽ hình.
 momp_paths();
-outRes = fullfile(fileparts(fileparts(mfilename('fullpath'))),'results');
+outRes = getenv('MOMP_RESDIR');   % lần chạy results_v3 đặt biến này; mặc định results/
+if isempty(outRes), outRes = fullfile(fileparts(fileparts(mfilename('fullpath'))),'results'); end
 cfg = {"RW",2^14,1,256; "RW",2^14,2,1024; "RW",2^15,3,512; "PLANT",8192,1,256; "SINE",8192,1,256; "NOISE",8192,1,256};
 rows = {};
 for c = 1:size(cfg,1)

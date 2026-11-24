@@ -20,6 +20,11 @@ integration=fullfile(root,'ui','integrations',entry.family);
 if startsWith(string(id),"mass_"), integration=fullfile(root,'ui','integrations','MASS'); end
 previousPath=path; cleanupPath=onCleanup(@()path(previousPath));
 if isfolder(integration), addpath(integration,'-begin'); end
+% Baseline và các bản GPU dùng thêm thư mục BASELINE/GPU (cầu nối CuPy, mpx_gpu).
+if startsWith(string(id),"baseline_") || endsWith(string(id),"_gpu")
+    addpath(fullfile(root,'ui','integrations','GPU'),'-begin');
+    addpath(fullfile(root,'ui','integrations','BASELINE'),'-begin');
+end
 previousRng=rng; cleanupRng=onCleanup(@()rng(previousRng)); rng(options.Seed,'twister');
 c=struct('cancelFile',options.CancelFile,'sink',options.Sink,'clock',tic,'last',-inf, ...
     'phase',"",'trace',{{}},'traceCompactions',0);
@@ -36,6 +41,12 @@ switch string(id)
         [distance,pair,detail]=momp_v5_ui(T,m,valid);
     case "momp_v6"
         [distance,pair,detail]=momp_v6_ui(T,m,valid);
+    case "baseline_mass_v1"
+        [distance,pair,detail]=baseline_mass_v1(T,m,valid,"cpu");
+    case "baseline_mass_v1_gpu"
+        [distance,pair,detail]=baseline_mass_v1(T,m,valid,"gpu");
+    case "momp_v9_gpu"
+        [distance,pair,detail]=momp_v9_gpu_ui(T,m,false,valid);
     case {"momp_v9","momp_score"}
         [distance,pair,detail]=momp_v9_ui(T,m,string(id)=="momp_score",valid);
     case "stamp"

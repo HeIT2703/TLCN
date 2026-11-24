@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Nội dung Chương 5: thực nghiệm và đánh giá (mục 5.1 – 5.5).
 
-Mọi con số đọc từ bao-cao/output/results/*.csv qua module data (X). Các file
+Mọi con số đọc từ bao-cao/output/results_v3/*.csv qua module data (X). Các file
 summary_*.csv do experiments/summarize_results.m sinh ra từ các lần đo thô.
 """
 import math
@@ -51,7 +51,8 @@ def build(c):
          D.body('Chương 4 đã xây dựng và kiểm chứng chương trình. Chương này dùng chương trình đó để trả lời bằng số đo '
                 'các câu hỏi đặt ra từ Chương 3: MOMP có thật sự cho kết quả chính xác, nhanh hơn các thuật toán Matrix '
                 'Profile cổ điển bao nhiêu, và nhanh hơn trong những điều kiện nào. Mọi số liệu trong chương được đo mới '
-                'trên cùng một máy, ghi vào các file CSV trong thư mục results và có thể chạy lại bằng script run_all.m. '
+                'trên cùng một máy, ghi vào các file CSV trong thư mục results_v3 và có thể chạy lại bằng bộ điều phối '
+                'run_v3.py. '
                 'Số liệu trích từ bài báo gốc [9] chỉ dùng để đối chiếu và luôn ghi rõ nguồn.')]
     b += N.key_points(c)
     b += sec51(c)
@@ -72,15 +73,18 @@ def sec51(c):
          D.heading3('5.1.1. Câu hỏi thực nghiệm.'),
          D.body('Nhóm tổ chức thực nghiệm quanh tám câu hỏi, mỗi câu tương ứng với một thực nghiệm (TN):')]
     qs = [
-        ('Q1', 'MOMP có trả về đúng motif Top-1 của định nghĩa (đáp án vét cạn) trên mọi cấu hình đo không? (TN1, mục 5.2)'),
-        ('Q2', 'Thời gian thực thi của MOMP tăng theo độ dài chuỗi n như thế nào so với STAMP, STOMP? (TN2, mục 5.3)'),
+        ('Q1', 'MOMP và các thuật toán so sánh (kể cả bản GPU) có trả về đúng cặp motif Top-1 của Baseline vét cạn trên mọi '
+               'cấu hình đo không? (TN1, mục 5.2)'),
+        ('Q2', 'Thời gian thực thi của MOMP trên CPU tăng theo độ dài chuỗi n như thế nào so với STAMP, STOMP, MPX và '
+               'Baseline? (TN2, mục 5.3; bản GPU chỉ để tham khảo)'),
         ('Q3', 'Độ dài motif m và tỷ lệ giảm mẫu khởi đầu ảnh hưởng thế nào tới MOMP? (TN3, mục 5.4)'),
         ('Q4', 'Nhiễu và hai trường hợp xấu "không gì là motif", "mọi thứ đều là motif" làm MOMP chậm đi bao nhiêu? (TN4, mục 5.5)'),
         ('Q5', 'Tốc độ tăng đo được có khớp mô hình chi phí theo tỷ lệ cắt tỉa ở mục 3.4.6 không? (TN5, mục 5.6)'),
         ('Q6', 'MOMP tìm ra motif cuối cùng sớm đến mức nào, tức tính anytime có giá trị thực tế không? (TN6, mục 5.7)'),
-        ('Q7', 'Trên các bộ dữ liệu thực tế ★, MOMP cắt tỉa được bao nhiêu và nhanh hơn bao nhiêu? (TN7, mục 5.8)'),
-        ('Q8', 'Ở chế độ dữ liệu dòng, bộ máy gia tăng có theo kịp dữ liệu thời gian thực và hơn cách tính lại cả tiền tố '
-               'bao nhiêu? (TN8, mục 5.9)'),
+        ('Q7', 'Trên các bộ dữ liệu thực tế ★, MOMP cắt tỉa được bao nhiêu và nhanh hơn bao nhiêu (so với Baseline, MPX, '
+               'STOMP, STAMP trên CPU; bản GPU chỉ để tham khảo)? (TN7, mục 5.8)'),
+        ('Q8', 'Ở chế độ dữ liệu dòng, bộ máy gia tăng có theo kịp dữ liệu thời gian thực, hơn cách tính lại cả tiền tố bao '
+               'nhiêu, và chế độ cửa sổ trượt có giữ được chi phí và bộ nhớ cố định không? (TN8, mục 5.9)'),
     ]
     for q, t in qs:
         b.append(D.numbered(q + '.', t))
@@ -133,21 +137,31 @@ def sec51(c):
     b.append(D.heading3('5.1.3. Cấu hình phần cứng và tham số.'))
     b.append(D.body(f'Mọi thực nghiệm chạy trên máy tính đã mô tả ở {c.B("env")} (mục 4.1.1): {e["CPU"]}, RAM {e["RAM"]}, '
                     f'MATLAB R2025a, số luồng tính toán cố định {e["maxNumCompThreads (dùng chung cho mọi thuật toán)"]} cho '
-                    'mọi thuật toán. Các lần đo chạy tuần tự trong một tiến trình MATLAB duy nhất, không chạy song song '
-                    f'tiến trình nào khác. Tham số của từng thực nghiệm được tóm tắt ở {c.B("config")}.'))
+                    'mọi thuật toán chạy trên CPU. Các bản GPU chạy trên ' + e.get('GPU', '–').split(';')[0] +
+                    ' với số thực độ chính xác kép (CuPy, mục 4.4.8). Các lần đo chạy tuần tự, không có tiến trình tính '
+                    f'toán nào khác chạy song song. Tham số của từng thực nghiệm được tóm tắt ở {c.B("config")}; mỗi dòng '
+                    'ghi dữ liệu, dải n và m, các thuật toán được đo và số lần đo của chúng.'))
     rows = [
-        ['TN1', 'Mọi cấu hình của TN2–TN8', '≤ 2^{17}', '–', 'Đối chiếu với đáp án vét cạn (bf_reference); n > 2^{17}: STOMP/MPX'],
-        ['TN2', 'RW, seed 1', '2^{14}…2^{20}', '1.024', 'MOMP tới 2^{20}; MPX tới 2^{18} (+1 lần ở 2^{19}); STOMP tới 2^{17}; STAMP tới 2^{16}'],
-        ['TN3', 'RW, seed 1', '2^{16}', '128…2.048', 'MOMP, MPX (3/5 lần); STOMP 1 lần; thêm thử dsr khởi đầu'],
-        ['TN4', 'RWN(σ), NOISE, SINE', '2^{16}', '1.024', 'MOMP, MPX (3/5 lần); STOMP 1 lần'],
+        ['TN1', 'Mọi cấu hình của TN2–TN7, EOG50', 'mọi n', '–', 'Đối chiếu với Baseline MASS v1 (GPU) tới 2^{19}; vét cạn GPU '
+                                                                 'theo đường chéo ở 2^{20}; Baseline so với vét cạn theo định nghĩa ở n ≤ 2^{17}'],
+        ['TN2', 'RW, seed 1', '2^{14}…2^{20}', '1.024', 'MOMP GPU, MPX GPU mọi n; MOMP tới 2^{19} (lần đo ở 2^{20} dừng khi hết 15 giờ); MPX tới 2^{18} (+1 lần ở 2^{19}); STOMP tới '
+                                                      '2^{17}; STAMP tới 2^{16}; Baseline GPU tới 2^{19}, Baseline CPU tới 2^{17} (1 lần)'],
+        ['TN3', 'RW, seed 1', '2^{16}', '128…2.048', 'MOMP, MOMP GPU, MPX, MPX GPU (3/5 lần); STOMP, Baseline GPU 1 lần; Baseline CPU '
+                                                   'ở m = 128 và 2.048; thêm thử dsr khởi đầu'],
+        ['TN4', 'RWN(σ), NOISE, SINE', '2^{16}', '1.024', 'MOMP, MOMP GPU, MPX (3/5 lần); STOMP, Baseline GPU 1 lần'],
         ['TN5', 'Tổng hợp từ TN2, TN3, TN4, TN7', '–', '–', 'Không đo thêm'],
         ['TN6', 'RW, seed 1 (log của TN2)', '2^{16}, 2^{17}', '1.024', 'Log checkpoint của các lần đo TN2'],
-        ['TN7', '11 bộ ★', '2^{16}', '512', 'MOMP, MPX (3/5 lần); STOMP 3 lần; STAMP 1 lần'],
-        ['EOG50', 'Ví dụ xuyên suốt', '2^{14}…2^{17}; 2^{16}', '512; 128…2.048', 'MOMP, MPX (3/5 lần); STOMP 3 lần (theo m: 1 lần); STAMP tới 2^{16}'],
-        ['TN8', 'EOG50, MIT-BIH 100', '1.024…65.536', '512', 'Gia tăng (mọi mẫu); MOMP, MPX, STOMP tính lại cả tiền tố (3/5 lần); giao diện'],
+        ['TN7', '11 bộ ★', '2^{16}', '512', 'MOMP, MOMP GPU, MPX, MPX GPU (3/5 lần); STOMP 3 lần; STAMP, Baseline CPU, Baseline '
+                                           'GPU 1 lần'],
+        ['EOG50', 'Ví dụ xuyên suốt', '2^{14}…2^{17}; 2^{16}', '512; 128…2.048', 'MOMP, MOMP GPU, MPX, MPX GPU (3/5 lần); STOMP 3 lần '
+                                                                                 '(theo m: 1 lần); STAMP tới 2^{16}; Baseline CPU 1 lần, '
+                                                                                 'Baseline GPU 3 lần (2^{17} và theo m: 1 lần)'],
+        ['TN8', 'EOG50, MIT-BIH 100; RW', '1.024…65.536; 650.000; 1,1·10⁶', '512',
+         'Gia tăng (mọi mẫu); MOMP, MPX, STOMP tính lại cả tiền tố (3/5 lần); giao diện; cửa sổ trượt W = 10⁴, 10⁵ (W = 10⁶ quá hạn)'],
     ]
-    b += c.table('config', 'Cấu hình các thực nghiệm.', ['TN', 'Dữ liệu', 'n', 'm', 'Thuật toán và số lần đo'], rows,
-                 [850, 2150, 1400, 1200, 3200], sz=19, align=['center', 'left', 'center', 'center', 'left'])
+    b += c.table('config', 'Cấu hình các thực nghiệm (dữ liệu, dải n, m, thuật toán và số lần đo).',
+                 ['TN', 'Dữ liệu', 'n', 'm', 'Thuật toán và số lần đo'], rows,
+                 [850, 2050, 1500, 1200, 3200], sz=19, align=['center', 'left', 'center', 'center', 'left'])
     b.append(D.body('Ngoài STAMP và STOMP, mọi thực nghiệm đo thêm MPX chạy trên toàn chuỗi (mpx_v2 với cùng bước chuẩn bị '
                     'dữ liệu). MPX không phải thuật toán so sánh của đề tài mà là mốc kiểm soát: nó chính là thuật toán '
                     'MOMP gọi ở bước chính xác (mục 4.4.6), nên tỷ số t_{MPX}/t_{MOMP} đo đúng phần lợi ích do cắt tỉa mang '
@@ -181,21 +195,33 @@ def sec51(c):
     b.append(D.heading3('5.1.5. Quy trình đo.'))
     b.append(D.body('Quy trình đo được cố định trước khi chạy và áp dụng như nhau cho mọi thuật toán:'))
     steps = [
-        'Khởi động: đầu mỗi phiên MATLAB, mỗi thuật toán chạy một lần trên một chuỗi nhỏ (n = 2^{13}) và bỏ kết quả, để '
-        'loại thời gian nạp và biên dịch mã lần đầu.',
+        'Khởi động: đầu mỗi phiên MATLAB, mỗi thuật toán (kể cả các bản GPU) chạy một lần trên một chuỗi nhỏ (n = 2^{13}) '
+        'và bỏ kết quả, để loại thời gian nạp, biên dịch mã và khởi tạo GPU lần đầu.',
         'Lặp lại: mỗi cấu hình đo 3 lần, hoặc 5 lần nếu lần đầu dưới 10 giây; báo cáo trung vị kèm khoảng min–max. Các '
         'cấu hình chạy rất lâu (STOMP ở TN3, TN4; STAMP ở TN7) đo ít lần hơn và được ghi rõ ở từng bảng.',
         'Tái lập: dữ liệu tổng hợp sinh với seed cố định; bộ sinh số ngẫu nhiên của thuật toán đặt seed 21 (STAMP dùng '
-        'thứ tự truy vấn ngẫu nhiên). Mỗi lần đo ghi một dòng vào CSV và một file log riêng, nên có thể dừng và chạy tiếp.',
-        'Kiểm tra kết quả: mỗi lần đo lưu cặp (i, j) và khoảng cách; TN1 đối chiếu toàn bộ với đáp án vét cạn (với n > 2^{17}: '
-        'STOMP hoặc MPX).',
+        'thứ tự truy vấn ngẫu nhiên). Mỗi lần đo ghi ngay một dòng vào CSV và một file log riêng (checkpoint), nên khi bị '
+        'ngắt, chạy lại sẽ tiếp tục từ lần đo kế tiếp (resume).',
+        'Giới hạn thời gian: bộ điều phối run_v3.py chạy từng thực nghiệm trong một phiên MATLAB riêng và theo dõi lần đo '
+        'đang chạy. Mỗi lần đo có một thời hạn bằng 6 lần thời gian dự kiến theo bậc n² (tối thiểu 15 phút, tối đa 1,5 '
+        'giờ); quá hạn (TIMEOUT), tràn bộ nhớ (OOM) hay lỗi GPU thì lần đo bị dừng, ghi vào run_status.csv, và thuật toán '
+        'đó được bỏ qua ở mọi n lớn hơn của cùng dữ liệu. Mỗi thực nghiệm còn có một giới hạn riêng cho cả bước (ví dụ 6 '
+        'giờ cho exp13_window), và tổng thời gian của toàn đợt đo giới hạn 15 giờ; bước nào chạm giới hạn được ghi '
+        'vào steps_done.csv (STEP_TIMEOUT hoặc BUDGET). Riêng TN8 được chạy lại một lần sau đợt đo chính, cùng máy và '
+        'cùng script (mục 5.9).',
+        'Thiết bị và bộ nhớ: mỗi lần đo ghi thiết bị thực sự đã chạy (CPU/GPU), thời gian theo pha của bản GPU (chuẩn bị, '
+        'chép dữ liệu, tính, chép kết quả) và bộ nhớ GPU lớn nhất vào run_details.csv; bộ điều phối lấy mẫu RAM của tiến '
+        'trình MATLAB (và tiến trình Python của GPU) mỗi 0,5 giây, ghi RAM đỉnh vào run_memory.csv. Các bản GPU chạy ở chế '
+        'độ nghiêm ngặt: lỗi GPU được ghi lại chứ không âm thầm chuyển sang CPU.',
+        'Kiểm tra kết quả: mỗi lần đo lưu cặp (i, j) và khoảng cách; TN1 đối chiếu toàn bộ với Baseline vét cạn MASS v1 '
+        '(ở n = 2^{20}: vét cạn GPU theo đường chéo).',
         'Ngoại suy: khi không đo thật được, thời gian được ước lượng theo mô hình độ phức tạp t = c·n² (STOMP, MPX) hoặc '
         't = c·n²·log₂n (STAMP), hệ số c ước lượng bằng bình phương tối thiểu trên thang log từ các điểm đo thật có ít '
         'nhất 3 lần đo. Mọi số ngoại suy được đánh dấu (*).',
     ]
     for k, s in enumerate(steps, 1):
         b.append(D.numbered(f'({k})', s))
-    b.append(D.body(f'{c.H("workflow")} tóm tắt quy trình này và đường đi của đáp án vét cạn tới TN1.'))
+    b.append(D.body(f'{c.H("workflow")} tóm tắt quy trình này và đường đi của đáp án Baseline tới TN1.'))
     b += c.figure('workflow', 'ch5_workflow.png', 'Quy trình đo của Chương 5: từ cấu hình máy tới bảng số liệu trong báo cáo.')
     b.append(D.body('Có một yếu tố có thể làm lệch phép so sánh: chương trình ghi log anytime qua hàm motifdemo.checkpoint '
                     '(mục 4.3.2), được gọi bên trong vòng lặp của cả bốn thuật toán. Để đo chi phí này, nhóm chạy mỗi thuật '
@@ -209,7 +235,8 @@ def sec51(c):
             continue
         rows.append([ALG[a], X.pow2(r['n']), X.sec(r['median_with_log_s']), X.sec(r['median_without_log_s']),
                      ('+' if r['relative_overhead'] >= 0 else '') + X.pct(r['relative_overhead'], 1), X.integer(r['runs_per_mode'])])
-    b += c.table('overhead', 'Chi phí ghi log anytime: trung vị thời gian khi có và không ghi log (m = 1.024).',
+    b += c.table('overhead', 'Chi phí ghi log anytime: trung vị thời gian khi có và không ghi log (RW, m = 1.024); cột '
+                 '"Chênh lệch" là (có log − không log)/không log.',
                  ['Thuật toán', 'n', 'Có ghi log (s)', 'Không ghi log (s)', 'Chênh lệch', 'Số lần/chế độ'], rows,
                  [1500, 1000, 1600, 1700, 1400, 1400])
     ov = {r['algorithm']: r['relative_overhead'] for r in O}
@@ -312,10 +339,14 @@ def sec53(c):
                f'{X.pct(max(p for _, p in pr), 1)} ({", ".join(X.pow2(n) + ": " + X.pct(p, 1) for n, p in pr)}). ')
     best_mpx = max((r for r in mo if not X.isnan(r['speedup_vs_mpx'])), key=lambda r: r['speedup_vs_mpx'])
     txt += (f'Speedup so với MPX lớn nhất là {sp(best_mpx, "mpx")} (n = {X.pow2(best_mpx["n"])}, p = '
-            f'{X.pct(best_mpx["prune_rate"], 1)}). Câu trả lời cho Q2: so với STAMP và STOMP, lợi thế của MOMP lớn và tăng '
-            'theo n; phần lợi thế do riêng cơ chế cắt tỉa (so với MPX) trên random walk với n tới 2^{20} ở mức '
-            f'{X.times(best_mpx["speedup_vs_mpx"])} trở xuống.')
+            f'{X.pct(best_mpx["prune_rate"], 1)}). Các tỷ số ở hai mức n nhỏ nhất ({X.pow2(pr[0][0])}, {X.pow2(pr[1][0])}) '
+            'chỉ mang tính tương đối: mỗi lần chạy chỉ vài giây và chi phí cố định chiếm tỷ trọng lớn (mục 5.1.4). Câu trả '
+            'lời cho Q2, dựa trên các mức n lớn: so với STAMP và STOMP, lợi thế của MOMP lớn và tăng '
+            'theo n; phần lợi thế do riêng cơ chế cắt tỉa (so với MPX) trên random walk với n tới '
+            f'{X.pow2(max(n for n, _ in pr))} ở mức {X.times(best_mpx["speedup_vs_mpx"])} trở xuống.')
     b.append(D.body(txt))
+    import content_ch5_v3 as V3
+    b += V3.gpu_n(c)
     b += N.eog50_scaling(c)
     return b
 

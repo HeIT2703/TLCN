@@ -71,7 +71,7 @@ def canonical(c):
         ['p', 'Tỷ lệ vị trí bị cắt tỉa trước bước tính chính xác'],
         ['fs, t', 'Tần số lấy mẫu (Hz); thời điểm của chỉ số i: t = (i − 1)/fs'],
         ['S_{A}, GM', 'Speedup của MOMP so với thuật toán A; trung bình nhân của nhiều speedup'],
-        ['e_{max}, MAE, RMSE, e_{rel}', 'Các độ đo sai số so với đáp án vét cạn (định nghĩa ở mục 4.3.1 và 5.1.4)'],
+        ['e_{max}, e_{rel}', 'Sai số tuyệt đối và tương đối lớn nhất của distance profile so với tính theo định nghĩa (kiểm tra số học của MASS, mục 4.3.1)'],
     ]
     b += c.table('glossary', 'Bảng ký hiệu dùng trong Chương 4 và Chương 5.', ['Ký hiệu', 'Ý nghĩa'], rows,
                  [2900, 5700], sz=21, align=['left', 'left'])
@@ -87,7 +87,7 @@ def sec41(c):
          D.heading3('4.1.1. Môi trường cài đặt.'),
          D.body(f'Toàn bộ chương trình và thực nghiệm được thực hiện trên một máy tính xách tay duy nhất, cùng một '
                 f'phiên bản MATLAB và cùng số luồng tính toán cho mọi thuật toán. Cấu hình được ghi tự động vào file '
-                f'results/env.txt khi chạy run_all.m và được tóm tắt ở {c.B("env")}.')]
+                f'results_v3/env.txt khi chạy run_v3.py và được tóm tắt ở {c.B("env")}.')]
     rows = [
         ['Bộ xử lý (CPU)', e['CPU']],
         ['Số nhân / luồng', e['Số nhân/luồng']],
@@ -96,7 +96,10 @@ def sec41(c):
         ['Phần mềm', 'MATLAB ' + e['MATLAB']],
         ['Toolbox', e['Toolbox']],
         ['Số luồng tính toán', e['maxNumCompThreads (dùng chung cho mọi thuật toán)'] + ' (maxNumCompThreads, đặt cố định cho mọi thuật toán)'],
-        ['Ngôn ngữ dựng báo cáo, hình', 'MATLAB (hình, số liệu); Python 3 thư viện chuẩn (ghép bảng vào báo cáo)'],
+        ['Bộ xử lý đồ họa (GPU)', e.get('GPU', '–')],
+        ['Python cho GPU', e.get('Python (cho GPU)', '–').split(' tại ')[0] + ' (gọi từ MATLAB qua pyenv, chế độ OutOfProcess)'],
+        ['Ngôn ngữ dựng báo cáo, hình', 'MATLAB (hình, số liệu); Python 3 thư viện chuẩn (điều phối đợt đo, tổng hợp, ghép bảng '
+                                        'vào báo cáo)'],
     ]
     b += c.table('env', 'Cấu hình phần cứng và phần mềm dùng cho cài đặt và thực nghiệm.',
                  ['Thành phần', 'Cấu hình'], rows, [2600, 6000], align=['left', 'left'])
@@ -106,7 +109,10 @@ def sec41(c):
                     'kết quả ổn định và so sánh công bằng. Cần lưu ý rằng vòng lặp vô hướng '
                     'của MATLAB (như trong MPX và KTIP) chỉ chạy trên một luồng, còn các phép toán trên cả vector (như '
                     'trong STOMP và FFT của STAMP) được thư viện của MATLAB song song hóa. Điểm này ảnh hưởng tới hằng số '
-                    'thời gian của từng thuật toán, cần lưu ý khi đọc thời gian tuyệt đối ở Chương 5.'))
+                    'thời gian của từng thuật toán, cần lưu ý khi đọc thời gian tuyệt đối ở Chương 5. GPU của máy là loại '
+                    'dành cho máy xách tay với 4 GB bộ nhớ; các nhân GPU của nhóm dùng số thực độ chính xác kép (float64), '
+                    'loại phép tính mà GPU tiêu dùng chạy chậm hơn nhiều so với độ chính xác đơn, nên mức tăng tốc GPU ở '
+                    'Chương 5 là cận dưới so với GPU dành cho tính toán khoa học.'))
 
     b.append(D.heading3('4.1.2. Tổ chức mã nguồn.'))
     b.append(D.body(f'Mã nguồn được chia thành ba lớp, thể hiện ở {c.B("dirs")}: mã gốc của tác giả được giữ nguyên từng byte '
@@ -122,9 +128,9 @@ def sec41(c):
         ['ui/+motifdemo/', 'Hàm dùng chung: runAlgorithm, validateInput, normalize, checkpoint, IncrementalMotif '
                            '(streaming gia tăng); giao diện MOMP Lab'],
         ['ui/tests/', 'Bộ kiểm thử của giao diện và các bộ máy tính (chạy bằng runtests)'],
-        ['bao-cao/output/experiments/', 'run_all.m, test_*.m (mục 4.5), bf_reference.m (đáp án vét cạn), '
+        ['bao-cao/output/experiments/', 'run_v3.py (bộ điều phối), run_step_v3.m, test_*.m (mục 4.5), bf_reference.m (vét cạn theo định nghĩa), '
                                         'exp0–exp10 (Chương 4–5), make_figures.m, make_figures_v2.m'],
-        ['bao-cao/output/results/', 'env.txt, kết quả đo dạng CSV (mỗi dòng một lần đo), log anytime (logs/)'],
+        ['bao-cao/output/results_v3/', 'env.txt, kết quả đo dạng CSV (mỗi dòng một lần đo), log anytime (logs/), trạng thái và bộ nhớ của từng lần đo'],
         ['bao-cao/output/figures/', 'Hình của Chương 4–5 (PNG 300 dpi và bản .fig)'],
     ]
     b += c.table('dirs', 'Cấu trúc thư mục của chương trình.', ['Thư mục', 'Nội dung'], rows, [3600, 5000],
@@ -137,7 +143,7 @@ def sec41(c):
     b.append(D.body('Hai điểm của kiến trúc này quyết định độ tin cậy của số liệu. Thứ nhất, giao diện và các script thực '
                     'nghiệm gọi cùng một hàm runAlgorithm, nên một cặp motif hiện trên giao diện và một dòng trong bảng '
                     'số liệu là kết quả của cùng một đoạn mã. Thứ hai, không có con số nào được gõ tay vào báo cáo: mỗi '
-                    'phép đo được ghi thành một dòng của một file CSV trong results/, các bảng tổng hợp do '
+                    'phép đo được ghi thành một dòng của một file CSV trong results_v3/, các bảng tổng hợp do '
                     'summarize_results.m tạo ra, còn bảng và hình của Chương 4–5 được dựng tự động từ các file đó; chú '
                     'thích của từng bảng, hình ghi rõ script và file nguồn. Chức năng, đầu vào và đầu ra của các file '
                     f'chính được liệt kê ở {c.B("files")}.'))

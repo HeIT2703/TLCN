@@ -285,6 +285,8 @@ def sec58(c):
             'của motif – '
             f'từ {X.times(min(r["speedup_vs_mpx"] for r in mo))} đến {X.times(max(r["speedup_vs_mpx"] for r in mo))}.')
     b.append(D.body(txt))
+    import content_ch5_v3 as V3
+    b += V3.real_v3(c)
     return b
 
 
@@ -335,15 +337,16 @@ def sec59(c):
     b = [D.heading2('5.10. Thảo luận.'),
          D.heading3('5.10.1. Tổng hợp kết quả so sánh.'),
          D.body(f'{c.B("summary")} tóm tắt câu trả lời cho tám câu hỏi thực nghiệm; mọi ô đều lấy từ các bảng ở mục 5.2 – 5.9.')]
-    C = X.rows('exp1_correctness.csv')
-    cc = [r for r in C if r['reference'] != 'khong_co']
-    ok_all = sum(r['runs_match_dist'] for r in cc) == sum(r['runs'] for r in cc)
+    AC = [r for r in X.rows('v3_accuracy.csv') if r['algorithm'] != r['reference'] and r['algorithm'] != 'baseline_mass_v1_gpu']
+    n_runs = sum(r['runs'] for r in AC)
+    n_ok = sum(r['match'] + r['tie'] for r in AC)
+    ok_all = n_ok == n_runs
     rows = [
         ['Q1. Chính xác?', ('Có. ' if ok_all else 'Chưa hoàn toàn. ') +
-         f'{X.integer(sum(r["runs_match_dist"] for r in cc))}/{X.integer(sum(r["runs"] for r in cc))} lần chạy cho cùng khoảng '
-         'cách với đáp án (vét cạn khi n ≤ 2^{17}); lbMP không vượt MP ở vị trí nào đã kiểm tra.'],
+         f'{X.integer(n_ok)}/{X.integer(n_runs)} lần chạy trả về đúng cặp của Baseline hoặc cặp đồng hạng (MATCH/TIE); lbMP '
+         'không vượt MP ở vị trí nào đã kiểm tra.'],
         ['Q2. Theo n?', f'Random walk, n = {X.pow2(rmax["n"])}: {sp(rmax, "stomp")} so với STOMP, {sp(rmax, "stamp")} so với '
-                        f'STAMP, {sp(rmax, "mpx")} so với MPX.' + eog_q2()],
+                        f'STAMP, {sp(rmax, "mpx")} so với MPX.' + q2_v3() + eog_q2()],
         ['Q3. Theo m?', (f'Random walk: MOMP chậm hơn MPX khi m ∈ {{{"; ".join(X.integer(m) for m in slow_m)}}}; ' if slow_m else
                          'Random walk: MOMP nhanh hơn MPX ở mọi m đã đo; ') + eog_q3() +
                         'dsr khởi đầu (64 hay m/32) không đổi kết quả.'],
@@ -354,7 +357,7 @@ def sec59(c):
         ['Q6. Anytime?', (f'MOMP đạt motif cuối sau {X.pct(a16[0]["fraction_of_runtime"], 0)} thời gian chạy (n = 2^{{16}}).'
                           if a16 else '–')],
         ['Q7. Dữ liệu thực tế?', f'Trung bình nhân {X.times(G["geomean_speedup_vs_stomp"])} so với STOMP, '
-                                 f'{X.times(G["geomean_speedup_vs_mpx"])} so với MPX.'],
+                                 f'{X.times(G["geomean_speedup_vs_mpx"])} so với MPX' + q7_v3() + '.'],
         ['Q8. Streaming?', q8_text()],
     ]
     b += c.table('summary', 'Tổng hợp câu trả lời cho các câu hỏi thực nghiệm.', ['Câu hỏi', 'Kết quả'], rows, [2300, 6700],
@@ -396,7 +399,8 @@ def sec59(c):
     p_lo = f'{X.pct(min(lo), 0)} – {X.pct(max(lo), 0)}' if lo else '–'
     p_hi = f'{X.pct(min(hi), 0)} – {X.pct(max(hi), 0)}' if hi else '–'
     b.append(D.numbered('(1)', '**Quy mô dữ liệu.** Bài báo chạy trên chuỗi dài từ khoảng 2^{20} tới hàng chục triệu điểm; nhóm '
-                               'dừng ở n = 2^{17} cho EOG50, 2^{16} cho các bộ dữ liệu thực tế khác và 2^{20} cho random walk. Theo mô hình chi phí, speedup tăng '
+                               'dừng ở n = 2^{17} cho EOG50, 2^{16} cho các bộ dữ liệu thực tế khác và 2^{20} cho random walk (MOMP CPU tới '
+                               '2^{19}). Theo mô hình chi phí, speedup tăng '
                                'rất nhanh khi p tiến gần 1, và p phụ thuộc vào độ chặt của lbMP và mức độ nổi bật của motif (mục 5.8); '
                                f'trên random walk, p nằm trong khoảng {p_lo} ở n ≤ 2^{{16}} và {p_hi} ở n ≥ 2^{{17}} (mục 5.3). '
                                'Nhóm không kiểm chứng được vùng quy mô đó trên máy tính cá nhân '
@@ -407,11 +411,14 @@ def sec59(c):
     b.append(D.numbered('(3)', '**Cách báo cáo speedup.** Bài báo dùng thời gian SCAMP đo thật khi dưới 12 giờ và ngoại suy khi dài '
                                'hơn, đồng thời cho rằng có thể báo cáo speedup dự đoán bằng mô hình chi phí [9]. Nhóm chỉ báo cáo '
                                'thời gian đo thật của MOMP, và đánh dấu (*) mọi mốc so sánh ngoại suy.'))
-    b.append(D.numbered('(4)', '**Môi trường cài đặt.** Bài báo dùng SCAMP (C++, có bản GPU); nhóm dùng MPX viết bằng MATLAB trên '
-                               'CPU 4 luồng. Mô hình chi phí cho thấy speedup chủ yếu phụ thuộc p, nên khác biệt môi trường ảnh '
+    b.append(D.numbered('(4)', '**Môi trường cài đặt.** Bài báo chạy MOMP và SCAMP (bản MATLAB, chạy theo lô) trên CPU Intel '
+                               'Core i7-7700, 64 GB RAM [9]; nhóm dùng MPX viết bằng MATLAB trên CPU 4 luồng – cùng ngôn ngữ '
+                               'và cùng loại thiết bị, nên phép so sánh của nhóm cũng dựa trên CPU (bản GPU chỉ để tham khảo). '
+                               'Mô hình chi phí cho thấy speedup chủ yếu phụ thuộc p, nên khác biệt môi trường ảnh '
                                'hưởng tới thời gian tuyệt đối nhiều hơn tới speedup.'))
     b.append(D.body('Vì các lý do trên, nhóm không khẳng định lại các con số "hàng trăm, hàng nghìn lần" của bài báo, và cũng '
-                    'không bác bỏ chúng: các con số của nhóm chỉ có giá trị trong phạm vi đã đo (MATLAB, CPU, n ≤ 2^{20}).'))
+                    'không bác bỏ chúng: các con số của nhóm chỉ có giá trị trong phạm vi đã đo (MATLAB trên CPU 4 luồng, MOMP đo '
+                    'thật tới n = 2^{19}).'))
 
     # ---- 5.10.3 phạm vi sử dụng ----
     b.append(D.heading3('5.10.3. Phạm vi sử dụng phù hợp của MOMP.'))
@@ -440,14 +447,35 @@ def sec510(c):
     sp_mpx = [r['speedup_vs_mpx'] for r in R if not X.isnan(r['speedup_vs_mpx']) and r['mpx_extrapolated'] == 0]
     return [D.heading2('5.11. Tiểu kết chương 5.'),
             D.body('Chương 5 đã đánh giá MOMP qua tám thực nghiệm với quy trình đo cố định (khởi động, trung vị của 3 hoặc 5 '
-                   'lần, seed cố định, đối chiếu kết quả mọi lần chạy với đáp án vét cạn khi n ≤ 2^{17}, ngoại suy có đánh '
+                   'lần, seed cố định, đối chiếu từng lần chạy với Baseline vét cạn – vét cạn GPU theo đường chéo ở n = 2^{20} – '
+                   'theo MATCH/TIE/MISMATCH, giới hạn thời gian từng lần đo, ngoại suy có đánh '
                    'dấu), trên random walk, 11 bộ dữ liệu thực tế và ví dụ xuyên suốt EOG50. Kết quả khẳng định MOMP là thuật '
                    'toán chính xác và có tính anytime, đồng thời lượng hóa các yếu tố quyết định tốc độ: tỷ lệ cắt tỉa ở mức '
                    '2-to-1, độ dài chuỗi n, độ dài motif m và mức độ nổi bật của motif trong dữ liệu. Phần lợi ích riêng của cơ '
                    f'chế cắt tỉa, đo so với MPX, nằm trong khoảng {X.times(min(sp_mpx))} – {X.times(max(sp_mpx))} tùy cấu hình. '
                    'Các mức tăng tốc rất lớn mà bài báo báo cáo không được tái lập ở quy mô và môi trường của nhóm, với các '
-                   'nguyên nhân đã được phân tích ở mục 5.10.2. ' + stream_summary()),
+                   'nguyên nhân đã được phân tích ở mục 5.10.2. ' + gpu_summary() + stream_summary()),
             ]
+
+
+def gpu_summary():
+    """Câu tóm tắt về bản GPU cho tiểu kết Chương 5 (v3_time.csv)."""
+    V = X.rows('v3_time.csv')
+    e2 = [r for r in V if r['experiment'] == 'exp2']
+    nmax = max((r['n'] for r in e2 if r['algorithm'] == 'momp_v9'), default=None)
+    mc = next((r['median_s'] for r in e2 if r['algorithm'] == 'momp_v9' and r['n'] == nmax), None)
+    mg = next((r['median_s'] for r in e2 if r['algorithm'] == 'momp_v9_gpu' and r['n'] == nmax), None)
+    pairs = {}
+    for r in V:
+        if r['algorithm'] in ('momp_v9_gpu', 'mpx_gpu_full'):
+            pairs.setdefault((r['experiment'], r['dataset'], r['n'], r['m'], str(r['param'])), {})[r['algorithm']] = r['median_s']
+    xs = [v['mpx_gpu_full'] / v['momp_v9_gpu'] for v in pairs.values() if len(v) == 2]
+    if not (mc and mg and xs):
+        return ''
+    return (f'Ở mức tham khảo, bản MOMP GPU cho cùng kết quả và nhanh hơn MOMP trên CPU {X.times(mc / mg)} ở n = {X.pow2(nmax)}, nhưng '
+            + (f'chậm hơn MPX GPU ở cả {X.integer(len(xs))} cấu hình đo cả hai (tỷ số {X.times(min(xs))} – {X.times(max(xs))}), '
+               if max(xs) < 1 else f'so với MPX GPU tỷ số là {X.times(min(xs))} – {X.times(max(xs))}, ') +
+            'vì KTIP, lbMP, cắt tỉa và trao đổi dữ liệu MATLAB–Python vẫn nằm ngoài GPU (mục 5.3). ')
 
 
 def stream_summary():
@@ -474,7 +502,21 @@ def stream_summary():
     return ('Ở chế độ dữ liệu dòng, bộ máy gia tăng của nhóm ' + ('cho kết quả chính xác như cách tính lại cả tiền tố'
             if ok else 'có điểm kiểm tra lệch đáp án vét cạn') +
             f'; tại n = {X.integer(big)}, chi phí cho mỗi mẫu mới nhỏ hơn một lượt tính lại cả tiền tố bằng thuật toán nhanh nhất trong MOMP, MPX, STOMP khoảng '
-            f'{X.num(min(ratios), 0)} – {X.num(max(ratios), 0)} lần (mục 5.9).')
+            f'{X.num(min(ratios), 0)} – {X.num(max(ratios), 0)} lần' +
+            (' đo trong cùng phiên TN8, và vẫn khoảng hàng nghìn lần khi dùng thời gian tính lại của TN7' if slow_tn8() else '') +
+            ' (mục 5.9).')
+
+
+def slow_tn8():
+    """True khi lượt tính lại MPX của TN8 chậm hơn cùng cấu hình ở TN7 quá 30 %."""
+    V = [r for r in X.rows('v3_time.csv') if r['experiment'] == 'exp7' and r['algorithm'] == 'mpx_full' and r['m'] == 512]
+    R = [r for r in X.rows('exp10_recompute.csv') if r['algorithm'] == 'mpx_full']
+    ks = []
+    for r7 in V:
+        t = sorted(r['time_s'] for r in R if r['dataset'] == r7['dataset'] and r['n'] == r7['n'])
+        if t:
+            ks.append(t[len(t) // 2] / r7['median_s'])
+    return bool(ks) and max(ks) >= 1.3
 
 
 def eog_q2():
@@ -500,6 +542,40 @@ def eog_q3():
             f' ({X.times(min(v))} – {X.times(max(v))}); ')
 
 
+def q2_v3():
+    """Phần Baseline/GPU của câu trả lời Q2 (random walk, m = 1.024)."""
+    V = [r for r in X.rows('v3_time.csv') if r['experiment'] == 'exp2']
+
+    def t(a, n):
+        return next((r['median_s'] for r in V if r['algorithm'] == a and r['n'] == n), None)
+    nb = max((r['n'] for r in V if r['algorithm'] == 'baseline_mass_v1' and t('momp_v9', r['n'])), default=None)
+    ng = max((r['n'] for r in V if r['algorithm'] == 'momp_v9_gpu' and t('momp_v9', r['n'])), default=None)
+    out = ''
+    if nb:
+        out += f' So với Baseline CPU: {X.times(t("baseline_mass_v1", nb) / t("momp_v9", nb))} ở n = {X.pow2(nb)}.'
+    if ng:
+        out += f' Tham khảo GPU: MOMP GPU nhanh hơn MOMP CPU {X.times(t("momp_v9", ng) / t("momp_v9_gpu", ng))} ở n = {X.pow2(ng)}.'
+    return out
+
+
+def q7_v3():
+    """Phần Baseline/GPU của câu trả lời Q7 (trung bình nhân trên các bộ ★)."""
+    V = [r for r in X.rows('v3_time.csv') if r['experiment'] == 'exp7']
+
+    def gm(a, b):
+        xs = []
+        for d in {r['dataset'] for r in V}:
+            ta = next((r['median_s'] for r in V if r['dataset'] == d and r['algorithm'] == a), None)
+            tb = next((r['median_s'] for r in V if r['dataset'] == d and r['algorithm'] == b), None)
+            if ta and tb:
+                xs.append(ta / tb)
+        return X.geomean(xs)
+    xg = gm("mpx_gpu_full", "momp_v9_gpu")
+    return (f', {X.times(gm("baseline_mass_v1", "momp_v9"))} so với Baseline CPU. Tham khảo GPU: MOMP GPU nhanh hơn Baseline GPU '
+            f'{X.times(gm("baseline_mass_v1_gpu", "momp_v9_gpu"))}, ' +
+            (f'nhưng chậm hơn MPX GPU (tỷ số {X.times(xg)})' if xg < 1 else f'và MPX GPU {X.times(xg)}'))
+
+
 def q8_text():
     E = X.rows('exp10_engine.csv')
     big = max(r['n'] for r in E)
@@ -508,5 +584,13 @@ def q8_text():
         r = next(x for x in E if x['dataset'] == ds and x['mode'] == 'top1' and x['n'] == big)
         parts.append(f'{lab} {X.num(r["per_sample_median_ms"], 3)} ms/mẫu so với 1/fs = {X.num(r["budget_ms"], 2)} ms')
     ok = all(x['abs_err'] < 1e-6 for x in E)
+    W = X.rows('exp13_window.csv')
+    win = ''
+    if W:
+        flat = all(abs(r['memory_mb_end'] - r['memory_mb_full']) < 1e-6 for r in W)
+        win = (' Cửa sổ trượt: bộ nhớ ' + ('không đổi' if flat else 'có thay đổi') + ' sau khi cửa sổ đầy; ' +
+               '; '.join(f'W = {X.integer(r["window"])}: {X.num(r["per_sample_median_ms"], 3)} ms/mẫu' for r in
+                         sorted(W, key=lambda r: r['window'])) +
+               ('' if any(r['window'] >= 10 ** 6 for r in W) else '; W = 1.000.000: quá hạn') + '.')
     return (f'Gia tăng chính xác ({"khớp" if ok else "chưa khớp hoàn toàn"} đáp án vét cạn ở mọi điểm kiểm tra); tại n = '
-            f'{X.integer(big)}: ' + '; '.join(parts) + '.')
+            f'{X.integer(big)}: ' + '; '.join(parts) + '.' + win)

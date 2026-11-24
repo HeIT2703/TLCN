@@ -353,3 +353,115 @@ hàm đổi nhãn vạch chia sang dấu phẩy nhưng không cố định vị 
 - Sáu bảng cũ của Chương 5 rộng hơn khối chữ một chút (vẫn trong lề trang).
 - "SCRIMP++" chỉ còn trong tài liệu [16] của danh mục gốc [1]–[18] (phải giữ nguyên
   từng byte), không được trích ở Chương 4–5.
+
+
+## 13. Đợt nâng cấp streaming – GPU – Batch và đợt đo results_v3 (23–24/11/2026)
+
+Làm theo bản nhận xét "Nâng cấp hệ thống (streaming, GPU, UI), chạy thực nghiệm mở rộng
+(tối đa 15 tiếng) và hoàn thiện Chương 4 & 5". Quyết định của Huy: GPU viết bằng Python
+CuPy; speedup báo so với cả Baseline và MPX; chạy lại toàn bộ vào thư mục mới (giữ
+`results/` cũ); bỏ cả MAE và RMSE ở mục 4.3.1.
+
+**Đã làm (giai đoạn 1 – hệ thống)**
+- Baseline vét cạn MASS v1 (`ui/integrations/BASELINE/baseline_mass_v1.m`, bản CPU và GPU):
+  thứ tự truy vấn cố định, kiểm chứng lại bằng khoảng cách trực tiếp, danh sách cặp đồng
+  hạng (tối đa 10.000 cặp). Là đáp án cho mọi so sánh (MATCH / TIE / MISMATCH).
+- GPU (`ui/integrations/GPU/motif_gpu.py`, chạy qua `.venv-gpu`): MPX GPU, MOMP v9 GPU
+  (chỉ bước MPX lên GPU), Baseline GPU, vét cạn GPU theo đường chéo; float64, tắt FMA;
+  tự quay về CPU khi lỗi (thực nghiệm đặt `MOMP_GPU_STRICT=1` để không quay về).
+- Cửa sổ trượt trong `IncrementalMotif` (100.000 / 1.000.000 / tự nhập), O(W) mỗi mẫu,
+  bộ đệm 2W cố định; Batch của MOMP Lab luôn chạy Baseline đầu và có cột "Khớp Baseline",
+  "× Baseline"; nhãn "→ CPU (dự phòng)" khi bản GPU phải chạy CPU.
+- Bằng chứng cổng kiểm tra: `review_output/2026-11-23/gpu_baseline_window/`
+  (`GATE_NOTES.md`, 69/69 kiểm thử giao diện).
+
+**Đợt đo (giai đoạn 2)** – bộ điều phối `experiments/run_v3.py`, kết quả ở
+`output/results_v3/`, hình ở `output/figures_v3/`. Bắt đầu 23/11 20:02, dừng đúng 15,00 giờ
+(24/11 11:02). Nhật ký: `results_v3/orchestrator.log`, `steps_done.csv`.
+- 18/19 bước OK. `exp13_window`: STEP_TIMEOUT ở cấu hình W = 1.000.000 (giới hạn 6 giờ
+  của bước; riêng giai đoạn lấp đầy cửa sổ đã O(W²)). W = 10.000 và 100.000 đo xong.
+- `exp2_n`: BUDGET – lần đo MOMP CPU ở n = 2^20 đang chạy thì hết 15 giờ. Trước khi
+  bước này bắt đầu, nhóm đổi thứ tự trong `exp2_n.m` thành "lượt GPU mọi n trước, lượt CPU
+  sau" (chỉ đổi thứ tự, không đổi cách đo) để không mất số liệu GPU; nhờ vậy mọi thứ khác
+  tới 2^19 và các bản GPU ở 2^20 đều có. Bản trước khi đổi thứ tự:
+  `review_output/2026-11-24/report_before_v3/exp2_n_before_reorder.m`.
+- Không có lần đo nào TIMEOUT / OOM / lỗi GPU (`run_status.csv` không có dòng nào).
+
+**Kết quả chính (để trả lời khi bảo vệ)**
+- 1.016/1.016 lần chạy MATCH (0 TIE, 0 MISMATCH); trừ 66 lần là chính đáp án tự so với
+  mình thì báo cáo ghi 950/950 lần chạy của 46 cấu hình (Bảng 42). Baseline khớp vét cạn
+  theo định nghĩa ở mọi cấu hình n ≤ 2^17 (Bảng 41).
+- MOMP GPU nhanh hơn MOMP CPU 3,83× ở n = 2^19 và nhanh hơn Baseline GPU 13,0× (trung bình
+  nhân, 11 bộ ★). NHƯNG MOMP GPU chậm hơn MPX GPU ở mọi cấu hình (0,29× – 0,98× theo n;
+  0,33× – 0,85× trên 11 bộ): KTIP, lbMP, cắt tỉa vẫn chạy CPU và chiếm 54–82 % thời gian
+  của MOMP GPU (Bảng 45). Báo cáo nói thẳng điều này và đưa "đưa các bước đó lên GPU" vào
+  hướng phát triển.
+- Cùng cấu hình RW 2^16, m = 1.024 đo ở TN2 và TN3: bản CPU lệch ≤ 3 %, nhưng MOMP GPU
+  3,78 s so với 2,15 s, MPX GPU 1,13 s so với 0,90 s (Baseline GPU ổn định). Phần dao động
+  nằm ở trao đổi MATLAB ↔ Python của bản GPU; chưa tìm ra nguyên nhân gốc. Báo cáo chỉ so
+  GPU trong cùng thực nghiệm.
+- Cửa sổ trượt: W = 10.000 theo kịp 360 Hz dư 7,4 lần; W = 100.000 có trung vị 2,83 ms,
+  vượt nhẹ 2,78 ms của 360 Hz (giới hạn ước tính W ≈ 98.000 (*)). W = 1.000.000 ngoại suy
+  khoảng 28 ms/mẫu (*), chỉ hợp tín hiệu chậm. MOMP Lab vẫn cho chọn 1.000.000 (chạy đúng,
+  chỉ không theo kịp 360 Hz).
+- MOMP CPU chậm hơn MPX CPU trên 5 bộ ★ (EOG, INSECT, ELEC, MITDB100, LTDB14046), giống
+  đợt đo cũ – không phải lỗi mới.
+- Vét cạn GPU theo đường chéo (diag_gpu) nhanh hơn MOMP GPU ở mọi n (0,70 s so với 3,78 s ở
+  2^16; 76 s so với 198 s ở 2^20): nó chỉ giữ một max mỗi đường chéo, không atomicMax theo cột,
+  không lượt chuỗi đảo. Báo cáo nói thẳng: trên GPU, với cài đặt này, quét đường chéo cho Top-1
+  nhanh hơn MOMP GPU. Giảng viên dễ hỏi điểm này.
+- Phiên TN8 lần đầu (exp10, 07:34–07:57 ngày 24/11) chạy chậm khoảng 2,2–2,4 lần so với cùng
+  cấu hình ở TN7 (cả bộ máy gia tăng lẫn các lượt tính lại); đầu lượt GPU của exp2_n (08:07–khoảng
+  08:30) cũng chậm ở phần ngoài GPU. Theo yêu cầu của Huy, TN8 đã được CHẠY LẠI RIÊNG lúc 12:03–12:13
+  ngày 24/11 (ngoài ngân sách 15 giờ, cùng máy, cùng script): MPX tính lại 11,32 / 11,27 s (TN7:
+  11,18 / 11,22 s), bộ máy gia tăng 0,447 / 0,421 ms/mẫu (lần đầu 1,065 / 1,132; đợt results/ cũ
+  0,473 / 0,505), 16/16 điểm kiểm tra đúng cặp. Báo cáo dùng số của lần chạy lại và ghi rõ việc chạy
+  lại ở mục 5.1.5 và 5.9. Số của lần đầu, bộ đếm CPU và script chạy lại:
+  `review_output/2026-11-24/exp10_rerun/` (`before_run1/`, `cpu_counters_*.csv`, `rerun_exp10.py`,
+  `rerun_20261124_120344.txt`). `run_details.csv` vẫn giữ các dòng của lần đầu (sổ ghi chỉ nối thêm);
+  `summarize_v3.py` không gán chúng cho thực nghiệm nào nên không ảnh hưởng bảng. Nguyên nhân phiên
+  chậm vẫn chưa rõ (máy/điện/nhiệt?) – các bản GPU của exp2_n ở n nhỏ (đo 08:07–08:30) có thể cũng bị
+  ảnh hưởng ở phần ngoài GPU; báo cáo đã chỉ so GPU trong cùng thực nghiệm.
+- Cột VRAM của Bảng 45 là dung lượng vùng nhớ đệm CuPy đang giữ (cận trên), không phải bộ nhớ
+  riêng của từng lời gọi – vì vậy MOMP GPU, MPX GPU, vét cạn GPU cùng n trùng số.
+- Cận dưới cho W = 10^6: bước exp13 còn khoảng 5,4 giờ cho cấu hình này mà không xong, nên chi
+  phí thật ít nhất khoảng 32 ms/mẫu (ngoại suy tuyến tính 28,1 ms là lạc quan).
+- "Bảng 40" giảng viên nhắc (bản 23/11) là bảng đối chiếu motif của mọi lần đo với đáp án; ở
+  bản mới nó là Bảng 42 (có câu dẫn và đoạn phân tích). Bảng 40 mới là chi phí ghi log anytime.
+- TN8 giao diện: số "trạng thái ghi nhận" của chế độ gia tăng (42) phụ thuộc tốc độ vẽ của
+  giao diện trong phiên `-batch`, không phải số kết quả bộ máy tính được (504 tiền tố);
+  báo cáo đã viết lại câu này cho đúng.
+
+**Báo cáo (giai đoạn 3)**
+- Đã bỏ câu kể lịch sử phiên bản; mọi bảng có câu dẫn và đoạn phân tích (build tự cảnh
+  báo nếu thiếu); 4.3.1 bỏ MAE/RMSE; thêm 4.3.4 (Baseline), 4.4.8 (GPU), 4.7.5 (cửa sổ
+  trượt), 4.7.6 (Batch); Chương 5 thêm Bảng 41–42, 44–45, 53, 55 và Hình 77, 86, 88.
+- `check_report.py`: ĐẠT. PDF xuất bằng Word: 231 trang.
+- Bản docx ngay trước đợt này (dựng 23/11 10:42 từ `results/`):
+  `review_output/2026-11-24/report_before_v3/TIEU_LUAN_CHUYEN_NGANH_CH4_CH5_2026-11-23.docx`.
+
+**Cách chạy lại**
+```
+cd D:\Learning\KLCN\Code\bao-cao\output\experiments
+python run_v3.py --resdir results_v3          # ~15 giờ, tự dừng khi hết ngân sách
+python -I summarize_v3.py ..\results_v3
+"C:\Program Files\MATLAB\R2025a\bin\matlab.exe" -batch "cd('D:/Learning/KLCN/Code/bao-cao/output/experiments'); momp_paths(); r='D:/Learning/KLCN/Code/bao-cao/output/results_v3'; f='D:/Learning/KLCN/Code/bao-cao/output/figures_v3'; summarize_results(r); make_figures(r,f); make_figures_v2(r,f); make_figures_v3(r,f);"
+cd ..\report\build
+python -I build_report.py
+python -I check_report.py
+```
+
+**Quy tắc kết luận (Huy, 24/11/2026)**
+- "Chỉ kết luận trên CPU, GPU để tham khảo; dữ liệu nhỏ thì tương đối." Bài báo MOMP đo MOMP và
+  SCAMP bản MATLAB trên CPU Intel i7-7700, 64 GB (mục VI của bài báo), và cũng nói khi n nhỏ không còn
+  nhiều chỗ để tăng tốc. Báo cáo đã thêm đoạn "Phạm vi kết luận" ở mục 5.1.4; mọi bảng/hình/câu có số
+  GPU ghi "tham khảo" (Bảng 44, 45, 53; Hình 77, 86; Q2, Q7; tiểu kết; Kết luận; 4.4.8); câu trả lời
+  Q2 dựa trên n lớn, số ở 2^14–2^15 ghi là tương đối.
+- Sửa sai: mục 5.10.2 (4) và bảng khác biệt 4.4.7 trước ghi bài báo dùng "SCAMP (C++, có GPU)";
+  thực tế bài báo dùng SCAMP bản MATLAB trên CPU.
+
+**Còn lại / cần Huy quyết**
+- Chưa commit gì (đợi Huy bảo).
+- `output/results_v3_dry/` và `output/dryrun_console.log` là của lần chạy thử bộ điều phối
+  (giả lập quá hạn); có thể xóa hoặc chuyển vào `review_output/`.
+- `output/report/New Text Document.txt` là file của Huy, nhóm không động vào.
