@@ -1,0 +1,135 @@
+
+===== 2026-11-23 19:50:30 khởi chạy (lần 1) =====
+[run_step_v3] exp9_stamp_variants bt u 23-Nov-2026 19:50:35, kt qu: D:\Learning\KLCN\Code\bao-cao\output\results_v3_dry
+==== Khi ng: mt ln cho mi thut to�n ====
+  khi ng momp_v9   0.74 s
+  khi ng mpx_full  0.37 s
+  khi ng stomp     0.79 s
+  khi ng stamp     2.84 s
+  khi ng momp_v9_gpu 12.00 s
+  khi ng mpx_gpu_full 0.24 s
+  khi ng baseline_mass_v1 2.61 s
+  khi ng baseline_mass_v1_gpu 0.74 s
+  khi ng diag_gpu  0.20 s
+[exp9] EOG50 n = 2^14, m = 512
+
+===== 2026-11-23 19:51:01 khởi chạy (lần 2) =====
+[run_step_v3] exp9_stamp_variants bt u 23-Nov-2026 19:51:06, kt qu: D:\Learning\KLCN\Code\bao-cao\output\results_v3_dry
+==== Khi ng: mt ln cho mi thut to�n ====
+  khi ng momp_v9   0.69 s
+  khi ng mpx_full  0.34 s
+  khi ng stomp     0.80 s
+  khi ng stamp     2.90 s
+  khi ng momp_v9_gpu 12.21 s
+  khi ng mpx_gpu_full 0.25 s
+  khi ng baseline_mass_v1 2.61 s
+  khi ng baseline_mass_v1_gpu 0.72 s
+  khi ng diag_gpu  0.21 s
+[exp9] EOG50 n = 2^14, m = 512
+  stamp        b qua:  TIMEOUT/OOM  n = 16384
+
+===== 2026-11-23 19:51:35 khởi chạy (lần 3) =====
+[run_step_v3] exp9_stamp_variants bt u 23-Nov-2026 19:51:40, kt qu: D:\Learning\KLCN\Code\bao-cao\output\results_v3_dry
+==== Khi ng: mt ln cho mi thut to�n ====
+  khi ng momp_v9   0.79 s
+  khi ng mpx_full  0.36 s
+  khi ng stomp     0.82 s
+  khi ng stamp     2.90 s
+  khi ng momp_v9_gpu 12.21 s
+  khi ng mpx_gpu_full 0.23 s
+  khi ng baseline_mass_v1 2.62 s
+  khi ng baseline_mass_v1_gpu 0.73 s
+  khi ng diag_gpu  0.21 s
+[exp9] EOG50 n = 2^14, m = 512
+  stamp        b qua:  TIMEOUT/OOM  n = 16384
+  mass_v2      b qua:  TIMEOUT/OOM  n = 16384
+
+===== 2026-11-23 19:52:09 khởi chạy (lần 4) =====
+[run_step_v3] exp9_stamp_variants bt u 23-Nov-2026 19:52:14, kt qu: D:\Learning\KLCN\Code\bao-cao\output\results_v3_dry
+==== Khi ng: mt ln cho mi thut to�n ====
+  khi ng momp_v9   0.72 s
+  khi ng mpx_full  0.34 s
+  khi ng stomp     0.84 s
+  khi ng stamp     2.80 s
+  khi ng momp_v9_gpu 12.19 s
+  khi ng mpx_gpu_full 0.23 s
+  khi ng baseline_mass_v1 2.62 s
+  khi ng baseline_mass_v1_gpu 0.76 s
+  khi ng diag_gpu  0.23 s
+[exp9] EOG50 n = 2^14, m = 512
+  stamp        b qua:  TIMEOUT/OOM  n = 16384
+  mass_v2      b qua:  TIMEOUT/OOM  n = 16384
+  mass_v3      b qua:  TIMEOUT/OOM  n = 16384
+
+===== 2026-11-23 19:52:42 khởi chạy (lần 5) =====
+[run_step_v3] exp9_stamp_variants bt u 23-Nov-2026 19:52:48, kt qu: D:\Learning\KLCN\Code\bao-cao\output\results_v3_dry
+==== Khi ng: mt ln cho mi thut to�n ====
+  khi ng momp_v9   0.73 s
+  khi ng mpx_full  0.36 s
+  khi ng stomp     0.84 s
+  khi ng stamp     2.93 s
+  khi ng momp_v9_gpu 11.72 s
+  khi ng mpx_gpu_full 0.23 s
+  khi ng baseline_mass_v1 2.57 s
+  khi ng baseline_mass_v1_gpu 0.73 s
+  khi ng diag_gpu  0.20 s
+[exp9] EOG50 n = 2^14, m = 512
+  stamp        b qua:  TIMEOUT/OOM  n = 16384
+  mass_v2      b qua:  TIMEOUT/OOM  n = 16384
+  mass_v3      b qua:  TIMEOUT/OOM  n = 16384
+  baseline_mass_v1 b qua:  TIMEOUT/OOM  n = 16384
+  baseline_mass_v1_gpu run 1/5:     1.724 s  (2978,14835) d=7.69247654 prune=NaN
+  baseline_mass_v1_gpu run 2/5:     1.677 s  (2978,14835) d=7.69247654 prune=NaN
+  baseline_mass_v1_gpu run 3/5:     1.669 s  (2978,14835) d=7.69247654 prune=NaN
+  baseline_mass_v1_gpu run 4/5:     1.678 s  (2978,14835) d=7.69247654 prune=NaN
+  baseline_mass_v1_gpu run 5/5:     1.654 s  (2978,14835) d=7.69247654 prune=NaN
+
+===== 2026-11-23 19:53:25 khởi chạy (lần 6) =====
+[run_step_v3] exp9_stamp_variants bt u 23-Nov-2026 19:53:30, kt qu: D:\Learning\KLCN\Code\bao-cao\output\results_v3_dry
+==== Khi ng: mt ln cho mi thut to�n ====
+  khi ng momp_v9   0.75 s
+  khi ng mpx_full  0.35 s
+  khi ng stomp     0.75 s
+  khi ng stamp     2.77 s
+  khi ng momp_v9_gpu 12.13 s
+  khi ng mpx_gpu_full 0.23 s
+  khi ng baseline_mass_v1 2.51 s
+  khi ng baseline_mass_v1_gpu 0.72 s
+  khi ng diag_gpu  0.20 s
+[exp9] EOG50 n = 2^14, m = 512
+  stamp        b qua:  TIMEOUT/OOM  n = 16384
+  mass_v2      b qua:  TIMEOUT/OOM  n = 16384
+  mass_v3      b qua:  TIMEOUT/OOM  n = 16384
+  baseline_mass_v1 b qua:  TIMEOUT/OOM  n = 16384
+  mass_v4      b qua:  TIMEOUT/OOM  n = 16384
+[exp9] EOG50 n = 2^15, m = 512
+  stamp        b qua:  TIMEOUT/OOM  n = 16384
+  mass_v2      b qua:  TIMEOUT/OOM  n = 16384
+  mass_v3      b qua:  TIMEOUT/OOM  n = 16384
+  baseline_mass_v1 b qua:  TIMEOUT/OOM  n = 16384
+
+===== 2026-11-23 19:53:59 khởi chạy (lần 7) =====
+[run_step_v3] exp9_stamp_variants bt u 23-Nov-2026 19:54:05, kt qu: D:\Learning\KLCN\Code\bao-cao\output\results_v3_dry
+==== Khi ng: mt ln cho mi thut to�n ====
+  khi ng momp_v9   0.70 s
+  khi ng mpx_full  0.40 s
+  khi ng stomp     0.84 s
+  khi ng stamp     2.85 s
+  khi ng momp_v9_gpu 11.85 s
+  khi ng mpx_gpu_full 0.25 s
+  khi ng baseline_mass_v1 2.56 s
+  khi ng baseline_mass_v1_gpu 0.74 s
+  khi ng diag_gpu  0.23 s
+[exp9] EOG50 n = 2^14, m = 512
+  stamp        b qua:  TIMEOUT/OOM  n = 16384
+  mass_v2      b qua:  TIMEOUT/OOM  n = 16384
+  mass_v3      b qua:  TIMEOUT/OOM  n = 16384
+  baseline_mass_v1 b qua:  TIMEOUT/OOM  n = 16384
+  mass_v4      b qua:  TIMEOUT/OOM  n = 16384
+[exp9] EOG50 n = 2^15, m = 512
+  stamp        b qua:  TIMEOUT/OOM  n = 16384
+  mass_v2      b qua:  TIMEOUT/OOM  n = 16384
+  mass_v3      b qua:  TIMEOUT/OOM  n = 16384
+  baseline_mass_v1 b qua:  TIMEOUT/OOM  n = 16384
+  baseline_mass_v1_gpu b qua:  TIMEOUT/OOM  n = 32768
+[run_step_v3] exp9_stamp_variants xong sau 0.4 ph�t

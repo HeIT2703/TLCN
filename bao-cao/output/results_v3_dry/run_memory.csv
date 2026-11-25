@@ -1,0 +1,7 @@
+key,run,duration_s,ram_ws_start_mb,ram_ws_peak_mb,ram_private_peak_mb,vram_device_peak_mb,samples,timestamp
+EOG50|NaN|NaN|16384|512|stamp,1,5.6,960.3,963.3,1806.4,nan,11,2026-11-23 19:51:01
+EOG50|NaN|NaN|16384|512|mass_v2,1,5.6,1037.4,1042.4,1878.2,nan,11,2026-11-23 19:51:35
+EOG50|NaN|NaN|16384|512|mass_v3,1,5.6,1040.2,1048.7,1886.5,nan,11,2026-11-23 19:52:09
+EOG50|NaN|NaN|16384|512|baseline_mass_v1,1,5.6,1028.5,1036.8,1872.0,nan,11,2026-11-23 19:52:42
+EOG50|NaN|NaN|16384|512|mass_v4,1,5.6,1047.3,1049.5,2339.8,nan,11,2026-11-23 19:53:25
+EOG50|NaN|NaN|32768|512|baseline_mass_v1_gpu,1,5.8,1049.6,1049.6,2588.9,917,11,2026-11-23 19:53:59

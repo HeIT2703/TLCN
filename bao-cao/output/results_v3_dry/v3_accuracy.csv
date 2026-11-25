@@ -1,0 +1,2 @@
+experiment,dataset,seed,param,n,m,algorithm,reference,runs,match,tie,mismatch,max_abs_dist_diff,ref_i,ref_j,ref_dist,ref_tie_pairs
+exp9,EOG50,NaN,NaN,16384,512,baseline_mass_v1_gpu,baseline_mass_v1_gpu,5,5,0,0,0.000e+00,2978,14835,7.692476540147,0

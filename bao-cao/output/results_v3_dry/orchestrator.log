@@ -1,0 +1,12 @@
+[2026-11-23 19:50:07] Bắt đầu: 2 bước, ngân sách 0.5 giờ, thư mục D:\Learning\KLCN\Code\bao-cao\output\results_v3_dry
+[2026-11-23 19:50:07] env: bắt đầu
+[2026-11-23 19:50:30] env: OK sau 0.4 phút
+[2026-11-23 19:50:30] exp9_stamp_variants: bắt đầu
+[2026-11-23 19:51:01] exp9_stamp_variants: TIMEOUT tại EOG50|NaN|NaN|16384|512|stamp lần 1 sau 6 s -> chạy lại bước, bỏ qua n lớn hơn
+[2026-11-23 19:51:35] exp9_stamp_variants: TIMEOUT tại EOG50|NaN|NaN|16384|512|mass_v2 lần 1 sau 6 s -> chạy lại bước, bỏ qua n lớn hơn
+[2026-11-23 19:52:09] exp9_stamp_variants: TIMEOUT tại EOG50|NaN|NaN|16384|512|mass_v3 lần 1 sau 6 s -> chạy lại bước, bỏ qua n lớn hơn
+[2026-11-23 19:52:42] exp9_stamp_variants: TIMEOUT tại EOG50|NaN|NaN|16384|512|baseline_mass_v1 lần 1 sau 6 s -> chạy lại bước, bỏ qua n lớn hơn
+[2026-11-23 19:53:25] exp9_stamp_variants: TIMEOUT tại EOG50|NaN|NaN|16384|512|mass_v4 lần 1 sau 6 s -> chạy lại bước, bỏ qua n lớn hơn
+[2026-11-23 19:53:59] exp9_stamp_variants: TIMEOUT tại EOG50|NaN|NaN|32768|512|baseline_mass_v1_gpu lần 1 sau 6 s -> chạy lại bước, bỏ qua n lớn hơn
+[2026-11-23 19:54:31] exp9_stamp_variants: OK sau 4.0 phút
+[2026-11-23 19:54:31] Hoàn tất sau 0.07 giờ

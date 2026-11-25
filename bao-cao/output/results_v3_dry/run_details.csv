@@ -1,0 +1,6 @@
+dataset,seed,param,n,m,algorithm,run,device,time_s,prep_s,h2d_s,compute_s,d2h_s,gpu_calls,cpu_calls,vram_peak_mb,tie_count,second_dist,fallback,timestamp
+EOG50,NaN,NaN,16384,512,baseline_mass_v1_gpu,1,gpu,1.724391,NaN,0.001319,1.583734,0.000241,NaN,NaN,453.4,1,7.69790232944,,2026-11-23 19:53:12
+EOG50,NaN,NaN,16384,512,baseline_mass_v1_gpu,2,gpu,1.676680,NaN,0.000663,1.541929,0.000195,NaN,NaN,453.6,1,7.69790232944,,2026-11-23 19:53:14
+EOG50,NaN,NaN,16384,512,baseline_mass_v1_gpu,3,gpu,1.668608,NaN,0.000668,1.543090,0.000125,NaN,NaN,453.6,1,7.69790232944,,2026-11-23 19:53:15
+EOG50,NaN,NaN,16384,512,baseline_mass_v1_gpu,4,gpu,1.677699,NaN,0.000636,1.539940,0.000214,NaN,NaN,453.6,1,7.69790232944,,2026-11-23 19:53:17
+EOG50,NaN,NaN,16384,512,baseline_mass_v1_gpu,5,gpu,1.653973,NaN,0.000647,1.545641,0.000118,NaN,NaN,453.6,1,7.69790232944,,2026-11-23 19:53:19

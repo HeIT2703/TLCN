@@ -1,0 +1,6 @@
+dataset,seed,param,first,n,m,algorithm,run,time_s,motif_i,motif_j,motif_dist,prune_rate_final,rounds,extrapolated,threads,timestamp
+EOG50,NaN,NaN,1,16384,512,baseline_mass_v1_gpu,1,1.724391,2978,14835,7.692476540147,NaN,NaN,0,4,2026-11-23 19:53:12
+EOG50,NaN,NaN,1,16384,512,baseline_mass_v1_gpu,2,1.676680,2978,14835,7.692476540147,NaN,NaN,0,4,2026-11-23 19:53:14
+EOG50,NaN,NaN,1,16384,512,baseline_mass_v1_gpu,3,1.668608,2978,14835,7.692476540147,NaN,NaN,0,4,2026-11-23 19:53:15
+EOG50,NaN,NaN,1,16384,512,baseline_mass_v1_gpu,4,1.677699,2978,14835,7.692476540147,NaN,NaN,0,4,2026-11-23 19:53:17
+EOG50,NaN,NaN,1,16384,512,baseline_mass_v1_gpu,5,1.653973,2978,14835,7.692476540147,NaN,NaN,0,4,2026-11-23 19:53:19

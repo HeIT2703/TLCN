@@ -1,0 +1,7 @@
+dataset,seed,param,n,m,algorithm,status,elapsed_s,message,timestamp
+EOG50,NaN,NaN,16384,512,stamp,TIMEOUT,5.6,run 1; limit 5 s,2026-11-23 19:51:01
+EOG50,NaN,NaN,16384,512,mass_v2,TIMEOUT,5.6,run 1; limit 5 s,2026-11-23 19:51:35
+EOG50,NaN,NaN,16384,512,mass_v3,TIMEOUT,5.6,run 1; limit 5 s,2026-11-23 19:52:09
+EOG50,NaN,NaN,16384,512,baseline_mass_v1,TIMEOUT,5.6,run 1; limit 5 s,2026-11-23 19:52:42
+EOG50,NaN,NaN,16384,512,mass_v4,TIMEOUT,5.6,run 1; limit 5 s,2026-11-23 19:53:25
+EOG50,NaN,NaN,32768,512,baseline_mass_v1_gpu,TIMEOUT,5.8,run 1; limit 5 s,2026-11-23 19:53:59

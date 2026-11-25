@@ -1,0 +1,2 @@
+dataset,seed,param,n,m,algorithm,runs,device,time_s,prep_s,h2d_s,compute_s,d2h_s,vram_pool_peak_mb,ram_ws_peak_mb,ram_ws_growth_mb,vram_device_peak_mb,gpu_calls,cpu_calls,tie_count,fallback
+EOG50,NaN,NaN,16384,512,baseline_mass_v1_gpu,5,gpu,1.676680,nan,0.000663,1.543090,0.000195,453.6,,,,NaN,NaN,1,

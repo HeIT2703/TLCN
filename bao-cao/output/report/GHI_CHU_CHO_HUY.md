@@ -518,4 +518,4 @@ bên trong MOMP và là mốc kiểm soát; GPU, streaming, MOMP v2–v6 viết 
   Bảng 45 (speedup so với Brute Force, trang 196), mục 5.2.2. Bảng 59 (trang 226) là tổng hợp câu trả lời Q1–Q8.
 
 **Còn lại**
-- Chưa commit (đợi Huy bảo; commit thẳng lên `main`).
+- Đã commit và push thẳng lên `main` (25/11/2026).

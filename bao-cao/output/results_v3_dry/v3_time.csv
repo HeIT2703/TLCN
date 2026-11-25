@@ -1,0 +1,2 @@
+experiment,dataset,seed,param,n,m,algorithm,runs,median_s,min_s,max_s,prune_rate,speedup_vs_baseline_cpu,speedup_vs_baseline_gpu,speedup_vs_mpx_cpu,speedup_vs_mpx_gpu
+exp9,EOG50,NaN,NaN,16384,512,baseline_mass_v1_gpu,5,1.676680,1.653973,1.724391,NaN,,1,,

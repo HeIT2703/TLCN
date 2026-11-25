@@ -1,0 +1,1 @@
+Sai số được đo trên tập J các đoạn đích hợp lệ ngoài vùng loại trừ của truy vấn, với d là kết quả của phiên bản MASS và dbf là đáp án:
