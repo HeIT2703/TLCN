@@ -1,0 +1,25 @@
+Running testMassCandidateMask
+...MASS_STATOR_REGRESSION pair=[361 30815] distance=0.767746828348054 runtime=32.552
+.
+Done testMassCandidateMask
+__________
+
+Running testBruteForce
+......
+Done testBruteForce
+__________
+
+  110 TestResult array with properties:
+
+    Name
+    Passed
+    Failed
+    Incomplete
+    Duration
+    Details
+
+Totals:
+   10 Passed, 0 Failed, 0 Incomplete.
+   111.1941 seconds testing time.
+
+RECHECK passed=10 failed=0 total=10

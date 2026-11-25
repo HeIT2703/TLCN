@@ -150,11 +150,6 @@ def warmup():
     n, m = 2048, 64
     L = n - m + 1
     t = np.cumsum(rng.standard_normal(n))
-    c1 = np.cumsum(t); c2 = np.cumsum(t * t)
-    sumx = c1[m - 1:] - np.r_[0.0, c1[:n - m]]
-    sumx2 = c2[m - 1:] - np.r_[0.0, c2[:n - m]]
-    meanx = sumx / m; sigmax2 = sumx2 / m - meanx ** 2; sigmax = np.sqrt(sigmax2)
-    mass_v1_nn(t, m, m // 2, np.ones(L), sumx2, sumx, meanx, sigmax2, sigmax, batch=16)
     mu = np.convolve(t, np.ones(m) / m, 'valid')
     mus = np.convolve(t, np.ones(m - 1) / (m - 1), 'valid')
     d = {'t': t, 'mu': mu,
@@ -183,79 +178,6 @@ def _pool_peak_mb():
 def free_memory():
     cp.get_default_memory_pool().free_all_blocks()
     cp.fft.config.get_plan_cache().clear()
-
-
-# --------------------------------------------------------------------------
-# Baseline: vét cạn dùng MASS v1 (fastfindNN của STAMP), xử lý B truy vấn mỗi lô
-# --------------------------------------------------------------------------
-def mass_v1_nn(t, m, excl, valid, sumx2, sumx, meanx, sigmax2, sigmax, batch=0, budget_gb=1.2):
-    """Láng giềng gần nhất của mọi đoạn theo đúng công thức fastfindNN (MASS v1).
-
-    t       : chuỗi (đã qua cùng tiền xử lý với bản CPU)
-    excl    : cặp hợp lệ khi |i - j| > excl
-    valid   : mặt nạ đoạn hợp lệ (đoạn hằng = False)
-    sumx2.. : thống kê của các đoạn đích, tính bằng fastfindNNPre trên CPU
-    Trả về nn_d (khoảng cách tới láng giềng gần nhất) và nn_j (chỉ số 1-based).
-    """
-    m = int(m); excl = int(excl)
-    t = _f64(t); n = t.size; L = n - m + 1; N2 = 2 * n
-    timing = _timing_start()
-    s = time.perf_counter()
-    tg = cp.asarray(t)
-    vg = cp.asarray(np.asarray(valid, dtype=bool).ravel())
-    sx2 = cp.asarray(_f64(sumx2)); sx = cp.asarray(_f64(sumx)); mx = cp.asarray(_f64(meanx))
-    s2 = cp.asarray(_f64(sigmax2)); sg = cp.asarray(_f64(sigmax))
-    _sync(); timing['h2d'] = time.perf_counter() - s
-
-    s = time.perf_counter()
-    x = cp.zeros(N2, dtype=cp.float64); x[:n] = tg
-    X = cp.fft.rfft(x)
-    A = (sx2 - 2.0 * sx * mx + m * mx * mx) / s2          # phần chỉ phụ thuộc đoạn đích
-    if batch <= 0:
-        batch = int(max(1, min(256, (budget_gb * 2**30) // (88 * n))))
-    nn_d = cp.empty(L, dtype=cp.float64)
-    nn_j = cp.empty(L, dtype=cp.int64)
-    offs = cp.arange(m, dtype=cp.int64)
-    cols = cp.arange(L, dtype=cp.int64)
-    q0 = 0
-    while q0 < L:
-        q1 = min(L, q0 + batch)
-        try:
-            idx = cp.arange(q0, q1, dtype=cp.int64)
-            Q = tg[idx[:, None] + offs[None, :]]                       # B x m
-            mu = Q.mean(axis=1, keepdims=True)
-            sd = cp.sqrt(((Q - mu) ** 2).mean(axis=1, keepdims=True))  # std(y,1)
-            Y = (Q - mu) / sd
-            sumy = Y.sum(axis=1, keepdims=True); sumy2 = (Y * Y).sum(axis=1, keepdims=True)
-            Yp = cp.zeros((q1 - q0, N2), dtype=cp.float64)
-            Yp[:, :m] = Y[:, ::-1]                                     # đảo truy vấn, đệm 0 tới 2n
-            z = cp.fft.irfft(cp.fft.rfft(Yp, axis=1) * X[None, :], n=N2, axis=1)[:, m - 1:n]
-            d2 = A[None, :] - 2.0 * (z - sumy * mx[None, :]) / sg[None, :] + sumy2
-            D = cp.sqrt(cp.abs(d2))                                    # STAMP lấy abs của căn phức
-            D[cp.abs(cols[None, :] - idx[:, None]) <= excl] = cp.inf  # vùng loại trừ
-            D[:, ~vg] = cp.inf
-            D = cp.where(cp.isnan(D), cp.inf, D)
-            j = cp.argmin(D, axis=1)
-            nn_j[q0:q1] = j + 1
-            nn_d[q0:q1] = D[cp.arange(q1 - q0), j]
-            del Q, Y, Yp, z, d2, D
-        except cp.cuda.memory.OutOfMemoryError:
-            free_memory()
-            if batch == 1:
-                raise
-            batch = max(1, batch // 2)
-            continue
-        q0 = q1
-    nn_d[~vg] = cp.inf
-    _sync(); timing['compute'] = time.perf_counter() - s
-
-    s = time.perf_counter()
-    out = {'nn_d': cp.asnumpy(nn_d), 'nn_j': cp.asnumpy(nn_j).astype(np.float64)}
-    timing['d2h'] = time.perf_counter() - s
-    timing['vram_peak_mb'] = _pool_peak_mb()
-    out['timing'] = timing
-    out['batch'] = batch
-    return out
 
 
 # --------------------------------------------------------------------------

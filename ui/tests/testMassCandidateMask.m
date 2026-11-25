@@ -1,26 +1,30 @@
 function tests=testMassCandidateMask
+%TESTMASSCANDIDATEMASK Ranh giới lỗi số học của STAMP với MASS V2/V3/V4 (stamp_mass_ui):
+%   giá trị bất thường ở đích không hợp lệ (đoạn hằng, vùng loại trừ) không được làm dừng
+%   lượt chạy; ở đích hợp lệ thì phải báo lỗi.
 tests=functiontests(localfunctions);
 end
 
 function setupOnce(testCase)
 root=fileparts(fileparts(fileparts(mfilename('fullpath'))));
 addpath(fullfile(root,'ui'));testCase.TestData.root=root;
+addpath(fullfile(root,'ui','integrations','STAMP'));
 end
 
 function testExcludedErrorsDoNotAbort(testCase)
-cleanup=profileFixture("excluded");
-T=(1:24)';m=4;valid=true(numel(T)-m+1,1);
+cleanup=profileFixture("excluded"); %#ok<NASGU>
+T=(1:24)';m=4;valid=true(numel(T)-m+1,1);valid(1:3)=false;   % ba đích đầu là đoạn không hợp lệ
 for id=["mass_v2","mass_v3","mass_v4"]
-    [best,pair]=motifdemo.massSearch(T,m,id,valid);
-    verifyEqual(testCase,best,1);verifyGreaterThan(testCase,diff(pair),floor(m/2));
+    [P,I]=stamp_mass_ui(T,m,id,valid);
+    P(~valid)=inf;[best,i]=min(P);
+    verifyEqual(testCase,best,1);verifyGreaterThan(testCase,abs(I(i)-i),floor(m/2));
 end
 end
 
 function testEligibleNegativeStillFails(testCase)
-cleanup=profileFixture("negative");
+cleanup=profileFixture("negative"); %#ok<NASGU>
 for id=["mass_v2","mass_v3","mass_v4"]
-    verifyError(testCase,@()motifdemo.massSearch((1:24)',4,id,true(21,1)), ...
-        'motifdemo:Numerical');
+    verifyError(testCase,@()stamp_mass_ui((1:24)',4,id,true(21,1)),'motifdemo:Numerical');
 end
 end
 
@@ -28,8 +32,7 @@ function testEligibleNonfiniteStillFails(testCase)
 for mode=["nan","inf"]
     cleanup=profileFixture(mode);
     for id=["mass_v2","mass_v3","mass_v4"]
-        verifyError(testCase,@()motifdemo.massSearch((1:24)',4,id,true(21,1)), ...
-            'motifdemo:Numerical');
+        verifyError(testCase,@()stamp_mass_ui((1:24)',4,id,true(21,1)),'motifdemo:Numerical');
     end
     clear cleanup;
 end
@@ -49,8 +52,7 @@ fprintf('MASS_STATOR_REGRESSION pair=%s distance=%.15g runtime=%.3f\n', ...
 end
 
 function cleanup=profileFixture(mode)
-% Inject controlled primitive failures to test the wrapper's error boundary.
-% The first three targets are always excluded for m=4 and ascending queries.
+% Thay ba hàm MASS bằng bản giả trả distance profile toàn 1 kèm giá trị bất thường có kiểm soát.
 folder=tempname;mkdir(folder);previousPath=path;
 cleanup=onCleanup(@()removeFixture(folder,previousPath));
 for name=["MASS_V2","MASS_V3","MASS_V4"]
@@ -70,7 +72,6 @@ end
 
 function removeFixture(folder,previousPath)
 path(previousPath);
-% Delete only the three files created above, then remove the empty directory.
 for name=["MASS_V2","MASS_V3","MASS_V4"]
     file=fullfile(folder,name+".m");if isfile(file),delete(file);end
 end

@@ -4,8 +4,8 @@ function [best, pair, detail] = diag_top1_gpu(T, m, valid)
 %   j - i = d, cập nhật hiệp phương sai theo công thức của MPX (O(1) mỗi cặp) và nhớ
 %   tương quan lớn nhất của đường chéo đó. Cặp tốt nhất là đường chéo có tương quan lớn
 %   nhất (bằng nhau: đường chéo ngắn hơn, rồi hàng nhỏ hơn). Khoảng cách của cặp được
-%   tính lại trực tiếp theo định nghĩa. Không dùng FFT, nên là phép kiểm tra chéo độc lập
-%   với Baseline MASS v1 ở các n mà Baseline quá chậm.
+%   tính lại trực tiếp theo định nghĩa. Không dùng FFT; dùng làm phép kiểm tra chéo (tham khảo)
+%   ở các n mà Brute Force trên CPU quá chậm.
 %   Cần GPU (gpu_backend); không có GPU thì báo lỗi.
 arguments
     T (:,1) double

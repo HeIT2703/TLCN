@@ -1,0 +1,40 @@
+
+===== 2026-11-24 17:47:52 khá»Ÿi cháº¡y (láº§n 1) =====
+[run_step_v3] exp0_mass_grid bt u 24-Nov-2026 17:47:56, kt qu: D:\Learning\KLCN\Code\bao-cao\output\results_v3
+==== Khi ng: mt ln cho mi thut to n ====
+  khi ng momp_v9   0.74 s
+  khi ng mpx_full  0.37 s
+  khi ng stomp     0.84 s
+  khi ng stamp     2.96 s
+  khi ng brute_force 0.57 s
+  khi ng mass_v2   0.40 s
+  khi ng mass_v3   0.51 s
+  khi ng mass_v4   12.50 s
+  khi ng momp_v9_gpu 12.06 s
+  khi ng mpx_gpu_full 0.25 s
+  khi ng diag_gpu  0.23 s
+[exp0] RW       affine n=2^15 m= 128 | e_max 6.99e-09 9.64e-11 9.02e-11 2.99e-11 | ms 1.80 1.23 1.78 80.81 | bf 49.7 ms
+[exp0] RW       affine n=2^15 m= 512 | e_max 1.77e-09 5.22e-11 5.10e-11 1.41e-11 | ms 1.73 1.08 1.30 23.27 | bf 200.9 ms
+[exp0] RW       affine n=2^15 m=1024 | e_max 6.45e-10 5.01e-11 5.07e-11 9.98e-12 | ms 1.74 1.09 1.36 15.31 | bf 406.9 ms
+[exp0] RW       raw    n=2^15 m= 128 | e_max 1.39e-08 7.29e-11 8.44e-11 1.24e-11 | ms 1.93 1.12 1.60 80.72 | bf 48.7 ms
+[exp0] RW       raw    n=2^15 m= 512 | e_max 2.32e-09 5.27e-11 5.80e-11 1.11e-11 | ms 1.78 1.11 1.26 23.53 | bf 203.4 ms
+[exp0] RW       raw    n=2^15 m=1024 | e_max 5.92e-10 4.24e-11 4.52e-11 6.74e-12 | ms 1.72 1.10 1.32 14.97 | bf 407.6 ms
+[exp0] RW       affine n=2^16 m= 128 | e_max 3.15e-08 8.65e-11 9.99e-11 1.03e-11 | ms 4.06 2.98 3.20 165.16 | bf 97.1 ms
+[exp0] RW       affine n=2^16 m= 512 | e_max 4.84e-09 4.69e-11 4.04e-11 7.01e-12 | ms 4.17 2.86 2.78 46.70 | bf 410.0 ms
+[exp0] RW       affine n=2^16 m=1024 | e_max 3.18e-09 4.67e-11 4.52e-11 1.05e-11 | ms 4.06 2.76 2.75 28.90 | bf 812.2 ms
+[exp0] RW       raw    n=2^16 m= 128 | e_max 2.45e-08 1.25e-10 1.36e-10 1.88e-11 | ms 4.11 3.01 3.27 162.97 | bf 97.0 ms
+[exp0] RW       raw    n=2^16 m= 512 | e_max 3.35e-09 5.36e-11 4.93e-11 6.46e-12 | ms 4.07 2.72 2.51 47.29 | bf 409.5 ms
+[exp0] RW       raw    n=2^16 m=1024 | e_max 1.77e-09 3.22e-11 3.68e-11 1.11e-11 | ms 4.00 2.71 2.62 28.58 | bf 818.7 ms
+[exp0] EOG50    affine n=2^15 m= 128 | e_max 9.68e-10 4.51e-12 2.45e-12 7.74e-13 | ms 1.86 1.09 1.61 79.79 | bf 49.0 ms
+[exp0] EOG50    affine n=2^15 m= 512 | e_max 1.13e-10 1.21e-12 1.25e-12 2.86e-13 | ms 1.62 1.07 1.24 23.10 | bf 202.6 ms
+[exp0] EOG50    affine n=2^15 m=1024 | e_max 3.64e-11 1.09e-12 1.16e-12 1.95e-13 | ms 1.78 1.11 1.30 14.89 | bf 401.8 ms
+[exp0] EOG50    raw    n=2^15 m= 128 | e_max 4.67e-10 2.78e-13 2.70e-13 1.64e-13 | ms 1.80 1.11 1.61 79.65 | bf 48.6 ms
+[exp0] EOG50    raw    n=2^15 m= 512 | e_max 8.03e-11 6.66e-14 5.42e-14 1.17e-13 | ms 1.82 1.14 1.28 24.92 | bf 205.8 ms
+[exp0] EOG50    raw    n=2^15 m=1024 | e_max 1.03e-11 1.03e-13 1.28e-13 9.24e-14 | ms 1.81 1.13 1.33 14.74 | bf 407.8 ms
+[exp0] EOG50    affine n=2^16 m= 128 | e_max 2.09e-09 2.18e-12 2.68e-12 5.31e-13 | ms 4.20 2.91 3.34 160.62 | bf 97.0 ms
+[exp0] EOG50    affine n=2^16 m= 512 | e_max 2.11e-10 1.14e-12 1.30e-12 4.05e-13 | ms 4.11 2.69 2.38 47.17 | bf 409.8 ms
+[exp0] EOG50    affine n=2^16 m=1024 | e_max 1.17e-10 1.60e-12 1.31e-12 3.62e-13 | ms 4.05 2.78 2.45 28.02 | bf 807.1 ms
+[exp0] EOG50    raw    n=2^16 m= 128 | e_max 8.18e-10 4.05e-13 2.43e-13 2.18e-13 | ms 4.17 2.87 3.35 162.02 | bf 96.1 ms
+[exp0] EOG50    raw    n=2^16 m= 512 | e_max 8.42e-11 9.77e-14 4.80e-14 9.24e-14 | ms 4.08 2.73 2.46 46.91 | bf 410.1 ms
+[exp0] EOG50    raw    n=2^16 m=1024 | e_max 3.43e-11 7.82e-14 5.33e-14 6.39e-14 | ms 4.13 2.82 2.64 28.71 | bf 812.1 ms
+[run_step_v3] exp0_mass_grid xong sau 3.7 ph£t

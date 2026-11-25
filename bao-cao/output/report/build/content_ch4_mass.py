@@ -1,14 +1,20 @@
 # -*- coding: utf-8 -*-
-"""Mục 4.3: MASS (bốn phiên bản, đối chiếu vét cạn), STAMP (bản gốc và bản thay MASS_V2/V3/V4), STOMP."""
+"""Mục 4.3: MASS (bốn phiên bản, đối chiếu distance profile theo định nghĩa), STAMP (MASS V1–V4) và STOMP,
+đối chiếu với Brute Force (mục 4.3.4) trên lưới chung của Chương 4–5 (exp14_grid.m)."""
 import docx_lib as D
 import data as X
 from build_report import find_line
 
 UI = 'ui/integrations'
 STAMP = f'{UI}/STAMP/Time_series_Self_Join_Fast.m'
+STAMPM = f'{UI}/STAMP/stamp_mass_ui.m'
 STOMP = f'{UI}/STOMP/stomp_mstamp_ui.m'
 VERS = ['fastfindNN', 'MASS_V2', 'MASS_V3', 'MASS_V4']
-VNAME = {'fastfindNN': 'MASS V1 (fastfindNN, trong STAMP)', 'MASS_V2': 'MASS_V2', 'MASS_V3': 'MASS_V3', 'MASS_V4': 'MASS_V4'}
+VNAME = {'fastfindNN': 'MASS V1 (fastfindNN)', 'MASS_V2': 'MASS V2', 'MASS_V3': 'MASS V3', 'MASS_V4': 'MASS V4'}
+SNAME = {'stamp': 'STAMP · MASS V1', 'mass_v2': 'STAMP · MASS V2', 'mass_v3': 'STAMP · MASS V3',
+         'mass_v4': 'STAMP · MASS V4'}
+STAMPS = ['stamp', 'mass_v2', 'mass_v3', 'mass_v4']
+GRID_DS = ['EOG50', 'RW']
 TOL = 1e-6          # cùng ngưỡng "cùng khoảng cách" với TN1
 
 
@@ -29,22 +35,57 @@ def gm(xs):
     return X.geomean(xs) if xs else float('nan')
 
 
+def grid():
+    """Lưới chung exp14 (summary_exp14_grid.csv): khóa (dữ liệu, n, m, thuật toán)."""
+    return {(r['dataset'], r['n'], r['m'], r['algorithm']): r for r in X.rows('summary_exp14_grid.csv')}
+
+
+def grid_axes(G):
+    ns = sorted({k[1] for k in G})
+    ms = sorted({k[2] for k in G})
+    return ns, ms
+
+
+def rng(xs, fmt=X.times):
+    xs = [x for x in xs if x == x]
+    return fmt(min(xs)) if abs(min(xs) - max(xs)) < 1e-12 else f'{fmt(min(xs))} – {fmt(max(xs))}'
+
+
 def build(c):
     import content_ch4_new
-    return mass(c) + stamp(c) + stomp(c) + content_ch4_new.baseline(c)
+    return intro43(c) + mass(c) + stamp(c) + stomp(c) + content_ch4_new.brute_force(c)
+
+
+# =====================================================================
+def intro43(c):
+    G = grid()
+    ns, ms = grid_axes(G)
+    algs = sorted({k[3] for k in G})
+    return [D.heading2('4.3. Cài đặt các thuật toán Matrix Profile nền tảng.'),
+            D.body('Mục này trình bày ba thuật toán nền tảng MASS, STAMP, STOMP và thuật toán Brute Force dùng làm chuẩn '
+                   'đối chiếu. Với mỗi thuật toán, ngoài phần mã, nhóm kiểm tra hai điều: kết quả có đúng cặp motif Top-1 '
+                   'của Brute Force không, và chạy nhanh hay chậm hơn Brute Force bao nhiêu. Brute Force – xét mọi cặp đoạn '
+                   'con theo đúng định nghĩa – được trình bày ở mục 4.3.4; ở đây chỉ cần biết nó cho đáp án đúng theo định '
+                   'nghĩa, độc lập với mọi thuật toán được đánh giá.'),
+            D.body('Để Chương 4 và Chương 5 dùng chung một bộ số liệu, nhóm đo mọi thuật toán trên cùng một lưới cấu hình '
+                   '(script exp14_grid.m), gọi là lưới chung: hai chuỗi – random walk seed 1 (RW) và đoạn đầu của ví dụ '
+                   f'xuyên suốt EOG50 – với n ∈ {{{"; ".join(X.pow2(n) for n in ns)}}} và m ∈ '
+                   f'{{{"; ".join(X.integer(m) for m in ms)}}}, tức {len(GRID_DS) * len(ns) * len(ms)} cấu hình. Mỗi cấu '
+                   f'hình chạy {len(algs)} thuật toán trong cùng một phiên MATLAB, theo quy trình đo ở mục 5.1.5 (khởi '
+                   'động trước, 3 hoặc 5 lần đo, báo trung vị). Chương 4 dùng lưới này để thấy đặc điểm của từng thuật '
+                   'toán; Chương 5 dùng cùng số liệu để so sánh tổng hợp và phân tích MOMP.')]
 
 
 # =====================================================================
 def mass(c):
-    E = X.rows('exp0_mass_versions.csv')
-    S = X.rows('summary_exp0_mass.csv')
+    E = X.rows('exp0_mass_grid.csv')
+    S = X.rows('summary_exp0_mass_grid.csv')
     by = {(r['prep'], r['version']): r for r in S}
     sets = sorted({r['dataset'] for r in E})
     ns = sorted({r['n'] for r in E})
     ms = sorted({r['m'] for r in E})
     q = E[0]['queries']
-    b = [D.heading2('4.3. Cài đặt các thuật toán Matrix Profile nền tảng.'),
-         D.heading3('4.3.1. Thuật toán MASS.'),
+    b = [D.heading3('4.3.1. Thuật toán MASS.'),
          D.body('MASS tính một distance profile – khoảng cách từ một truy vấn Q độ dài m tới mọi đoạn con của T – trong '
                 'thời gian O(n log n). Ý tưởng là mọi tích vô hướng $QT_{i}$ = Σ_{k} q_{k} t_{i+k} cùng xuất hiện trong một '
                 'phép tích chập của T với Q đảo ngược, và tích chập được tính bằng FFT:'),
@@ -54,12 +95,12 @@ def mass(c):
                 'tính và điểm khác nhau giữa các phiên bản MASS có trong dự án.')]
     b += c.figure('masspipe', 'ch4_mass_pipeline.png', 'Luồng tính distance profile bằng MASS và khác biệt giữa các phiên bản.')
     a = find_line(STAMP, 'function dist = fastfindNN(')
-    b.append(D.body(f'STAMP không gọi các file MASS_V2/V3/V4 mà gọi hàm con fastfindNN nằm ngay trong file '
-                    f'Time_series_Self_Join_Fast.m ({c.M("mass")}). Đây là MASS của Mueen ở dạng gốc (V1): truy vấn được '
-                    'chuẩn hóa, đảo ngược và đệm 0 tới độ dài 2n; chuỗi T cũng được đệm tới 2n và biến đổi FFT một lần duy '
-                    'nhất trong hàm fastfindNNPre, cùng với các tổng tích lũy để suy ra μ_{i}, σ_{i}.'))
-    b += c.code('mass', 'MASS (fastfindNN) – phiên bản STAMP thực sự sử dụng.', STAMP, a, a + 18)
-    b += analysis(c, 'an_mass', 'Phân tích mã MASS (fastfindNN).',
+    b.append(D.body(f'STAMP gốc không gọi các file MASS_V2/V3/V4 mà gọi hàm con fastfindNN nằm ngay trong file '
+                    f'Time_series_Self_Join_Fast.m ({c.M("mass")}). Đây là MASS của Mueen ở dạng gốc, gọi là MASS V1: truy '
+                    'vấn được chuẩn hóa, đảo ngược và đệm 0 tới độ dài 2n; chuỗi T cũng được đệm tới 2n và biến đổi FFT một '
+                    'lần duy nhất trong hàm fastfindNNPre, cùng với các tổng tích lũy để suy ra μ_{i}, σ_{i}.'))
+    b += c.code('mass', 'MASS V1 (fastfindNN) – phiên bản STAMP gốc sử dụng.', STAMP, a, a + 18)
+    b += analysis(c, 'an_mass', 'Phân tích mã MASS V1 (fastfindNN).',
                   'Đảo ngược truy vấn rồi nhân phổ với FFT(T) để có mọi tích vô hướng QT_{i} trong một lần IFFT; khoảng '
                   'cách được ghép từ QT_{i}, tổng và tổng bình phương của từng đoạn.',
                   'Chi phí O(n log n) cho mỗi truy vấn, không phụ thuộc m; FFT(T) và thống kê trượt được tính một lần cho '
@@ -72,34 +113,34 @@ def mass(c):
                   'cùng cho đoạn hằng và lấy sqrt(max(0, real(·))).')
     b.append(D.body('Dự án còn ba phiên bản MASS khác của nhóm tác giả MASS: V2 dùng tích chập "valid" độ dài n và movstd; '
                     'V3 chia T thành các khối độ dài k để mỗi phép FFT nhỏ hơn; V4 (Sheng Zhong và Mueen) thay FFT bằng '
-                    'biến đổi cosin rời rạc (DCT) để không sinh phần ảo do làm tròn. Nhóm so sánh bốn bản (script '
-                    'exp0_mass_versions.m) trên một lưới cấu hình; để phép so công bằng, phần tiền xử lý fastfindNNPre '
-                    'được tính vào thời gian và mọi bản đều được chạy khởi động trước. Thiết kế cụ thể:'))
-    b.append(D.bullet(f'Lưới cấu hình: dữ liệu {", ".join(sets)}; n ∈ {{{"; ".join(X.pow2(x) for x in ns)}}}; m ∈ '
-                      f'{{{"; ".join(X.integer(x) for x in ms)}}}; hai cách chuẩn bị dữ liệu: biến đổi affine như runAlgorithm '
-                      '(trừ T(1), chia biên độ lớn nhất) và dữ liệu gốc.'))
+                    'biến đổi cosin rời rạc (DCT) trên từng khối. Kích thước khối k không có giá trị mặc định trong mã của '
+                    'tác giả; nhóm chọn k = min(n, 2^{⌈log₂ max(4m, 256)⌉}) (V4 cần thêm k ≥ (3m + 1)/2), và dùng đúng giá '
+                    'trị này trong vòng lặp STAMP ở mục 4.3.2. Nhóm so sánh bốn bản (script exp0_mass_versions.m) với '
+                    'distance profile tính theo định nghĩa: với mỗi truy vấn, chuẩn hóa Z truy vấn và từng đoạn đích rồi '
+                    'lấy chuẩn Euclid của hiệu. Đây là phép kiểm tra từng distance profile, khác với Brute Force ở mục 4.3.4 '
+                    'là thuật toán tìm motif trên mọi cặp. Thiết kế cụ thể:'))
+    b.append(D.bullet(f'Lưới cấu hình: đúng lưới chung – dữ liệu {", ".join(sets)}; n ∈ {{{"; ".join(X.pow2(x) for x in ns)}}}; '
+                      f'm ∈ {{{"; ".join(X.integer(x) for x in ms)}}} – với hai cách chuẩn bị dữ liệu: biến đổi affine như '
+                      'runAlgorithm (trừ T(1), chia biên độ lớn nhất) và dữ liệu gốc.'))
     b.append(D.bullet(f'Mỗi cấu hình {X.integer(q)} truy vấn khác nhau, lấy ngẫu nhiên (seed cố định) trong các đoạn không '
                       'hằng; mọi bản chạy khởi động trước; thứ tự gọi các bản được xáo ngẫu nhiên ở từng truy vấn.'))
-    b.append(D.bullet('Đáp án là distance profile tính theo định nghĩa (chuẩn hóa từng đoạn rồi lấy chuẩn Euclid); thời gian '
-                      'của đáp án cũng được đo để biết MASS nhanh hơn vét cạn bao nhiêu lần.'))
-    b.append(D.bullet('Thời gian một lời gọi được đo riêng; với fastfindNN, phần tiền xử lý t_{pre} được đo riêng và cộng '
-                      'vào tổng thời gian của cả loạt truy vấn.'))
+    b.append(D.bullet('Thời gian một lời gọi được đo riêng; với fastfindNN, phần tiền xử lý t_{pre} được đo riêng. Thời gian '
+                      'tính distance profile theo định nghĩa cũng được đo, để biết MASS nhanh hơn cách tính trực tiếp bao '
+                      'nhiêu lần.'))
     b.append(D.body('Sai số được đo trên tập J các đoạn đích hợp lệ ngoài vùng loại trừ của truy vấn, với d là kết quả của '
-                    'phiên bản MASS và d^{bf} là đáp án:'))
-    b.append(D.equation(r'e_{\text{max}} = \max_{i \in J} |d_{i} - d_{i}^{bf}|, \quad '
-                        r'e_{rel} = \max_{i \in J} \frac{|d_{i} - d_{i}^{bf}|}{d_{i}^{bf}}'))
-    b.append(D.body('Hai độ đo này chỉ kiểm tra độ chính xác số học của phép tính khoảng cách bằng FFT, không phải độ đo '
+                    'phiên bản MASS và d^{đn} là distance profile theo định nghĩa:'))
+    b.append(D.equation(r'e_{\text{max}} = \max_{i \in J} |d_{i} - d_{i}^{đn}|, \quad '
+                        r'e_{rel} = \max_{i \in J} \frac{|d_{i} - d_{i}^{đn}|}{d_{i}^{đn}}'))
+    b.append(D.body('Hai độ đo này chỉ kiểm tra độ chính xác số học của phép tính khoảng cách bằng FFT/DCT, không phải độ đo '
                     'chất lượng motif. Sai số làm tròn chỉ có thể đổi cặp motif khi cặp tốt nhất và cặp tốt thứ hai cách '
-                    'nhau không quá vài lần e_{max}; Baseline loại trường hợp đó bằng cách tính lại trực tiếp khoảng cách '
-                    'của mọi ứng viên trong một dải rộng quanh giá trị nhỏ nhất (mục 4.3.4), và trên dữ liệu thực '
-                    'nghiệm, khoảng cách giữa cặp tốt nhất và cặp tốt thứ hai lớn hơn e_{max} nhiều bậc (mục 5.2). Tiêu '
-                    'chí đánh giá thuật toán ở Chương 5 vì vậy là khớp đúng cặp {i, j} với Baseline, không phải sai số '
-                    'khoảng cách.'))
-    b.append(D.body('Ngoài hai độ đo trên, nhóm đếm số truy vấn mà phiên bản MASS trả về đúng láng giềng gần nhất như đáp án '
-                    '(cột "Đúng NN"). Tiêu chí chọn bản MASS chính được nhóm cố định trước khi xem số liệu: (i) e_{max} < 10⁻⁶ '
-                    '– cùng ngưỡng "cùng khoảng cách" của TN1 – ở mọi cấu hình đã biến đổi affine; (ii) đúng láng giềng gần '
-                    'nhất ở mọi truy vấn; (iii) trong các bản thỏa (i) và (ii), chọn bản có thời gian một lời gọi nhỏ nhất '
-                    f'theo trung bình nhân trên mọi cấu hình. Kết quả tổng hợp theo phiên bản ở {c.B("mass")}.'))
+                    'nhau không quá vài lần e_{max}; trên mọi cấu hình đã đo, khoảng cách đó lớn hơn e_{max} nhiều bậc '
+                    '(mục 5.2). Tiêu chí đánh giá thuật toán ở Chương 4–5 vì vậy là khớp đúng cặp {i, j} với Brute Force, '
+                    'không phải sai số khoảng cách.'))
+    b.append(D.body('Ngoài hai độ đo trên, nhóm đếm số truy vấn mà phiên bản MASS trả về đúng láng giềng gần nhất như cách '
+                    'tính theo định nghĩa (cột "Đúng NN"). Tiêu chí xếp hạng được cố định trước khi xem số liệu: (i) e_{max} '
+                    '< 10⁻⁶ – cùng ngưỡng "cùng khoảng cách" của TN1 – ở mọi cấu hình đã biến đổi affine; (ii) đúng láng '
+                    'giềng gần nhất ở mọi truy vấn; (iii) trong các bản thỏa (i) và (ii), bản có thời gian một lời gọi nhỏ '
+                    f'nhất theo trung bình nhân trên mọi cấu hình. Kết quả tổng hợp theo phiên bản ở {c.B("mass")}.'))
     rows = []
     for prep, plab in [('affine', 'affine'), ('raw', 'gốc')]:
         for v in VERS:
@@ -109,10 +150,11 @@ def mass(c):
             rows.append([plab, VNAME[v], X.sci(r['e_max_max']),
                          X.sci(r['e_rel_max']), f'{X.integer(r["nn_match"])}/{X.integer(r["queries"])}',
                          X.num(r['geomean_time_ratio_to_v2'], 2), X.num(r['geomean_speedup_vs_bf'], 0)])
-    b += c.table('mass', 'Sai số so với đáp án vét cạn và thời gian của bốn phiên bản MASS (tổng hợp trên mọi cấu hình).',
+    b += c.table('mass', 'Sai số so với distance profile theo định nghĩa và thời gian của bốn phiên bản MASS (lưới chung, '
+                 'tổng hợp trên mọi cấu hình).',
                  ['Dữ liệu', 'Phiên bản', 'e_{max} lớn nhất', 'e_{rel} lớn nhất', 'Đúng NN',
-                  'Thời gian / V2 (GM)', 'Nhanh hơn vét cạn (GM)'],
-                 rows, [900, 1700, 1150, 1150, 1100, 1250, 1350], sz=17)
+                  'Thời gian / V2 (GM)', 'Nhanh hơn tính theo định nghĩa (GM)'],
+                 rows, [900, 1750, 1150, 1150, 1100, 1200, 1350], sz=17)
     ok = [v for v in VERS if by.get(('affine', v)) and by[('affine', v)]['e_max_max'] < TOL
           and by[('affine', v)]['nn_match'] == by[('affine', v)]['queries']]
     pick = min(ok, key=lambda v: by[('affine', v)]['geomean_time_ratio_to_v2']) if ok else None
@@ -125,71 +167,68 @@ def mass(c):
     full = [v for v in cfg.values() if all(k in v for k in VERS)]
     txt = (f'Trên dữ liệu đã biến đổi affine, {len(ok)}/{len(VERS)} phiên bản thỏa hai điều kiện về độ chính xác; sai số lớn '
            f'nhất thuộc về {VNAME[worst]} (e_{{max}} = {X.sci(by[("affine", worst)]["e_max_max"])}). Cột "Thời gian / V2" '
-           'là tỷ số thời gian một lời gọi so với MASS_V2, lấy trung bình nhân trên mọi cấu hình. ')
+           'là tỷ số thời gian một lời gọi so với MASS V2, lấy trung bình nhân trên mọi cấu hình. ')
     if pick:
         rest = sorted((v for v in ok if v != pick), key=lambda v: by[('affine', v)]['geomean_time_ratio_to_v2'])
         r_pick = by[('affine', pick)]['geomean_time_ratio_to_v2']
-        if rest and by[('affine', rest[0])]['geomean_time_ratio_to_v2'] / r_pick < 1.02:
-            # Bản thứ hai chỉ chậm hơn rất ít: nói rõ là gần như ngang nhau, không gọi bản được chọn là "nhanh nhất".
-            run = rest[0]
-            gap = by[('affine', run)]['geomean_time_ratio_to_v2'] / r_pick
-            beat = sum(1 for v in full if v[run] < v[pick])
-            txt += (f'Theo tiêu chí đã nêu, {VNAME[pick]} được chọn làm bản MASS chính của nhóm, nhưng chỉ với cách biệt '
-                    f'rất nhỏ: thời gian của {VNAME[run]} bằng {X.num(gap, 4)} lần {VNAME[pick]} (chênh '
-                    f'{X.num(100 * (gap - 1), 2)} %), và {VNAME[run]} lại nhanh hơn {VNAME[pick]} ở {beat}/{len(full)} cấu '
-                    f'hình. Về tốc độ, hai bản coi như ngang nhau; {VNAME[pick]} được chọn vì tiêu chí (iii) đã được cố định '
-                    f'trước là trung bình nhân, và chọn {VNAME[run]} cũng cho đúng láng giềng gần nhất ở mọi truy vấn. ')
-        else:
-            txt += (f'Theo tiêu chí đã nêu, {VNAME[pick]} là bản MASS chính của nhóm: nhanh nhất trong các bản đạt độ '
-                    'chính xác. ')
+        run = rest[0] if rest else None
+        beat = sum(1 for v in full if run and v[run] < v[pick])
+        txt += (f'Theo tiêu chí đã nêu, {VNAME[pick]} đứng đầu; bản kế tiếp là {VNAME[run]} với thời gian bằng '
+                f'{X.num(by[("affine", run)]["geomean_time_ratio_to_v2"] / r_pick, 2)} lần {VNAME[pick]}'
+                + (f', dù {VNAME[run]} nhanh hơn {VNAME[pick]} ở {beat}/{len(full)} cấu hình' if beat else '') + '. ')
     if raw_bad:
         txt += ('Trên dữ liệu gốc chưa biến đổi, ' + ', '.join(raw_bad) + ' vượt ngưỡng 10⁻⁶ ở ít nhất một cấu hình – đúng '
                 'nguồn lỗi triệt tiêu số học đã nêu ở mục 3.1.8; đây là bằng chứng định lượng cho bước biến đổi affine '
                 'chung của runAlgorithm. ')
     else:
         txt += ('Trên dữ liệu gốc chưa biến đổi, mọi phiên bản cũng giữ sai số dưới 10⁻⁶ trên các bộ đã đo; tuy vậy '
-                f'e_{{max}} của fastfindNN vẫn lớn hơn của MASS_V2 khoảng {X.num(by[("raw", "fastfindNN")]["e_max_max"] / by[("raw", "MASS_V2")]["e_max_max"], 0)} '
+                f'e_{{max}} của MASS V1 vẫn lớn hơn của MASS V2 khoảng '
+                f'{X.num(by[("raw", "fastfindNN")]["e_max_max"] / by[("raw", "MASS_V2")]["e_max_max"], 0)} '
                 'lần, đúng dấu hiệu của phép trừ hai tổng tích lũy khi tính σ_{i} (mục 3.1.8). ')
     ff = by[('affine', 'fastfindNN')]
-    txt += (f'Riêng fastfindNN cần tiền xử lý một lần (trung vị t_{{pre}} = {X.num(ff["t_pre_median_ms"], 2)} ms, lớn nhất '
-            f'{X.num(ff["t_pre_max_ms"], 2)} ms); với STAMP, phần này được chia đều cho n − m + 1 truy vấn nên không đáng kể, '
-            'nhưng nếu chỉ cần vài truy vấn thì phải cộng vào.')
+    txt += (f'Riêng MASS V1 cần tiền xử lý một lần (trung vị t_{{pre}} = {X.num(ff["t_pre_median_ms"], 2)} ms, lớn nhất '
+            f'{X.num(ff["t_pre_max_ms"], 2)} ms); với STAMP, phần này được chia đều cho n − m + 1 truy vấn nên không đáng kể.')
     b.append(D.body(txt))
+    n_big = max(ns)
+    eog = {(r['version'], r['m']): r['t_call_median_ms'] for r in E
+           if r['dataset'] == 'EOG50' and r['prep'] == 'affine' and r['n'] == n_big}
     b.append(D.body(f'{c.H("masserr")} cho thấy chi tiết theo từng cấu hình: (a) sai số tương đối của mọi cấu hình; (b) thời '
-                    'gian một truy vấn theo n trên EOG50, so với distance profile tính theo định nghĩa.'))
+                    f'gian một truy vấn theo m trên EOG50 với n = {X.pow2(n_big)}, so với cách tính theo định nghĩa.'))
     b += c.figure('masserr', 'ch4_mass_error_time.png',
-                  'Bốn phiên bản MASS so với đáp án vét cạn: (a) sai số tương đối lớn nhất của từng cấu hình; (b) thời gian '
-                  'một truy vấn theo n (EOG50, m = 512, dữ liệu đã biến đổi affine).')
+                  'Bốn phiên bản MASS so với distance profile theo định nghĩa: (a) sai số tương đối lớn nhất của từng cấu '
+                  f'hình; (b) thời gian một truy vấn theo m (EOG50, n = {X.pow2(n_big)}, dữ liệu đã biến đổi affine).')
     v4slow = sum(1 for v in full if v['MASS_V4'] > max(v[k] for k in VERS if k != 'MASS_V4'))
     fastest = {}
     for v in full:
         k = min(VERS, key=lambda x: v[x])
         fastest[k] = fastest.get(k, 0) + 1
-    top = max(fastest, key=fastest.get) if fastest else None
-    b.append(D.body('Từ hai kết quả trên, nhóm rút ra khung lựa chọn MASS theo hai mục tiêu. Khi cần độ chính xác cao nhất '
-                    '(ví dụ làm đáp án đối chiếu hoặc dữ liệu có mức nền lớn chưa được chuẩn bị), nên dùng bản tính σ_{i} bằng '
-                    'movstd thay vì hiệu hai tổng tích lũy, hoặc biến đổi affine chuỗi trước khi gọi. Khi cần tốc độ, yếu tố '
-                    'quyết định là độ dài và số phép biến đổi: bản đệm 2n trả gấp đôi độ dài FFT nhưng dùng lại FFT(T) cho '
-                    'mọi truy vấn; bản chia khối thay một phép FFT dài bằng nhiều phép ngắn. Trên '
-                    f'{len(full)} cấu hình đã biến đổi affine, bản nhanh nhất thường gặp nhất là {VNAME[top] if top else "–"} '
-                    f'({fastest.get(top, 0)}/{len(full)} cấu hình); '
-                    f'MASS_V4 (DCT) chậm nhất ở {v4slow}/{len(full)} cấu hình. Vì mọi bản đều nhanh hơn vét cạn nhiều lần và '
-                    'cho cùng láng giềng gần nhất trên dữ liệu đã chuẩn bị, lựa chọn phiên bản không làm thay đổi kết quả motif '
-                    'mà chỉ ảnh hưởng hằng số thời gian. Nhóm vẫn giữ fastfindNN bên trong STAMP để thời gian STAMP ở Chương 5 '
-                    'là thời gian của đúng bản được công bố; ảnh hưởng của việc thay MASS trong STAMP được đo riêng ở mục 4.3.2.'))
+    order = sorted(fastest, key=fastest.get, reverse=True)
+    fast_txt = '; '.join(f'{VNAME[k]} ở {fastest[k]}/{len(full)}' for k in order)
+    b.append(D.body(f'Hình (b) cho thấy thời gian của MASS V1, V2 gần như không đổi theo m (MASS V1: '
+                    f'{X.num(eog[("fastfindNN", ms[0])], 2)} – {X.num(eog[("fastfindNN", ms[-1])], 2)} ms; MASS V2: '
+                    f'{X.num(eog[("MASS_V2", ms[0])], 2)} – {X.num(eog[("MASS_V2", ms[-1])], 2)} ms), còn MASS V4 giảm mạnh '
+                    f'khi m tăng: {X.num(eog[("MASS_V4", ms[0])], 1)} ms ở m = {X.integer(ms[0])} và '
+                    f'{X.num(eog[("MASS_V4", ms[-1])], 1)} ms ở m = {X.integer(ms[-1])}. Lý do là kích thước khối k tỷ lệ với m: '
+                    'm nhỏ cho nhiều khối nhỏ và mỗi khối phải thực hiện một phép DCT riêng. Cách tính theo định nghĩa thì '
+                    'tăng tuyến tính theo m. Trên '
+                    f'{len(full)} cấu hình đã biến đổi affine, bản nhanh nhất là {fast_txt} cấu hình; MASS V4 chậm nhất ở '
+                    f'{v4slow}/{len(full)} cấu hình. Vì mọi bản đều cho cùng láng giềng gần nhất trên dữ liệu đã chuẩn bị, lựa '
+                    'chọn phiên bản không làm thay đổi kết quả motif mà chỉ ảnh hưởng hằng số thời gian. STAMP gốc giữ MASS V1; '
+                    'ảnh hưởng của việc thay MASS bên trong STAMP được đo ở mục 4.3.2.'))
     return b
 
 
 # =====================================================================
 def stamp(c):
-    S = X.rows('summary_exp9_stamp_variants.csv')
+    G = grid()
+    ns, ms = grid_axes(G)
     b = [D.heading3('4.3.2. Thuật toán STAMP.')]
     a = find_line(STAMP, 'pickedIdx = randperm(MatrixProfileLength);')
     b.append(D.body(f'STAMP gọi MASS cho từng đoạn con làm truy vấn theo một hoán vị ngẫu nhiên của các chỉ số '
                     f'(randperm), đúng như dòng 2 của giả mã STAMP ở mục 3.2.4. {c.M("stamp")} là vòng lặp chính sau khi '
                     'nhóm tích hợp: các truy vấn hằng bị bỏ qua, distance profile được chặn dưới trước khi lấy căn, áp '
                     'vùng loại trừ, rồi cập nhật đồng thời MP và MPI.'))
-    b += c.code('stamp', 'Vòng lặp chính của STAMP.', STAMP, a, a + 16)
+    b += c.code('stamp', 'Vòng lặp chính của STAMP gốc (MASS V1).', STAMP, a, a + 16)
     b += analysis(c, 'an_stamp', 'Phân tích mã STAMP.',
                   'Mỗi vòng lấy một truy vấn theo thứ tự ngẫu nhiên, tính cả distance profile bằng MASS, áp vùng loại trừ '
                   'rồi cập nhật P, I theo hai chiều (hàng của truy vấn và các cột tương ứng).',
@@ -202,68 +241,86 @@ def stamp(c):
     b.append(D.body('Thứ tự ngẫu nhiên là yếu tố tạo ra tính anytime: sau mỗi truy vấn, MP hiện có là một cận trên của '
                     'MP thật và giá trị nhỏ nhất của nó là một bsf hợp lệ. Đây là log anytime của STAMP được dùng ở mục 5.7; '
                     'chi phí của việc ghi log được đo ở mục 5.1.5.'))
-    if S:
-        n_list = sorted({r['n'] for r in S})
-        ALGS = ['stamp', 'mass_v2', 'mass_v3', 'mass_v4', 'baseline_mass_v1']   # chỉ CPU (GPU để tham khảo, không đưa vào)
-        get = {(r['n'], r['algorithm']): r for r in S}
-        name = {'stamp': 'STAMP gốc (MASS V1)', 'mass_v2': 'STAMP (MASS_V2)', 'mass_v3': 'STAMP (MASS_V3)',
-                'mass_v4': 'STAMP (MASS_V4)', 'baseline_mass_v1': 'Vét cạn – Baseline (MASS V1)'}
-        ns = lambda alg: sorted(n for n in n_list if (n, alg) in get)
-        v4_ns = ns('mass_v4')
-        v4_note = ''
-        if v4_ns and len(v4_ns) < len(n_list):
-            v4_note = (f' MASS_V4 rất chậm nên chỉ được đo {X.integer(get[(v4_ns[0], "mass_v4")]["runs"])} lần ở n = '
-                       + ', '.join(X.pow2(n) for n in v4_ns) + '.')
-        b.append(D.body('Câu hỏi tiếp theo: nếu thay MASS V1 (fastfindNN) bên trong STAMP bằng MASS_V2, V3 hoặc V4 thì STAMP '
-                        'nhanh hơn hay chậm hơn, và kết quả có đổi không? Nhóm chạy STAMP với từng phiên bản MASS, kèm Baseline '
-                        'vét cạn (mục 4.3.4), trên EOG50 với m = 512, n = ' + ', '.join(X.pow2(n) for n in n_list) +
-                        f' (script exp9_stamp_variants.m).{v4_note} Ba dòng STAMP (MASS_V2/V3/V4) chạy bằng vòng lặp '
-                        'motifdemo.massSearch của nhóm; vòng lặp này lấy truy vấn theo thứ tự 1, 2, 3, … thay vì thứ tự ngẫu '
-                        'nhiên của STAMP gốc. Thứ tự chỉ ảnh hưởng tới kết quả tạm khi dừng giữa chừng (tính anytime), không '
-                        f'đổi kết quả khi chạy hết. Cột "So với đáp án" trong {c.B("stampvar")} so cặp motif và khoảng cách mà '
-                        'mỗi dòng trả về với đáp án tính theo định nghĩa (brute_force_motif, không dùng FFT).'))
-        rows = []
-        for n in n_list:
-            for alg in ALGS:
-                r = get.get((n, alg))
-                if not r:
-                    continue
-                res = ('đúng cặp' if r['same_pair_as_bf'] == 1 else 'sai cặp') + f', lệch {X.sci(r["abs_err_vs_bf"])}'
-                rows.append([X.pow2(n), name[alg], X.integer(r['runs']), X.num(r['median_s'], 2),
-                             f'{X.num(r["min_s"], 2)} – {X.num(r["max_s"], 2)}', X.num(r['ratio_to_base'], 2), res])
-        b += c.table('stampvar', 'STAMP với bốn phiên bản MASS và Baseline vét cạn (EOG50, m = 512).',
-                     ['n', 'Thuật toán', 'Số lần đo', 'Thời gian trung vị (s)', 'Nhanh nhất – chậm nhất (s)',
-                      'Thời gian so với STAMP gốc', 'So với đáp án'],
-                     rows, [650, 2400, 750, 1100, 1450, 1050, 1200], sz=18)
-        shown = [r for r in S if r['algorithm'] in ALGS]
-        allok = all(r['abs_err_vs_bf'] < TOL and r['same_pair_as_bf'] == 1 for r in shown)
-        txt = ('Mọi dòng đều trả về đúng cặp motif của đáp án, khoảng cách lệch dưới 10⁻⁶: thay phiên bản MASS không làm '
-               'đổi kết quả. ' if allok else 'Có dòng trả về cặp khác đáp án hoặc khoảng cách lệch quá 10⁻⁶. ')
-        per = lambda alg: '; '.join(f'{X.num(get[(n, alg)]["ratio_to_base"], 2)} lần ở n = {X.pow2(n)}' for n in ns(alg))
-        v2 = [get[(n, 'mass_v2')] for n in ns('mass_v2')]
-        txt += f'Về thời gian, STAMP (MASS_V2) bằng {per("mass_v2")} so với STAMP gốc'
-        if v2 and min(r['ratio_to_base'] for r in v2) < 1 < max(r['ratio_to_base'] for r in v2):
-            txt += ', tức nhanh hay chậm hơn còn tùy n'
-        txt += f'; STAMP (MASS_V3) bằng {per("mass_v3")}'
-        if v4_ns:
-            txt += f'; STAMP (MASS_V4) bằng {per("mass_v4")}'
-        txt += '. '
-        bl = [n for n in n_list if (n, 'baseline_mass_v1') in get]
-        if bl:
-            txt += ('Chênh lệch này đến chủ yếu từ phiên bản MASS, không phải từ thứ tự lấy truy vấn: Baseline dùng cùng MASS V1 '
-                    'với STAMP gốc, chỉ khác là lấy truy vấn theo thứ tự 1, 2, 3, … (và kiểm chứng lại cặp tốt nhất, phần này '
-                    f'tốn không đáng kể), và thời gian của nó bằng {per("baseline_mass_v1")} so với STAMP gốc. Về cơ chế, MASS '
-                    'V1 đệm chuỗi tới độ dài 2n nên mỗi truy vấn cần hai phép FFT độ dài 2n, còn MASS_V2 cần ba phép FFT độ '
-                    'dài n và tính lại movstd ở mỗi lần gọi; bên nào lợi hơn thay đổi theo n trên các cỡ đã đo, và nhóm không '
-                    'đo thêm để tách nguyên nhân sâu hơn. ')
-        txt += ('Nhóm vì vậy dùng STAMP gốc (MASS V1) làm mốc thời gian chính trong Chương 5, vì đó là đúng bản được công bố, '
-                'và ghi kèm dòng STAMP (MASS_V2) ở đây để người đọc thấy mức ảnh hưởng của việc chọn phiên bản MASS.')
-        b.append(D.body(txt))
+    a2 = find_line(STAMPM, 'switch id')
+    b.append(D.body('Câu hỏi tiếp theo: nếu thay MASS V1 bên trong STAMP bằng MASS V2, V3 hoặc V4 thì STAMP nhanh hơn hay '
+                    'chậm hơn, và kết quả có đổi không? Để trả lời công bằng, nhóm viết hàm stamp_mass_ui '
+                    '(ui/integrations/STAMP/stamp_mass_ui.m) giữ nguyên vòng lặp của STAMP gốc – thứ tự truy vấn randperm, '
+                    'vùng loại trừ ⌊m/2⌋, cập nhật hai chiều – và chỉ thay lời gọi fastfindNN bằng MASS_V2, MASS_V3 hoặc '
+                    f'MASS_V4 trên toàn chuỗi ({c.M("stampmass")}), với kích thước khối k như mục 4.3.1. Như vậy bốn bản '
+                    'STAMP dưới đây chỉ khác nhau ở chương trình con MASS; trong MOMP Lab chúng là bốn lựa chọn của nhóm '
+                    'STAMP.'))
+    b += c.code('stampmass', 'STAMP với MASS V2/V3/V4: chỉ thay chương trình con tính distance profile.', STAMPM, a2 - 1,
+                a2 + 5)
+    v4 = sorted((k[1], k[2]) for k in G if k[3] == 'mass_v4' and k[0] == 'EOG50')
+    v4_txt = '; '.join(f'n = {X.pow2(n)}, m = {X.integer(m)}' for n, m in v4)
+    b.append(D.body(f'{c.B("stampvar")} là kết quả trên lưới chung (mục 4.3). Cột Brute Force là thời gian của đáp án '
+                    '(mục 4.3.4); cột cuối đếm số lần chạy của bốn bản STAMP trả về đúng cặp {i, j} của Brute Force trên tổng '
+                    'số lần chạy. STAMP với MASS V4 rất chậm nên chỉ được đo 1 lần ở mỗi cấu hình: ' + v4_txt + '.'))
+    rows = []
+    v2v1, v3v1, v4v1, bf_vs_best, v1_by_n = [], [], [], [], {}
+    tot_runs = tot_ok = 0
+    for ds in GRID_DS:
+        for n in ns:
+            for m in ms:
+                bf = G[(ds, n, m, 'brute_force')]
+                cells = [ds, X.pow2(n), X.integer(m), X.sec(bf['median_s'])]
+                runs = okc = 0
+                best = float('inf')
+                for alg in STAMPS:
+                    r = G.get((ds, n, m, alg))
+                    if not r:
+                        cells.append('–')
+                        continue
+                    cells.append(X.sec(r['median_s']) + (' (1 lần)' if r['runs'] == 1 else ''))
+                    runs += r['runs']
+                    okc += r['match'] + r['tie']
+                    best = min(best, r['median_s'])
+                t1 = G[(ds, n, m, 'stamp')]['median_s']
+                v1_by_n.setdefault(n, []).append(t1)
+                v2v1.append(G[(ds, n, m, 'mass_v2')]['median_s'] / t1)
+                v3v1.append(G[(ds, n, m, 'mass_v3')]['median_s'] / t1)
+                if (ds, n, m, 'mass_v4') in G:
+                    v4v1.append(G[(ds, n, m, 'mass_v4')]['median_s'] / t1)
+                bf_vs_best.append(best / bf['median_s'])
+                tot_runs += runs
+                tot_ok += okc
+                cells.append(f'{okc}/{runs}')
+                rows.append(cells)
+    b += c.table('stampvar', 'Brute Force và STAMP với bốn phiên bản MASS trên lưới chung: thời gian (giây, trung vị) và '
+                 'số lần chạy khớp cặp Top-1 của Brute Force.',
+                 ['Dữ liệu', 'n', 'm', 'Brute Force', 'STAMP · MASS V1', 'STAMP · MASS V2', 'STAMP · MASS V3',
+                  'STAMP · MASS V4', 'Khớp Top-1'],
+                 rows, [850, 600, 650, 1000, 1050, 1050, 1050, 1250, 1100], sz=17)
+    b.append(D.body(X.claim(tot_ok == tot_runs, f'Cả {tot_runs}/{tot_runs} lần chạy STAMP trả về đúng cặp Top-1 của Brute '
+                    'Force: thay phiên bản MASS không làm đổi kết quả motif. ') +
+                    'Về thời gian giữa các bản STAMP: thời gian STAMP gần như không đổi theo m – STAMP · MASS V1 mất '
+                    + '; '.join(f'{rng(v1_by_n[n], X.sec)} giây ở n = {X.pow2(n)}' for n in ns) +
+                    ' – đúng với độ phức tạp O(n² log n) không phụ thuộc m. So với STAMP gốc, STAMP · MASS V2 nhanh hơn ở '
+                    f'mọi cấu hình (thời gian bằng {rng(v2v1, lambda x: X.num(x, 2))} lần), STAMP · MASS V3 bằng '
+                    f'{rng(v3v1, lambda x: X.num(x, 2))} lần, còn STAMP · MASS V4 chậm hơn '
+                    f'{rng(v4v1, lambda x: X.num(x, 1))} lần – chậm nhất ở m nhỏ vì kích thước khối k nhỏ (mục 4.3.1). Thứ '
+                    'hạng này khớp với thời gian một lời gọi MASS ở ' + c.B('mass') + ': STAMP chỉ là n − m + 1 lời gọi MASS '
+                    'liên tiếp.'))
+    b.append(D.body('Kết quả đáng chú ý là Brute Force nhanh hơn mọi bản STAMP ở mọi cấu hình của lưới: bản STAMP nhanh nhất '
+                    f'vẫn chậm hơn Brute Force {rng(bf_vs_best, X.times)}. Theo số phép tính thì ngược lại – Brute Force cần '
+                    'khoảng L²·m phép nhân – cộng, STAMP chỉ cần khoảng L·n·log n – nhưng thời gian trên MATLAB còn phụ thuộc '
+                    'cách các phép tính được thực hiện. STAMP là một vòng lặp L lần, mỗi lần gọi vài phép FFT độ dài 2n và '
+                    'nhiều phép toán vector đọc – ghi lại toàn bộ chuỗi, nên bị giới hạn bởi băng thông bộ nhớ và chi phí mỗi '
+                    'vòng lặp. Brute Force gom toàn bộ công việc vào một số ít phép nhân ma trận lớn; thư viện BLAS của '
+                    'MATLAB thực hiện phép nhân này theo khối vừa bộ nhớ đệm, bằng lệnh vector và trên cả 4 luồng, nên đạt '
+                    'tốc độ tính toán cao hơn nhiều lần. Lợi thế này giảm dần khi m tăng vì thời gian Brute Force tỷ lệ với m '
+                    '(mục 4.3.4), còn thời gian STAMP thì không. Kết luận "Brute Force nhanh hơn STAMP" vì vậy chỉ đúng trong '
+                    'phạm vi đã đo (MATLAB, n ≤ ' + X.pow2(max(ns)) + ', m ≤ ' + X.integer(max(ms)) + '); về bộ nhớ, Brute '
+                    'Force cần ma trận Z cỡ 8·m·L byte, còn STAMP chỉ cần O(n).'))
+    b.append(D.body('Nhóm dùng STAMP gốc (MASS V1) làm mốc STAMP chính trong Chương 5, vì đó là đúng bản được công bố; các '
+                    'bản thay MASS cho thấy chương trình con MASS chỉ ảnh hưởng hằng số thời gian của STAMP.'))
     return b
 
 
 # =====================================================================
 def stomp(c):
+    G = grid()
+    ns, ms = grid_axes(G)
     b = [D.heading3('4.3.3. Thuật toán STOMP.')]
     a = find_line(STOMP, 'query=[flipud(T(1:m));zeros(n,1)];')
     b.append(D.body(f'Mã STOMP của nhóm được rút từ mSTAMP của Yeh [20] (bản STOMP nhiều chiều) về trường hợp một '
@@ -294,4 +351,48 @@ def stomp(c):
                     'phần tử nhưng đi theo đường chéo và chỉ xét nửa trên của ma trận (khoảng cách đối xứng), nên thực hiện '
                     'khoảng một nửa số phép tính của STOMP; bộ máy streaming gia tăng ở mục 4.7.4 dùng lại đúng công thức '
                     'cập nhật theo đường chéo này.'))
+    rows = []
+    ratio_by_m = {}
+    stomp_by_n = {}
+    tot_runs = tot_ok = 0
+    for ds in GRID_DS:
+        for n in ns:
+            for m in ms:
+                bf, so, mp = (G[(ds, n, m, a)] for a in ('brute_force', 'stomp', 'mpx_full'))
+                ratio = bf['median_s'] / so['median_s']
+                ratio_by_m.setdefault(m, []).append(ratio)
+                stomp_by_n.setdefault(n, []).append(so['median_s'])
+                runs = so['runs'] + mp['runs']
+                okc = so['match'] + so['tie'] + mp['match'] + mp['tie']
+                tot_runs += runs
+                tot_ok += okc
+                rows.append([ds, X.pow2(n), X.integer(m), X.sec(bf['median_s']), X.sec(so['median_s']),
+                             X.sec(mp['median_s']), X.times(ratio), f'{okc}/{runs}'])
+    b.append(D.body(f'{c.B("stompbf")} đặt STOMP cạnh Brute Force trên lưới chung, kèm MPX. Cột "STOMP so với Brute Force" là '
+                    't_{BF}/t_{STOMP}: lớn hơn 1 nghĩa là STOMP nhanh hơn; cột cuối đếm số lần chạy STOMP và MPX khớp cặp '
+                    'Top-1 của Brute Force.'))
+    b += c.table('stompbf', 'Brute Force, STOMP và MPX trên lưới chung: thời gian (giây, trung vị), tỷ số và số lần chạy khớp '
+                 'cặp Top-1 của Brute Force.',
+                 ['Dữ liệu', 'n', 'm', 'Brute Force', 'STOMP', 'MPX', 'STOMP so với Brute Force', 'Khớp Top-1'],
+                 rows, [900, 650, 700, 1150, 1050, 1050, 1700, 1400], sz=18)
+    cross = [m for m in ms if min(ratio_by_m[m]) < 1 < max(ratio_by_m[m])]
+    G1 = [(ds, n, m) for ds in GRID_DS for n in ns for m in ms]
+    rate = [2 * m * (n - m + 1) ** 2 / G[(ds, n, m, 'brute_force')]['median_s'] / 1e9 for ds, n, m in G1]
+    b.append(D.body(X.claim(tot_ok == tot_runs, f'STOMP và MPX trả về đúng cặp Top-1 của Brute Force ở {tot_ok}/{tot_runs} lần '
+                    'chạy. ') +
+                    'Thời gian STOMP gần như không đổi theo m ('
+                    + '; '.join(f'{rng(stomp_by_n[n], X.sec)} giây ở n = {X.pow2(n)}' for n in ns) +
+                    '), đúng độ phức tạp O(n²); thời gian Brute Force thì tăng theo m. Hệ quả là thứ tự giữa hai thuật toán '
+                    'đổi theo m: ' + '; '.join(f'm = {X.integer(m)}: STOMP bằng {rng(ratio_by_m[m], lambda x: X.num(x, 2))} '
+                                              'lần tốc độ Brute Force' for m in ms) +
+                    ('' if not cross else ' (ở m = ' + ', '.join(X.integer(m) for m in cross) + ' hai thuật toán xấp xỉ '
+                     'nhau)') + '. Như vậy ở m nhỏ Brute Force nhanh hơn STOMP, còn ở m lớn STOMP nhanh hơn.'))
+    b.append(D.body('Nguyên nhân giống như với STAMP. Với mỗi cặp đoạn, Brute Force làm m phép nhân – cộng, STOMP chỉ làm vài '
+                    'phép tính nhờ truy hồi; nhưng phép nhân ma trận của Brute Force đạt tốc độ tính cao – ước tính từ số '
+                    f'đo, khoảng {X.num(min(rate), 0)} – {X.num(max(rate), 0)} tỷ phép tính dấu phẩy động mỗi giây (2·m·L² '
+                    'phép tính chia cho thời gian) – còn mỗi hàng của STOMP là chuỗi phép toán vector phải đọc – ghi lại '
+                    'các mảng độ dài L. Khi m nhỏ, số phép tính của Brute Force đủ ít để tốc độ cao bù lại; khi m lớn, '
+                    'lợi thế về số phép tính của STOMP chiếm ưu thế. MPX, cùng họ truy hồi O(1) mỗi phần tử nhưng chỉ tính '
+                    'nửa ma trận, nhanh hơn cả STOMP và Brute Force ở mọi cấu hình của lưới; đây là lý do MOMP dùng MPX cho '
+                    'bước tính chính xác (mục 4.4.6).'))
     return b

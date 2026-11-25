@@ -18,7 +18,7 @@ setenv('MOMP_GPU_STRICT', '1');
 maxNumCompThreads(4);                 % cùng số luồng cho mọi thuật toán (ghi trong env.txt)
 fprintf('[run_step_v3] %s bắt đầu %s, kết quả: %s\n', step, string(datetime('now')), resDir);
 t0 = tic;
-if ~ismember(step, ["env","tests","capture_ui"])
+if ~ismember(step, ["env","tests","capture_ui","capture_ui_v4"])
     fprintf('==== Khởi động: một lần cho mỗi thuật toán ====\n');
     warmup_algorithms();
 end
@@ -34,10 +34,17 @@ switch step
         if ~isfile(fullfile(resDir,'test_incremental.csv')), test_incremental(resDir); end
     case "exp0_mass_versions"
         if ~isfile(fullfile(resDir,'exp0_mass_versions.csv')), exp0_mass_versions(resDir); end
+    case "exp0_mass_grid"
+        % Bốn bản MASS so với Brute Force trên lưới chung của Chương 4 và Chương 5.
+        if ~isfile(fullfile(resDir,'exp0_mass_grid.csv'))
+            exp0_mass_versions(resDir, struct('datasets',["RW","EOG50"],'nList',2.^[15 16], ...
+                'mList',[128 512 1024],'outName','exp0_mass_grid.csv'));
+        end
     case "exp6_anytime"
         if ~isfile(fullfile(resDir,'exp6_logging_overhead.csv')), exp6_anytime(resDir); end
-    case "capture_ui"
+    case {"capture_ui","capture_ui_v4"}
         % Ảnh màn hình MOMP Lab (sau các phép đo của những bước trước), ghi vào figures_v3.
+        % capture_ui_v4: chụp lại sau khi Batch dùng Brute Force làm chuẩn đối chiếu (24/11/2026).
         capture_ui(fullfile(fileparts(here), 'figures_v3'), resDir);
     case "exp7_mp_stats"
         if ~isfile(fullfile(resDir,'exp7_mp_stats.csv')), exp7_mp_stats(resDir); end

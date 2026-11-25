@@ -18,9 +18,7 @@ for ds = ["EOG50","RW","CINC","MITDB100"]
     end
     fprintf('[exp8] %s n = 2^16, m = %d\n', ds, m);
     bench_config(csv, spec, T, m, versions, struct('logDir',logDir));
-    % Bổ sung (results_v3): MOMP v9 chạy trên GPU và đáp án Baseline MASS v1 (GPU, 1 lần).
+    % Bổ sung (results_v3): MOMP v9 chạy trên GPU. Đáp án đối chiếu: Brute Force (bf_ref_v4.m).
     bench_config(csv, spec, T, m, "momp_v9_gpu", struct('logDir',logDir));
-    bench_config(csv, spec, T, m, "baseline_mass_v1_gpu", struct('logDir',logDir, ...
-        'runs',containers.Map({'baseline_mass_v1_gpu'},{1})));
 end
 end

@@ -38,15 +38,15 @@ app.Mode.Value='versions';app.onMode();
 for id=testCase.TestData.ids
     verifyNotEmpty(testCase,findobj(app.Plan,'Tag',char("variant-help-"+id)));
 end
-jobs=app.selectedJobs();verifyEqual(testCase,numel(jobs),9); % Baseline + sáu bản chính + v9 GPU + score.
-verifyEqual(testCase,jobs(1),"baseline_mass_v1");
+jobs=app.selectedJobs();verifyEqual(testCase,numel(jobs),9); % Brute Force + sáu bản chính + v9 GPU + score.
+verifyEqual(testCase,jobs(1),"brute_force");
 verifyGreaterThan(testCase,app.MainGrid.RowHeight{4},56);
 app.JobIds=testCase.TestData.ids;app.Results=cell(1,6);app.createCards();
 verifyEqual(testCase,numel(app.CardHelpButtons),6);
 verifyEqual(testCase,numel(app.Cards.ColumnWidth),3);
 callback=app.CardHelpButtons{4}.ButtonPushedFcn;callback(app.CardHelpButtons{4},[]);
 verifyEqual(testCase,string(app.HelpWindows{end}.UserData.id),"momp_v5");
-app.Mode.Value='families';app.onMode();app.PlanVersions{2}.Value='momp_v3';  % cột 1 là Baseline
+app.Mode.Value='families';app.onMode();app.PlanVersions{2}.Value='momp_v3';  % cột 1 là Brute Force
 button=findobj(app.Plan,'Tag','family-help-MOMP');callback=button.ButtonPushedFcn;callback(button,[]);
 verifyEqual(testCase,string(app.HelpWindows{end}.UserData.id),"momp_v3");
 windows=app.HelpWindows;app.close();
@@ -82,7 +82,7 @@ verifyEqual(testCase,string(app.Version.Value),"stamp");
 ids=["stamp","mass_v2","mass_v3","mass_v4"];
 verifyEqual(testCase,string(app.Version.ItemsData),ids);
 app.Mode.Value='versions';app.onMode();
-verifyEqual(testCase,app.selectedJobs(),["baseline_mass_v1",ids]);  % Baseline chạy trước
+verifyEqual(testCase,app.selectedJobs(),["brute_force",ids]);  % Brute Force chạy trước
 for id=ids
     button=findobj(app.Plan,'Tag',char("variant-help-"+id));
     callback=button.ButtonPushedFcn;callback(button,[]);

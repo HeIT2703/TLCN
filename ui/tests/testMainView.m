@@ -128,7 +128,7 @@ end
 function testTableAndBatchSummary(testCase)
 app=newFixture();cleanup=onCleanup(@()closeFixture(app));
 app.Mode.Value='families';invokeChange(app.Mode);
-verifyEqual(testCase,size(app.ResultTable.Data,1),4);   % Baseline + MOMP + STAMP + STOMP
+verifyEqual(testCase,size(app.ResultTable.Data,1),4);   % Brute Force + MOMP + STAMP + STOMP
 verifyEqual(testCase,string(app.ResultTable.Data(:,3))',repmat("Chờ chạy",1,4));
 completeSelection(app);
 data=app.ResultTable.Data;
@@ -136,7 +136,7 @@ verifyEqual(testCase,string(data(:,3))',repmat("Exact",1,4));
 verifyEqual(testCase,string(data(:,4))',repmat("701–828",1,4));
 verifyEqual(testCase,string(data(:,12))',["Mốc","Khớp","Khớp","Khớp"]);
 verifyTrue(testCase,startsWith(string(app.BatchSummary.Text),"4/4 exact · cùng cặp A 701 · B 2801"));
-verifyTrue(testCase,endsWith(string(app.BatchSummary.Text),"khớp Baseline 3/3"));
+verifyTrue(testCase,endsWith(string(app.BatchSummary.Text),"khớp Brute Force 3/3"));
 app.ResultView.Value='table';invokeChange(app.ResultView);
 verifyEqual(testCase,string(app.ResultTable.Visible),"on");
 verifyEqual(testCase,string(app.Cards.Visible),"off");
@@ -151,9 +151,9 @@ function testPlanPreviewAndHelp(testCase)
 app=newFixture();cleanup=onCleanup(@()closeFixture(app));
 verifyNumElements(testCase,findobj(app.Cards,'Tag','plan-preview'),1);
 app.Mode.Value='versions';invokeChange(app.Mode);
-verifyNumElements(testCase,findobj(app.Cards,'Tag','plan-preview'),9);   % Baseline + 8 bản MOMP
+verifyNumElements(testCase,findobj(app.Cards,'Tag','plan-preview'),9);   % Brute Force + 8 bản MOMP
 app.Mode.Value='families';invokeChange(app.Mode);
-verifyNumElements(testCase,findobj(app.Cards,'Tag','plan-preview'),4);   % Baseline + 3 nhóm
+verifyNumElements(testCase,findobj(app.Cards,'Tag','plan-preview'),4);   % Brute Force + 3 nhóm
 verifyEqual(testCase,string(app.VersionHelp.Enable),"off");
 app.Mode.Value='single';invokeChange(app.Mode);
 verifyEqual(testCase,string(app.VersionHelp.Enable),"on");

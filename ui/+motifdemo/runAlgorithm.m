@@ -17,14 +17,11 @@ Traw=T; T=T-T(1); amplitude=max(abs(T));
 if amplitude>0, T=T/amplitude; end
 root=fileparts(fileparts(fileparts(mfilename('fullpath'))));
 integration=fullfile(root,'ui','integrations',entry.family);
-if startsWith(string(id),"mass_"), integration=fullfile(root,'ui','integrations','MASS'); end
 previousPath=path; cleanupPath=onCleanup(@()path(previousPath));
 if isfolder(integration), addpath(integration,'-begin'); end
-% Baseline và các bản GPU dùng thêm thư mục BASELINE/GPU (cầu nối CuPy, mpx_gpu).
-if startsWith(string(id),"baseline_") || endsWith(string(id),"_gpu")
-    addpath(fullfile(root,'ui','integrations','GPU'),'-begin');
-    addpath(fullfile(root,'ui','integrations','BASELINE'),'-begin');
-end
+% STAMP với MASS V2-V4 cần thêm thư mục MASS; các bản GPU dùng thư mục GPU (cầu nối CuPy, mpx_gpu).
+if startsWith(string(id),"mass_"), addpath(fullfile(root,'ui','integrations','MASS'),'-begin'); end
+if endsWith(string(id),"_gpu"), addpath(fullfile(root,'ui','integrations','GPU'),'-begin'); end
 previousRng=rng; cleanupRng=onCleanup(@()rng(previousRng)); rng(options.Seed,'twister');
 c=struct('cancelFile',options.CancelFile,'sink',options.Sink,'clock',tic,'last',-inf, ...
     'phase',"",'trace',{{}},'traceCompactions',0);
@@ -41,10 +38,8 @@ switch string(id)
         [distance,pair,detail]=momp_v5_ui(T,m,valid);
     case "momp_v6"
         [distance,pair,detail]=momp_v6_ui(T,m,valid);
-    case "baseline_mass_v1"
-        [distance,pair,detail]=baseline_mass_v1(T,m,valid,"cpu");
-    case "baseline_mass_v1_gpu"
-        [distance,pair,detail]=baseline_mass_v1(T,m,valid,"gpu");
+    case "brute_force"
+        [distance,pair,detail]=brute_force_ui(T,m,valid);
     case "momp_v9_gpu"
         [distance,pair,detail]=momp_v9_gpu_ui(T,m,false,valid);
     case {"momp_v9","momp_score"}
@@ -53,7 +48,8 @@ switch string(id)
         [P,I]=Time_series_Self_Join_Fast(T,m);
         P(~valid)=inf; [distance,i]=min(P);pair=[i,I(i)];detail=struct;
     case {"mass_v2","mass_v3","mass_v4"}
-        [distance,pair]=motifdemo.massSearch(T,m,string(id),valid);detail=struct;
+        [P,I]=stamp_mass_ui(T,m,string(id),valid);
+        P(~valid)=inf;[distance,i]=min(P);pair=[i,I(i)];detail=struct;
     case "stomp"
         [P,I,detail]=stomp_mstamp_ui(T,m,valid);
         P(~valid)=inf;[distance,i]=min(P);pair=[i,I(i)];

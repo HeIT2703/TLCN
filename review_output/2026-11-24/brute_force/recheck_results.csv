@@ -1,0 +1,11 @@
+name,passed,failed,seconds
+testMassCandidateMask/testExcludedErrorsDoNotAbort,1,0,0.476705
+testMassCandidateMask/testEligibleNegativeStillFails,1,0,0.2299265
+testMassCandidateMask/testEligibleNonfiniteStillFails,1,0,0.2050292
+testMassCandidateMask/testStatorFullSelfJoin,1,0,41.8513918
+testBruteForce/testMatchesDefinitionAndExperimentCopy,1,0,0.7302057
+testBruteForce/testAgreesWithExactAlgorithms,1,0,1.6499688
+testBruteForce/testConstantWindowsAndTies,1,0,0.2301669
+testBruteForce/testBatchRunsBruteForceFirst,1,0,10.8712016
+testBruteForce/testResultRowsCompareWithBruteForce,1,0,0.0519184
+testBruteForce/testStampWithMassVersionsMatchesStamp,1,0,54.8975493

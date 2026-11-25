@@ -1,11 +1,15 @@
 # -*- coding: utf-8 -*-
-"""Các phần Chương 5 dựa trên đợt đo results_v3: so sánh với Baseline và GPU theo n (TN2), trên dữ liệu thực tế
-(TN7), và streaming cửa sổ trượt (TN8). Mọi số đọc từ v3_time.csv, v3_gpu.csv, exp13_window*.csv."""
+"""Các phần Chương 5 dựa trên đợt đo results_v3: Brute Force (tham khảo) và GPU theo n (TN2), trên dữ liệu thực tế
+(TN7), và streaming cửa sổ trượt (TN8). Mọi số đọc từ v4_time.csv (thời gian Brute Force: bf_ref_v4.csv, một lần đo),
+v3_gpu.csv (thời gian theo pha của các bản GPU) và exp13_window*.csv."""
+import os
+
 import docx_lib as D
 import data as X
 
 NAME = {'momp_v9': 'MOMP', 'momp_v9_gpu': 'MOMP GPU', 'mpx_full': 'MPX', 'mpx_gpu_full': 'MPX GPU',
-        'baseline_mass_v1': 'Baseline CPU', 'baseline_mass_v1_gpu': 'Baseline GPU', 'diag_gpu': 'Vét cạn GPU'}
+        'diag_gpu': 'Quét đường chéo GPU'}
+GPU_ALGS = ('momp_v9_gpu', 'mpx_gpu_full', 'diag_gpu')
 
 
 def T(V, exp, alg, **kw):
@@ -32,20 +36,27 @@ def rv(a, b):
     return a['median_s'] / b['median_s']
 
 
+def bf_of(r):
+    """Thời gian Brute Force (bf_ref_v4.csv, một lần đo) gắn với một dòng v4_time."""
+    if not r or X.isnan(r.get('bf_time_s', float('nan'))) or r.get('bf_time_s') in ('', None):
+        return None
+    return {'median_s': r['bf_time_s']}
+
+
 # =====================================================================
 def gpu_n(c):
-    """TN2: Baseline, GPU theo n (random walk, m = 1.024)."""
-    V = X.rows('v3_time.csv')
-    Gall = X.rows('v3_gpu.csv')
+    """TN2: Brute Force (tham khảo, một lần đo) và các bản GPU (tham khảo) theo n (random walk, m = 1.024)."""
+    V = X.rows('v4_time.csv')
+    Gall = [r for r in X.rows('v3_gpu.csv') if r['algorithm'] in GPU_ALGS]
     G = [r for r in Gall if r['experiment'] == 'exp2']
     ns = sorted({r['n'] for r in V if r['experiment'] == 'exp2'})
     nmax = max(ns)
     cut = T(V, 'exp2', 'momp_v9', n=nmax) is None
-    b = [D.body(f'**So sánh với Baseline; số liệu GPU để tham khảo.** {c.B("gpu_n")} đặt MOMP cạnh đáp án Baseline trên '
-                'cùng chuỗi random walk, kèm các bản GPU: mỗi ô là trung vị thời gian (giây); ba cột cuối là speedup của '
-                'MOMP GPU so với Baseline GPU, so với MPX GPU và so với chính MOMP trên CPU. Chỉ hai cột Baseline CPU và MOMP '
-                '(CPU) dùng để kết luận; các cột GPU chỉ để tham khảo (mục 5.1.4). Ô "–" là cấu hình không đo: ngoài dải đo của '
-                'thuật toán (mục 5.1.3)' +
+    b = [D.body(f'**So sánh với Brute Force và bản GPU – tham khảo.** {c.B("gpu_n")} đặt MOMP cạnh Brute Force trên cùng chuỗi '
+                'random walk, kèm các bản GPU: mỗi ô là trung vị thời gian (giây). Thời gian Brute Force là lần chạy đáp án '
+                '(bf_ref_v4.m): một lần đo, trong một phiên MATLAB khác, nên cột "MOMP so với Brute Force" chỉ để tham khảo '
+                '(mục 5.1.4); so sánh có kiểm soát với Brute Force là lưới chung ở mục 5.2.2. Các cột GPU cũng chỉ để tham '
+                'khảo. Ô "–" là cấu hình không đo: ngoài dải đo của thuật toán (mục 5.1.3)' +
                 (f', hoặc – riêng MOMP CPU ở n = {X.pow2(nmax)} – lần đo đang chạy thì đợt đo chạm giới hạn tổng 15 giờ '
                  '(steps_done.csv ghi BUDGET cho exp2_n). Để không mất số liệu GPU khi hết giờ, exp2_n chạy các bản GPU '
                  'cho mọi n trước rồi mới chạy các bản CPU theo n tăng dần' if cut else '') +
@@ -53,34 +64,30 @@ def gpu_n(c):
     rows = []
     for n in ns:
         r = {a: T(V, 'exp2', a, n=n) for a in NAME}
-        rows.append([X.pow2(n), t(r['baseline_mass_v1']), t(r['baseline_mass_v1_gpu']), t(r['momp_v9']), t(r['momp_v9_gpu']),
-                     t(r['mpx_gpu_full']), ratio(r['baseline_mass_v1_gpu'], r['momp_v9_gpu']),
-                     ratio(r['mpx_gpu_full'], r['momp_v9_gpu']), ratio(r['momp_v9'], r['momp_v9_gpu'])])
-    b += c.table('gpu_n', 'Thời gian (giây, trung vị) của Baseline, MOMP, MPX trên CPU và GPU, và speedup của MOMP GPU theo n '
-                 '(random walk, m = 1.024); các cột GPU: tham khảo.',
-                 ['n', 'Baseline CPU', 'Baseline GPU', 'MOMP', 'MOMP GPU', 'MPX GPU', 'MOMP GPU so với Baseline GPU',
-                  'so với MPX GPU', 'so với MOMP CPU'], rows, [700, 1050, 1050, 950, 950, 950, 1150, 950, 950], sz=16)
+        bf = bf_of(r['momp_v9'] or r['momp_v9_gpu'])
+        rows.append([X.pow2(n), t(bf), t(r['momp_v9']), ratio(bf, r['momp_v9']), t(r['momp_v9_gpu']), t(r['mpx_gpu_full']),
+                     t(r['diag_gpu']), ratio(r['mpx_gpu_full'], r['momp_v9_gpu']), ratio(r['momp_v9'], r['momp_v9_gpu'])])
+    b += c.table('gpu_n', 'Thời gian (giây, trung vị) của Brute Force (một lần đo), MOMP và các bản GPU theo n (random walk, '
+                 'm = 1.024); cột Brute Force và các cột GPU: tham khảo.',
+                 ['n', 'Brute Force', 'MOMP', 'MOMP so với Brute Force', 'MOMP GPU', 'MPX GPU', 'Quét đường chéo GPU',
+                  'MOMP GPU so với MPX GPU', 'MOMP GPU so với MOMP'], rows, [650, 950, 850, 1000, 900, 900, 1050, 1100, 1100],
+                 sz=16)
     # ---- phân tích: mọi khẳng định tính từ bảng ----
-    pts = [(n, T(V, 'exp2', 'momp_v9', n=n), T(V, 'exp2', 'momp_v9_gpu', n=n), T(V, 'exp2', 'baseline_mass_v1', n=n),
-            T(V, 'exp2', 'baseline_mass_v1_gpu', n=n), T(V, 'exp2', 'mpx_gpu_full', n=n)) for n in ns]
-    bc = [(n, rv(bcpu, m)) for n, m, _, bcpu, _, _ in pts if bcpu and m]
-    gg = [(n, rv(mc, mg)) for n, mc, mg, _, _, _ in pts if mc and mg]
-    bgg = [(n, rv(bg, mg)) for n, _, mg, _, bg, _ in pts if bg and mg]
-    xg = [(n, rv(xg_, mg)) for n, _, mg, _, _, xg_ in pts if xg_ and mg]
+    pts = [(n, T(V, 'exp2', 'momp_v9', n=n), T(V, 'exp2', 'momp_v9_gpu', n=n), T(V, 'exp2', 'mpx_gpu_full', n=n)) for n in ns]
+    bc = [(n, rv(bf_of(m), m)) for n, m, _, _ in pts if m and bf_of(m)]
+    gg = [(n, rv(mc, mg)) for n, mc, mg, _ in pts if mc and mg]
+    xg = [(n, rv(xg_, mg)) for n, _, mg, xg_ in pts if xg_ and mg]
     txt = ''
     if bc:
-        txt += (f'So với Baseline trên CPU, MOMP nhanh hơn {X.times(bc[0][1])} ở n = {X.pow2(bc[0][0])} và '
-                f'{X.times(bc[-1][1])} ở n = {X.pow2(bc[-1][0])}: Baseline tốn O(n² log n) trong khi MOMP chỉ tính chính xác '
-                'trên phần sống sót. ')
+        txt += (f'So với Brute Force (một lần đo), MOMP nhanh hơn {X.times(bc[0][1])} ở n = {X.pow2(bc[0][0])} và '
+                f'{X.times(bc[-1][1])} ở n = {X.pow2(bc[-1][0])}; nhìn chung khoảng cách tăng theo n vì Brute Force tính mọi '
+                'cặp (O(n²·m)) trong khi MOMP chỉ tính chính xác trên phần sống sót. ')
     if gg:
         big = max(gg, key=lambda x: x[0])
         txt += (f'Chuyển bước MPX sang GPU làm MOMP nhanh hơn {X.times(big[1])} ở n = {X.pow2(big[0])}'
                 + (f', nhưng ở n = {X.pow2(gg[0][0])} hệ số chỉ là {X.times(gg[0][1])}' if gg[0][1] < big[1] else '') +
                 ': ở n nhỏ, phần ngoài GPU (KTIP, lbMP, cắt tỉa trên CPU và trao đổi dữ liệu giữa MATLAB và tiến trình Python '
                 'của GPU) chiếm phần lớn thời gian. ')
-    if bgg:
-        txt += (f'Khi cả hai cùng chạy trên GPU, MOMP vẫn nhanh hơn Baseline từ {X.times(min(v for _, v in bgg))} đến '
-                f'{X.times(max(v for _, v in bgg))}. ')
     if xg:
         lo = min(xg, key=lambda x: x[1])
         hi = max(xg, key=lambda x: x[1])
@@ -98,7 +105,7 @@ def gpu_n(c):
     faster = [(n, d, g) for n, d, g in dg if d['median_s'] < g['median_s']]
     if faster:
         lo_n, hi_n = faster[0], faster[-1]
-        txt += (' Đáng chú ý, vét cạn GPU theo đường chéo (diag_gpu, mục 4.4.8) nhanh hơn MOMP GPU ở mọi n từ '
+        txt += (' Đáng chú ý, quét đường chéo trên GPU (diag_gpu, mục 4.4.8) nhanh hơn MOMP GPU ở mọi n từ '
                 f'{X.pow2(lo_n[0])} trở lên (ví dụ {X.sec(lo_n[1]["median_s"])} s so với {X.sec(lo_n[2]["median_s"])} s ở n = '
                 f'{X.pow2(lo_n[0])}; {X.sec(hi_n[1]["median_s"])} s so với {X.sec(hi_n[2]["median_s"])} s ở n = '
                 f'{X.pow2(hi_n[0])}). Nhân này chỉ giữ một tương quan lớn nhất cho mỗi đường chéo, không cần atomicMax theo '
@@ -108,7 +115,7 @@ def gpu_n(c):
     b.append(D.body(txt))
     # Dao động giữa các phiên đo của bản GPU: cùng cấu hình RW, n = 2^16, m = 1.024 có ở cả TN2 và TN3.
     var = []
-    for a in ('momp_v9_gpu', 'mpx_gpu_full', 'baseline_mass_v1_gpu', 'momp_v9', 'mpx_full'):
+    for a in ('momp_v9_gpu', 'mpx_gpu_full', 'momp_v9', 'mpx_full'):
         r2 = T(V, 'exp2', a, n=2 ** 16, m=1024)
         r3 = T(V, 'exp3', a, n=2 ** 16, m=1024, dataset='RW')
         if r2 and r3:
@@ -122,19 +129,18 @@ def gpu_n(c):
             'Cùng cấu hình random walk n = 2^{16}, m = 1.024 được đo trong cả TN2 và TN3 (hai phiên MATLAB khác nhau). Với các '
             'bản CPU, trung vị của hai phiên chênh nhau không quá ' + X.pct(max(dev(v) for v in cv), 0) + '; với các bản GPU, '
             'chênh lệch là ' + '; '.join(f'{NAME[a]} {X.sec(x2)} s (TN2) so với {X.sec(x3)} s (TN3)' for a, x2, x3 in gv) +
-            '. Baseline GPU, gần như toàn bộ là tính trên GPU, ổn định; dao động nằm ở phần chạy trên CPU và trao đổi dữ liệu '
-            'giữa MATLAB và tiến trình Python của GPU, vốn chiếm tỷ trọng lớn ở MOMP GPU. Vì vậy các so sánh GPU trong mục '
-            'này chỉ dùng số liệu của cùng một thực nghiệm (TN2 đo mọi n trong một phiên).'))
+            '. Dao động của bản GPU lớn hơn nhiều so với bản CPU, nên các so sánh GPU trong mục này chỉ dùng số liệu của cùng '
+            'một thực nghiệm (TN2 đo mọi n trong một phiên).'))
     b += c.figure('time_n_gpu', 'ch5_time_n_gpu.png',
-                  'Thời gian thực thi theo n của mọi thuật toán, kể cả Baseline và các bản GPU (random walk, m = 1.024; '
-                  'trung vị, thang log–log; các đường GPU: tham khảo).')
+                  'Thời gian thực thi theo n của mọi thuật toán, kể cả Brute Force (một lần đo mỗi n) và các bản GPU (random '
+                  'walk, m = 1.024; trung vị, thang log–log; Brute Force và các đường GPU: tham khảo).')
 
     # ---- chi tiết thời gian GPU theo pha ----
     rows = []
 
     def cpu_part(g):
         return g['time_s'] - g['h2d_s'] - g['compute_s'] - g['d2h_s']
-    for a in ['momp_v9_gpu', 'mpx_gpu_full', 'baseline_mass_v1_gpu', 'diag_gpu']:
+    for a in ['momp_v9_gpu', 'mpx_gpu_full', 'diag_gpu']:
         for n in ns:
             g = next((r for r in G if r['algorithm'] == a and r['n'] == n and r['dataset'] == 'RW' and r['m'] == 1024), None)
             if not g or n < 2 ** 16 or X.isnan(g['compute_s']):
@@ -146,18 +152,18 @@ def gpu_n(c):
     if rows:
         b.append(D.body(f'{c.B("gpu_phase")} tách thời gian một lần chạy của các bản GPU (giá trị trung vị, TN2) thành ba phần: '
                         'tính trên GPU, chép dữ liệu hai chiều giữa RAM và bộ nhớ GPU, và phần còn lại ngoài GPU – gồm việc '
-                        'chạy trên CPU (với MPX GPU và Baseline GPU: chuẩn bị dữ liệu, tìm đối tác của cặp, kiểm chứng số học; '
-                        'với MOMP GPU: thêm KTIP, lbMP, cắt tỉa và các mức thô nhỏ hơn ngưỡng dùng GPU) và việc trao đổi dữ liệu '
-                        'giữa MATLAB và tiến trình Python của GPU. Cột VRAM là dung lượng vùng nhớ đệm CuPy đang giữ khi lời gọi '
-                        'kết thúc; vùng nhớ này có thể còn giữ khối của lời gọi trước nên đây là cận trên của bộ nhớ GPU mà lời '
-                        'gọi cần (các bản GPU cùng n vì vậy có thể trùng giá trị). Cột RAM là RAM đỉnh của tiến trình MATLAB '
-                        'cùng tiến trình Python của GPU (gồm cả khoảng 1 GB nền của MATLAB). Khởi động GPU (nạp thư viện, biên '
-                        'dịch nhân) đã làm trước khi đo và không nằm trong bảng.'))
+                        'chạy trên CPU (với MPX GPU và quét đường chéo GPU: chuẩn bị dữ liệu, tìm đối tác của cặp; với MOMP '
+                        'GPU: thêm KTIP, lbMP, cắt tỉa và các mức thô nhỏ hơn ngưỡng dùng GPU) và việc trao đổi dữ liệu giữa '
+                        'MATLAB và tiến trình Python của GPU. Cột VRAM là dung lượng vùng nhớ đệm CuPy đang giữ khi lời gọi kết '
+                        'thúc; vùng nhớ này có thể còn giữ khối của lời gọi trước nên đây là cận trên của bộ nhớ GPU mà lời gọi '
+                        'cần (các bản GPU cùng n vì vậy có thể trùng giá trị). Cột RAM là RAM đỉnh của tiến trình MATLAB cùng '
+                        'tiến trình Python của GPU (gồm cả khoảng 1 GB nền của MATLAB). Khởi động GPU (nạp thư viện, biên dịch '
+                        'nhân) đã làm trước khi đo và không nằm trong bảng.'))
         b += c.table('gpu_phase', 'Tham khảo: thời gian theo phần (giây, trung vị) và bộ nhớ lớn nhất (MB) của các bản GPU (random walk, '
                      'm = 1.024, n ≥ 2^{16}); VRAM: vùng nhớ đệm CuPy đang giữ (cận trên).',
                      ['Bản GPU', 'n', 'Tổng', 'Tính trên GPU', 'Chép dữ liệu', 'Ngoài GPU', 'Tỷ lệ GPU', 'VRAM', 'RAM'], rows,
-                     [1300, 700, 950, 1000, 950, 950, 850, 850, 850], sz=16)
-        h = [r for r in G if r['algorithm'] in ('mpx_gpu_full', 'baseline_mass_v1_gpu') and r['dataset'] == 'RW'
+                     [1500, 700, 900, 1000, 950, 950, 850, 800, 850], sz=16)
+        h = [r for r in G if r['algorithm'] in ('mpx_gpu_full', 'diag_gpu') and r['dataset'] == 'RW'
              and r['m'] == 1024 and r['n'] >= 2 ** 16 and r['time_s'] > 0 and not X.isnan(r['compute_s'])]
         mg = [r for r in G if r['algorithm'] == 'momp_v9_gpu' and r['dataset'] == 'RW' and r['m'] == 1024
               and r['n'] >= 2 ** 16 and not X.isnan(r['compute_s'])]
@@ -165,55 +171,55 @@ def gpu_n(c):
             share = max((r['h2d_s'] + r['d2h_s']) / r['time_s'] for r in h)
             comp = min(r['compute_s'] / r['time_s'] for r in h)
             vmax = max(r['vram_pool_peak_mb'] for r in Gall if not X.isnan(r['vram_pool_peak_mb']))
-            txt = (f'Với MPX GPU và Baseline GPU, chép dữ liệu hai chiều chiếm nhiều nhất {X.pct(share, 1)} thời gian, còn phần '
-                   f'tính trên GPU chiếm ít nhất {X.pct(comp, 0)}: dữ liệu vào chỉ là chuỗi độ dài n và kết quả là một vector, '
-                   'nên đường truyền PCIe không phải nút thắt. Vùng nhớ GPU lớn nhất mà CuPy giữ trên mọi lần đo là '
-                   f'{X.integer(vmax)} MB, trong giới hạn 4 GB của card. ')
+            txt = (f'Với MPX GPU và quét đường chéo GPU, chép dữ liệu hai chiều chiếm nhiều nhất {X.pct(share, 1)} thời gian, '
+                   f'còn phần tính trên GPU chiếm ít nhất {X.pct(comp, 0)}: dữ liệu vào chỉ là chuỗi độ dài n và kết quả là '
+                   'một vector, nên đường truyền PCIe không phải nút thắt. Vùng nhớ GPU lớn nhất mà CuPy giữ trên các lần đo '
+                   f'này là {X.integer(vmax)} MB, trong giới hạn 4 GB của card. ')
             if mg:
                 lo = min(cpu_part(r) / r['time_s'] for r in mg)
                 hi = max(cpu_part(r) / r['time_s'] for r in mg)
                 txt += (f'Ngược lại, với MOMP GPU phần ngoài GPU chiếm {X.pct(lo, 0)} – {X.pct(hi, 0)} thời gian: sau khi '
                         'bước MP chính xác được đưa lên GPU, KTIP, lbMP, cắt tỉa trên CPU và các lần trao đổi dữ liệu giữa '
-                        'MATLAB và Python (MOMP GPU gọi GPU nhiều lần mỗi lượt chạy) trở thành phần chủ yếu. Phần trao đổi '
-                        'này không nhỏ: cùng cấu hình RW n = 2^{16}, m = 1.024, MOMP CPU chỉ chênh vài phần trăm giữa TN2 và '
-                        'TN3 trong khi phần ngoài GPU của MOMP GPU chênh khoảng gấp đôi (đoạn tiếp theo). Đây là lý do speedup '
-                        'của MOMP GPU so với MPX GPU nhỏ hơn speedup tương ứng trên CPU, và là hai hướng tăng tốc tiếp theo: '
-                        'đưa cả các bước cắt tỉa lên GPU và giảm chi phí trao đổi giữa MATLAB và tiến trình Python.')
+                        'MATLAB và Python (MOMP GPU gọi GPU nhiều lần mỗi lượt chạy) trở thành phần chủ yếu. Đây là lý do '
+                        'speedup của MOMP GPU so với MPX GPU nhỏ hơn speedup tương ứng trên CPU, và là hai hướng tăng tốc '
+                        'tiếp theo: đưa cả các bước cắt tỉa lên GPU và giảm chi phí trao đổi giữa MATLAB và tiến trình Python.')
             b.append(D.body(txt))
     return b
 
 
 # =====================================================================
 def real_v3(c):
-    """TN7: speedup trên 11 bộ dữ liệu thực tế so với Baseline và GPU."""
-    V = X.rows('v3_time.csv')
+    """TN7: MOMP so với Brute Force (tham khảo, một lần đo) và các bản GPU (tham khảo) trên 11 bộ dữ liệu thực tế."""
+    V = X.rows('v4_time.csv')
     ds = sorted({r['dataset'] for r in V if r['experiment'] == 'exp7'})
-    b = [D.body(f'{c.B("real_v3")} so sánh trên cùng 11 bộ dữ liệu ★ với hai mốc khác (các cột GPU chỉ để tham khảo, mục '
-                '5.1.4): Baseline (vét cạn MASS v1, CPU và GPU) '
-                'và các bản GPU. Mỗi dòng là một bộ dữ liệu (n = 2^{16}, m = 512); các cột thời gian là trung vị (giây), các '
-                'cột speedup là t_{tham chiếu}/t_{MOMP} tương ứng; dòng cuối là trung bình nhân (GM) của speedup. '
-                f'{c.H("real_v3")} vẽ ba cột speedup chính trên thang log.')]
+    b = [D.body(f'{c.B("real_v3")} so sánh trên cùng 11 bộ dữ liệu ★ với hai mốc tham khảo (mục 5.1.4): Brute Force – thời gian '
+                'của lần chạy đáp án, một lần đo trong phiên riêng – và các bản GPU. Mỗi dòng là một bộ dữ liệu (n = 2^{16}, '
+                'm = 512); các cột thời gian là trung vị (giây), các cột speedup là t_{tham chiếu}/t_{MOMP} tương ứng; dòng '
+                f'cuối là trung bình nhân (GM). {c.H("real_v3")} vẽ ba cột speedup chính trên thang log.')]
     rows = []
-    acc = {'bc': [], 'bg': [], 'gg': [], 'xg': []}
+    acc = {'bc': [], 'gg': [], 'xg': []}
     for d in ds:
         r = {a: T(V, 'exp7', a, dataset=d) for a in NAME}
-        v = {'bc': rv(r['baseline_mass_v1'], r['momp_v9']), 'bg': rv(r['baseline_mass_v1_gpu'], r['momp_v9_gpu']),
-             'gg': rv(r['momp_v9'], r['momp_v9_gpu']), 'xg': rv(r['mpx_gpu_full'], r['momp_v9_gpu'])}
+        bf = bf_of(r['momp_v9'])
+        v = {'bc': rv(bf, r['momp_v9']), 'gg': rv(r['momp_v9'], r['momp_v9_gpu']),
+             'xg': rv(r['mpx_gpu_full'], r['momp_v9_gpu'])}
         for k in acc:
             acc[k].append(v[k])
-        rows.append([d, t(r['baseline_mass_v1']), t(r['baseline_mass_v1_gpu']), t(r['momp_v9']), t(r['momp_v9_gpu']),
-                     X.times(v['bc']), X.times(v['bg']), X.times(v['xg']), X.times(v['gg'])])
+        rows.append([d, t(bf), t(r['momp_v9']), t(r['momp_v9_gpu']), t(r['mpx_gpu_full']),
+                     X.times(v['bc']), X.times(v['xg']), X.times(v['gg'])])
     gm = {k: X.geomean(v) for k, v in acc.items()}
-    rows.append(['GM', '', '', '', '', X.times(gm['bc']), X.times(gm['bg']), X.times(gm['xg']), X.times(gm['gg'])])
-    b += c.table('real_v3', 'Thời gian (giây) và speedup của MOMP trên 11 bộ dữ liệu ★ so với Baseline và các bản GPU (cột GPU: tham khảo) '
-                 '(n = 2^{16}, m = 512).',
-                 ['Bộ dữ liệu', 'Baseline CPU', 'Baseline GPU', 'MOMP', 'MOMP GPU', 'MOMP so với Baseline CPU',
-                  'MOMP GPU so với Baseline GPU', 'MOMP GPU so với MPX GPU', 'MOMP GPU so với MOMP'],
-                 rows, [1300, 950, 950, 850, 900, 1000, 1000, 1000, 950], sz=16)
+    rows.append(['GM', '', '', '', '', X.times(gm['bc']), X.times(gm['xg']), X.times(gm['gg'])])
+    b += c.table('real_v3', 'Thời gian (giây) và speedup của MOMP trên 11 bộ dữ liệu ★ so với Brute Force (một lần đo) và các bản '
+                 'GPU; các cột đều để tham khảo (n = 2^{16}, m = 512).',
+                 ['Bộ dữ liệu', 'Brute Force', 'MOMP', 'MOMP GPU', 'MPX GPU', 'MOMP so với Brute Force',
+                  'MOMP GPU so với MPX GPU', 'MOMP GPU so với MOMP'],
+                 rows, [1400, 1000, 950, 1000, 1000, 1100, 1100, 1050], sz=16)
     lo = min((x for x in zip(acc['xg'], ds) if not X.isnan(x[0])), default=None)
     hi = max((x for x in zip(acc['xg'], ds) if not X.isnan(x[0])), default=None)
-    txt = (f'Trên dữ liệu thực tế, MOMP nhanh hơn Baseline CPU trung bình {X.times(gm["bc"])} và MOMP GPU nhanh hơn Baseline GPU '
-           f'{X.times(gm["bg"])}; GPU làm MOMP nhanh thêm trung bình {X.times(gm["gg"])}. ')
+    bcs = sorted((x for x in zip(acc['bc'], ds) if not X.isnan(x[0])))
+    txt = (f'Trên dữ liệu thực tế, MOMP nhanh hơn Brute Force trung bình {X.times(gm["bc"])} (từ {X.times(bcs[0][0])} trên '
+           f'{bcs[0][1]} tới {X.times(bcs[-1][0])} trên {bcs[-1][1]}), theo đúng thứ tự tỷ lệ cắt tỉa ở {c.B("real")}; GPU làm '
+           f'MOMP nhanh thêm trung bình {X.times(gm["gg"])}. ')
     if lo and hi:
         xs = sorted((x for x in zip(acc['xg'], ds) if not X.isnan(x[0])), reverse=True)
         if hi[0] < 1:
@@ -229,8 +235,8 @@ def real_v3(c):
                     'chiều với tỷ lệ cắt tỉa ở phần trên.')
     b.append(D.body(txt))
     b += c.figure('real_v3', 'ch5_real_v3.png',
-                  'Speedup của MOMP trên 11 bộ dữ liệu ★: so với Baseline CPU, và tham khảo MOMP GPU so với Baseline GPU và so với MPX GPU '
-                  '(n = 2^{16}, m = 512; thang log, đường ngang là 1×).')
+                  'Speedup của MOMP trên 11 bộ dữ liệu ★: so với Brute Force (một lần đo) và so với MPX, và tham khảo MOMP GPU so '
+                  'với MPX GPU (n = 2^{16}, m = 512; thang log, đường ngang là 1×).')
     return b
 
 
@@ -271,7 +277,6 @@ def window(c):
                  ['Dữ liệu', 'W', 'Số mẫu', 'Trung vị', 'P95', 'Lớn nhất', 'Giữa 2 mẫu', 'Bộ nhớ (đầy)', 'Bộ nhớ (cuối)',
                   'Số lần dồn'], rows, [1150, 900, 1000, 800, 800, 850, 850, 950, 950, 750], sz=16)
     flat = all(abs(r['memory_mb_end'] - r['memory_mb_full']) < 1e-6 for r in W)
-    ok = [r for r in K if r['status'] in ('MATCH', 'TIE')]
     txt = ('Bộ nhớ của bộ máy không đổi từ lúc cửa sổ đầy tới khi kết thúc ở mọi cấu hình đã đo, dù dòng dữ liệu dài gấp '
            'nhiều lần W – đúng thiết kế bộ đệm cố định 2W. ' if flat else 'Bộ nhớ có thay đổi sau khi cửa sổ đầy; cần xem lại. ')
     mit = sorted([r for r in W if r['dataset'] == 'MITDB100'], key=lambda r: r['window'])
@@ -323,9 +328,12 @@ def window(c):
             txt += ('Ở mức này cửa sổ 10⁶ mẫu chỉ phù hợp tín hiệu lấy mẫu chậm, ' +
                     (f'không theo kịp tín hiệu 360 Hz (cần dưới {X.num(budget, 2)} ms mỗi mẫu). ' if e > budget else
                      'còn tín hiệu 360 Hz vẫn theo kịp. '))
-    ref = 'Baseline GPU' + ('' if any(p[1] >= 10 ** 6 for p in missing) or not rw else ' với W ≤ 10⁵, vét cạn GPU theo đường chéo với W = 10⁶')
-    txt += (f'Ở {X.integer(len(ok))}/{X.integer(len(K))} mốc kiểm tra, cặp motif của cửa sổ trùng đáp án vét cạn tính độc lập '
-            f'trên đúng các mẫu của cửa sổ ({ref}).')
+    KB = X.rows('exp13_window_check_bf.csv') if os.path.isfile(os.path.join(X.RES, 'exp13_window_check_bf.csv')) else []
+    okb = [r for r in KB if r['status'] in ('MATCH', 'TIE')]
+    txt += X.claim(KB and len(okb) == len(KB),
+                   f'Ở {X.integer(len(okb))}/{X.integer(len(KB))} mốc kiểm tra, cặp motif của cửa sổ trùng đáp án Brute Force tính '
+                   'trên đúng các mẫu của cửa sổ (script exp13_window_bfcheck.m chạy Brute Force trên các đoạn đã ghi ở '
+                   'exp13_window_check.csv, sau đợt đo).')
     b.append(D.body(txt))
     b.append(D.body(f'{c.H("window_trace")} cho thấy diễn biến theo vị trí trên dòng dữ liệu: chi phí mỗi mẫu tăng tuyến tính '
                     'trong lúc cửa sổ đang lấp đầy rồi giữ ngang khi cửa sổ trượt, còn bộ nhớ dừng ở mức cố định.'))

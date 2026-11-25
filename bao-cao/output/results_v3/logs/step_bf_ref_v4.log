@@ -1,0 +1,56 @@
+
+===== 2026-11-24 17:51:44 khá»Ÿi cháº¡y (láº§n 1) =====
+[run_step_v3] bf_ref_v4 bt u 24-Nov-2026 17:51:48, kt qu: D:\Learning\KLCN\Code\bao-cao\output\results_v3
+==== Khi ng: mt ln cho mi thut to n ====
+  khi ng momp_v9   0.68 s
+  khi ng mpx_full  0.33 s
+  khi ng stomp     0.82 s
+  khi ng stamp     2.82 s
+  khi ng brute_force 0.47 s
+  khi ng mass_v2   0.36 s
+  khi ng mass_v3   0.46 s
+  khi ng mass_v4   10.57 s
+  khi ng momp_v9_gpu 10.99 s
+  khi ng mpx_gpu_full 0.23 s
+  khi ng diag_gpu  0.20 s
+[bf4] RW        seed=1 param=NaN n=2^15 m= 128: (14483,26247) d=1.69893339 ties=1 gap=0.000275  4.6 s
+[bf4] EOG50     seed=NaN param=NaN n=2^15 m= 128: (5458,26874) d=0.60217425 ties=1 gap=0.000954  4.5 s
+[bf4] RW        seed=1 param=NaN n=2^15 m= 512: (21626,28366) d=4.46455620 ties=1 gap=0.00726  9.4 s
+[bf4] EOG50     seed=NaN param=NaN n=2^15 m= 512: (22115,26833) d=5.06047007 ties=1 gap=0.00165  9.3 s
+[bf4] RW        seed=1 param=NaN n=2^15 m=1024: (25030,28156) d=6.53090811 ties=1 gap=0.00247  15.1 s
+[bf4] EOG50     seed=NaN param=NaN n=2^15 m=1024: (9745,22760) d=11.97872235 ties=1 gap=0.000217  15.3 s
+[bf4] RW        seed=1 param=NaN n=2^16 m= 128: (26245,55214) d=1.66189677 ties=1 gap=0.0146  16.7 s
+[bf4] EOG50     seed=NaN param=NaN n=2^16 m= 128: (5528,64146) d=0.40900514 ties=1 gap=0.00277  16.8 s
+[bf4] RW        seed=1 param=NaN n=2^16 m= 512: (1465,46269) d=3.50037293 ties=1 gap=0.000398  37.4 s
+[bf4] EOG50     seed=NaN param=NaN n=2^16 m= 512: (946,62969) d=4.44171028 ties=1 gap=0.000305  37.2 s
+[bf4] RW        seed=1 param=NaN n=2^16 m=1024: (25030,28156) d=6.53090811 ties=1 gap=0.00247  63.7 s
+[bf4] EOG50     seed=NaN param=NaN n=2^16 m=1024: (658,62680) d=9.65137119 ties=1 gap=0.000413  63.8 s
+[bf4] RW        seed=1 param=NaN n=2^14 m=1024: (5968,8142) d=7.41491263 ties=1 gap=0.000456  3.8 s
+[bf4] RW        seed=1 param=NaN n=2^17 m=1024: (8007,74646) d=5.23411142 ties=1 gap=0.00143  252.2 s
+[bf4] RW        seed=1 param=NaN n=2^16 m= 256: (46360,49581) d=2.22524825 ties=1 gap=0.00273  23.5 s
+[bf4] RW        seed=1 param=NaN n=2^16 m=2048: (17503,61086) d=10.05676665 ties=1 gap=0.000428  112.1 s
+[bf4] RWN       seed=1 param=0 n=2^16 m=1024: (25030,28156) d=6.53090811 ties=1 gap=0.00247  62.4 s
+[bf4] RWN       seed=1 param=0.1 n=2^16 m=1024: (25030,28156) d=6.53632522 ties=1 gap=0.00242  63.9 s
+[bf4] RWN       seed=1 param=0.25 n=2^16 m=1024: (25030,28156) d=6.55357024 ties=1 gap=0.00234  63.2 s
+[bf4] RWN       seed=1 param=0.5 n=2^16 m=1024: (25030,28156) d=6.60638626 ties=1 gap=0.00222  63.6 s
+[bf4] RWN       seed=1 param=1 n=2^16 m=1024: (25030,28156) d=6.79914933 ties=1 gap=0.002  63.4 s
+[bf4] RWN       seed=1 param=2 n=2^16 m=1024: (45829,61607) d=7.37483773 ties=1 gap=0.000551  64.7 s
+[bf4] NOISE     seed=1 param=NaN n=2^16 m=1024: (650,54798) d=40.77370771 ties=1 gap=0.0106  64.2 s
+[bf4] SINE      seed=1 param=300 n=2^16 m=1024: (51492,52692) d=0.58237720 ties=1 gap=0.000456  63.9 s
+[bf4] EOG       seed=NaN param=NaN n=2^16 m= 512: (11678,49966) d=8.46527785 ties=1 gap=0.00974  38.4 s
+[bf4] PENGUIN   seed=NaN param=NaN n=2^16 m= 512: (6212,6469) d=4.83987899 ties=1 gap=0.00234  38.0 s
+[bf4] CINC      seed=NaN param=NaN n=2^16 m= 512: (16906,52581) d=0.61793273 ties=1 gap=1.99e-05  38.1 s
+[bf4] WIND      seed=NaN param=NaN n=2^16 m= 512: (4140,7731) d=0.32347045 ties=1 gap=0.000191  38.7 s
+[bf4] STATOR    seed=NaN param=NaN n=2^16 m= 512: (53798,61584) d=0.57841667 ties=1 gap=3.24e-05  37.8 s
+[bf4] INSECT    seed=NaN param=NaN n=2^16 m= 512: (52482,53647) d=5.81395031 ties=1 gap=0.0126  37.6 s
+[bf4] RESP      seed=NaN param=NaN n=2^16 m= 512: (10665,15194) d=0.30362826 ties=1 gap=0.000208  36.9 s
+[bf4] ELEC      seed=NaN param=NaN n=2^16 m= 512: (46557,47229) d=0.57054168 ties=1 gap=0.000284  37.2 s
+[bf4] MITDB100  seed=NaN param=NaN n=2^16 m= 512: (8468,34799) d=2.19132113 ties=1 gap=0.00142  36.9 s
+[bf4] LTDB14046 seed=NaN param=NaN n=2^16 m= 512: (9194,12722) d=3.18744734 ties=1 gap=0.0254  36.5 s
+[bf4] EOG50     seed=NaN param=NaN n=2^14 m= 512: (2978,14835) d=7.69247654 ties=1 gap=0.00543  2.3 s
+[bf4] EOG50     seed=NaN param=NaN n=2^17 m= 512: (62962,83627) d=4.37242353 ties=1 gap=0.00245  143.3 s
+[bf4] EOG50     seed=NaN param=NaN n=2^16 m= 256: (5392,26809) d=1.59218067 ties=1 gap=0.00105  22.5 s
+[bf4] EOG50     seed=NaN param=NaN n=2^16 m=2048: (25092,31855) d=21.69756577 ties=1 gap=6.44e-05  111.9 s
+[bf4] RW        seed=1 param=NaN n=2^18 m=1024: (8007,74646) d=5.23411142 ties=1 gap=0.00143  2143.0 s
+[bf4] RW        seed=1 param=NaN n=2^19 m=1024: (157374,506664) d=4.33921055 ties=1 gap=4.73e-05  5107.4 s
+[run_step_v3] bf_ref_v4 xong sau 152.2 ph£t

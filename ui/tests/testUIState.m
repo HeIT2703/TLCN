@@ -38,7 +38,7 @@ app.PlanChecks{2}.Value=false;invokeChange(app.PlanChecks{2});
 verifyClearedSelection(testCase,app);
 
 app.Mode.Value='families';invokeChange(app.Mode);completeSelection(app);
-app.PlanVersions{2}.Value='momp_v3';invokeChange(app.PlanVersions{2});  % cột 1 là Baseline
+app.PlanVersions{2}.Value='momp_v3';invokeChange(app.PlanVersions{2});  % cột 1 là Brute Force
 verifyClearedSelection(testCase,app);
 
 app.Mode.Value='single';invokeChange(app.Mode);completeSelection(app);

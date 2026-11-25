@@ -4,9 +4,9 @@ function [rows,summary,tip]=resultRows(entries,meta,m)
 %   optionally status/pair/distance/correlation/runtime/runtimes/n (or []).
 %   meta: run metadata (first, samplingHz). Pairs are local, 1-based.
 %   Only "completed" rows are exact; "partial" rows stay labelled tạm thời.
-%   Cột 12-13 đối chiếu với Baseline (vét cạn MASS v1) khi Batch có kết quả Baseline:
+%   Cột 12-13 đối chiếu với Brute Force (theo định nghĩa) khi Batch có kết quả Brute Force:
 %   "Khớp" khi cùng cặp {i, j}; "Khớp (đồng hạng)" khi cặp thuộc nhóm đồng hạng của
-%   Baseline; "Khác" kèm chênh lệch d_z. Speedup = runtime Baseline / runtime của dòng.
+%   Brute Force; "Khác" kèm chênh lệch d_z. Speedup = runtime Brute Force / runtime của dòng.
 if nargin<3,m=NaN;end
 fs=NaN;if isfield(meta,'samplingHz'),fs=meta.samplingHz;end
 first=1;if isfield(meta,'first'),first=meta.first;end
@@ -16,7 +16,7 @@ for k=1:numel(entries)
     r=entries{k};
     rows(k,:)={k,'','Chờ chạy','—','—','—','—','—','—','—','—','—','—'};
     if isempty(r),continue;end
-    name=string(r.family)+" · "+erase(string(r.version)," · tích hợp");
+    name=motifdemo.familyName(r.family)+" · "+erase(string(r.version)," · tích hợp");
     dev=deviceNote(r);if dev~="",name=name+" "+dev;end
     names(k)=name;
     rows{k,2}=char(name);
@@ -45,11 +45,11 @@ for k=1:numel(entries)
         exact(k)=true;pairs(k,:)=g;distances(k)=r.distance;
     end
 end
-% ---- đối chiếu với Baseline ----
+% ---- đối chiếu với Brute Force ----
 base=0;
 for k=1:numel(entries)
     r=entries{k};
-    if ~isempty(r) && isfield(r,'family') && string(r.family)=="BASELINE" && exact(k),base=k;break;end
+    if ~isempty(r) && isfield(r,'family') && string(r.family)=="BRUTEFORCE" && exact(k),base=k;break;end
 end
 matched=0;compared=0;
 if base>0
@@ -92,7 +92,7 @@ else
     tip=sprintf("Chênh lệch d_z giữa các job exact: %.3g. Khi chênh lệch ≈ 0, các cặp khác nhau là đồng hạng (cùng khoảng cách tối ưu).",spread);
 end
 if compared>0
-    summary=string(summary)+sprintf(" · khớp Baseline %d/%d",matched,compared);
+    summary=string(summary)+sprintf(" · khớp Brute Force %d/%d",matched,compared);
 end
 summary=string(summary);tip=string(tip);
 end
@@ -103,7 +103,7 @@ s="";
 if ~isfield(r,'detail') || ~isstruct(r.detail),return;end
 d=r.detail;
 if isfield(d,'device') && isfield(d,'fallback') && strlength(string(d.fallback))>0
-    s="→ CPU (dự phòng)";                     % Baseline GPU không chạy được trên GPU
+    s="→ CPU (dự phòng)";                     % bản GPU không chạy được trên GPU
 elseif isfield(d,'gpu') && isstruct(d.gpu) && isfield(d.gpu,'gpuCalls')
     if strlength(string(d.gpu.reason))>0
         s="→ CPU (dự phòng)";                 % MOMP v9 GPU gặp lỗi GPU

@@ -25,12 +25,7 @@ try
             result.runtime=median(timings);result.runtimes=timings;
             result.traceRepeat=config.repeats;
             result.dataset=meta;result.globalPair=result.pair+meta.first-1;
-            manifest=jsondecode(fileread(fullfile(config.root,'SOURCES.json')));
-            files=manifest.files;
-            if ~iscell(files),files=num2cell(files);end
-            paths=cellfun(@(f)string(f.path),files);
-            index=find(paths==entry.file,1);
-            result.sourceSHA256=string(files{index}.sha256);
+            result.sourceSHA256=motifdemo.sourceSHA256(config.root,entry.file);
             result.integrationManifest=jsondecode(fileread(fullfile(config.root,'ui','integrations','manifest.json')));
         catch exception
             status="error";

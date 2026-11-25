@@ -5,11 +5,11 @@ function exp13_window(resDir)
 %   (đối chiếu cặp motif của cửa sổ với đáp án tại các mốc kiểm tra).
 %   Cấu hình:
 %     - MITDB100 (ECG 360 Hz, cả bản ghi 650.000 mẫu), m = 512, W = 10.000 và 100.000:
-%       phát lại toàn bộ bản ghi; đáp án ở mốc kiểm tra = Baseline MASS v1 (GPU) trên
-%       đúng W mẫu của cửa sổ.
+%       phát lại toàn bộ bản ghi; đáp án ở mốc kiểm tra = Brute Force trên đúng W mẫu của
+%       cửa sổ (đợt đo 24/11 dùng Baseline MASS v1 GPU; kiểm lại bằng exp13_window_bfcheck.m).
 %     - RW seed 3 dài 1.100.000 mẫu, m = 512, W = 1.000.000: lấp đầy cửa sổ rồi trượt thêm
 %       100.000 mẫu; đáp án = vét cạn GPU theo đường chéo trên 1.000.000 mẫu của cửa sổ
-%       (Baseline MASS v1 ở cỡ này cần hơn 1 giờ mỗi mốc).
+%       (Brute Force ở cỡ này cần khoảng 8 GB cho ma trận Z).
 %   Thời gian từng mẫu đo bằng tic/toc quanh append (một mẫu mỗi lần gọi), không gồm
 %   bước kiểm tra. Bộ nhớ = tổng dung lượng mảng nội bộ của bộ máy (memoryBytes).
 csv = fullfile(resDir, 'exp13_window.csv'); chk = fullfile(resDir, 'exp13_window_check.csv');
@@ -34,7 +34,7 @@ for c = 1:size(cfgs, 1)
         if any(s == checks)
             r = e.windowRange(); seg = T(r(1):r(2));
             if W >= 1e6, ref = run_diag_gpu(seg, m); refName = "diag_gpu";
-            else, ref = motifdemo.runAlgorithm(seg, m, "baseline_mass_v1_gpu"); refName = "baseline_mass_v1_gpu"; end
+            else, ref = motifdemo.runAlgorithm(seg, m, "brute_force"); refName = "brute_force"; end
             refPair = ref.pair + r(1) - 1; got = sort(e.Pair);
             za = motifdemo.normalize(T(got(1):got(1)+m-1)); zb = motifdemo.normalize(T(got(2):got(2)+m-1));
             status = "MISMATCH";

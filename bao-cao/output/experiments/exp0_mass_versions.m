@@ -1,4 +1,4 @@
-function exp0_mass_versions(resDir)
+function exp0_mass_versions(resDir, grid)
 %EXP0_MASS_VERSIONS Đối chiếu bốn bản MASS với vét cạn trên distance profile (mục 4.3.1).
 %   Bốn bản: fastfindNN (MASS dạng đệm 2n nhúng trong STAMP), MASS_V2, MASS_V3,
 %   MASS_V4 (các bản trong ui/integrations/MASS mà MOMP Lab chạy).
@@ -22,15 +22,22 @@ function exp0_mass_versions(resDir)
 %     gần nhất trùng vét cạn.
 %   Đầu ra: results/exp0_mass_versions.csv (một dòng cho mỗi cấu hình x bản).
 if nargin < 1, resDir = fullfile(fileparts(fileparts(mfilename('fullpath'))),'results'); end
+%   grid (tùy chọn): struct với datasets, nList, mList, outName - dùng cho lưới chung của
+%   Chương 4 và Chương 5 (exp0_mass_grid: RW, EOG50; n = 2^15, 2^16; m = 128, 512, 1024).
+if nargin < 2, grid = struct; end
 root = momp_paths();
 maxNumCompThreads(4);
 tmp = fullfile(tempdir, 'momp_mass_extract');
 extract_local_functions(fullfile(root,'ui','integrations','STAMP','Time_series_Self_Join_Fast.m'), ...
     ["fastfindNNPre","fastfindNN"], tmp);
 addpath(tmp); addpath(fullfile(root,'ui','integrations','MASS'));
-out = fullfile(resDir, 'exp0_mass_versions.csv');
+outName = 'exp0_mass_versions.csv'; if isfield(grid,'outName'), outName = grid.outName; end
+out = fullfile(resDir, outName);
 names = ["fastfindNN","MASS_V2","MASS_V3","MASS_V4"];
 datasets = ["RW","EOG50","MITDB100"]; nList = 2.^[14 16 17]; mList = [128 512 1024];
+if isfield(grid,'datasets'), datasets = grid.datasets; end
+if isfield(grid,'nList'), nList = grid.nList; end
+if isfield(grid,'mList'), mList = grid.mList; end
 preps = ["affine","raw"]; nq = 20;
 % ---- khởi động: một lần cho mỗi bản và cho vét cạn ----
 Tw = make_dataset("RW", 2^12, 99); Qw = Tw(101:228);

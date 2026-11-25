@@ -12,7 +12,6 @@ validateattributes(interval,{'numeric'},{'scalar','real','finite','positive'});
 cancelFile=string(fullfile(folder,'cancel'));
 manifest=jsondecode(fileread(fullfile(config.root,'SOURCES.json')));
 files=manifest.files;if ~iscell(files),files=num2cell(files);end
-paths=cellfun(@(f)string(f.path),files);
 integrationManifest=jsondecode(fileread(fullfile(config.root,'ui','integrations','manifest.json')));
 epoch=motifdemo.utcSeconds();lastCount=0;
 motifdemo.writeEvent(folder,struct('kind',"stream_start",'epoch',epoch, ...
@@ -54,7 +53,7 @@ while ~isfile(cancelFile)
             end
             result.runtime=median(timings);result.runtimes=timings;result.traceRepeat=config.repeats;
             result.dataset=snapshotMeta;result.globalPair=result.pair+meta.first-1;
-            index=find(paths==entry.file,1);result.sourceSHA256=string(files{index}.sha256);
+            result.sourceSHA256=motifdemo.sourceSHA256(config.root,entry.file,files);
             result.integrationManifest=integrationManifest;
             fields=fieldnames(frame);
             for k=1:numel(fields),result.(fields{k})=frame.(fields{k});end

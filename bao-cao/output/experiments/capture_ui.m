@@ -3,7 +3,7 @@ function capture_ui(figDir, resDir)
 %   Ghi vào bao-cao/output/figures (không ghi vào docs/images) và ghi kết quả
 %   của lần chạy dùng để chụp vào results/ui_capture.csv để văn bản trích số.
 %   Dữ liệu: bộ ★ EOG one hour 50 Hz (ví dụ xuyên suốt của Chương 4-5).
-%   1) ui_main.png   : Batch thuật toán (MOMP, STAMP, STOMP)
+%   1) ui_main.png   : Batch thuật toán (Brute Force, MOMP, STAMP, STOMP)
 %   2) ui_table.png  : chế độ xem "Bảng vị trí & thời gian"
 %   3) ui_detail.png : cửa sổ chi tiết của MOMP (MotifDetailApp)
 %   4) ui_stream.png : chế độ Streaming đang chạy với bộ máy "Gia tăng chính xác"

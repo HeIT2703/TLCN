@@ -46,11 +46,11 @@ switch string(a)
     case "stamp",       s = struct('color',[0.12 0.35 0.75],'line','-.','marker','s','name','STAMP');
     case "stomp",       s = struct('color',[0.10 0.55 0.25],'line','--','marker','^','name','STOMP');
     case "mpx_full",    s = struct('color',[0.45 0.45 0.45],'line',':', 'marker','d','name','MPX');
-    case "fastfindNN",  s = struct('color',[0.12 0.35 0.75],'line','-.','marker','s','name','fastfindNN (STAMP)');
-    case "MASS_V2",     s = struct('color',[0.80 0.10 0.15],'line','-', 'marker','o','name','MASS\_V2');
-    case "MASS_V3",     s = struct('color',[0.85 0.55 0.10],'line','--','marker','^','name','MASS\_V3');
-    case "MASS_V4",     s = struct('color',[0.45 0.25 0.65],'line',':', 'marker','d','name','MASS\_V4');
-    case "bf",          s = struct('color',[0 0 0],'line','-','marker','x','name','Vét cạn (định nghĩa)');
+    case "fastfindNN",  s = struct('color',[0.12 0.35 0.75],'line','-.','marker','s','name','MASS V1 (fastfindNN)');
+    case "MASS_V2",     s = struct('color',[0.80 0.10 0.15],'line','-', 'marker','o','name','MASS V2');
+    case "MASS_V3",     s = struct('color',[0.85 0.55 0.10],'line','--','marker','^','name','MASS V3');
+    case "MASS_V4",     s = struct('color',[0.45 0.25 0.65],'line',':', 'marker','d','name','MASS V4');
+    case "bf",          s = struct('color',[0 0 0],'line','-','marker','x','name','Theo định nghĩa');
     case "incr",        s = struct('color',[0 0 0],'line','-','marker','o','name','Gia tăng (Top-1)');
     case "incr_mp",     s = struct('color',[0.85 0.55 0.10],'line','--','marker','v','name','Gia tăng (cả MP)');
     otherwise,          s = struct('color',[0 0 0],'line','-','marker','none','name',char(a));
@@ -230,7 +230,7 @@ saveFig(f, figDir, "ch4_streaming_arch");
 end
 
 function figWorkflow(figDir)
-% Quy trình đo của Chương 5 và đường đi của đáp án vét cạn.
+% Quy trình đo của Chương 5 và đường đi của đáp án Brute Force.
 f = newFig(16, 9.5); ax = axes(f,'Position',[0 0 1 1]); axis(ax,[0 100 0 60]); axis(ax,'off'); hold(ax,'on');
 c1 = [0.93 0.95 0.99]; c2 = [0.99 0.94 0.90]; c3 = [0.92 0.97 0.92];
 drawBox(ax,12.5,50,23,8,{'run\_v3.py: mỗi TN một','phiên MATLAB, 4 luồng'},c1);
@@ -239,8 +239,8 @@ drawBox(ax,63,50,22,8,{'Lần đo 1','(tic/toc quanh lời gọi)'},c2);
 drawDiamond(ax,88,50,20,10,'< 10 s ?');
 drawBox(ax,88,34,20,9,{'đúng: 5 lần','sai: 3 lần'},c2);
 drawBox(ax,61,34,24,9,{'Mỗi lần: 1 dòng CSV, log,','timeout, RAM/VRAM'},c2);
-drawBox(ax,25,34,38,9,{'summarize\_results, summarize\_v3:','trung vị, S, GM, ngoại suy (*)'},c3);
-drawBox(ax,22,14,34,10,{'Baseline MASS v1 mỗi cấu hình','→ MATCH/TIE/MISMATCH (TN1)'},c3);
+drawBox(ax,25,34,38,9,{'summarize\_results, summarize\_v4:','trung vị, S, GM, ngoại suy (*)'},c3);
+drawBox(ax,22,14,34,10,{'Brute Force mỗi cấu hình (bf\_ref\_v4)','→ MATCH/TIE/MISMATCH (TN1)'},c3);
 drawBox(ax,72,14,46,10,{'build\_report: bảng/hình đọc summary\_*.csv,','chú thích ghi file và script nguồn'},c1);
 arrow(ax,24,50,26.8,50); arrow(ax,49,50,51.8,50); arrow(ax,74,50,77.8,50); arrow(ax,88,45,88,38.7);
 arrow(ax,78,34,73.2,34); arrow(ax,49,34,44.2,34); arrow(ax,22,19,22,29.3); arrow(ax,36,29.5,60,19.2);
@@ -356,7 +356,8 @@ end
 
 %% ======================= Chương 4: MASS, phiên bản MOMP =======================
 function figMassErrorTime(resDir, figDir)
-E = readT(resDir,'exp0_mass_versions.csv');
+% Lưới chung của Chương 4–5 (exp0_mass_grid.csv): RW, EOG50; n = 2^15, 2^16; m = 128, 512, 1024.
+E = readT(resDir,'exp0_mass_grid.csv');
 rng(1);                                   % độ rung ngang của điểm cố định, hình vẽ lại giống hệt
 vers = ["fastfindNN","MASS_V2","MASS_V3","MASS_V4"];
 f = newFig(16, 8.5); tl = tiledlayout(f, 1, 2, 'TileSpacing','compact', 'Padding','compact');
@@ -370,22 +371,22 @@ for v = 1:numel(vers)
             'MarkerFaceColor', face, 'MarkerSize', 4, 'LineStyle','none');
     end
 end
-set(ax,'XTick',1:numel(vers),'XTickLabel',{'fastfindNN','V2','V3','V4'}); xlim(ax,[0.5 numel(vers)+0.5]);
+set(ax,'XTick',1:numel(vers),'XTickLabel',{'V1','V2','V3','V4'}); xlim(ax,[0.5 numel(vers)+0.5]);
 ylabel(ax,'e_{rel} lớn nhất'); title(ax,'(a) Sai số tương đối','FontWeight','normal','FontSize',9);
 xlabel(ax,'đặc: dữ liệu đã biến đổi affine;  rỗng: dữ liệu gốc','FontSize',9.5,'Interpreter','none');
 ax = nexttile(tl, 2); hold(ax,'on'); styleAx(ax); set(ax,'XScale','log','YScale','log');
-sel = E.dataset=="EOG50" & E.prep=="affine" & E.m==512; g0 = E(sel,:); ns = unique(g0.n);
+sel = E.dataset=="EOG50" & E.prep=="affine" & E.n==max(E.n); g0 = E(sel,:); ms = unique(g0.m);
 h = gobjects(0); names = {};
 for v = vers
-    g = g0(g0.version==v,:); [~, o] = sort(g.n); s = algoStyle(v);
-    h(end+1) = plot(ax,g.n(o),g.t_call_median_ms(o),'LineStyle',s.line,'Marker',s.marker,'Color',s.color, ...
+    g = g0(g0.version==v,:); [~, o] = sort(g.m); s = algoStyle(v);
+    h(end+1) = plot(ax,g.m(o),g.t_call_median_ms(o),'LineStyle',s.line,'Marker',s.marker,'Color',s.color, ...
         'MarkerFaceColor',s.color,'MarkerSize',4,'LineWidth',1); names{end+1} = s.name; %#ok<AGROW>
 end
-g = g0(g0.version==vers(2),:); [~, o] = sort(g.n); s = algoStyle("bf");
-h(end+1) = plot(ax,g.n(o),g.bf_median_ms(o),'LineStyle',s.line,'Marker',s.marker,'Color',s.color,'LineWidth',1);
+g = g0(g0.version==vers(2),:); [~, o] = sort(g.m); s = algoStyle("bf");
+h(end+1) = plot(ax,g.m(o),g.bf_median_ms(o),'LineStyle',s.line,'Marker',s.marker,'Color',s.color,'LineWidth',1);
 names{end+1} = s.name;
-set(ax,'XTick',ns,'XTickLabel',arrayfun(@(x) sprintf('2^{%d}',log2(x)),ns,'UniformOutput',false));
-xlabel(ax,'n (EOG50, m = 512)'); ylabel(ax,'ms cho một truy vấn (trung vị)');
+set(ax,'XTick',ms,'XTickLabel',arrayfun(@(x) sprintf('%d',x),ms,'UniformOutput',false));
+xlabel(ax,sprintf('m (EOG50, n = 2^{%d})',log2(max(E.n)))); ylabel(ax,'ms cho một truy vấn (trung vị)');
 lg = legend(ax,h,names,'NumColumns',3,'Box','off','FontSize',8); lg.Layout.Tile = 'south';   % chú giải chung dưới hai bảng
 title(ax,'(b) Thời gian một truy vấn','FontWeight','normal','FontSize',9);
 saveFig(f, figDir, "ch4_mass_error_time");
@@ -414,7 +415,7 @@ end
 set(ax,'XTick',1:numel(sets),'XTickLabel',{'EOG50','Random walk','CinC','MIT-BIH 100'});
 ylabel(ax,'Thời gian (s, trung vị)'); legend(ax,labels,'Location','northeastoutside','Box','off');
 yl = ylim(ax); ylim(ax,[yl(1) max(M(:))*1.35]);   % chừa khoảng trống phía trên cột cao nhất
-title(ax,sprintf('n = 2^{%d}, m = %d; × : khoảng cách khác đáp án vét cạn quá 10^{-6}',log2(S.n(1)),S.m(1)), ...
+title(ax,sprintf('n = 2^{%d}, m = %d; × : khoảng cách khác đáp án Brute Force quá 10^{-6}',log2(S.n(1)),S.m(1)), ...
     'FontWeight','normal','FontSize',9);
 saveFig(f, figDir, "ch4_momp_versions");
 end
@@ -442,7 +443,7 @@ for k = 1:numel(L)
     title(ax,lab,'FontWeight','normal','FontSize',8.5,'Interpreter','none');
 end
 ax = subplot(4,3,12); axis(ax,'off');
-text(ax,0,0.6,{'Đoạn đầu 2^{16} mẫu, m = 512.','Vạch đỏ liền: A;','vạch xanh đứt: B','(cặp vét cạn, bf\_reference.csv).'},'FontSize',8.5);
+text(ax,0,0.6,{'Đoạn đầu 2^{16} mẫu, m = 512.','Vạch đỏ liền: A;','vạch xanh đứt: B','(cặp Brute Force, bf\_reference.csv).'},'FontSize',8.5);
 saveFig(f, figDir, "ch5_star_thumbs");
 end
 

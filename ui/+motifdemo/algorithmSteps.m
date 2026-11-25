@@ -27,8 +27,8 @@ switch string(r.family)
     case "STAMP"
         info=motifdemo.algorithmInfo(r.id);
         if startsWith(string(r.id),"mass_")
-            titles=["1 · Chuẩn bị","2 · Duyệt query","3 · Distance profile", ...
-                "4 · Ứng viên & số học","5 · Best-so-far","6 · Hoàn tất exhaustive"];
+            titles=["1 · Chuẩn bị","2 · Thứ tự query","3 · Distance profile (MASS)", ...
+                "4 · Exclusion & số học","5 · Cập nhật Matrix Profile","6 · Chọn motif"];
         else
             titles=["1 · Chuẩn bị","2 · Thứ tự query","3 · MASS / FFT", ...
                 "4 · Exclusion","5 · Cập nhật Matrix Profile","6 · Chọn motif"];
@@ -41,6 +41,11 @@ switch string(r.family)
         if isfield(r.detail,'recurrenceRows')
             descriptions(3)=descriptions(3)+sprintf(' Run này: %d hàng FFT, %d hàng truy hồi.',r.detail.fftRows,r.detail.recurrenceRows);
         end
+    case "BRUTEFORCE"
+        info=motifdemo.algorithmInfo(r.id);
+        titles=["1 · Chuẩn hóa Z","2 · Mọi cặp (nhân ma trận)","3 · Exclusion & đoạn hằng", ...
+            "4 · Kiểm chứng trực tiếp","5 · Chọn motif"];
+        descriptions=info.steps;descriptions(1)=common+" "+descriptions(1);
     case "STREAM"
         info=motifdemo.algorithmInfo(r.id);
         titles=["1 · Lưu mẫu & thống kê","2 · Đoạn mới","3 · Cập nhật hiệp phương sai","4 · Khoảng cách tới đoạn cũ","5 · Best-so-far","6 · Chống trôi số"];

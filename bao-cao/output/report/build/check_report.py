@@ -85,6 +85,14 @@ for pat in FORBIDDEN:
 # 5. SCRIMP trong phần mới
 for m in re.finditer(r'SCRIMP|SCRIM', B.plain_text(chapters), flags=re.I):
     fail(f'Có nhắc SCRIMP trong Chương 4–5/Kết luận: …{new_text[max(0, m.start() - 40): m.start() + 40]}…')
+# 5b. tên và nguồn số liệu đã bỏ: Baseline MASS v1 (thay bằng Brute Force từ 24/11/2026), vòng lặp massSearch,
+#     tổng hợp v3_* (đối chiếu với Baseline) và exp9_stamp_variants (đo massSearch).
+STALE = [r'baseline', r'massSearch', r'v3_accuracy', r'v3_time', r'v3_baseline', r'exp9_stamp',
+         r'summary_exp9', r'baseline_ties', r'mass_v1_nn']
+for pat in STALE:
+    for m in re.finditer(pat, B.plain_text(chapters), flags=re.I):
+        txt = B.plain_text(chapters)
+        fail(f'Còn "{pat}" (đã bỏ khỏi hệ thống) quanh: …{txt[max(0, m.start() - 50): m.start() + 50]}…')
 # 6. đánh số
 paras = [B.plain_text(p) for p in chapters.split('</w:p>')]
 for kind, start in (('Hình', 53), ('Bảng', 7), ('Đoạn mã', 1)):

@@ -1,0 +1,89 @@
+STREAMING_SINGLE_MODE_GATE_PASS=1
+STREAMING_FAMILY_PASS=MOMP PREFIXES=33
+STREAMING_FAMILY_PASS=STAMP PREFIXES=38
+STREAMING_FAMILY_PASS=STOMP PREFIXES=36
+STREAMING_PREFIX_ORACLE_PASS=107 PREFIXES=107
+STREAMING_FUTURE_DATA_ISOLATION_PASS=1
+STREAMING_WAITING_STOP_PASS=1 RECEIVED=2
+STREAMING_RESULT_STOP_PASS=1
+STREAMING_REALTIME_SMOKE_PASS=1
+[smoke_realtime] passed=1 (70.3 s) 
+SMOOTHING_GRAPHICS_REUSE_PASS=1 OVERVIEW_MEDIAN=0.0365 CARDS_MEDIAN=0.0181
+SMOOTHING_REALTIME_PASS=1 INTERMEDIATE_POSITIONS=10
+SMOOTHING_SMOKE_PASS=1
+[smoke_smoothing] passed=1 (28.9 s) 
+Running testAlgorithms
+.........
+Done testAlgorithms
+__________
+
+Running testMompVersions
+......
+Done testMompVersions
+__________
+
+Running testAlgorithmHelp
+......
+Done testAlgorithmHelp
+__________
+
+Running testUIState
+......
+Done testUIState
+__________
+
+Running testMainView
+..........
+Done testMainView
+__________
+
+Running testMassCandidateMask
+...MASS_STATOR_REGRESSION pair=[361 30815] distance=0.767746828348054 runtime=32.673
+.
+Done testMassCandidateMask
+__________
+
+Running testDataAndPublicRuns
+..PUBLIC_RUN=eog_sample momp_v9 m=400 pair=[1617 2562] distance=9.707335142 runtime=0.2279
+PUBLIC_RUN=eog_sample stamp m=400 pair=[1617 2562] distance=9.707335142 runtime=0.7541
+PUBLIC_RUN=eog_sample stomp m=400 pair=[1617 2562] distance=9.707335142 runtime=0.2199
+PUBLIC_RUN=penguin_sample momp_v9 m=800 pair=[2199 3226] distance=22.09071556 runtime=0.2419
+PUBLIC_RUN=penguin_sample stamp m=800 pair=[2199 3226] distance=22.09071556 runtime=0.5702
+PUBLIC_RUN=penguin_sample stomp m=800 pair=[2199 3226] distance=22.09071556 runtime=0.1690
+.
+Done testDataAndPublicRuns
+__________
+
+Running testImportedDatasets
+.PREPARED_DEFAULT_SEGMENTS_PASS=71
+.....ECG_PUBLIC_RUN=momp_v9 pair=[660 3280] distance=0.948353720809 runtime=0.21240
+ECG_PUBLIC_RUN=stamp pair=[660 3280] distance=0.948353720809 runtime=0.78519
+ECG_PUBLIC_RUN=stomp pair=[660 3280] distance=0.948353720809 runtime=0.24503
+.
+Done testImportedDatasets
+__________
+
+Running testIncrementalMotif
+.......... ..
+Done testIncrementalMotif
+__________
+
+Running testBruteForce
+.......
+Done testBruteForce
+__________
+
+  170 TestResult array with properties:
+
+    Name
+    Passed
+    Failed
+    Incomplete
+    Duration
+    Details
+
+Totals:
+   70 Passed, 0 Failed, 0 Incomplete.
+   212.7609 seconds testing time.
+
+SUITES passed=70 failed=0 incomplete=0 total=70

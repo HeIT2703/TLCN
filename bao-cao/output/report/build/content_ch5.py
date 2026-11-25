@@ -65,6 +65,19 @@ def build(c):
     return b
 
 
+def supp_text():
+    """Thời lượng các bước của đợt đo bổ sung (steps_done.csv, không có dòng tiêu đề)."""
+    import csv
+    import os
+    with open(os.path.join(X.RES, 'steps_done.csv'), encoding='utf-8-sig') as f:
+        rows = list(csv.reader(f))
+    dur = {r[0]: float(r[2]) for r in rows if len(r) >= 3 and r[1] == 'OK'}
+    parts = [('exp0_mass_grid', 'bốn bản MASS'), ('bf_ref_v4', 'đáp án Brute Force'), ('exp14_grid', 'lưới chung')]
+    tot = sum(dur.get(k, 0) for k, _ in parts)
+    return (', '.join(f'{lab} {X.num(dur[k], 0)} phút' for k, lab in parts if k in dur)
+            + f'; tổng khoảng {X.num(tot / 60, 1)} giờ')
+
+
 # =====================================================================
 def sec51(c):
     e = X.env()
@@ -73,16 +86,16 @@ def sec51(c):
          D.heading3('5.1.1. Câu hỏi thực nghiệm.'),
          D.body('Nhóm tổ chức thực nghiệm quanh tám câu hỏi, mỗi câu tương ứng với một thực nghiệm (TN):')]
     qs = [
-        ('Q1', 'MOMP và các thuật toán so sánh (kể cả bản GPU) có trả về đúng cặp motif Top-1 của Baseline vét cạn trên mọi '
-               'cấu hình đo không? (TN1, mục 5.2)'),
-        ('Q2', 'Thời gian thực thi của MOMP trên CPU tăng theo độ dài chuỗi n như thế nào so với STAMP, STOMP, MPX và '
-               'Baseline? (TN2, mục 5.3; bản GPU chỉ để tham khảo)'),
+        ('Q1', 'MOMP và các thuật toán so sánh có trả về đúng cặp motif Top-1 của Brute Force trên mọi cấu hình đo không, và '
+               'trên lưới chung, mỗi thuật toán nhanh hơn Brute Force bao nhiêu? (TN1, mục 5.2)'),
+        ('Q2', 'Thời gian thực thi của MOMP trên CPU tăng theo độ dài chuỗi n như thế nào so với STAMP, STOMP và MPX? '
+               '(TN2, mục 5.3; Brute Force và bản GPU để tham khảo)'),
         ('Q3', 'Độ dài motif m và tỷ lệ giảm mẫu khởi đầu ảnh hưởng thế nào tới MOMP? (TN3, mục 5.4)'),
         ('Q4', 'Nhiễu và hai trường hợp xấu "không gì là motif", "mọi thứ đều là motif" làm MOMP chậm đi bao nhiêu? (TN4, mục 5.5)'),
         ('Q5', 'Tốc độ tăng đo được có khớp mô hình chi phí theo tỷ lệ cắt tỉa ở mục 3.4.6 không? (TN5, mục 5.6)'),
         ('Q6', 'MOMP tìm ra motif cuối cùng sớm đến mức nào, tức tính anytime có giá trị thực tế không? (TN6, mục 5.7)'),
-        ('Q7', 'Trên các bộ dữ liệu thực tế ★, MOMP cắt tỉa được bao nhiêu và nhanh hơn bao nhiêu (so với Baseline, MPX, '
-               'STOMP, STAMP trên CPU; bản GPU chỉ để tham khảo)? (TN7, mục 5.8)'),
+        ('Q7', 'Trên các bộ dữ liệu thực tế ★, MOMP cắt tỉa được bao nhiêu và nhanh hơn bao nhiêu (so với MPX, STOMP, STAMP '
+               'trên CPU; Brute Force và bản GPU để tham khảo)? (TN7, mục 5.8)'),
         ('Q8', 'Ở chế độ dữ liệu dòng, bộ máy gia tăng có theo kịp dữ liệu thời gian thực, hơn cách tính lại cả tiền tố bao '
                'nhiêu, và chế độ cửa sổ trượt có giữ được chi phí và bộ nhớ cố định không? (TN8, mục 5.9)'),
     ]
@@ -142,20 +155,21 @@ def sec51(c):
                     f'toán nào khác chạy song song. Tham số của từng thực nghiệm được tóm tắt ở {c.B("config")}; mỗi dòng '
                     'ghi dữ liệu, dải n và m, các thuật toán được đo và số lần đo của chúng.'))
     rows = [
-        ['TN1', 'Mọi cấu hình của TN2–TN7, EOG50', 'mọi n', '–', 'Đối chiếu với Baseline MASS v1 (GPU) tới 2^{19}; vét cạn GPU '
-                                                                 'theo đường chéo ở 2^{20}; Baseline so với vét cạn theo định nghĩa ở n ≤ 2^{17}'],
+        ['TN1', 'Lưới chung: RW, EOG50; mọi cấu hình của TN2–TN7, EOG50', '2^{15}, 2^{16}; mọi n', '128; 512; 1.024',
+         'Lưới: Brute Force, MOMP, MPX, STOMP (3/5 lần), STAMP · MASS V1–V3 (3 lần), STAMP · MASS V4 (1 lần; ở 2^{16} chỉ '
+         'm = 512). Đáp án Brute Force cho mọi cấu hình tới 2^{19} (1 lần, bf_ref_v4.m); 2^{20}: không xếp loại'],
         ['TN2', 'RW, seed 1', '2^{14}…2^{20}', '1.024', 'MOMP GPU, MPX GPU mọi n; MOMP tới 2^{19} (lần đo ở 2^{20} dừng khi hết 15 giờ); MPX tới 2^{18} (+1 lần ở 2^{19}); STOMP tới '
-                                                      '2^{17}; STAMP tới 2^{16}; Baseline GPU tới 2^{19}, Baseline CPU tới 2^{17} (1 lần)'],
-        ['TN3', 'RW, seed 1', '2^{16}', '128…2.048', 'MOMP, MOMP GPU, MPX, MPX GPU (3/5 lần); STOMP, Baseline GPU 1 lần; Baseline CPU '
-                                                   'ở m = 128 và 2.048; thêm thử dsr khởi đầu'],
-        ['TN4', 'RWN(σ), NOISE, SINE', '2^{16}', '1.024', 'MOMP, MOMP GPU, MPX (3/5 lần); STOMP, Baseline GPU 1 lần'],
+                                                      '2^{17}; STAMP tới 2^{16}; Brute Force tới 2^{19} (1 lần, phiên riêng)'],
+        ['TN3', 'RW, seed 1', '2^{16}', '128…2.048', 'MOMP, MOMP GPU, MPX, MPX GPU (3/5 lần); STOMP 1 lần; Brute Force 1 lần (phiên '
+                                                   'riêng); thêm thử dsr khởi đầu'],
+        ['TN4', 'RWN(σ), NOISE, SINE', '2^{16}', '1.024', 'MOMP, MOMP GPU, MPX (3/5 lần); STOMP 1 lần; Brute Force 1 lần (phiên riêng)'],
         ['TN5', 'Tổng hợp từ TN2, TN3, TN4, TN7', '–', '–', 'Không đo thêm'],
         ['TN6', 'RW, seed 1 (log của TN2)', '2^{16}, 2^{17}', '1.024', 'Log checkpoint của các lần đo TN2'],
-        ['TN7', '11 bộ ★', '2^{16}', '512', 'MOMP, MOMP GPU, MPX, MPX GPU (3/5 lần); STOMP 3 lần; STAMP, Baseline CPU, Baseline '
-                                           'GPU 1 lần'],
+        ['TN7', '11 bộ ★', '2^{16}', '512', 'MOMP, MOMP GPU, MPX, MPX GPU (3/5 lần); STOMP 3 lần; STAMP 1 lần; Brute Force 1 lần '
+                                           '(phiên riêng)'],
         ['EOG50', 'Ví dụ xuyên suốt', '2^{14}…2^{17}; 2^{16}', '512; 128…2.048', 'MOMP, MOMP GPU, MPX, MPX GPU (3/5 lần); STOMP 3 lần '
-                                                                                 '(theo m: 1 lần); STAMP tới 2^{16}; Baseline CPU 1 lần, '
-                                                                                 'Baseline GPU 3 lần (2^{17} và theo m: 1 lần)'],
+                                                                                 '(theo m: 1 lần); STAMP tới 2^{16}; Brute Force 1 lần '
+                                                                                 '(phiên riêng)'],
         ['TN8', 'EOG50, MIT-BIH 100; RW', '1.024…65.536; 650.000; 1,1·10⁶', '512',
          'Gia tăng (mọi mẫu); MOMP, MPX, STOMP tính lại cả tiền tố (3/5 lần); giao diện; cửa sổ trượt W = 10⁴, 10⁵ (W = 10⁶ quá hạn)'],
     ]
@@ -198,30 +212,33 @@ def sec51(c):
         'Khởi động: đầu mỗi phiên MATLAB, mỗi thuật toán (kể cả các bản GPU) chạy một lần trên một chuỗi nhỏ (n = 2^{13}) '
         'và bỏ kết quả, để loại thời gian nạp, biên dịch mã và khởi tạo GPU lần đầu.',
         'Lặp lại: mỗi cấu hình đo 3 lần, hoặc 5 lần nếu lần đầu dưới 10 giây; báo cáo trung vị kèm khoảng min–max. Các '
-        'cấu hình chạy rất lâu (STOMP ở TN3, TN4; STAMP ở TN7) đo ít lần hơn và được ghi rõ ở từng bảng.',
+        'cấu hình chạy rất lâu (STOMP ở TN3, TN4; STAMP ở TN7; STAMP · MASS V4 trên lưới chung) đo ít lần hơn và được ghi '
+        'rõ ở từng bảng. Đáp án Brute Force (bf_ref_v4.m) được tính một lần cho mỗi cấu hình trong một phiên riêng.',
         'Tái lập: dữ liệu tổng hợp sinh với seed cố định; bộ sinh số ngẫu nhiên của thuật toán đặt seed 21 (STAMP dùng '
         'thứ tự truy vấn ngẫu nhiên). Mỗi lần đo ghi ngay một dòng vào CSV và một file log riêng (checkpoint), nên khi bị '
         'ngắt, chạy lại sẽ tiếp tục từ lần đo kế tiếp (resume).',
         'Giới hạn thời gian: bộ điều phối run_v3.py chạy từng thực nghiệm trong một phiên MATLAB riêng và theo dõi lần đo '
         'đang chạy. Mỗi lần đo có một thời hạn bằng 6 lần thời gian dự kiến theo bậc n² (tối thiểu 15 phút, tối đa 1,5 '
-        'giờ); quá hạn (TIMEOUT), tràn bộ nhớ (OOM) hay lỗi GPU thì lần đo bị dừng, ghi vào run_status.csv, và thuật toán '
+        'giờ ở đợt đo chính và 4 giờ ở đợt đo bổ sung, vì một lần STAMP · MASS V4 mất hơn 1 giờ); quá hạn (TIMEOUT), tràn '
+        'bộ nhớ (OOM) hay lỗi GPU thì lần đo bị dừng, ghi vào run_status.csv, và thuật toán '
         'đó được bỏ qua ở mọi n lớn hơn của cùng dữ liệu. Mỗi thực nghiệm còn có một giới hạn riêng cho cả bước (ví dụ 6 '
         'giờ cho exp13_window), và tổng thời gian của toàn đợt đo giới hạn 15 giờ; bước nào chạm giới hạn được ghi '
-        'vào steps_done.csv (STEP_TIMEOUT hoặc BUDGET). Riêng TN8 được chạy lại một lần sau đợt đo chính, cùng máy và '
-        'cùng script (mục 5.9).',
+        'vào steps_done.csv (STEP_TIMEOUT hoặc BUDGET). TN8 được đo trong một phiên riêng sau đợt đo chính, cùng máy và '
+        'cùng script (mục 5.9). Lưới chung và đáp án Brute Force được đo trong một đợt bổ sung sau đó, cùng máy và '
+        f'cùng bộ điều phối ({supp_text()}).',
         'Thiết bị và bộ nhớ: mỗi lần đo ghi thiết bị thực sự đã chạy (CPU/GPU), thời gian theo pha của bản GPU (chuẩn bị, '
         'chép dữ liệu, tính, chép kết quả) và bộ nhớ GPU lớn nhất vào run_details.csv; bộ điều phối lấy mẫu RAM của tiến '
         'trình MATLAB (và tiến trình Python của GPU) mỗi 0,5 giây, ghi RAM đỉnh vào run_memory.csv. Các bản GPU chạy ở chế '
         'độ nghiêm ngặt: lỗi GPU được ghi lại chứ không âm thầm chuyển sang CPU.',
-        'Kiểm tra kết quả: mỗi lần đo lưu cặp (i, j) và khoảng cách; TN1 đối chiếu toàn bộ với Baseline vét cạn MASS v1 '
-        '(ở n = 2^{20}: vét cạn GPU theo đường chéo).',
+        'Kiểm tra kết quả: mỗi lần đo lưu cặp (i, j) và khoảng cách; TN1 đối chiếu toàn bộ với Brute Force (mục 4.3.4) ở '
+        'mọi n ≤ 2^{19}; ở n = 2^{20} không có đáp án Brute Force nên các lần chạy không được xếp loại.',
         'Ngoại suy: khi không đo thật được, thời gian được ước lượng theo mô hình độ phức tạp t = c·n² (STOMP, MPX) hoặc '
         't = c·n²·log₂n (STAMP), hệ số c ước lượng bằng bình phương tối thiểu trên thang log từ các điểm đo thật có ít '
         'nhất 3 lần đo. Mọi số ngoại suy được đánh dấu (*).',
     ]
     for k, s in enumerate(steps, 1):
         b.append(D.numbered(f'({k})', s))
-    b.append(D.body(f'{c.H("workflow")} tóm tắt quy trình này và đường đi của đáp án Baseline tới TN1.'))
+    b.append(D.body(f'{c.H("workflow")} tóm tắt quy trình này và đường đi của đáp án Brute Force tới TN1.'))
     b += c.figure('workflow', 'ch5_workflow.png', 'Quy trình đo của Chương 5: từ cấu hình máy tới bảng số liệu trong báo cáo.')
     b.append(D.body('Có một yếu tố có thể làm lệch phép so sánh: chương trình ghi log anytime qua hàm motifdemo.checkpoint '
                     '(mục 4.3.2), được gọi bên trong vòng lặp của cả bốn thuật toán. Để đo chi phí này, nhóm chạy mỗi thuật '

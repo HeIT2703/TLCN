@@ -1,7 +1,9 @@
 function make_figures_v3(resDir, figDir)
-%MAKE_FIGURES_V3 Các hình của đợt đo results_v3: thời gian theo n có Baseline và bản GPU, speedup trên dữ liệu
-%   thực tế, và diễn biến chi phí/bộ nhớ của chế độ cửa sổ trượt.
-%   Đọc v3_time.csv (python summarize_v3.py) và exp13_window_trace.csv; ghi PNG 300 dpi vào figDir.
+%MAKE_FIGURES_V3 Các hình của đợt đo results_v3: thời gian theo n có Brute Force và bản GPU, speedup trên dữ
+%   liệu thực tế, và diễn biến chi phí/bộ nhớ của chế độ cửa sổ trượt.
+%   Đọc v4_time.csv (python summarize_v4.py; thời gian Brute Force lấy từ bf_ref_v4.csv, một lần đo mỗi
+%   cấu hình; cấu hình đo lại bằng bf_recheck_n18.m dùng thời gian đo lại) và exp13_window_trace.csv; ghi
+%   PNG 300 dpi vào figDir.
 %   Chạy sau khi đợt đo kết thúc (không chạy song song với phép đo thời gian).
 here = fileparts(mfilename('fullpath'));
 if nargin < 1 || isempty(resDir), resDir = fullfile(fileparts(here), 'results_v3'); end
@@ -29,9 +31,8 @@ switch string(a)
     case "mpx_gpu_full",         s = {[0.45 0.45 0.45], '--', 'd', 'MPX GPU'};
     case "stomp",                s = {[0.10 0.55 0.25], '-',  '^', 'STOMP'};
     case "stamp",                s = {[0.12 0.35 0.75], '-',  's', 'STAMP'};
-    case "baseline_mass_v1",     s = {[0 0 0],          '-',  'x', 'Baseline CPU'};
-    case "baseline_mass_v1_gpu", s = {[0 0 0],          '--', 'x', 'Baseline GPU'};
-    case "diag_gpu",             s = {[0.55 0.35 0.10], ':',  '+', 'Vét cạn GPU (đường chéo)'};
+    case "brute_force",          s = {[0 0 0],          '-',  'x', 'Brute Force (1 lần đo)'};
+    case "diag_gpu",             s = {[0.55 0.35 0.10], ':',  '+', 'Quét đường chéo GPU'};
     otherwise,                   s = {[0 0 0], '-', 'none', char(a)};
 end
 end
@@ -46,10 +47,12 @@ close(f);
 end
 
 function figTimeN(resDir, figDir)
-V = readtable(fullfile(resDir, 'v3_time.csv'), 'TextType','string', 'Delimiter', ',');
+V = readtable(fullfile(resDir, 'v4_time.csv'), 'TextType','string', 'Delimiter', ',');
 V = V(V.experiment == "exp2", :);
+[~, iu] = unique(V.n); B = V(iu, :); B = B(~isnan(B.bf_time_s), :);       % Brute Force: một lần đo mỗi n
+B.algorithm(:) = "brute_force"; B.median_s = B.bf_time_s; V = [V; B];
 f = newFig(16, 12); ax = axes(f); hold(ax, 'on'); grid(ax, 'on'); box(ax, 'on');
-algs = ["baseline_mass_v1","baseline_mass_v1_gpu","stamp","stomp","mpx_full","mpx_gpu_full","momp_v9","momp_v9_gpu","diag_gpu"];
+algs = ["brute_force","stamp","stomp","mpx_full","mpx_gpu_full","momp_v9","momp_v9_gpu","diag_gpu"];
 h = gobjects(0); lab = strings(0);
 for a = algs
     r = sortrows(V(V.algorithm == a, :), 'n');
@@ -67,11 +70,12 @@ save(f, figDir, 'ch5_time_n_gpu');
 end
 
 function figReal(resDir, figDir)
-V = readtable(fullfile(resDir, 'v3_time.csv'), 'TextType','string', 'Delimiter', ',');
+V = readtable(fullfile(resDir, 'v4_time.csv'), 'TextType','string', 'Delimiter', ',');
 V = V(V.experiment == "exp7", :);
 ds = unique(V.dataset);
-pairs = {"baseline_mass_v1","momp_v9","MOMP / Baseline CPU"; "baseline_mass_v1_gpu","momp_v9_gpu", ...
-    "MOMP GPU / Baseline GPU"; "mpx_gpu_full","momp_v9_gpu","MOMP GPU / MPX GPU"};
+B = V(V.algorithm == "momp_v9", :); B.algorithm(:) = "brute_force"; B.median_s = B.bf_time_s; V = [V; B];
+pairs = {"brute_force","momp_v9","MOMP so với Brute Force (1 lần đo)"; "mpx_full","momp_v9", ...
+    "MOMP so với MPX"; "mpx_gpu_full","momp_v9_gpu","Tham khảo: MOMP GPU so với MPX GPU"};
 S = nan(numel(ds), size(pairs, 1));
 for i = 1:numel(ds)
     for k = 1:size(pairs, 1)
@@ -79,14 +83,14 @@ for i = 1:numel(ds)
         if ~isempty(a) && ~isempty(b), S(i,k) = a.median_s(1) / b.median_s(1); end
     end
 end
-f = newFig(16, 8.5); ax = axes(f);
+f = newFig(16, 9.5); ax = axes(f);
 bh = bar(ax, categorical(ds, ds), S, 'grouped');
 cols = [0 0 0; 0.55 0.55 0.55; 0.80 0.10 0.15];
 for k = 1:numel(bh), bh(k).FaceColor = cols(k,:); end
 set(ax, 'YScale', 'log'); grid(ax, 'on'); yline(ax, 1, 'k-');
 ylim(ax, [10^floor(log10(min(S(:), [], 'omitnan'))), 10^ceil(log10(max(S(:), [], 'omitnan')))]);
 ylabel(ax, 'Speedup (lần, thang log)');
-legend(ax, string(pairs(:,3)), 'Location', 'northoutside', 'NumColumns', 3);
+legend(ax, string(pairs(:,3)), 'Location', 'northoutside', 'NumColumns', 2);
 save(f, figDir, 'ch5_real_v3');
 end
 

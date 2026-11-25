@@ -465,3 +465,57 @@ python -I check_report.py
 - `output/results_v3_dry/` và `output/dryrun_console.log` là của lần chạy thử bộ điều phối
   (giả lập quá hạn); có thể xóa hoặc chuyển vào `review_output/`.
 - `output/report/New Text Document.txt` là file của Huy, nhóm không động vào.
+
+## 14. Viết lại Chương 4–5 với Brute Force làm chuẩn duy nhất (24–25/11/2026)
+
+Theo kế hoạch Huy duyệt ("Duyệt theo khuyến nghị"): Brute Force là chuẩn đối chiếu duy nhất (giao diện
+và báo cáo); thuật toán so sánh gồm Brute Force, MOMP v9, STAMP (MASS V1–V4) và STOMP; MPX chỉ là bước
+bên trong MOMP và là mốc kiểm soát; GPU, streaming, MOMP v2–v6 viết ngắn.
+
+**Số liệu mới** (cùng thư mục `results_v3/`; bằng chứng ở `review_output/2026-11-24/brute_force/` và
+`review_output/2026-11-25/brute_force_batch/`)
+- `bf_ref_v4.csv`: đáp án Brute Force cho 40 cấu hình (n từ 2^14 tới 2^19), một lần đo mỗi cấu hình.
+  Ở 2^20 cần khoảng 8,5 GiB RAM nên không chạy; 7 lần chạy GPU ở 2^20 "không xếp loại".
+- `exp14_grid.csv` (lưới chung): RW và EOG50, n ∈ {2^15, 2^16}, m ∈ {128, 512, 1024}; Brute Force, MOMP,
+  MPX, STOMP, STAMP · MASS V1–V4 cùng một phiên. STAMP · V4 chỉ 1 lần đo (ở 2^16 chỉ m = 512) vì một
+  lần mất hơn 1 giờ. `exp0_mass_grid.csv`: bốn bản MASS so với distance profile theo định nghĩa.
+- Kết quả chính xác: 1.162/1.162 lần chạy MATCH (0 TIE, 0 MISMATCH) trên 40 cấu hình (Bảng 43).
+- Lưới chung: MOMP nhanh hơn Brute Force 1,02× – 12,5× và nhanh nhất (không tính MPX) ở 12/12 cấu
+  hình; mọi bản STAMP chậm hơn Brute Force (0,00× – 0,50×); STOMP 0,52× ở m = 128 tới 2,12× ở m = 1024.
+- MOMP chậm hơn MPX ở 4/12 cấu hình lưới (EOG50 2^15 m128: 0,93×; RW 2^15 m128: 0,65×; RW 2^15 m512:
+  0,77×; RW 2^16 m128: 0,68×). Khoảng "MOMP so với MPX" ở 5.10–5.11 vẫn là 0,68× – 6,42× vì chỉ tính
+  n ≥ 2^16 (quy tắc kết luận ở n lớn); điểm 0,65× ở n = 2^15 được ghi riêng là tương đối.
+
+**Điểm phải nói đúng khi bảo vệ**
+- Vì sao Brute Force nhanh hơn STAMP? Brute Force viết dưới dạng nhân ma trận theo khối (d² = 2m − 2⟨z_i,
+  z_j⟩), MATLAB giao cho BLAS (lệnh vector, nhiều luồng, ước tính 60–137 GFLOP/s), còn STAMP gọi MASS
+  từng truy vấn một (FFT, vòng lặp MATLAB). Về số phép tính, Brute Force vẫn nhiều nhất; thứ hạng thời
+  gian này là của cài đặt MATLAB, không suy ra cho ngôn ngữ khác (đã ghi ở Hạn chế).
+- Thời gian Brute Force tăng theo m (O(n²·m)), STOMP/STAMP thì không, nên STOMP chậm hơn Brute Force ở
+  m = 128 nhưng nhanh hơn ở m = 1024.
+- Speedup so với Brute Force có hai loại: trên lưới chung là so sánh có kiểm soát (cùng phiên, 3/5 lần);
+  ở các mục khác lấy từ `bf_ref_v4` (1 lần, phiên riêng) nên chỉ để tham khảo.
+- Brute Force RW m = 1024 ở n = 2^18: lần đo đầu 2.143,0 s (tăng 8,5 lần so với 2^17, lệch bậc n²). Đo
+  lại 25/11 (`bf_recheck_n18.m`, phiên riêng): 1.135,9 s, cùng cặp (lần đầu không đại diện, chưa rõ nguyên
+  nhân); tăng 4,50 lần ở cả hai bước 2^17 →
+  2^18 → 2^19. `bf_ref_v4.csv` giữ nguyên số đầu. Theo yêu cầu của Huy, báo cáo KHÔNG kể lần đo lỗi: Bảng 20,
+  Bảng 47, Hình 77 dùng số đo lại (`summarize_v4.py` thay thời gian, kiểm tra cùng cặp). Tương tự, câu kể phiên
+  TN8 đầu chậm ở mục 5.1.5 và 5.9 đã bỏ (chỉ ghi TN8 đo trong phiên riêng, khớp TN7). Nếu bị hỏi, số lần đầu
+  nằm ở `bf_ref_v4.csv` và `review_output/2026-11-24/exp10_rerun/`.
+- Cửa sổ trượt: 4/4 mốc kiểm tra khớp Brute Force chạy trên đúng các mẫu của cửa sổ
+  (`exp13_window_bfcheck.m`, `exp13_window_check_bf.csv`).
+
+**Hệ thống**
+- Batch của MOMP Lab từng lỗi khi chạy Brute Force (file `brute_force_ui.m` không có trong
+  `SOURCES.json`). Sửa bằng hàm `ui/+motifdemo/sourceSHA256.m` (tự tính SHA-256 khi file không có trong
+  manifest); `SOURCES.json` không đổi. Có kiểm thử riêng; bộ kiểm thử 70/70, smoke 2/2.
+- Giao diện hiện "Brute Force" thay cho "BRUTEFORCE"; nhãn Batch ngắn lại; cột tên thuật toán rộng hơn.
+
+**Báo cáo**
+- `check_report.py` có thêm cổng chặn chữ cũ (baseline, massSearch, v3_accuracy, …). KẾT QUẢ: ĐẠT.
+- Hình 53–88, Bảng 7–60, Đoạn mã 1–21; PDF xuất bằng Word: 239 trang.
+- Bảng tổng hợp so sánh: Bảng 44 (khớp Top-1 + thời gian trên lưới 2 bộ dữ liệu × 2 n × 3 m, trang 195) và
+  Bảng 45 (speedup so với Brute Force, trang 196), mục 5.2.2. Bảng 59 (trang 226) là tổng hợp câu trả lời Q1–Q8.
+
+**Còn lại**
+- Chưa commit (đợi Huy bảo; commit thẳng lên `main`).

@@ -32,15 +32,15 @@ def sec47(c):
                 'tự động bằng script capture_ui.m (hàm exportapp của MATLAB) trên ví dụ xuyên suốt EOG50; kết quả của lần '
                 'chạy dùng để chụp được ghi vào results_v3/ui_capture.csv.'),
          D.heading3('4.7.1. Bố cục và chức năng chính.'),
-         D.body(f'{c.H("ui_main")} là màn hình chính sau khi chạy Baseline và ba thuật toán ở chế độ "Batch thuật toán" trên '
+         D.body(f'{c.H("ui_main")} là màn hình chính sau khi chạy Brute Force và ba thuật toán ở chế độ "Batch thuật toán" trên '
                 f'{X.integer(r0["n"])} mẫu đầu của bộ ★ EOG one hour 50 Hz, m = {r0["m"]}.')]
     b += c.figure('ui_main', 'ui_main.png',
-                  'Màn hình chính của MOMP Lab sau khi chạy Baseline, MOMP, STAMP, STOMP trên EOG50.', width_cm=15.5)
+                  'Màn hình chính của MOMP Lab sau khi chạy Brute Force, MOMP, STAMP, STOMP trên EOG50.', width_cm=15.5)
     b.append(D.body('Hàng trên cùng chứa các lựa chọn: bộ dữ liệu (các bộ ★ được đánh dấu sao và in đậm), độ dài m, chế độ '
                     'chạy (Chạy đơn, Batch thuật toán, Batch phiên bản), thuật toán và bản mã, nút Chạy và Dừng tính. Hàng '
                     'thứ hai chọn biến, kênh, điểm bắt đầu và số mẫu n, seed, số lần lặp, kèm dòng thông tin đoạn dữ liệu. '
-                    'Ở chế độ Batch thuật toán, mỗi thuật toán có một ô chọn bản mã riêng (bản CPU hoặc GPU), và Baseline '
-                    'luôn được chọn, chạy đầu tiên (mục 4.7.6). Biểu đồ lớn là chuỗi thời gian '
+                    'Ở chế độ Batch thuật toán, mỗi thuật toán có một ô chọn bản mã riêng (ví dụ STAMP chọn được MASS V1–V4, '
+                    'MOMP chọn được bản CPU hoặc GPU), và Brute Force luôn được chọn, chạy đầu tiên (mục 4.7.6). Biểu đồ lớn là chuỗi thời gian '
                     'với vùng motif được tô nền và nhãn vị trí; dải bản đồ toàn chuỗi bên dưới cho biết đoạn đang xem và vị '
                     'trí của A, B; các nút "Tới A", "Tới B", "Xem A+B" di chuyển nhanh tới motif. Phía dưới là một thẻ kết quả '
                     'cho mỗi thuật toán, gồm vị trí của A, B, ô chồng A/B sau chuẩn hóa Z, khoảng cách d_{z}, hệ số tương quan '
@@ -50,12 +50,12 @@ def sec47(c):
     b.append(D.body(f'Chế độ xem "Bảng vị trí & thời gian" ({c.H("ui_table")}) liệt kê cho từng thuật toán: vị trí đầu – cuối '
                     'của A và B theo chỉ số trong file, khoảng cách giữa hai vị trí, thời điểm t_{A}, t_{B} (chỉ khi tệp mô tả '
                     'dữ liệu có tần số lấy mẫu), khoảng cách d_{z}, hệ số tương quan r, thời gian chạy, và hai cột đối chiếu '
-                    'với Baseline: khớp cặp và speedup (mục 4.7.6).'))
+                    'với Brute Force: khớp cặp và speedup (mục 4.7.6).'))
     b += c.figure('ui_table', 'ui_table.png', 'Bảng vị trí và thời gian của cặp motif theo từng thuật toán trên MOMP Lab (EOG50).',
                   width_cm=15.5)
     gap = r0['motif_j'] - r0['motif_i']
     txt = ('Trong lần chạy này, '
-           + (f'cả {len(bt)} dòng (Baseline và ba thuật toán) trả về cùng cặp A = {X.integer(r0["motif_i"])}, B = '
+           + (f'cả {len(bt)} dòng (Brute Force và ba thuật toán) trả về cùng cặp A = {X.integer(r0["motif_i"])}, B = '
               f'{X.integer(r0["motif_j"])} (cách nhau '
               f'{X.integer(gap)} mẫu) với cùng d_{{z}} = {X.num(r0["distance"], 4)} và r = {X.num(r0["correlation"], 5)} – cách '
               'trình bày trực quan của kết quả kiểm chứng ở mục 4.5.3. ' if same else
@@ -63,7 +63,7 @@ def sec47(c):
     txt += ('Vì SOURCES.json không ghi tần số lấy mẫu của EOG50, cột t_{A}, t_{B} trên giao diện để trống: chương trình không '
             'tự suy ra tần số từ tên tệp. Theo quy ước 50 Hz của báo cáo, A bắt đầu ở giây '
             f'{X.num((r0["motif_i"] - 1) / fs, 2)} và B ở giây {X.num((r0["motif_j"] - 1) / fs, 2)}. Thời gian chạy hiển '
-            f'thị là của một lần chạy đơn lẻ (Baseline {X.num(tm.get("BASELINE", float("nan")), 2)} s, MOMP '
+            f'thị là của một lần chạy đơn lẻ (Brute Force {X.num(tm["BRUTEFORCE"], 2)} s, MOMP '
             f'{X.num(tm["MOMP"], 2)} s, STAMP {X.num(tm["STAMP"], 2)} s, STOMP {X.num(tm["STOMP"], 2)} s) và chỉ để minh họa; số liệu so sánh của báo cáo là các phép đo có lặp lại ở '
             f'Chương 5. Nhấn nút Chi tiết trên thẻ mở cửa sổ riêng của từng thuật toán ({c.H("ui_detail")}).')
     b.append(D.body(txt))
@@ -181,13 +181,13 @@ def sec474(c):
     b.append(D.body('Ở chế độ gia tăng, giao diện tự đưa mỗi mẫu vừa đến vào bộ máy trong cùng vòng hẹn giờ dùng để vẽ, '
                     'nên không cần tiến trình phụ, file trung gian hay bước đọc nhật ký; chế độ worker dùng để kiểm '
                     f'chứng chéo. Bộ kiểm thử ui/tests/testIncrementalMotif.m ({npass}/{len(T)} kiểm thử đạt, kết quả ghi ở '
-                    'results_v3/test_incremental.csv) kiểm tra: (1) sau mỗi mẫu, motif khớp đáp án vét cạn của tiền tố; (2) nạp '
-                    'từng mẫu hay nạp theo khối cho cùng kết quả; (3) Matrix Profile duy trì gia tăng khớp MP vét cạn; (4) '
+                    'results_v3/test_incremental.csv) kiểm tra: (1) sau mỗi mẫu, motif khớp đáp án Brute Force của tiền tố; (2) nạp '
+                    'từng mẫu hay nạp theo khối cho cùng kết quả; (3) Matrix Profile duy trì gia tăng khớp MP tính theo định nghĩa; (4) '
                     'đoạn hằng, tính lại rất thường xuyên và chuỗi có mức nền 10⁶ không làm sai kết quả – chuỗi thử có một '
                     'cặp hình bậc thang với d = 0 đúng, và tại đó căn bậc hai trong d = √(2m(1 − r)) khuếch đại sai số làm '
                     'tròn (sai lệch δ của r cho sai lệch cỡ √(2mδ) của d), nên phép kiểm tra so sánh cặp và d² thay vì d; (5) kết '
                     'quả trên chuỗi '
                     '3.000 điểm trùng STOMP; (6) dữ liệu không hữu hạn và vượt dung lượng bị từ chối; (7) chạy thật giao diện '
-                    'ở chế độ gia tăng: không tạo tiến trình phụ hay thư mục tạm, mọi kết quả công bố đúng bằng đáp án vét '
-                    'cạn của tiền tố tương ứng. Hiệu năng và độ chính xác trên dữ liệu thực được đo ở mục 5.9.'))
+                    'ở chế độ gia tăng: không tạo tiến trình phụ hay thư mục tạm, mọi kết quả công bố đúng bằng đáp án Brute '
+                    'Force của tiền tố tương ứng. Hiệu năng và độ chính xác trên dữ liệu thực được đo ở mục 5.9.'))
     return b

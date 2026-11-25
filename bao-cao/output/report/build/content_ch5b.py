@@ -35,6 +35,41 @@ def all_momp_rows():
     return out
 
 
+LARGE_N = 2 ** 16      # kết luận tốc độ chỉ dùng n ≥ 2^16 (mục 5.1.4); n nhỏ hơn chỉ tương đối
+
+
+def ckey(r):
+    """Khóa cấu hình (dữ liệu, seed, tham số, n, m) – cùng khóa với cột "Số cấu hình" của Bảng 43."""
+    norm = lambda v: 'nan' if isinstance(v, float) and v != v else str(v)
+    return (r['dataset'], norm(r['seed']), norm(r['param']), r['n'], r['m'])
+
+
+def grid_pairs():
+    """Các cặp (MOMP, thuật toán khác) trên lưới chung, cùng cấu hình (summary_exp14_grid.csv)."""
+    G = X.rows('summary_exp14_grid.csv')
+    t = {ckey(r) + (r['algorithm'],): r['median_s'] for r in G}
+    keys = sorted({ckey(r) for r in G})
+    out = [dict({k2: t.get(k + (k2,)) for k2 in ('momp_v9', 'mpx_full', 'stomp')}, key=k, n=k[3]) for k in keys]
+    assert all(g['momp_v9'] and g['mpx_full'] and g['stomp'] for g in out), 'lưới chung thiếu MOMP/MPX/STOMP'
+    return out
+
+
+def mpx_ratios():
+    """(n, t_MPX/t_MOMP) trên mọi cấu hình đo thật: TN2–TN4, TN7, EOG50 và lưới chung."""
+    R = all_momp_rows()
+    out = [(r['n'], r['speedup_vs_mpx']) for r in R if not X.isnan(r['speedup_vs_mpx']) and r['mpx_extrapolated'] == 0]
+    out += [(g['n'], g['mpx_full'] / g['momp_v9']) for g in grid_pairs()]
+    return out
+
+
+def mpx_range():
+    """Khoảng t_MPX/t_MOMP ở n ≥ LARGE_N, và giá trị nhỏ nhất ở n nhỏ hơn (chỉ tương đối)."""
+    v = mpx_ratios()
+    big = [s for n, s in v if n >= LARGE_N]
+    small = [s for n, s in v if n < LARGE_N]
+    return min(big), max(big), (min(small) if small else None)
+
+
 # =====================================================================
 def sec56(c):
     K = X.rows('exp5_cost_model.csv')
@@ -323,11 +358,11 @@ def sec59(c):
     R = all_momp_rows()
     mo2 = sorted(X.select(S2, algorithm='momp_v9'), key=lambda r: r['n'])
     rmax = mo2[-1]
-    with_stomp = [r for r in R if not X.isnan(r['speedup_vs_stomp']) and r['stomp_extrapolated'] == 0]
-    st_all = all(r['speedup_vs_stomp'] > 1 for r in with_stomp)
-    sp_mpx = [r['speedup_vs_mpx'] for r in R if not X.isnan(r['speedup_vs_mpx']) and r['mpx_extrapolated'] == 0]
-    worst = min(sp_mpx)
-    best = max(sp_mpx)
+    st_pts = [(ckey(r), r['speedup_vs_stomp']) for r in R if not X.isnan(r['speedup_vs_stomp']) and r['stomp_extrapolated'] == 0]
+    st_pts += [(g['key'], g['stomp'] / g['momp_v9']) for g in grid_pairs()]
+    st_all = all(s > 1 for _, s in st_pts)
+    n_st = len({k for k, _ in st_pts})
+    worst, best, small_min = mpx_range()
     mo3 = [r for r in X.select(S3, algorithm='momp_v9')]
     slow_m = sorted(r['m'] for r in mo3 if r['speedup_vs_mpx'] < 1)
     nz = pick(S4, 'momp_v9', dataset='NOISE', param=NAN)
@@ -337,14 +372,18 @@ def sec59(c):
     b = [D.heading2('5.10. Thảo luận.'),
          D.heading3('5.10.1. Tổng hợp kết quả so sánh.'),
          D.body(f'{c.B("summary")} tóm tắt câu trả lời cho tám câu hỏi thực nghiệm; mọi ô đều lấy từ các bảng ở mục 5.2 – 5.9.')]
-    AC = [r for r in X.rows('v3_accuracy.csv') if r['algorithm'] != r['reference'] and r['algorithm'] != 'baseline_mass_v1_gpu']
+    AC = [r for r in X.rows('v4_accuracy.csv') if r['ref'] == 'bf']
     n_runs = sum(r['runs'] for r in AC)
     n_ok = sum(r['match'] + r['tie'] for r in AC)
     ok_all = n_ok == n_runs
+    GR = X.rows('summary_exp14_grid.csv')
+    g_mo = [r['speedup_vs_bf'] for r in GR if r['algorithm'] == 'momp_v9']
+    g_st = [r['speedup_vs_bf'] for r in GR if r['algorithm'] in ('stamp', 'mass_v2', 'mass_v3', 'mass_v4')]
     rows = [
-        ['Q1. Chính xác?', ('Có. ' if ok_all else 'Chưa hoàn toàn. ') +
-         f'{X.integer(n_ok)}/{X.integer(n_runs)} lần chạy trả về đúng cặp của Baseline hoặc cặp đồng hạng (MATCH/TIE); lbMP '
-         'không vượt MP ở vị trí nào đã kiểm tra.'],
+        ['Q1. Chính xác? So với Brute Force?', ('Có. ' if ok_all else 'Chưa hoàn toàn. ') +
+         f'{X.integer(n_ok)}/{X.integer(n_runs)} lần chạy trả về đúng cặp Top-1 của Brute Force (MATCH/TIE); lbMP không vượt '
+         f'MP ở vị trí nào đã kiểm tra. Lưới chung: MOMP nhanh hơn Brute Force {X.times(min(g_mo))} – {X.times(max(g_mo))}; mọi '
+         f'bản STAMP chậm hơn Brute Force ({X.times(min(g_st))} – {X.times(max(g_st))}).'],
         ['Q2. Theo n?', f'Random walk, n = {X.pow2(rmax["n"])}: {sp(rmax, "stomp")} so với STOMP, {sp(rmax, "stamp")} so với '
                         f'STAMP, {sp(rmax, "mpx")} so với MPX.' + q2_v3() + eog_q2()],
         ['Q3. Theo m?', (f'Random walk: MOMP chậm hơn MPX khi m ∈ {{{"; ".join(X.integer(m) for m in slow_m)}}}; ' if slow_m else
@@ -363,12 +402,15 @@ def sec59(c):
     b += c.table('summary', 'Tổng hợp câu trả lời cho các câu hỏi thực nghiệm.', ['Câu hỏi', 'Kết quả'], rows, [2300, 6700],
                  sz=20, align=['left', 'left'])
     txt = ('Nhìn chung, MOMP trong chương trình của nhóm luôn cho đáp án đúng'
-           + (f' và nhanh hơn STOMP trên mọi cấu hình có đo STOMP ({len(with_stomp)} cấu hình của TN2–TN4, TN7 và ví dụ EOG50). '
-              if st_all else '. '))
+           + (f' và nhanh hơn STOMP trên mọi cấu hình có đo STOMP ({n_st} cấu hình (dữ liệu, n, m) khác nhau của lưới chung, '
+              'TN2–TN4, TN7 và ví dụ EOG50). ' if st_all else '. '))
     txt += ('Tuy vậy cần tách bạch hai nguồn của tốc độ: phần do MPX – thuật toán MP nhanh hơn STOMP ngay cả khi không cắt '
             'tỉa – và phần do cắt tỉa, đo bằng t_{MPX}/t_{MOMP}. Phần thứ hai mới là đóng góp riêng của MOMP; trên mọi cấu '
-            f'hình đo thật, nó nằm trong khoảng {X.times(worst)} – {X.times(best)}.')
+            f'hình đo thật với n ≥ 2^{{16}}, nó nằm trong khoảng {X.times(worst)} – {X.times(best)}'
+            + (f' (ở n ≤ 2^{{15}} – chỉ mang tính tương đối, mục 5.1.4 – thấp nhất {X.times(small_min)}).'
+               if small_min is not None and small_min < worst else '.'))
     b.append(D.body(txt))
+    b += momp_verdict(c, worst, best, rmax)
 
     # ---- 5.10.2 so sánh với bài báo ----
     b.append(D.heading3('5.10.2. So sánh với kết quả của bài báo gốc.'))
@@ -387,8 +429,8 @@ def sec59(c):
         txt += (f'Ví dụ trên CINC, với đoạn đầu 2^{{16}} mẫu, nhóm đo được p = {X.pct(cinc["prune_rate"], 1)} và speedup '
                 f'{sp(cinc, "mpx")} so với MPX, {sp(cinc, "stomp")} so với STOMP. ')
     if worst < 1:
-        txt += (f'Khác với bài báo, nhóm có quan sát thấy MOMP chậm hơn thuật toán MP nó sử dụng (chậm nhất {X.times(worst)}, tức '
-                f'chậm hơn {X.num(1 / worst, 1)} lần). ')
+        txt += (f'Khác với bài báo, nhóm có quan sát thấy MOMP chậm hơn thuật toán MP nó sử dụng (chậm nhất {X.times(worst)} ở '
+                f'n ≥ 2^{{16}}, tức chậm hơn {X.num(1 / worst, 1)} lần). ')
     txt += 'Nhóm xác định các nguyên nhân chính của khác biệt:'
     b.append(D.body(txt))
     # Khoảng tỷ lệ cắt tỉa của MOMP trên random walk (TN2) ở hai vùng n, đọc từ summary_exp2_n.csv.
@@ -443,24 +485,23 @@ def sec59(c):
 
 
 def sec510(c):
-    R = all_momp_rows()
-    sp_mpx = [r['speedup_vs_mpx'] for r in R if not X.isnan(r['speedup_vs_mpx']) and r['mpx_extrapolated'] == 0]
+    lo, hi, _ = mpx_range()
     return [D.heading2('5.11. Tiểu kết chương 5.'),
             D.body('Chương 5 đã đánh giá MOMP qua tám thực nghiệm với quy trình đo cố định (khởi động, trung vị của 3 hoặc 5 '
-                   'lần, seed cố định, đối chiếu từng lần chạy với Baseline vét cạn – vét cạn GPU theo đường chéo ở n = 2^{20} – '
-                   'theo MATCH/TIE/MISMATCH, giới hạn thời gian từng lần đo, ngoại suy có đánh '
-                   'dấu), trên random walk, 11 bộ dữ liệu thực tế và ví dụ xuyên suốt EOG50. Kết quả khẳng định MOMP là thuật '
+                   'lần, seed cố định, đối chiếu từng lần chạy với Brute Force theo MATCH/TIE/MISMATCH, giới hạn thời gian từng '
+                   'lần đo, ngoại suy có đánh dấu), trên random walk, 11 bộ dữ liệu thực tế, ví dụ xuyên suốt EOG50 và một lưới '
+                   'chung so sánh mọi thuật toán trong cùng điều kiện. ' + grid_summary() + 'Kết quả khẳng định MOMP là thuật '
                    'toán chính xác và có tính anytime, đồng thời lượng hóa các yếu tố quyết định tốc độ: tỷ lệ cắt tỉa ở mức '
                    '2-to-1, độ dài chuỗi n, độ dài motif m và mức độ nổi bật của motif trong dữ liệu. Phần lợi ích riêng của cơ '
-                   f'chế cắt tỉa, đo so với MPX, nằm trong khoảng {X.times(min(sp_mpx))} – {X.times(max(sp_mpx))} tùy cấu hình. '
+                   f'chế cắt tỉa, đo so với MPX ở n ≥ 2^{{16}}, nằm trong khoảng {X.times(lo)} – {X.times(hi)} tùy cấu hình. '
                    'Các mức tăng tốc rất lớn mà bài báo báo cáo không được tái lập ở quy mô và môi trường của nhóm, với các '
                    'nguyên nhân đã được phân tích ở mục 5.10.2. ' + gpu_summary() + stream_summary()),
             ]
 
 
 def gpu_summary():
-    """Câu tóm tắt về bản GPU cho tiểu kết Chương 5 (v3_time.csv)."""
-    V = X.rows('v3_time.csv')
+    """Câu tóm tắt về bản GPU cho tiểu kết Chương 5 (v4_time.csv)."""
+    V = X.rows('v4_time.csv')
     e2 = [r for r in V if r['experiment'] == 'exp2']
     nmax = max((r['n'] for r in e2 if r['algorithm'] == 'momp_v9'), default=None)
     mc = next((r['median_s'] for r in e2 if r['algorithm'] == 'momp_v9' and r['n'] == nmax), None)
@@ -500,7 +541,7 @@ def stream_summary():
     if not ratios:
         return ''
     return ('Ở chế độ dữ liệu dòng, bộ máy gia tăng của nhóm ' + ('cho kết quả chính xác như cách tính lại cả tiền tố'
-            if ok else 'có điểm kiểm tra lệch đáp án vét cạn') +
+            if ok else 'có điểm kiểm tra lệch đáp án Brute Force') +
             f'; tại n = {X.integer(big)}, chi phí cho mỗi mẫu mới nhỏ hơn một lượt tính lại cả tiền tố bằng thuật toán nhanh nhất trong MOMP, MPX, STOMP khoảng '
             f'{X.num(min(ratios), 0)} – {X.num(max(ratios), 0)} lần' +
             (' đo trong cùng phiên TN8, và vẫn khoảng hàng nghìn lần khi dùng thời gian tính lại của TN7' if slow_tn8() else '') +
@@ -509,7 +550,7 @@ def stream_summary():
 
 def slow_tn8():
     """True khi lượt tính lại MPX của TN8 chậm hơn cùng cấu hình ở TN7 quá 30 %."""
-    V = [r for r in X.rows('v3_time.csv') if r['experiment'] == 'exp7' and r['algorithm'] == 'mpx_full' and r['m'] == 512]
+    V = [r for r in X.rows('v4_time.csv') if r['experiment'] == 'exp7' and r['algorithm'] == 'mpx_full' and r['m'] == 512]
     R = [r for r in X.rows('exp10_recompute.csv') if r['algorithm'] == 'mpx_full']
     ks = []
     for r7 in V:
@@ -543,24 +584,26 @@ def eog_q3():
 
 
 def q2_v3():
-    """Phần Baseline/GPU của câu trả lời Q2 (random walk, m = 1.024)."""
-    V = [r for r in X.rows('v3_time.csv') if r['experiment'] == 'exp2']
+    """Phần Brute Force/GPU (tham khảo) của câu trả lời Q2 (random walk, m = 1.024)."""
+    V = [r for r in X.rows('v4_time.csv') if r['experiment'] == 'exp2']
 
     def t(a, n):
         return next((r['median_s'] for r in V if r['algorithm'] == a and r['n'] == n), None)
-    nb = max((r['n'] for r in V if r['algorithm'] == 'baseline_mass_v1' and t('momp_v9', r['n'])), default=None)
+    mo = [r for r in V if r['algorithm'] == 'momp_v9' and isinstance(r['speedup_vs_bf'], float) and r['speedup_vs_bf'] > 0]
+    nb = max(mo, key=lambda r: r['n']) if mo else None
     ng = max((r['n'] for r in V if r['algorithm'] == 'momp_v9_gpu' and t('momp_v9', r['n'])), default=None)
     out = ''
     if nb:
-        out += f' So với Baseline CPU: {X.times(t("baseline_mass_v1", nb) / t("momp_v9", nb))} ở n = {X.pow2(nb)}.'
+        out += (f' Tham khảo Brute Force (một lần đo): MOMP nhanh hơn {X.times(nb["speedup_vs_bf"])} ở n = '
+                f'{X.pow2(nb["n"])}.')
     if ng:
         out += f' Tham khảo GPU: MOMP GPU nhanh hơn MOMP CPU {X.times(t("momp_v9", ng) / t("momp_v9_gpu", ng))} ở n = {X.pow2(ng)}.'
     return out
 
 
 def q7_v3():
-    """Phần Baseline/GPU của câu trả lời Q7 (trung bình nhân trên các bộ ★)."""
-    V = [r for r in X.rows('v3_time.csv') if r['experiment'] == 'exp7']
+    """Phần Brute Force/GPU (tham khảo) của câu trả lời Q7 (trung bình nhân trên các bộ ★)."""
+    V = [r for r in X.rows('v4_time.csv') if r['experiment'] == 'exp7']
 
     def gm(a, b):
         xs = []
@@ -571,9 +614,9 @@ def q7_v3():
                 xs.append(ta / tb)
         return X.geomean(xs)
     xg = gm("mpx_gpu_full", "momp_v9_gpu")
-    return (f', {X.times(gm("baseline_mass_v1", "momp_v9"))} so với Baseline CPU. Tham khảo GPU: MOMP GPU nhanh hơn Baseline GPU '
-            f'{X.times(gm("baseline_mass_v1_gpu", "momp_v9_gpu"))}, ' +
-            (f'nhưng chậm hơn MPX GPU (tỷ số {X.times(xg)})' if xg < 1 else f'và MPX GPU {X.times(xg)}'))
+    bf = X.geomean([r['speedup_vs_bf'] for r in V if r['algorithm'] == 'momp_v9' and isinstance(r['speedup_vs_bf'], float)])
+    return (f'; tham khảo: {X.times(bf)} so với Brute Force (một lần đo); MOMP GPU ' +
+            (f'chậm hơn MPX GPU (tỷ số {X.times(xg)})' if xg < 1 else f'nhanh hơn MPX GPU {X.times(xg)}'))
 
 
 def q8_text():
@@ -592,5 +635,48 @@ def q8_text():
                '; '.join(f'W = {X.integer(r["window"])}: {X.num(r["per_sample_median_ms"], 3)} ms/mẫu' for r in
                          sorted(W, key=lambda r: r['window'])) +
                ('' if any(r['window'] >= 10 ** 6 for r in W) else '; W = 1.000.000: quá hạn') + '.')
-    return (f'Gia tăng chính xác ({"khớp" if ok else "chưa khớp hoàn toàn"} đáp án vét cạn ở mọi điểm kiểm tra); tại n = '
+    return (f'Gia tăng chính xác ({"khớp" if ok else "chưa khớp hoàn toàn"} đáp án Brute Force ở mọi điểm kiểm tra); tại n = '
             f'{X.integer(big)}: ' + '; '.join(parts) + '.' + win)
+
+
+def grid_summary():
+    """Câu tóm tắt lưới chung cho tiểu kết Chương 5 (summary_exp14_grid.csv)."""
+    G = X.rows('summary_exp14_grid.csv')
+    mo = [r['speedup_vs_bf'] for r in G if r['algorithm'] == 'momp_v9']
+    st = [r['speedup_vs_bf'] for r in G if r['algorithm'] == 'stomp']
+    sa = [r['speedup_vs_bf'] for r in G if r['algorithm'] in ('stamp', 'mass_v2', 'mass_v3', 'mass_v4')]
+    ok = all(r['mismatch'] == 0 for r in G)
+    return ((f'Trên lưới chung, mọi thuật toán {"đều " if ok else ""}trả về đúng cặp Top-1 của Brute Force; so với Brute Force '
+             f'đo cùng phiên, MOMP nhanh hơn {X.times(min(mo))} – {X.times(max(mo))}, STOMP từ {X.times(min(st))} tới '
+             f'{X.times(max(st))} tùy m, còn mọi bản STAMP chậm hơn ({X.times(min(sa))} – {X.times(max(sa))}). '))
+
+
+def momp_verdict(c, worst, best, rmax):
+    """Kết luận tổng hợp về MOMP (mục 5.10.1): mọi số đọc từ các bảng của mục 5.2 – 5.9."""
+    G = X.rows('summary_exp14_grid.csv')
+    mo = [r for r in G if r['algorithm'] == 'momp_v9']
+    V = [r for r in X.rows('v4_time.csv') if r['experiment'] == 'exp2' and r['algorithm'] == 'momp_v9'
+         and isinstance(r['speedup_vs_bf'], float) and r['speedup_vs_bf'] > 0]
+    big = max(V, key=lambda r: r['n']) if V else None
+    K = [r for r in X.rows('exp5_cost_model.csv') if r['mpx_extrapolated'] == 0 and not X.isnan(r['speedup_vs_mpx'])]
+    pmax = max(r['prune_rate_2to1'] for r in K)
+    b = [D.body('**Kết luận tổng hợp về MOMP.** Gộp các thực nghiệm trên, nhóm rút ra năm kết luận về MOMP trong phạm vi đã '
+                'đo:')]
+    b.append(D.numbered('(1)', 'Chính xác: mọi lần chạy MOMP – bản CPU, bản GPU và mọi phiên bản của tác giả – trả về đúng cặp '
+                               'Top-1 của Brute Force (mục 5.2.1), đúng như bảo đảm của cận dưới lbMP.'))
+    b.append(D.numbered('(2)', 'So với Brute Force: trên lưới chung, đo cùng phiên, MOMP nhanh hơn '
+                               f'{X.times(min(r["speedup_vs_bf"] for r in mo))} – {X.times(max(r["speedup_vs_bf"] for r in mo))} '
+                               '(mục 5.2.2)' + (f'; ở n lớn, theo thời gian Brute Force một lần đo, MOMP nhanh hơn '
+                                                f'{X.times(big["speedup_vs_bf"])} ở n = {X.pow2(big["n"])} (mục 5.3)' if big else '')
+                               + '. Lợi thế tăng theo n vì Brute Force tính mọi cặp.'))
+    b.append(D.numbered('(3)', 'So với STAMP và STOMP: MOMP nhanh hơn ở mọi cấu hình có đo, và khoảng cách tăng theo n – ở n = '
+                               f'{X.pow2(rmax["n"])} là {sp(rmax, "stomp")} so với STOMP và {sp(rmax, "stamp")} so với STAMP (mục '
+                               '5.3). Phần lớn khoảng cách này đến từ việc MOMP dùng MPX cho bước chính xác.'))
+    b.append(D.numbered('(4)', f'So với MPX – phần đóng góp riêng của cắt tỉa – speedup ở n ≥ 2^{{16}} chỉ từ {X.times(worst)} '
+                               f'tới {X.times(best)} và đi theo tỷ lệ cắt tỉa đúng như mô hình chi phí của bài báo (mục 5.6); tỷ lệ cắt '
+                               f'tỉa lớn nhất đo được là {X.pct(pmax, 0)}, còn xa vùng 90–99% nơi bài báo đạt hàng trăm lần.'))
+    b.append(D.numbered('(5)', 'Điều kiện để có lợi: m đủ lớn (từ 512 trở lên trên dữ liệu đã đo), lbMP chặt và motif nổi bật '
+                               '(mục 5.4, 5.8). Khi không cắt được (m nhỏ, nhiễu, dữ liệu lặp đều), MOMP vẫn đúng nhưng chậm hơn '
+                               f'MPX tới {X.num(1 / worst, 1)} lần.' if worst < 1 else
+                               'Điều kiện để có lợi: m đủ lớn, lbMP chặt và motif nổi bật (mục 5.4, 5.8).'))
+    return b

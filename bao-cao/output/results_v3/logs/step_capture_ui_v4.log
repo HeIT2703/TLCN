@@ -1,0 +1,19 @@
+
+===== 2026-11-25 06:00:08 khá»Ÿi cháº¡y (láº§n 1) =====
+[run_step_v3] capture_ui_v4 bt u 25-Nov-2026 06:01:05, kt qu: D:\Learning\KLCN\Code\bao-cao\output\results_v3
+{Error using assert
+C¢ ln chy cha ho…n tt
+
+Error in capture_ui (line 30)
+assert(all(ok), 'C¢ ln chy cha ho…n tt');
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in run_step_v3 (line 48)
+        capture_ui(fullfile(fileparts(here), 'figures_v3'), resDir);
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 
+ERROR: MATLAB error Exit Status: 0x00000001
+
+===== 2026-11-25 06:08:28 khá»Ÿi cháº¡y (láº§n 1) =====
+[run_step_v3] capture_ui_v4 bt u 25-Nov-2026 06:08:33, kt qu: D:\Learning\KLCN\Code\bao-cao\output\results_v3
+ chp giao din v…o D:\Learning\KLCN\Code\bao-cao\output\figures_v3
+[run_step_v3] capture_ui_v4 xong sau 1.6 ph£t

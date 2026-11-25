@@ -1,0 +1,2 @@
+dataset,seed,n,m,bf_i,bf_j,bf_dist,time_s,threads,when
+RW,1,262144,1024,8007,74646,5.234111423001,1135.9114,4,2026-11-25 06:42:10

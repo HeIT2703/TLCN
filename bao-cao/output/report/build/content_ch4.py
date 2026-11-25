@@ -122,16 +122,18 @@ def sec41(c):
     rows = [
         ['src/MOMP/, src/STAMP/, src/STOMP/, src/MASS/', 'Mã gốc của tác giả, giữ nguyên, có mã băm SHA-256 trong SOURCES.json'],
         ['ui/integrations/MOMP/', 'momp_v9_ui.m (MOMP), ktip_v1.m (KTIP), paa.m (PAA), mpx_v2.m (MPX)'],
-        ['ui/integrations/STAMP/', 'Time_series_Self_Join_Fast.m (STAMP, có hàm con MASS fastfindNN)'],
+        ['ui/integrations/STAMP/', 'Time_series_Self_Join_Fast.m (STAMP gốc, có hàm con MASS V1 fastfindNN); '
+                                   'stamp_mass_ui.m (vòng lặp STAMP với MASS V2/V3/V4)'],
         ['ui/integrations/STOMP/', 'stomp_mstamp_ui.m (STOMP, rút từ mSTAMP về một chiều)'],
-        ['ui/integrations/MASS/', 'MASS_V2.m, MASS_V3.m, MASS_V4.m (dùng để đối chiếu ở mục 4.3.1)'],
+        ['ui/integrations/MASS/', 'MASS_V2.m, MASS_V3.m, MASS_V4.m (mục 4.3.1, 4.3.2)'],
+        ['ui/integrations/BRUTEFORCE/', 'brute_force_ui.m (Brute Force theo định nghĩa, chuẩn đối chiếu, mục 4.3.4)'],
         ['ui/+motifdemo/', 'Hàm dùng chung: runAlgorithm, validateInput, normalize, checkpoint, IncrementalMotif '
                            '(streaming gia tăng); giao diện MOMP Lab'],
         ['ui/tests/', 'Bộ kiểm thử của giao diện và các bộ máy tính (chạy bằng runtests)'],
-        ['bao-cao/output/experiments/', 'run_v3.py (bộ điều phối), run_step_v3.m, test_*.m (mục 4.5), bf_reference.m (vét cạn theo định nghĩa), '
-                                        'exp0–exp10 (Chương 4–5), make_figures.m, make_figures_v2.m'],
+        ['bao-cao/output/experiments/', 'run_v3.py (bộ điều phối), run_step_v3.m, test_*.m (mục 4.5), bf_ref_v4.m (đáp án Brute Force), '
+                                        'exp14_grid.m (lưới chung), exp0–exp13 (Chương 4–5), make_figures*.m'],
         ['bao-cao/output/results_v3/', 'env.txt, kết quả đo dạng CSV (mỗi dòng một lần đo), log anytime (logs/), trạng thái và bộ nhớ của từng lần đo'],
-        ['bao-cao/output/figures/', 'Hình của Chương 4–5 (PNG 300 dpi và bản .fig)'],
+        ['bao-cao/output/figures_v3/', 'Hình của Chương 4–5 (PNG 300 dpi)'],
     ]
     b += c.table('dirs', 'Cấu trúc thư mục của chương trình.', ['Thư mục', 'Nội dung'], rows, [3600, 5000],
                  align=['left', 'left'])
@@ -155,10 +157,11 @@ def sec41(c):
         ['ktip_v1', 'Tính KTIP cho mọi mức dsr', 'T, m, dsr khởi đầu', 'ma trận KTIP'],
         ['paa', 'Giảm mẫu bằng trung bình từng khối', 'T, số khối', 'chuỗi giảm mẫu'],
         ['mpx_v2', 'Matrix Profile chính xác theo đường chéo (MPX)', 'T, minlag, m, map', 'MP, MPI, cặp motif'],
-        ['Time_series_Self_Join_Fast', 'STAMP: MASS cho từng truy vấn theo thứ tự ngẫu nhiên', 'T, m', 'MP, MPI'],
+        ['Time_series_Self_Join_Fast', 'STAMP gốc: MASS V1 cho từng truy vấn theo thứ tự ngẫu nhiên', 'T, m', 'MP, MPI'],
+        ['stamp_mass_ui', 'STAMP với MASS V2/V3/V4 (cùng vòng lặp, chỉ thay MASS)', 'T, m, phiên bản, valid', 'MP, MPI'],
         ['stomp_mstamp_ui', 'STOMP: truy hồi tích vô hướng theo hàng', 'T, m, valid', 'MP, MPI'],
-        ['brute_force_motif', 'Đáp án đối chiếu theo định nghĩa: vét cạn mọi cặp bằng phép nhân ma trận khối', 'T, m',
-         'd, cặp, MP'],
+        ['brute_force_ui', 'Brute Force: mọi cặp theo định nghĩa (nhân ma trận theo khối), kiểm chứng trực tiếp, cặp '
+                           'đồng hạng – chuẩn đối chiếu', 'T, m, valid', 'd, cặp, danh sách đồng hạng'],
         ['IncrementalMotif', 'Motif Top-1 chính xác trên chuỗi tăng dần, cập nhật O(n) mỗi mẫu', 'từng mẫu x, m',
          'bsf, cặp, (MP)'],
     ]
@@ -415,7 +418,7 @@ def sec44(c):
                     'đoạn hợp lệ, tính khoảng cách trực tiếp giữa các cặp thỏa vùng loại trừ theo chỉ số gốc và chỉ cập '
                     'nhật khi tìm được cặp tốt hơn (dòng 5–6 của Bảng 5). Mọi bsf do hàm này trả về vì vậy là khoảng cách '
                     'thật của một cặp thật – một cận trên hợp lệ của motif Top-1. Kiểm thử U13 đối chiếu hàm với phép '
-                    'duyệt vét cạn trên cùng tập điểm bắt đầu.'))
+                    'duyệt mọi cặp trên cùng tập điểm bắt đầu.'))
     b += refine_analysis(c)
     return b
 
@@ -426,7 +429,7 @@ def canonical_pair(c):
     E = {r['key']: r['value'] for r in X.rows('ex_canonical.csv')}
     S = X.rows('ex_canonical_samples.csv')
     m = int(E['m'])
-    b = [D.body(f'Ví dụ trên EOG50. Đáp án vét cạn (mục 5.2) cho cặp motif Top-1 của ví dụ xuyên suốt bắt đầu tại '
+    b = [D.body(f'Ví dụ trên EOG50. Đáp án Brute Force (mục 5.2) cho cặp motif Top-1 của ví dụ xuyên suốt bắt đầu tại '
                 f'i_{{A}} = {X.integer(E["i_A"])} và i_{{B}} = {X.integer(E["i_B"])}. Thời điểm của một chỉ số được tính theo '
                 'quy ước:'),
          D.equation(r't = \frac{i - 1}{f_{s}}'),

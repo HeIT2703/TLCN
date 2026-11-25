@@ -2,7 +2,7 @@
 
 Cách dùng (tại thư mục experiments, Python 3 của hệ thống, chỉ dùng thư viện chuẩn):
     python run_v3.py                       # chạy (hoặc tiếp tục) toàn bộ đợt đo
-    python run_v3.py --steps exp9_stamp_variants --resdir results_v3_dry --min-timeout 5
+    python run_v3.py --steps exp0_mass_grid --resdir results_v3_dry --min-timeout 5
                                            # chạy thử: ép TIMEOUT để kiểm tra cơ chế
 
 Cơ chế:
@@ -42,7 +42,6 @@ STEPS = [
     ("bf_reference", 120),
     ("exp0_mass_versions", 90),
     ("ex_canonical", 30),
-    ("exp9_stamp_variants", 90),
     ("exp8_momp_versions", 150),
     ("exp_eog50", 240),
     ("illus_momp_trace", 30),
@@ -55,13 +54,19 @@ STEPS = [
     ("exp7_mp_stats", 90),
     ("capture_ui", 30),
     ("exp2_n", 540),
+    # Đợt bổ sung 24/11/2026: lưới chung Chương 4–5 và Brute Force làm chuẩn đối chiếu duy nhất.
+    # Thứ tự: MASS (nhanh) -> đáp án Brute Force (cần cho mọi phép đối chiếu) -> lưới chung (dài nhất).
+    ("exp0_mass_grid", 60),
+    ("bf_ref_v4", 240),
+    ("exp14_grid", 780),
+    ("capture_ui_v4", 30),
 ]
 
 # Thời gian một lần đo ước lượng ở n = 2^16 (giây), từ đợt đo results/ và lần kiểm tra GPU đầu.
 BASE_2_16 = {
     "momp_v9": 12, "momp_v2": 40, "momp_v3": 40, "momp_v4": 40, "momp_v5": 40, "momp_v6": 40,
     "momp_score": 40, "momp_v9_gpu": 5, "mpx_full": 14, "mpx_gpu_full": 3, "stomp": 50,
-    "stamp": 320, "mass_v2": 400, "mass_v3": 400, "mass_v4": 900, "baseline_mass_v1": 190,
+    "stamp": 320, "mass_v2": 300, "mass_v3": 350, "mass_v4": 6500, "baseline_mass_v1": 190, "brute_force": 90,
     "baseline_mass_v1_gpu": 27, "diag_gpu": 1,
 }
 MAX_TIMEOUT = 5400          # 1,5 giờ cho một lần đo
@@ -347,9 +352,11 @@ def main():
     ap.add_argument("--budget-h", type=float, default=15.0)
     ap.add_argument("--min-timeout", type=float, default=900.0)
     ap.add_argument("--timeout-scale", type=float, default=1.0)
+    ap.add_argument("--max-timeout", type=float, default=5400.0)
     a = ap.parse_args()
-    global TIMEOUT_SCALE
+    global TIMEOUT_SCALE, MAX_TIMEOUT
     TIMEOUT_SCALE = a.timeout_scale
+    MAX_TIMEOUT = a.max_timeout
     res = os.path.join(OUTPUT, a.resdir)
     os.makedirs(os.path.join(res, "logs"), exist_ok=True)
     steps = STEPS if not a.steps else [s for s in STEPS if s[0] in a.steps.split(",")]

@@ -17,10 +17,8 @@ for c = 1:size(cases,1)
     fprintf('[exp4] %s param=%g\n', name, param);
     bench_config(csv, spec, T, m, ["momp_v9","mpx_full"], struct('logDir',logDir));
     bench_config(csv, spec, T, m, "stomp", struct('logDir',logDir,'runs',one));
-    % Bổ sung (results_v3): MOMP v9 GPU và Baseline GPU (đáp án).
+    % Bổ sung (results_v3): MOMP v9 GPU. Đáp án đối chiếu: Brute Force (bf_ref_v4.m).
     bench_config(csv, spec, T, m, "momp_v9_gpu", struct('logDir',logDir));
-    bench_config(csv, spec, T, m, "baseline_mass_v1_gpu", struct('logDir',logDir, ...
-        'runs',containers.Map({'baseline_mass_v1_gpu'},{1})));
 end
 % ---- Phân phối MP / lbMP 2-to-1 / bsf và TLB theo nhiễu ----
 outD = fullfile(logDir, 'distributions.mat'); outT = fullfile(resDir, 'exp4_tlb.csv');

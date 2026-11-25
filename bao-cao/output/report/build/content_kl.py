@@ -23,22 +23,23 @@ def build(c):
                     'quanh nó bằng một cơ chế cắt tỉa đa phân giải có bảo đảm tính chính xác. Khi đối chiếu giả mã với mã '
                     'nguồn của tác giả (Chương 4), nhóm đã chỉ ra các điểm mã khác mô tả: dsr khởi đầu cố định 64, bước MP '
                     'chính xác dùng MPX, hệ số √dsr của AMP, và phần cắt tỉa – ghép nối bị lược bỏ trong giả mã.'))
-    b.append(D.body('**Về cài đặt và kiểm thử (nhiệm vụ 4).** Nhóm đã xây dựng một chương trình MATLAB thống nhất cho MASS, '
-                    'STAMP, STOMP và MOMP trên cùng một hợp đồng dữ liệu, trong đó tự cài đặt đầy đủ phần ghép nối các đoạn '
-                    f'sống sót với mảng chỉ số gốc. Chương trình vượt qua {npass}/{len(U)} kiểm thử đơn vị, lbMP không vượt '
-                    'MP ở bất kỳ vị trí nào trên dữ liệu tổng hợp và 11 bộ dữ liệu thực tế, và MOMP trả về đúng motif của '
-                    'brute force, STAMP, STOMP trên mọi chuỗi thử. Kèm theo là giao diện MOMP Lab cho phép chạy, so sánh, '
-                    'xem vị trí – thời gian của motif, lịch sử anytime và chế độ dữ liệu dòng. Nhóm bổ sung một Baseline '
-                    'vét cạn dùng MASS v1 có bước kiểm chứng số học và danh sách cặp đồng hạng, làm đáp án cho mọi so sánh; '
-                    'bản GPU để tham khảo (CuPy, số thực độ chính xác kép) cho MPX, MOMP v9 và Baseline, có cơ chế quay về CPU và tách '
-                    'thời gian chép dữ liệu với thời gian tính; chế độ Batch của MOMP Lab luôn chạy Baseline trước và đối '
-                    'chiếu từng thuật toán với nó. Các lựa chọn cài đặt (phiên bản MASS, phiên bản MOMP, chương trình con MASS '
-                    'của STAMP) được quyết định bằng số đo thay vì chỉ dựa vào mã mặc định.'))
+    b.append(D.body('**Về cài đặt và kiểm thử (nhiệm vụ 4).** Nhóm đã xây dựng một chương trình MATLAB thống nhất cho Brute '
+                    'Force, MASS, STAMP, STOMP và MOMP trên cùng một hợp đồng dữ liệu, trong đó tự cài đặt đầy đủ phần ghép nối '
+                    f'các đoạn sống sót với mảng chỉ số gốc. Chương trình vượt qua {npass}/{len(U)} kiểm thử đơn vị, lbMP không '
+                    'vượt MP ở bất kỳ vị trí nào trên dữ liệu tổng hợp và 11 bộ dữ liệu thực tế, và MOMP trả về đúng motif của '
+                    'Brute Force, STAMP, STOMP trên mọi chuỗi thử. Brute Force – xét mọi cặp đoạn con theo định nghĩa bằng phép '
+                    'nhân ma trận theo khối, có bước kiểm chứng trực tiếp và danh sách cặp đồng hạng – là đáp án cho mọi so '
+                    'sánh; STAMP được cài đặt với cả bốn phiên bản MASS (V1–V4) trên cùng một vòng lặp. Kèm theo là giao diện '
+                    'MOMP Lab cho phép chạy, so sánh, xem vị trí – thời gian của motif, lịch sử anytime và chế độ dữ liệu dòng; '
+                    'chế độ Batch luôn chạy Brute Force trước và đối chiếu từng thuật toán với nó. Bước MPX của MOMP có thêm bản '
+                    'GPU để tham khảo (CuPy, số thực độ chính xác kép), có cơ chế quay về CPU và tách thời gian chép dữ liệu với '
+                    'thời gian tính. Các lựa chọn cài đặt (phiên bản MASS, phiên bản MOMP, chương trình con MASS của STAMP) '
+                    'được quyết định bằng số đo thay vì chỉ dựa vào mã mặc định.'))
     E = X.rows('exp10_engine.csv')
     WW = [r for r in X.rows('exp13_window.csv') if r['dataset'] == 'MITDB100']
     WW = sorted(WW, key=lambda r: r['window'])
-    A = [r for r in X.rows('v3_accuracy.csv') if r['algorithm'] != r['reference'] and r['algorithm'] != 'baseline_mass_v1_gpu']
-    V = X.rows('v3_time.csv')
+    A = [r for r in X.rows('v4_accuracy.csv') if r['ref'] == 'bf']
+    GR = X.rows('summary_exp14_grid.csv')
     big = max(r['n'] for r in E)
     eog = next(r for r in E if r['dataset'] == 'EOG50' and r['mode'] == 'top1' and r['n'] == big)
     b.append(D.body('**Về dữ liệu dòng.** Với ý tưởng "chỉ giữ motif của quá khứ", nhóm chứng minh rằng ý tưởng này chính xác khi '
@@ -46,8 +47,8 @@ def build(c):
                     'cơ sở đó, nhóm cài đặt bộ máy cập nhật gia tăng chính xác với chi phí O(N) mỗi mẫu bằng công thức cập '
                     f'nhật theo đường chéo; trên EOG50, ở n = {X.integer(big)} mỗi mẫu mới chỉ tốn '
                     f'{X.num(eog["per_sample_median_ms"], 3)} ms, motif '
-                    + ('khớp đáp án vét cạn của tiền tố ở mọi điểm kiểm tra' if all(r['abs_err'] < 1e-6 for r in E) else
-                       'có điểm kiểm tra lệch đáp án vét cạn (mục 5.9)') + ', và chế độ '
+                    + ('khớp đáp án Brute Force của tiền tố ở mọi điểm kiểm tra' if all(r['abs_err'] < 1e-6 for r in E) else
+                       'có điểm kiểm tra lệch đáp án Brute Force (mục 5.9)') + ', và chế độ '
                     'streaming gia tăng của MOMP Lab không phải chờ tiến trình phụ tính lại từ đầu. Để chạy được với dòng '
                     'dữ liệu kéo dài vô hạn, nhóm cài đặt thêm chế độ cửa sổ trượt giữ W mẫu gần nhất (100.000, 1.000.000 '
                     'hoặc tự chọn) dựa trên láng giềng gần nhất bên phải: chi phí O(W) mỗi mẫu, bộ nhớ cố định'
@@ -58,13 +59,14 @@ def build(c):
                     '; cấu hình W = 1.000.000 không đo xong trong giới hạn thời gian của thực nghiệm (mục 5.9).'))
     runs = sum(r['runs'] for r in A)
     ok = sum(r['match'] + r['tie'] for r in A)
-    gm_b = X.geomean([a['median_s'] / m['median_s'] for a in V for m in V
-                      if a['experiment'] == m['experiment'] == 'exp7' and a['dataset'] == m['dataset']
-                      and a['algorithm'] == 'baseline_mass_v1' and m['algorithm'] == 'momp_v9'])
+    g_mo = [r['speedup_vs_bf'] for r in GR if r['algorithm'] == 'momp_v9']
+    g_sa = [r['speedup_vs_bf'] for r in GR if r['algorithm'] in ('stamp', 'mass_v2', 'mass_v3', 'mass_v4')]
     b.append(D.body('**Về đánh giá thực nghiệm (nhiệm vụ 5).** Tám thực nghiệm với quy trình đo có kiểm soát (checkpoint, '
-                    f'timeout từng lần đo, ghi thiết bị và bộ nhớ), đối chiếu từng lần chạy với Baseline: {X.integer(ok)}/'
-                    f'{X.integer(runs)} lần chạy trả về đúng cặp motif hoặc cặp đồng hạng. MOMP nhanh hơn Baseline CPU '
-                    f'trung bình {X.times(gm_b)} trên 11 bộ dữ liệu thực tế, '
+                    f'timeout từng lần đo, ghi thiết bị và bộ nhớ), đối chiếu từng lần chạy với Brute Force: {X.integer(ok)}/'
+                    f'{X.integer(runs)} lần chạy trả về đúng cặp motif Top-1. Trên lưới chung so sánh mọi thuật toán trong cùng '
+                    f'điều kiện, MOMP nhanh hơn Brute Force {X.times(min(g_mo))} – {X.times(max(g_mo))}, còn mọi bản STAMP chậm '
+                    f'hơn Brute Force ({X.times(min(g_sa))} – {X.times(max(g_sa))}) vì phép nhân ma trận của Brute Force tận dụng '
+                    'thư viện BLAS. MOMP '
                     f'nhanh hơn STOMP {sp(rmax, "stomp")} và STAMP {sp(rmax, "stamp")} trên random walk n = {X.pow2(rmax["n"])}, '
                     f'trung bình nhân {X.times(G["geomean_speedup_vs_stomp"])} so với STOMP trên 11 bộ dữ liệu thực tế. Đề tài '
                     'cũng lượng hóa được phần đóng góp riêng của cơ chế cắt tỉa (so với chính thuật toán MPX mà MOMP sử dụng, '
@@ -76,12 +78,15 @@ def build(c):
     b.append(D.heading2('2. Hạn chế.'))
     lim = [
         'Quy mô thực nghiệm vẫn nhỏ hơn bài báo: dữ liệu thực tế dừng ở n = 2^{17} (EOG50) và 2^{16} (các bộ khác), random '
-        'walk ở n = 2^{20} (MOMP trên CPU tới 2^{19}, lần đo ở 2^{20} dừng khi hết 15 giờ); Baseline chạy được tới n = '
-        '2^{19}, ở n = 2^{20} đáp án là vét cạn GPU theo đường chéo; một phần thời gian của STAMP, STOMP, MPX trên CPU là '
-        'ngoại suy; chế độ cửa sổ trượt với W = 10⁶ không đo xong trong giới hạn 6 giờ của bước đo.',
-        'Chương trình viết bằng MATLAB, phần CPU chạy với 4 luồng; bản GPU chỉ đưa bước MPX (và Baseline) lên GPU, còn KTIP, '
+        'walk ở n = 2^{20} (MOMP trên CPU tới 2^{19}, lần đo ở 2^{20} dừng khi hết 15 giờ); Brute Force có đáp án tới n = '
+        '2^{19} (ở 2^{20} cần khoảng 8,5 GiB RAM), nên các lần chạy GPU ở 2^{20} không được xếp loại; lưới chung so sánh mọi '
+        'thuật toán chỉ tới n = 2^{16}; thời gian Brute Force ngoài lưới chung là một lần đo; một phần thời gian của STAMP, '
+        'STOMP, MPX trên CPU là ngoại suy; chế độ cửa sổ trượt với W = 10⁶ không đo xong trong giới hạn 6 giờ của bước đo.',
+        'Chương trình viết bằng MATLAB, phần CPU chạy với 4 luồng; thứ hạng thời gian giữa các thuật toán phụ thuộc cách '
+        'MATLAB thực hiện phép tính (ví dụ Brute Force nhanh hơn STAMP nhờ phép nhân ma trận của BLAS), nên không suy ra '
+        'trực tiếp cho ngôn ngữ khác. Bản GPU chỉ đưa bước MPX lên GPU, còn KTIP, '
         'lbMP và cắt tỉa của MOMP vẫn chạy trên CPU và mỗi lời gọi GPU phải trao đổi dữ liệu giữa MATLAB và Python; vì vậy '
-        'MOMP GPU chậm hơn MPX GPU ở mọi cấu hình đã đo, và chậm hơn cả vét cạn GPU theo đường chéo cho motif Top-1. Thời '
+        'MOMP GPU chậm hơn MPX GPU ở mọi cấu hình đã đo, và chậm hơn cả quét đường chéo trên GPU cho motif Top-1. Thời '
         'gian tuyệt đối không so trực tiếp được với SCAMP của bài báo; '
         'tỷ lệ cắt tỉa đo được chưa đạt vùng 90–99% nên các mức tăng tốc rất lớn mà bài báo báo cáo chưa được tái lập.',
         'Mỗi bộ dữ liệu thực tế chỉ dùng đoạn đầu và một giá trị m = 512; với hai thư mục MIT-BIH chỉ dùng một bản ghi đại '

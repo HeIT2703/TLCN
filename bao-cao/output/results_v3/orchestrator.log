@@ -42,3 +42,22 @@
 [2026-11-24 11:02:29] exp2_n: BUDGET
 [2026-11-24 11:02:29] exp2_n: BUDGET sau 175.2 phút
 [2026-11-24 11:02:29] Hoàn tất sau 15.00 giờ
+[2026-11-24 17:47:52] Bắt đầu: 4 bước, ngân sách 15.0 giờ, thư mục D:\Learning\KLCN\Code\bao-cao\output\results_v3
+[2026-11-24 17:47:52] exp0_mass_grid: bắt đầu
+[2026-11-24 17:51:44] exp0_mass_grid: OK sau 3.9 phút
+[2026-11-24 17:51:44] bf_ref_v4: bắt đầu
+[2026-11-24 20:24:06] bf_ref_v4: OK sau 152.4 phút
+[2026-11-24 20:24:06] exp14_grid: bắt đầu
+[2026-11-25 06:00:08] exp14_grid: OK sau 576.0 phút
+[2026-11-25 06:00:08] capture_ui_v4: bắt đầu
+[2026-11-25 06:01:59] capture_ui_v4: FAILED sau 1.8 phút
+[2026-11-25 06:01:59] Hoàn tất sau 12.24 giờ
+[2026-11-25 06:08:28] dừng MATLABWindow.exe mồ côi (PID 25172)
+[2026-11-25 06:08:28] Bắt đầu: 1 bước, ngân sách 1.0 giờ, thư mục D:\Learning\KLCN\Code\bao-cao\output\results_v3
+[2026-11-25 06:08:28] capture_ui_v4: bắt đầu
+[2026-11-25 06:10:10] dừng MATLABWindow.exe mồ côi (PID 6652)
+[2026-11-25 06:10:10] capture_ui_v4: OK sau 1.7 phút
+[2026-11-25 06:10:10] Hoàn tất sau 0.03 giờ
+[2026-11-25 06:11:59] Bắt đầu: 1 bước, ngân sách 1.0 giờ, thư mục D:\Learning\KLCN\Code\bao-cao\output\results_v3
+[2026-11-25 06:11:59] capture_ui_v4: đã xong trước đó, bỏ qua
+[2026-11-25 06:11:59] Hoàn tất sau 0.00 giờ

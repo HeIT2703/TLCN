@@ -274,9 +274,9 @@ classdef MotifDemoApp < handle
                     % Keep the execution label/help visible for a one-row batch.
                     app.MainGrid.RowHeight{4}=max(56,rows*34+4);
                     app.PlanIds=[entries.id];app.Family.Enable='on';
-                    app.BatchLabel.Text='Các phiên bản sẽ chạy';
-                    if string(app.Family.Value)~="BASELINE"
-                        app.BatchLabel.Text='Các phiên bản sẽ chạy · Baseline chạy trước để đối chiếu';
+                    app.BatchLabel.Text='Các phiên bản sẽ chạy';app.BatchLabel.Tooltip='';
+                    if string(app.Family.Value)~="BRUTEFORCE"
+                        app.BatchLabel.Text='Các phiên bản + Brute Force';app.BatchLabel.Tooltip='Brute Force chạy trước để làm chuẩn đối chiếu.';
                     end
                     for k=1:numel(entries)
                         choice=uigridlayout(app.Plan,[1 2],'ColumnWidth',{'1x',26}, ...
@@ -290,18 +290,18 @@ classdef MotifDemoApp < handle
                             'ButtonPushedFcn',@(~,~)app.showAlgorithmHelp(id));
                     end
                 else
-                    % Baseline (vét cạn MASS v1) luôn được chọn và chạy đầu tiên làm chuẩn đối chiếu.
-                    families=["BASELINE","MOMP","STAMP","STOMP"];app.Family.Enable='off';
+                    % Brute Force (theo định nghĩa) luôn được chọn và chạy đầu tiên làm chuẩn đối chiếu.
+                    families=["BRUTEFORCE","MOMP","STAMP","STOMP"];app.Family.Enable='off';
                     app.Plan.ColumnWidth=repmat({'1x'},1,numel(families));
                     app.Plan.RowHeight={19,31};
-                    app.BatchLabel.Text='Các thuật toán sẽ chạy · Baseline luôn chạy đầu';
+                    app.BatchLabel.Text='Các thuật toán sẽ chạy';app.BatchLabel.Tooltip='Brute Force luôn chạy đầu: chuẩn đối chiếu độ chính xác và mốc speedup.';
                     for k=1:numel(families)
                         entries=app.Catalog([app.Catalog.enabled] & [app.Catalog.family]==families(k));
                         box=uicheckbox(app.Plan,'Text',char(families(k)),'Value',true, ...
                             'ValueChangedFcn',@(~,~)app.clearResults());
-                        if families(k)=="BASELINE"
-                            box.Text='Baseline (chạy đầu)';box.Enable='off';
-                            box.Tooltip='Vét cạn dùng MASS v1: chuẩn đối chiếu độ chính xác và mốc speedup, luôn chạy trước.';
+                        if families(k)=="BRUTEFORCE"
+                            box.Text='Brute Force (chạy đầu)';box.Enable='off';
+                            box.Tooltip='Brute Force theo định nghĩa: chuẩn đối chiếu độ chính xác và mốc speedup, luôn chạy trước.';
                         end
                         box.Layout.Row=1;box.Layout.Column=k;app.PlanChecks{k}=box;
                         choice=uigridlayout(app.Plan,[1 2],'ColumnWidth',{'1x',26}, ...
@@ -367,12 +367,12 @@ classdef MotifDemoApp < handle
             end
             if isempty(ids),error('motifdemo:Selection','Chọn ít nhất một bản mã.');end
             if mode~="single"
-                % Baseline luôn đứng đầu Batch để làm chuẩn đối chiếu; Batch phiên bản của
-                % nhóm khác cũng được thêm Baseline CPU ở đầu.
-                isBase=startsWith(ids,"baseline_");
+                % Brute Force luôn đứng đầu Batch để làm chuẩn đối chiếu; Batch phiên bản của
+                % nhóm khác cũng được thêm Brute Force ở đầu.
+                isBase=ids=="brute_force";
                 base=ids(isBase);
-                if isempty(base),base="baseline_mass_v1";end
-                if mode=="versions" && string(app.Family.Value)=="BASELINE",base=ids(isBase);end
+                if isempty(base),base="brute_force";end
+                if mode=="versions" && string(app.Family.Value)=="BRUTEFORCE",base=ids(isBase);end
                 ids=[reshape(base,1,[]),reshape(ids(~isBase),1,[])];
             end
             if string(app.Mode.Value)=="families"
@@ -500,7 +500,7 @@ classdef MotifDemoApp < handle
                 'globalPair',pair+app.RunMetadata.first-1);
             r.dataset=app.RunMetadata;
             app.Results{1}=r;app.CurrentResult=r;
-            app.OverviewPair=pair;app.OverviewName.Text=char(entry.family+" · "+entry.version);
+            app.OverviewPair=pair;app.OverviewName.Text=char(motifdemo.familyName(entry.family)+" · "+entry.version);
         end
 
         function setBusy(app,busy)
@@ -743,7 +743,7 @@ classdef MotifDemoApp < handle
                 head=uigridlayout(grid,[1 3],'ColumnWidth',{'1x',25,62}, ...
                     'Padding',[0 0 0 0],'BackgroundColor','white');
                 head.Layout.Row=1;
-                app.CardTitles{k}=uilabel(head,'Text',char(entry.family+" · "+erase(entry.version," · tích hợp")), ...
+                app.CardTitles{k}=uilabel(head,'Text',char(motifdemo.familyName(entry.family)+" · "+erase(entry.version," · tích hợp")), ...
                     'FontSize',13,'FontWeight','bold','FontColor',app.Ink);
                 app.CardTitles{k}.Tooltip=char(entry.version);
                 id=entry.id;
@@ -976,8 +976,8 @@ classdef MotifDemoApp < handle
         function showResult(app,k)
             if k>numel(app.Results) || isempty(app.Results{k}) || string(app.Results{k}.status)~="completed",return;end
             r=app.Results{k};app.CurrentResult=r;
-            app.OverviewName.Text=char(r.family);
-            app.OverviewName.Tooltip=char(r.family+" · "+r.version);
+            app.OverviewName.Text=char(motifdemo.familyName(r.family));
+            app.OverviewName.Tooltip=char(motifdemo.familyName(r.family)+" · "+r.version);
             app.updateCardHighlight();
             if app.RealtimeMode && app.Updating
                 app.OverviewPair=r.pair;app.PendingRefresh=true;return;
@@ -1536,9 +1536,9 @@ classdef MotifDemoApp < handle
         function window=showSource(app)
             entry=app.Catalog([app.Catalog.id]==string(app.Version.Value));
             if isfield(app.CurrentResult,'id'),entry=app.Catalog([app.Catalog.id]==app.CurrentResult.id);end
-            lines=[entry.family+" · "+entry.version;"";entry.author;entry.source; ...
+            lines=[motifdemo.familyName(entry.family)+" · "+entry.version;"";entry.author;entry.source; ...
                 "Nguồn gốc: "+entry.file;"";"Bản tích hợp của MOMP Lab · xem ui/INTEGRATIONS.md"; ...
-                "MASS V2/V3/V4 nằm trong nhóm STAMP; baseline exhaustive của dự án."];
+                "MASS V2/V3/V4 nằm trong nhóm STAMP: cùng vòng lặp STAMP, chỉ thay chương trình con MASS."];
             if ~isempty(fieldnames(app.Metadata)),lines=[lines;"";"Dataset: "+app.Metadata.path;app.Metadata.source];end
             % One owned window: reused, follows the app visibility, closed with the app.
             if ~isempty(app.SourceWindow) && isgraphics(app.SourceWindow)

@@ -300,6 +300,38 @@ def sec45(c):
                     'các cặp khác nhau với cùng khoảng cách; vì vậy tiêu chí của nhóm so khoảng cách chứ không bắt buộc '
                     'trùng cặp. Sóng sin là dữ liệu dễ xảy ra đồng hạng nhất, nhưng ở đây cả năm cách tính vẫn trả về '
                     'cùng một cặp.'))
+    b += grid_check(c)
+    return b
+
+
+def grid_check(c):
+    """Đối chiếu Top-1 với Brute Force trên lưới chung (summary_exp14_grid.csv) – vai trò kiểm chứng của Chương 4."""
+    from content_ch4_mass import grid, grid_axes
+    G = grid()
+    ns, ms = grid_axes(G)
+    order = [('momp_v9', 'MOMP v9'), ('mpx_full', 'MPX'), ('stamp', 'STAMP · MASS V1'), ('mass_v2', 'STAMP · MASS V2'),
+             ('mass_v3', 'STAMP · MASS V3'), ('mass_v4', 'STAMP · MASS V4'), ('stomp', 'STOMP')]
+    rows, tot, okt = [], 0, 0
+    for a, lab in order:
+        rs = [r for k, r in G.items() if k[3] == a]
+        runs = sum(r['runs'] for r in rs)
+        ok = sum(r['match'] + r['tie'] for r in rs)
+        err = max(r['abs_err_vs_bf'] for r in rs)
+        tot += runs
+        okt += ok
+        rows.append([lab, X.integer(len(rs)), X.integer(runs), X.integer(ok), X.integer(runs - ok), X.sci(err) if err else '0'])
+    b = [D.body('Bộ thử trên dùng chuỗi ngắn (n ≤ 8.192). Ở quy mô của thực nghiệm, nhóm đối chiếu mọi lần chạy trên lưới chung '
+                f'(mục 4.3: RW và EOG50, n ∈ {{{"; ".join(X.pow2(n) for n in ns)}}}, m ∈ {{{"; ".join(X.integer(m) for m in ms)}}}) '
+                f'với Brute Force (mục 4.3.4); kết quả ở {c.B("gridcheck")}. Cột "Khớp" đếm số lần chạy trả về đúng cặp {{i, j}} '
+                'của Brute Force (hoặc một cặp đồng hạng); cột cuối là sai lệch khoảng cách lớn nhất so với Brute Force.')]
+    b += c.table('gridcheck', 'Đối chiếu cặp motif Top-1 với Brute Force trên lưới chung, theo thuật toán.',
+                 ['Thuật toán', 'Số cấu hình', 'Số lần chạy', 'Khớp', 'Không khớp', '|d − d_{BF}| lớn nhất'],
+                 rows, [2300, 1100, 1200, 1000, 1200, 1800], sz=19)
+    b.append(D.body(X.claim(okt == tot, f'Cả {okt}/{tot} lần chạy của bảy thuật toán trả về đúng cặp Top-1 của Brute Force; '
+                    'sai lệch khoảng cách nằm ở mức làm tròn số. ') +
+                    'Như vậy MOMP và các thuật toán so sánh là chính xác ở cả hai quy mô: chuỗi ngắn có đáp án biết trước và '
+                    'chuỗi dài của thực nghiệm. Thời gian của các thuật toán trên cùng lưới này được so sánh ở mục 4.3.2, '
+                    '4.3.3 (các thuật toán nền tảng so với Brute Force) và mục 5.2 (so sánh tổng hợp, có MOMP).'))
     return b
 
 
@@ -390,29 +422,31 @@ def sec47(c):
 
 def sec48(c):
     return [D.heading2('4.8. Tiểu kết chương 4.'),
-            D.body('Chương 4 đã trình bày chương trình MATLAB thực hiện MOMP và các thuật toán Matrix Profile nền tảng. '
-                   'Nhóm sử dụng mã nguồn công khai của các tác giả và xây dựng lớp tích hợp với hợp đồng dữ liệu chung: '
-                   'cùng bước chuẩn bị dữ liệu, cùng chuẩn hóa Z, cùng vùng loại trừ |i − j| > ⌊m/2⌋ và cùng cách tính '
-                   'lại khoảng cách kết quả. Khảo sát mã cho thấy STAMP dùng MASS dạng đệm 2n (fastfindNN), bước MP '
-                   'chính xác của MOMP dùng MPX, và dsr khởi đầu của mã v9 là 64 chứ không phải m/32.'),
+            D.body('Chương 4 đã trình bày chương trình MATLAB thực hiện MOMP và các thuật toán Matrix Profile nền tảng – '
+                   'MASS, STAMP, STOMP – cùng Brute Force làm chuẩn đối chiếu. Nhóm sử dụng mã nguồn công khai của các tác giả '
+                   'và xây dựng lớp tích hợp với hợp đồng dữ liệu chung: cùng bước chuẩn bị dữ liệu, cùng chuẩn hóa Z, cùng '
+                   'vùng loại trừ |i − j| > ⌊m/2⌋ và cùng cách tính lại khoảng cách kết quả. Khảo sát mã cho thấy STAMP gốc '
+                   'dùng MASS V1 dạng đệm 2n (fastfindNN), bước MP chính xác của MOMP dùng MPX, và dsr khởi đầu của mã v9 là '
+                   '64 chứ không phải m/32.'),
+            D.body('Brute Force tính mọi cặp đoạn con theo đúng định nghĩa bằng phép nhân ma trận theo khối, kiểm chứng lại '
+                   'trực tiếp các cặp sát giá trị nhỏ nhất và liệt kê cặp đồng hạng; nó độc lập với mọi thuật toán được '
+                   'đánh giá và cho cùng kết quả với một bản Brute Force viết riêng. Trên lưới chung của Chương 4–5, bốn '
+                   'phiên bản MASS cho cùng láng giềng gần nhất với cách tính theo định nghĩa; STAMP với MASS V1–V4, STOMP, '
+                   'MPX và MOMP đều trả về đúng cặp Top-1 của Brute Force. Về thời gian, thay MASS chỉ đổi hằng số của STAMP '
+                   '(MASS V2 nhanh nhất, MASS V4 chậm nhất); nhờ phép nhân ma trận của thư viện BLAS, Brute Force nhanh hơn '
+                   'mọi bản STAMP trên lưới đã đo, nhanh hơn STOMP ở m nhỏ và chậm hơn ở m lớn, đổi lại cần bộ nhớ tỷ lệ với '
+                   'm·n.'),
             D.body('Phần bài báo lược bỏ – cắt tỉa và ghép nối các đoạn sống sót – được nhóm cài đặt bằng mảng chỉ số gốc, '
                    'mở lề, hợp nhất vùng chồng lấn, tịnh tiến mức và loại cửa sổ vắt qua chỗ nối ở bước chính xác. Tinh '
-                   'chỉnh bsf được làm trực tiếp trên chuỗi gốc để bsf luôn là khoảng cách của một cặp thật.'),
-            D.body('Kiểm thử cho thấy chương trình đúng ở cả ba mức: các hàm thành phần khớp với ví dụ tính tay và với định '
-                   'nghĩa; lbMP không vượt MP ở bất kỳ vị trí nào trên dữ liệu tổng hợp lẫn 11 bộ dữ liệu thực tế, trong '
-                   'khi AMP vượt MP ở nhiều vị trí; MOMP, STAMP, STOMP và MPX đều trả về đúng cặp của brute force trên mọi '
-                   'chuỗi thử. Minh họa trên ví dụ xuyên suốt EOG50 cho thấy rõ cơ chế của MOMP: các mức thô chủ yếu giúp '
-                   'hạ nhanh bsf, các mức mịn thực hiện phần lớn việc cắt tỉa.'),
-            D.body('Về lựa chọn cài đặt, các phiên bản MASS được đối chiếu với distance profile tính theo định nghĩa trên '
-                   'nhiều cấu hình, có đo cả phần tiền xử lý; các phiên bản MOMP v2–v9 được đo trên cùng hợp đồng dữ liệu để '
-                   'lựa chọn v9 có căn cứ định lượng. Cuối cùng, chế độ streaming của MOMP Lab có bộ máy cập nhật '
-                   'gia tăng chính xác: nhờ nhận xét rằng mỗi mẫu mới chỉ sinh một đoạn con mới và các cặp cũ không đổi '
-                   'khoảng cách, motif của tiền tố được duy trì với chi phí O(N) mỗi mẫu thay vì tính lại cả tiền tố; chế độ '
-                   'cửa sổ trượt giữ W mẫu gần nhất với chi phí O(W) mỗi mẫu và bộ nhớ cố định, dùng cho dòng dữ liệu kéo '
-                   'dài vô hạn.'),
-            D.body('Để mọi so sánh có một đáp án chung, nhóm xây dựng Baseline vét cạn dùng MASS v1 với bước kiểm chứng số '
-                   'học và danh sách cặp đồng hạng; chế độ Batch của MOMP Lab luôn chạy Baseline trước và đối chiếu từng '
-                   'thuật toán với nó. Để tham khảo và để có đáp án Baseline ở n lớn, bước MPX của MOMP, MPX và Baseline có thêm bản chạy trên GPU (số thực độ chính xác '
-                   'kép), cùng công thức với bản CPU, có cơ chế quay về CPU và tách riêng thời gian chép dữ liệu với thời '
-                   'gian tính. Với chương trình đã được kiểm chứng này, Chương 5 tiến hành đo đạc và so sánh hiệu năng.'),
+                   'chỉnh bsf được làm trực tiếp trên chuỗi gốc để bsf luôn là khoảng cách của một cặp thật. Kiểm thử cho '
+                   'thấy chương trình đúng ở cả ba mức: các hàm thành phần khớp với ví dụ tính tay và với định nghĩa; lbMP '
+                   'không vượt MP ở bất kỳ vị trí nào trên dữ liệu tổng hợp lẫn 11 bộ dữ liệu thực tế, trong khi AMP vượt MP ở '
+                   'nhiều vị trí; mọi thuật toán trả về đúng cặp của Brute Force trên mọi chuỗi thử. Minh họa trên ví dụ xuyên '
+                   'suốt EOG50 cho thấy rõ cơ chế của MOMP: các mức thô chủ yếu giúp hạ nhanh bsf, các mức mịn thực hiện phần '
+                   'lớn việc cắt tỉa.'),
+            D.body('Chương trình minh họa MOMP Lab chạy đúng các hàm của thực nghiệm; chế độ Batch luôn chạy Brute Force '
+                   'trước và đối chiếu từng thuật toán với nó. Chế độ streaming có bộ máy cập nhật gia tăng chính xác với chi '
+                   'phí O(N) mỗi mẫu thay vì tính lại cả tiền tố, và chế độ cửa sổ trượt giữ W mẫu gần nhất với chi phí O(W) '
+                   'mỗi mẫu và bộ nhớ cố định. Bước MPX của MOMP có thêm bản chạy trên GPU để tham khảo. Với chương trình đã '
+                   'được kiểm chứng này, Chương 5 so sánh tổng hợp các thuật toán và phân tích sâu MOMP.'),
             ]

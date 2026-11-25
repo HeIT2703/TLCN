@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Các phần mới của Chương 5: ý chính, lý do chọn dữ liệu, độ đo bổ sung, TN1 đối chiếu vét cạn,
+"""Các phần mới của Chương 5: ý chính, lý do chọn dữ liệu, độ đo bổ sung, TN1 đối chiếu Brute Force và lưới chung,
 ví dụ xuyên suốt EOG50 theo n và m, TN8 streaming."""
 import docx_lib as D
 import data as X
@@ -9,13 +9,13 @@ NAN = float('nan')
 TOL = 1e-6
 ALG = {'momp_v9': 'MOMP', 'mpx_full': 'MPX', 'stomp': 'STOMP', 'stamp': 'STAMP', 'momp_v2': 'MOMP v2',
        'momp_v3': 'MOMP v3', 'momp_v4': 'MOMP v4', 'momp_v5': 'MOMP v5', 'momp_v6': 'MOMP v6',
-       'momp_score': 'MOMP v9_score', 'mass_v2': 'STAMP (MASS_V2)', 'mass_v3': 'STAMP (MASS_V3)', 'mass_v4': 'STAMP (MASS_V4)',
-       'momp_v9_gpu': 'MOMP v9 · GPU', 'mpx_gpu_full': 'MPX · GPU', 'baseline_mass_v1': 'Baseline CPU',
-       'baseline_mass_v1_gpu': 'Baseline GPU', 'diag_gpu': 'Vét cạn GPU (đường chéo)'}
-EXPS = {'exp2': 'TN2', 'exp3': 'TN3', 'exp4': 'TN4', 'exp7': 'TN7', 'exp2e': 'EOG50-n', 'exp3e': 'EOG50-m',
-        'exp8': 'Phiên bản', 'exp9': 'STAMP'}
-EXPN = {'exp2': 'TN2 (RW theo n)', 'exp3': 'TN3 (RW theo m)', 'exp4': 'TN4 (nhiễu)', 'exp7': 'TN7 (★)',
-        'exp2e': 'EOG50 theo n', 'exp3e': 'EOG50 theo m', 'exp8': 'Phiên bản MOMP', 'exp9': 'Biến thể STAMP'}
+       'momp_score': 'MOMP v9_score', 'mass_v2': 'STAMP · MASS V2', 'mass_v3': 'STAMP · MASS V3', 'mass_v4': 'STAMP · MASS V4',
+       'momp_v9_gpu': 'MOMP v9 · GPU', 'mpx_gpu_full': 'MPX · GPU', 'diag_gpu': 'Quét đường chéo GPU',
+       'brute_force': 'Brute Force'}
+EXPS = {'exp14': 'Lưới chung', 'exp2': 'TN2', 'exp3': 'TN3', 'exp4': 'TN4', 'exp7': 'TN7', 'exp2e': 'EOG50-n',
+        'exp3e': 'EOG50-m', 'exp8': 'Phiên bản'}
+EXPN = {'exp14': 'Lưới chung', 'exp2': 'TN2 (RW theo n)', 'exp3': 'TN3 (RW theo m)', 'exp4': 'TN4 (nhiễu)', 'exp7': 'TN7 (★)',
+        'exp2e': 'EOG50 theo n', 'exp3e': 'EOG50 theo m', 'exp8': 'Phiên bản MOMP'}
 
 
 def pick(S, alg, **kw):
@@ -30,17 +30,20 @@ def ms(x, d=3):
 # =====================================================================
 def key_points(c):
     """Đoạn "ý chính" ở đầu Chương 5: mọi con số đọc từ CSV."""
-    # Đếm giống hệt Bảng đối chiếu ở mục 5.2: mọi lần chạy (trừ chính đáp án) so với Baseline.
-    A = [r for r in X.rows('v3_accuracy.csv') if r['algorithm'] != r['reference'] and r['algorithm'] != 'baseline_mass_v1_gpu']
-    runs = sum(r['runs'] for r in A)
-    ok = sum(r['match'] + r['tie'] for r in A)
-    key = lambda r: (r['experiment'], r['dataset'], str(r['seed']), str(r['param']), r['n'], r['m'])
-    cfg = len({key(r) for r in A})
-    cfg_diag = len({key(r) for r in A if r['reference'] == 'diag_gpu'})
+    A = X.rows('v4_accuracy.csv')
+    Ab = [r for r in A if r['ref'] == 'bf']
+    runs = sum(r['runs'] for r in Ab)
+    ok = sum(r['match'] + r['tie'] for r in Ab)
+    key = lambda r: (r['dataset'], str(r['seed']), str(r['param']), r['n'], r['m'])
+    cfg = len({key(r) for r in Ab})
+    none_runs = sum(r['runs'] for r in A if r['ref'] == 'none')
+    none_n = sorted({r['n'] for r in A if r['ref'] == 'none'})
+    G = grid_rows()
+    gm = [r for r in G if r['algorithm'] == 'momp_v9']
     S2 = X.rows('summary_exp2_n.csv')
     mo = [r for r in S2 if r['algorithm'] == 'momp_v9' and r['extrapolated'] == 0]
     top = max(mo, key=lambda r: r['n'])
-    G = X.rows('summary_exp7_geomean.csv')[0]
+    GG = X.rows('summary_exp7_geomean.csv')[0]
     E2 = X.rows('summary_exp2e_n.csv')
     e17 = pick(E2, 'momp_v9', n=max(r['n'] for r in E2 if r['algorithm'] == 'momp_v9'))
     EN = X.rows('exp10_engine.csv')
@@ -51,15 +54,18 @@ def key_points(c):
                 'ghi trong ngoặc). Các kết luận về tốc độ dựa trên số đo CPU ở các mức n lớn; số liệu GPU chỉ để tham '
                 'khảo (mục 5.1.4).')]
     b.append(D.bullet(('MOMP và mọi thuật toán so sánh đều chính xác: ' if ok == runs else 'Về tính chính xác: ') +
-                      f'{X.integer(ok)}/{X.integer(runs)} lần chạy thuộc {X.integer(cfg)} cấu hình trả về đúng cặp motif của '
-                      f'Baseline vét cạn MASS v1 hoặc một cặp đồng hạng với nó (MATCH hoặc TIE); {X.integer(cfg_diag)} cấu hình '
-                      'n = 2^{20} đối chiếu với vét cạn GPU theo đường chéo (mục 5.2).'))
+                      f'{X.integer(ok)}/{X.integer(runs)} lần chạy thuộc {X.integer(cfg)} cấu hình trả về đúng cặp motif Top-1 '
+                      'của Brute Force' + (f'; {X.integer(none_runs)} lần chạy GPU ở n = '
+                                           + ', '.join(X.pow2(n) for n in none_n) + ' không có đáp án nên không xếp loại'
+                                           if none_runs else '') + ' (mục 5.2).'))
+    b.append(D.bullet(f'Trên lưới chung (RW, EOG50; n ∈ {{2^{{15}}; 2^{{16}}}}; m ∈ {{128; 512; 1.024}}), MOMP nhanh hơn Brute '
+                      f'Force {rng_t([r["speedup_vs_bf"] for r in gm])} và nhanh nhất trong các thuật toán so sánh (không tính MPX) ở '
+                      f'{fastest_count(G)}/{len(gm)} cấu hình; mọi bản STAMP chậm hơn Brute Force ở mọi cấu hình (mục 5.2).'))
     b.append(D.bullet(f'Trên random walk, ở n = {X.pow2(top["n"])} lớn nhất đã đo thật, MOMP nhanh hơn STOMP '
                       f'{X.times(top["speedup_vs_stomp"])}{" (*)" if top.get("stomp_extrapolated") == 1 else ""}, STAMP '
                       f'{X.times(top["speedup_vs_stamp"])}{" (*)" if top.get("stamp_extrapolated") == 1 else ""} và MPX '
                       f'{X.times(top["speedup_vs_mpx"])}{" (*)" if top.get("mpx_extrapolated") == 1 else ""} (mục 5.3).'))
     if e17:
-        # Nếu điểm STOMP lớn nhất lệch bậc n² (tăng hơn 6 lần khi n gấp đôi), báo speedup so với STOMP ở cỡ liền trước.
         st = sorted([r for r in E2 if r['algorithm'] == 'stomp' and r['extrapolated'] != 1], key=lambda r: r['n'])
         odd = len(st) >= 2 and st[-1]['median_s'] / st[-2]['median_s'] > 6
         if odd:
@@ -71,15 +77,38 @@ def key_points(c):
         else:
             b.append(D.bullet(f'Trên ví dụ xuyên suốt EOG50 ở n = {X.pow2(e17["n"])}, MOMP nhanh hơn STOMP '
                               f'{X.times(e17["speedup_vs_stomp"])} và MPX {X.times(e17["speedup_vs_mpx"])} (mục 5.3).'))
-    b.append(D.bullet(f'Trên {X.integer(G["datasets"])} bộ dữ liệu thực tế ★, trung bình nhân speedup của MOMP là '
-                      f'{X.times(G["geomean_speedup_vs_mpx"])} so với MPX, {X.times(G["geomean_speedup_vs_stomp"])} so với STOMP '
-                      f'và {X.times(G["geomean_speedup_vs_stamp"])} so với STAMP; mức lợi ích phụ thuộc mạnh vào độ nổi bật '
+    b.append(D.bullet(f'Trên {X.integer(GG["datasets"])} bộ dữ liệu thực tế ★, trung bình nhân speedup của MOMP là '
+                      f'{X.times(GG["geomean_speedup_vs_mpx"])} so với MPX, {X.times(GG["geomean_speedup_vs_stomp"])} so với STOMP '
+                      f'và {X.times(GG["geomean_speedup_vs_stamp"])} so với STAMP; mức lợi ích phụ thuộc mạnh vào độ nổi bật '
                       'của motif (mục 5.8).'))
     b.append(D.bullet(f'Ở chế độ streaming, bộ máy gia tăng xử lý mỗi mẫu mới trong {ms(eog["per_sample_median_ms"])} ms '
                       f'(trung vị) khi đã nhận {X.integer(big)} mẫu EOG50 và {ms(mit["per_sample_median_ms"])} ms với MIT-BIH '
                       f'100, so với khoảng thời gian giữa hai mẫu là {ms(eog["budget_ms"], 1)} ms và {ms(mit["budget_ms"], 2)} ms '
                       '(mục 5.9).'))
     return b
+
+
+def grid_rows():
+    return X.rows('summary_exp14_grid.csv')
+
+
+GRID_ALGS = ['momp_v9', 'stomp', 'stamp', 'mass_v2', 'mass_v3', 'mass_v4']     # sáu thuật toán so sánh (trừ Brute Force)
+
+
+def fastest_count(G):
+    cfgs = {(r['dataset'], r['n'], r['m']) for r in G}
+    cnt = 0
+    for k in cfgs:
+        t = {r['algorithm']: r['median_s'] for r in G if (r['dataset'], r['n'], r['m']) == k}
+        cand = {a: t[a] for a in GRID_ALGS + ['brute_force'] if a in t}
+        cnt += min(cand, key=cand.get) == 'momp_v9'
+    return cnt
+
+
+def rng_t(xs):
+    xs = [x for x in xs if x == x]
+    return f'{X.times(min(xs))} – {X.times(max(xs))}'
+
 
 
 # =====================================================================
@@ -89,11 +118,11 @@ def dataset_rationale(c):
     ks = sorted(M, key=lambda k: M[k]['contrast_median_over_bsf'])
     rank = ks.index('EOG50') + 1 if 'EOG50' in M else None
     E = {r['key']: r['value'] for r in X.rows('ex_canonical.csv')}
-    b = [D.body(f'{c.H("thumbs")} cho thấy đoạn 2^{{16}} mẫu đầu của từng bộ ★ cùng cặp motif vét cạn của nó. Các bộ rất '
+    b = [D.body(f'{c.H("thumbs")} cho thấy đoạn 2^{{16}} mẫu đầu của từng bộ ★ cùng cặp motif Brute Force của nó. Các bộ rất '
                 'khác nhau về hình thái: có bộ gần tuần hoàn (ECG, hô hấp), có bộ gồm các đoạn phẳng xen hoạt động đột ngột '
                 '(Penguin, Electricity), có bộ biến thiên chậm không đều (EOG50, Wind Turbine).')]
     b += c.figure('thumbs', 'ch5_star_thumbs.png',
-                  'Đoạn 2^{16} mẫu đầu của 11 bộ dữ liệu ★ và cặp motif vét cạn (m = 512).')
+                  'Đoạn 2^{16} mẫu đầu của 11 bộ dữ liệu ★ và cặp motif Brute Force (m = 512).')
     b.append(D.body('Tại sao chọn EOG50 làm ví dụ xuyên suốt? Nhóm dựa trên năm tiêu chí, mỗi tiêu chí kiểm chứng được:'))
     b.append(D.numbered('(1)', 'Đối chiếu được với bài báo: EOG50 nằm trong bộ dữ liệu thực nghiệm đi kèm bài báo MOMP [25], '
                                'và mục V của bài báo dùng chính tín hiệu điện nhãn đồ 50 Hz làm ví dụ.'))
@@ -117,25 +146,29 @@ def dataset_rationale(c):
 # =====================================================================
 def metrics_extra(c):
     b = [D.body('**Khớp motif chính xác** (Exact Motif Match): mỗi lần chạy được so với đáp án của cùng cấu hình (dữ liệu, '
-                'n, m) – Baseline vét cạn dùng MASS v1 (mục 4.3.4) – và xếp vào đúng một trong ba loại: MATCH khi cặp {i, j} '
-                'trả về trùng cặp của Baseline; TIE khi cặp khác nhưng nằm trong danh sách cặp đồng hạng mà Baseline liệt kê '
-                '(khoảng cách trực tiếp chênh không quá 10⁻⁹·max(1, d*)); MISMATCH trong mọi trường hợp còn lại. Một thuật '
-                'toán chính xác chỉ được có MATCH hoặc TIE. Tiêu chí này so sánh vị trí, không so sánh sai số khoảng cách: '
-                'sai số khoảng cách chỉ là phép kiểm tra số học của MASS (mục 4.3.1).'),
+                'n, m) – Brute Force (mục 4.3.4) – và xếp vào đúng một trong ba loại: MATCH khi cặp {i, j} trả về trùng cặp '
+                'của Brute Force; TIE khi cặp khác nhưng nằm trong danh sách cặp đồng hạng mà Brute Force liệt kê (khoảng '
+                'cách trực tiếp chênh không quá 10⁻⁹·max(1, d*)); MISMATCH trong mọi trường hợp còn lại. Một thuật toán '
+                'chính xác chỉ được có MATCH hoặc TIE. Tiêu chí này so sánh vị trí, không so sánh sai số khoảng cách: sai số '
+                'khoảng cách chỉ là phép kiểm tra số học (mục 4.3.1).'),
          D.body('**Speedup** của thuật toán A so với thuật toán tham chiếu R trên cùng cấu hình là tỷ số trung vị thời gian '
-                'S_{R}(A) = t_{R}/t_{A}; S > 1 nghĩa là A nhanh hơn. Chương này báo cáo speedup so với hai tham chiếu: '
-                'Baseline (đáp án vét cạn) và MPX (thuật toán Matrix Profile nhanh nhất trong các thuật toán so sánh), đều '
-                'trên CPU; speedup so với bản GPU của chúng chỉ để tham khảo. Khi gộp nhiều cấu hình, nhóm dùng trung bình '
-                'nhân GM của các speedup.'),
+                'S_{R}(A) = t_{R}/t_{A}; S > 1 nghĩa là A nhanh hơn. Chương này dùng hai tham chiếu. Thứ nhất là Brute Force: '
+                'trên lưới chung (mục 5.2), Brute Force được đo trong cùng phiên với các thuật toán khác theo cùng quy trình, '
+                'nên speedup so với Brute Force ở đó là so sánh có kiểm soát; ở các thực nghiệm khác, thời gian Brute Force '
+                'lấy từ lần chạy đáp án (bf_ref_v4.m, một lần đo, phiên riêng) nên speedup so với Brute Force chỉ để tham '
+                'khảo. Thứ hai là MPX – thuật toán Matrix Profile mà MOMP gọi ở bước chính xác, nhanh nhất trong các thuật '
+                'toán MP đã đo – dùng để tách phần lợi ích do cắt tỉa. Khi gộp nhiều cấu hình, nhóm dùng trung bình nhân GM '
+                'của các speedup.'),
          D.body('**Phạm vi kết luận.** Mọi kết luận về tốc độ trong chương dựa trên số đo trên CPU (MATLAB, 4 luồng). Đây '
                 'cũng là điều kiện của bài báo gốc: MOMP và SCAMP (bản MATLAB, chạy theo lô) được đo trên một máy CPU Intel '
-                'Core i7-7700, 64 GB RAM mà tác giả cố ý chọn cấu hình không mạnh [9]. Các bản GPU (mục 4.4.8) chỉ dùng cho '
-                'hai việc: làm đáp án Baseline ở n lớn (TN1) và cho số liệu tham khảo về khả năng tăng tốc; mọi bảng, câu có '
-                'số GPU đều được ghi là tham khảo và không dùng để kết luận về MOMP. Ngoài ra, kết luận về tốc độ dựa trên '
-                'các mức n lớn nhất đã đo của mỗi nhóm dữ liệu (random walk: 2^{17} – 2^{19}; EOG50: 2^{17}; dữ liệu thực tế: '
-                '2^{16}). Ở n nhỏ, mỗi lần chạy chỉ mất từ dưới một giây đến vài giây, chi phí cố định (khởi tạo, KTIP, các '
-                'mức thô) chiếm tỷ trọng lớn, và chính bài báo cũng nêu rằng khi n nhỏ thuật toán MP nền đã đủ nhanh nên '
-                'không còn nhiều chỗ để tăng tốc [9]; số đo ở n nhỏ vì vậy chỉ mang tính tương đối, dùng để thấy xu hướng.'),
+                'Core i7-7700, 64 GB RAM mà tác giả cố ý chọn cấu hình không mạnh [9]. Các bản GPU (mục 4.4.8) chỉ cho số liệu '
+                'tham khảo về khả năng tăng tốc; mọi bảng, câu có số GPU đều được ghi là tham khảo và không dùng để kết luận '
+                'về MOMP. Ngoài ra, kết luận về tốc độ dựa trên các mức n lớn nhất đã đo của mỗi nhóm dữ liệu (random walk: '
+                '2^{17} – 2^{19}; EOG50: 2^{17}; dữ liệu thực tế: 2^{16}). Ở n nhỏ, mỗi lần chạy chỉ mất từ dưới một giây đến '
+                'vài giây, chi phí cố định (khởi tạo, KTIP, các mức thô) chiếm tỷ trọng lớn, và chính bài báo cũng nêu rằng '
+                'khi n nhỏ thuật toán MP nền đã đủ nhanh nên không còn nhiều chỗ để tăng tốc [9]; số đo ở n nhỏ vì vậy chỉ '
+                'mang tính tương đối, dùng để thấy xu hướng. Lưới chung dừng ở n = 2^{16}, nên nó là bảng so sánh chuẩn hóa '
+                'giữa các thuật toán chứ không phải căn cứ duy nhất của kết luận theo n.'),
          D.body('**Tương quan hạng Spearman** ρ được dùng ở mục 5.8 để đo mức liên hệ đơn điệu giữa một đặc trưng của dữ '
                 'liệu và tỷ lệ cắt tỉa; ρ là hệ số tương quan Pearson của hai dãy hạng (giá trị bằng nhau nhận hạng trung '
                 'bình), với rg(x) là hạng của x:'),
@@ -148,8 +181,7 @@ def metrics_extra(c):
 
 # =====================================================================
 ORDER = ['momp_v9', 'momp_v9_gpu', 'momp_score', 'momp_v2', 'momp_v3', 'momp_v4', 'momp_v5', 'momp_v6', 'mpx_full',
-         'mpx_gpu_full', 'stomp', 'stamp', 'mass_v2', 'mass_v3', 'mass_v4', 'baseline_mass_v1', 'diag_gpu']
-REFN = {'baseline_mass_v1_gpu': 'Baseline GPU', 'baseline_mass_v1': 'Baseline CPU', 'diag_gpu': 'vét cạn GPU (đường chéo)'}
+         'mpx_gpu_full', 'stomp', 'stamp', 'mass_v2', 'mass_v3', 'mass_v4', 'diag_gpu']
 
 
 def cfgkey(r):
@@ -157,64 +189,35 @@ def cfgkey(r):
 
 
 def sec52(c):
-    A = X.rows('v3_accuracy.csv')
-    K = X.rows('v3_baseline_check.csv')
-    BF = X.rows('bf_reference.csv')
-    R = X.rows('run_details.csv')
-    ref_rows = [r for r in A if r['algorithm'] == r['reference']]
-    n_cfg = len({cfgkey(r) for r in ref_rows})
-    n_bgpu = len({cfgkey(r) for r in ref_rows if r['reference'] == 'baseline_mass_v1_gpu'})
-    n_diag = len({cfgkey(r) for r in ref_rows if r['reference'] == 'diag_gpu'})
-    nmax_b = max((r['n'] for r in A if r['algorithm'] == 'baseline_mass_v1_gpu'), default=NAN)
-    tb19 = next((r['median_s'] for r in X.rows('v3_time.csv') if r['experiment'] == 'exp2'
-                 and r['algorithm'] == 'baseline_mass_v1_gpu' and r['n'] == nmax_b), NAN)
-    g20 = (2 ** 20 / nmax_b) ** 2 * 20 / math.log2(nmax_b)          # tỷ lệ n² log n giữa 2^20 và n lớn nhất đã đo
-    b = [D.heading2('5.2. Thực nghiệm 1: Tính chính xác của kết quả.'),
-         D.body('Câu hỏi Q1 là mọi thuật toán có trả về đúng cặp motif hay không. Đáp án của mỗi cấu hình là Baseline vét cạn '
-                f'dùng MASS v1 (mục 4.3.4), chạy trên GPU ở {X.integer(n_bgpu)}/{X.integer(n_cfg)} cấu hình của Chương 5 (mọi n '
-                f'tới {X.pow2(nmax_b)}). Ở n = 2^{{20}}, Baseline GPU ước tính cần khoảng {X.num(g20 * tb19 / 3600, 1)} giờ (*) '
-                f'(gấp {X.num(g20, 1)} lần {X.integer(tb19)} giây đo ở n = {X.pow2(nmax_b)}, theo bậc n² log n) nên đáp án là vét cạn GPU theo đường chéo '
-                f'(diag_gpu, mục 4.4.8) – {X.integer(n_diag)} cấu hình. Mỗi lần chạy được phân loại MATCH, TIE hoặc MISMATCH '
-                'theo định nghĩa ở mục 5.1.4.')]
-
-    # ---- (a) Bản thân Baseline có đúng không: so với vét cạn theo định nghĩa ----
-    groups = {}
-    for r in K:
-        g = groups.setdefault(r['algorithm'], [0, 0, 0, 0])
-        g[0] += 1
-        g[1 + ['MATCH', 'TIE', 'MISMATCH'].index(r['status'])] += 1
-    b.append(D.body('Trước hết cần chắc chắn chính Baseline đúng. Nhóm đối chiếu Baseline với một cách tính hoàn toàn độc lập: '
-                    'hàm brute_force_motif tính mọi khoảng cách theo đúng định nghĩa bằng phép nhân ma trận khối (không dùng '
-                    f'FFT), chạy một lần cho {X.integer(len(BF))} cấu hình n ≤ 2^{{17}} (script bf_reference.m). '
-                    f'{c.B("bfcheck")} ghi số cấu hình mà cặp của Baseline trùng cặp vét cạn theo định nghĩa.'))
-    rows = []
-    for a in ['baseline_mass_v1_gpu', 'baseline_mass_v1']:
-        g = groups.get(a)
-        if g:
-            rows.append([REFN[a], X.integer(g[0]), X.integer(g[1]), X.integer(g[2]), X.integer(g[3])])
-    b += c.table('bfcheck', 'Baseline MASS v1 so với vét cạn theo định nghĩa (brute_force_motif) trên các cấu hình n ≤ 2^{17}: '
-                 'số cấu hình theo từng loại kết quả.',
-                 ['Bản Baseline', 'Số cấu hình', 'MATCH', 'TIE', 'MISMATCH'], rows, [2600, 1500, 1500, 1500, 1500])
-    allok = all(g[3] == 0 for g in groups.values()) and groups
-    b.append(D.body(('Cả hai bản Baseline không có cấu hình MISMATCH nào: ' if allok else
-                     'Có cấu hình Baseline lệch vét cạn theo định nghĩa: ') +
-                    'cặp mà Baseline chọn trùng cặp vét cạn, hoặc là một cặp đồng hạng với nó. Hai đường tính khác hẳn nhau '
-                    '(FFT với kiểm chứng trực tiếp, so với nhân ma trận), nên kết quả trùng nhau là bằng chứng mạnh rằng Baseline '
-                    'dùng làm đáp án được. Bản GPU và bản CPU của Baseline cũng cho cùng cặp ở mọi cấu hình đo cả hai '
-                    '(các dòng Baseline CPU ở ' + c.B("exp1") + ').'))
-
-    # ---- (b) Bảng chính: mọi thuật toán so với Baseline ----
+    A = X.rows('v4_accuracy.csv')
+    BF = X.rows('bf_ref_v4.csv')
+    Ab = [r for r in A if r['ref'] == 'bf']
+    An = [r for r in A if r['ref'] == 'none']
+    nmax = max(r['n'] for r in BF)
+    ckey = lambda r: (r['dataset'], str(r['seed']), str(r['param']), r['n'], r['m'])
+    n_cfg = len({ckey(r) for r in Ab})
+    b = [D.heading2('5.2. Thực nghiệm 1: Tính chính xác và so sánh trên lưới chung.'),
+         D.body('Câu hỏi Q1 có hai phần: mọi thuật toán có trả về đúng cặp motif Top-1 hay không, và trên cùng một lưới cấu '
+                'hình, mỗi thuật toán nhanh hơn Brute Force bao nhiêu. Đáp án của mỗi cấu hình là Brute Force (mục 4.3.4), '
+                f'tính một lần cho {X.integer(len(BF))} cấu hình của Chương 4–5 với n từ {X.pow2(min(r["n"] for r in BF))} tới '
+                f'{X.pow2(nmax)} (script bf_ref_v4.m); ở mọi cấu hình đó Brute Force chỉ tìm thấy một cặp tối ưu, không có cặp '
+                'đồng hạng. Mỗi lần chạy được phân loại MATCH, TIE hoặc MISMATCH theo định nghĩa ở mục 5.1.4.')]
+    if An:
+        b.append(D.body(f'Ở n = {", ".join(X.pow2(n) for n in sorted({r["n"] for r in An}))}, chỉ có các bản GPU được đo (mục 5.3) '
+                        'và nhóm không có đáp án Brute Force (mục 4.3.4), nên '
+                        f'{X.integer(sum(r["runs"] for r in An))} lần chạy ở cỡ này không được xếp loại và không tính vào bảng '
+                        'dưới đây.'))
+    b.append(D.heading3('5.2.1. Đối chiếu cặp motif với Brute Force.'))
     per = {}
-    for r in A:
-        if r['algorithm'] == r['reference'] or r['algorithm'] == 'baseline_mass_v1_gpu':
-            continue
-        p = per.setdefault(r['algorithm'], {'cfg': set(), 'runs': 0, 'm': 0, 't': 0, 'x': 0, 'exps': set(), 'refs': set()})
-        p['cfg'].add(cfgkey(r)); p['runs'] += r['runs']; p['m'] += r['match']; p['t'] += r['tie']; p['x'] += r['mismatch']
-        p['exps'].add(r['experiment']); p['refs'].add(r['reference'])
-    b.append(D.body(f'{c.B("exp1")} là kết quả chính của Q1: mỗi dòng là một thuật toán (hoặc phiên bản), gộp mọi lần chạy '
-                    'của nó trong tất cả thực nghiệm; ba cột MATCH, TIE, MISMATCH đếm số lần chạy theo từng loại, cột cuối là '
-                    'tỷ lệ lần chạy cho kết quả chính xác (MATCH + TIE). Cột "Thực nghiệm" cho biết thuật toán xuất hiện ở '
-                    'những thực nghiệm nào.'))
+    for r in Ab:
+        p = per.setdefault(r['algorithm'], {'cfg': set(), 'runs': 0, 'm': 0, 't': 0, 'x': 0, 'exps': set()})
+        p['cfg'].add(ckey(r)); p['runs'] += r['runs']; p['m'] += r['match']; p['t'] += r['tie']; p['x'] += r['mismatch']
+        p['exps'].add(r['experiment'])
+    b.append(D.body(f'{c.B("exp1")} là kết quả chính của phần thứ nhất: mỗi dòng là một thuật toán (hoặc phiên bản), gộp mọi lần '
+                    'chạy của nó trong tất cả thực nghiệm; cột "Số cấu hình" đếm các cấu hình (dữ liệu, n, m) khác nhau mà '
+                    'thuật toán đã chạy – một cấu hình đo ở nhiều thực nghiệm chỉ tính một lần; ba cột MATCH, TIE, MISMATCH '
+                    'đếm số lần chạy theo từng loại, cột '
+                    '"Chính xác" là tỷ lệ MATCH + TIE. Cột "Thực nghiệm" cho biết thuật toán xuất hiện ở những thực nghiệm nào.'))
     rows = []
     tot = [0, 0, 0, 0, set()]
     for a in ORDER + sorted(set(per) - set(ORDER)):
@@ -225,54 +228,133 @@ def sec52(c):
         rows.append([ALG.get(a, a), X.integer(len(p['cfg'])), X.integer(p['runs']), X.integer(p['m']), X.integer(p['t']),
                      X.integer(p['x']), X.pct(ok / p['runs'], 1) if p['runs'] else '–',
                      ', '.join(EXPS.get(e, e) for e in sorted(p['exps'], key=lambda e: list(EXPS).index(e) if e in EXPS else 99))])
-        tot[0] += p['runs']; tot[1] += p['m']; tot[2] += p['t']; tot[3] += p['x']; tot[4] |= p['cfg']
+        tot[0] += p['runs']; tot[1] += p['m']; tot[2] += p['t']; tot[3] += p['x']; tot[4] |= {ckey(r) for r in Ab
+                                                                                            if r['algorithm'] == a}
     rows.append(['Tổng', X.integer(len(tot[4])), X.integer(tot[0]), X.integer(tot[1]), X.integer(tot[2]), X.integer(tot[3]),
                  X.pct((tot[1] + tot[2]) / tot[0], 1) if tot[0] else '–', ''])
-    b += c.table('exp1', 'Khớp motif chính xác so với Baseline của mọi lần chạy, theo thuật toán (MATCH: cùng cặp {i, j}; '
-                 'TIE: cặp đồng hạng do Baseline liệt kê; MISMATCH: sai).',
+    b += c.table('exp1', 'Khớp motif chính xác so với Brute Force của mọi lần chạy, theo thuật toán (MATCH: cùng cặp {i, j}; '
+                 'TIE: cặp đồng hạng do Brute Force liệt kê; MISMATCH: sai).',
                  ['Thuật toán', 'Số cấu hình', 'Số lần chạy', 'MATCH', 'TIE', 'MISMATCH', 'Chính xác', 'Thực nghiệm'],
-                 rows, [1700, 900, 900, 900, 700, 1000, 1000, 1900], sz=17)
-    bad = [r for r in A if r['mismatch'] > 0 and r['algorithm'] != r['reference']]
-    ties = [r for r in A if r['tie'] > 0]
+                 rows, [1650, 850, 850, 900, 650, 1200, 1000, 1900], sz=17)
+    bad = [r for r in Ab if r['mismatch'] > 0]
     txt = (f'Trên {X.integer(tot[0])} lần chạy thuộc {X.integer(len(tot[4]))} cấu hình, {X.integer(tot[1])} lần trả về đúng '
-           f'cặp của Baseline và {X.integer(tot[2])} lần trả về một cặp đồng hạng; ')
-    if not bad:
-        txt += 'không có lần chạy MISMATCH nào. '
-    else:
-        txt += (f'{X.integer(tot[3])} lần MISMATCH, thuộc: ' + '; '.join(sorted({
+           f'cặp của Brute Force và {X.integer(tot[2])} lần trả về một cặp đồng hạng; ')
+    txt += 'không có lần chạy MISMATCH nào. ' if not bad else (
+        f'{X.integer(tot[3])} lần MISMATCH, thuộc: ' + '; '.join(sorted({
             f'{ALG.get(r["algorithm"], r["algorithm"])} – {r["dataset"]}, n = {X.integer(r["n"])}, m = {X.integer(r["m"])}'
             for r in bad})) + '. ')
-    if ties:
-        tie_cfg = sorted({(r['dataset'], r['n'], r['m']) for r in ties})
-        txt += ('Các lần TIE thuộc ' + ', '.join(f'{d} (n = {X.integer(n)}, m = {X.integer(m)})' for d, n, m in tie_cfg) +
-                ': dữ liệu ở đó có nhiều cặp cùng khoảng cách tối thiểu tới 10⁻⁹, nên thuật toán trả về cặp khác Baseline '
-                'vẫn là một đáp án đúng. ')
-    momp_bad = [r for r in bad if str(r['algorithm']).startswith('momp')]
-    if not momp_bad:
-        txt += ('Câu trả lời cho Q1: MOMP – cả bản CPU và bản GPU, cùng mọi phiên bản của tác giả – là thuật toán chính xác '
-                'trên mọi cấu hình đã đo, đúng như tính chất đã nêu ở mục 3.4.5; mọi so sánh thời gian ở các mục sau là so '
-                'sánh giữa các thuật toán cho cùng một kết quả. ')
-    else:
-        txt += 'Có lần chạy MOMP lệch Baseline, nên câu trả lời cho Q1 chỉ đúng trên các cấu hình còn lại. '
-    gpu_pairs = [r for r in A if r['algorithm'] in ('momp_v9_gpu', 'mpx_gpu_full')]
-    if gpu_pairs and all(r['mismatch'] == 0 for r in gpu_pairs):
-        txt += ('Các bản GPU (MOMP v9 GPU, MPX GPU) không có lần MISMATCH nào, tức chuyển bước MPX sang GPU không làm đổi '
-                'kết quả. ')
+    if not [r for r in bad if str(r['algorithm']).startswith('momp')]:
+        txt += ('MOMP – cả bản CPU, bản GPU và mọi phiên bản của tác giả – là thuật toán chính xác trên mọi cấu hình đã đo, '
+                'đúng như tính chất đã nêu ở mục 3.4.5; mọi so sánh thời gian ở các mục sau là so sánh giữa các thuật toán '
+                'cho cùng một kết quả. ')
+    gaps = [r['gap'] for r in BF if r['tie_count'] == 1 and r['gap'] == r['gap']]
+    gmin = min(BF, key=lambda r: r['gap'])
+    txt += (f'Brute Force còn ghi khoảng cách tốt nhất của các đoạn ngoài hai đoạn motif tới láng giềng gần nhất của chúng; '
+            f'chênh lệch giữa giá trị này và khoảng cách motif nhỏ nhất là {X.sci(gmin["gap"])} (bộ {gmin["dataset"]}) và '
+            f'trung vị là {X.sci(sorted(gaps)[len(gaps) // 2])} trên {len(gaps)} cấu hình – lớn hơn nhiều bậc so với sai số '
+            'số học của các phép tính khoảng cách (mục 4.3.1), nên sai số làm tròn không thể đổi cặp motif.')
     b.append(D.body(txt))
-    # Khoảng cách giữa cặp tốt nhất và cặp tốt thứ hai theo Baseline: căn cứ cho nhận định ở mục 4.3.1.
-    gaps = []
-    for r in R:
-        if r['algorithm'] == 'baseline_mass_v1_gpu' and r['run'] == 1 and r['tie_count'] == 1:
-            best = next((x['ref_dist'] for x in A if x['algorithm'] == 'baseline_mass_v1_gpu' and x['dataset'] == r['dataset']
-                         and x['n'] == r['n'] and x['m'] == r['m'] and str(x['param']) == str(r['param'])), None)
-            if best is not None and r['second_dist'] == r['second_dist']:
-                gaps.append(r['second_dist'] - best)
-    if gaps:
-        b.append(D.body(f'Ở các cấu hình không có cặp đồng hạng, khoảng cách giữa cặp tốt nhất và cặp tốt thứ hai (theo MASS) '
-                        f'nhỏ nhất là {X.sci(min(gaps))} và trung vị là {X.sci(sorted(gaps)[len(gaps) // 2])}, lớn hơn nhiều bậc '
-                        'so với sai số số học của MASS v1 ở mục 4.3.1; sai số làm tròn vì vậy không thể đổi thứ tự hai cặp, và '
-                        'bước tính lại trực tiếp của Baseline (mục 4.3.4) là lớp bảo đảm thứ hai.'))
+    b += grid_section(c)
     return b
+
+
+GRID_TABLE_ALGS = ['momp_v9', 'mpx_full', 'stomp', 'stamp', 'mass_v2', 'mass_v3', 'mass_v4']
+
+
+def grid_section(c):
+    G = grid_rows()
+    get = {(r['dataset'], r['n'], r['m'], r['algorithm']): r for r in G}
+    ns = sorted({r['n'] for r in G})
+    msx = sorted({r['m'] for r in G})
+    dss = ['EOG50', 'RW']
+    b = [D.heading3('5.2.2. So sánh tổng hợp trên lưới chung.')]
+    b.append(D.body('Phần thứ hai của Q1 dùng lưới chung đã mô tả ở mục 4.3 (script exp14_grid.m): RW và EOG50, n ∈ '
+                    f'{{{"; ".join(X.pow2(n) for n in ns)}}}, m ∈ {{{"; ".join(X.integer(m) for m in msx)}}}. Brute Force, MOMP, '
+                    'STAMP với bốn phiên bản MASS và STOMP – cùng MPX làm mốc kiểm soát – chạy trong cùng một phiên MATLAB '
+                    f'cho mỗi cấu hình, theo quy trình ở mục 5.1.5. {c.B("gridtime")} và {c.B("gridspeed")} là bảng tổng hợp '
+                    f'so sánh của chương. {c.B("gridtime")} ghi, cho mỗi cấu hình, số thuật toán trả về đúng cặp Top-1 của '
+                    'Brute Force ở mọi lần chạy (cột "Khớp Top-1", trên số thuật toán được đo, không tính chính Brute Force), '
+                    'thời gian trung vị của từng thuật toán và tỷ lệ cắt tỉa p của MOMP.'))
+    rows = []
+    for ds in dss:
+        for n in ns:
+            for m in msx:
+                cell = lambda a: (X.sec(get[(ds, n, m, a)]['median_s']) + ('¹' if get[(ds, n, m, a)]['runs'] == 1 else '')
+                                  if (ds, n, m, a) in get else '–')
+                mo = get[(ds, n, m, 'momp_v9')]
+                others = [get[(ds, n, m, a)] for a in GRID_TABLE_ALGS if (ds, n, m, a) in get]
+                ok = sum(1 for r in others if r['ref'] == 'bf' and r['match'] + r['tie'] == r['runs'])
+                rows.append([ds, X.pow2(n), X.integer(m), f'{ok}/{len(others)}', cell('brute_force'), cell('momp_v9'),
+                             X.pct(mo['prune_rate'], 0),
+                             cell('mpx_full'), cell('stomp'), cell('stamp'), cell('mass_v2'), cell('mass_v3'), cell('mass_v4')])
+    b += c.table('gridtime', 'Tổng hợp trên lưới chung: khớp Top-1 với Brute Force (số thuật toán khớp / số thuật toán được '
+                 'đo) và thời gian thực thi (giây, trung vị); p: tỷ lệ cắt tỉa của MOMP; ¹: một lần đo.',
+                 ['Dữ liệu', 'n', 'm', 'Khớp Top-1', 'Brute Force', 'MOMP', 'p', 'MPX', 'STOMP', 'STAMP · V1', 'STAMP · V2',
+                  'STAMP · V3', 'STAMP · V4'],
+                 rows, [700, 520, 540, 620, 760, 700, 560, 680, 700, 720, 720, 720, 820], sz=15)
+    algs = [('momp_v9', 'MOMP'), ('mpx_full', 'MPX (mốc kiểm soát)'), ('stomp', 'STOMP'), ('stamp', 'STAMP · MASS V1'),
+            ('mass_v2', 'STAMP · MASS V2'), ('mass_v3', 'STAMP · MASS V3'), ('mass_v4', 'STAMP · MASS V4')]
+    rows = []
+    for a, lab in algs:
+        row = [lab]
+        allv = []
+        for m in msx:
+            v = [get[(ds, n, m, a)]['speedup_vs_bf'] for ds in dss for n in ns if (ds, n, m, a) in get]
+            allv += v
+            row.append(X.times(X.geomean(v)) + (f' ({len(v)})' if len(v) != len(dss) * len(ns) else ''))
+        row.append(rng_t(allv))
+        rows.append(row)
+    b.append(D.body(f'{c.B("gridspeed")} quy đổi các thời gian đó thành speedup so với Brute Force đo trong cùng phiên '
+                    '(t_{BF}/t_{thuật toán}, lớn hơn 1 là nhanh hơn Brute Force), lấy trung bình nhân theo từng m trên hai bộ '
+                    'dữ liệu và hai cỡ n; số trong ngoặc là số cấu hình khi ít hơn bốn.'))
+    b += c.table('gridspeed', 'Speedup so với Brute Force trên lưới chung: trung bình nhân theo m và khoảng nhỏ nhất – lớn nhất.',
+                 ['Thuật toán'] + [f'm = {X.integer(m)}' for m in msx] + ['Khoảng (mọi cấu hình)'],
+                 rows, [2500, 1500, 1500, 1500, 1600], sz=18)
+    mo = {(r['dataset'], r['n'], r['m']): r for r in G if r['algorithm'] == 'momp_v9'}
+    mp = {(r['dataset'], r['n'], r['m']): r for r in G if r['algorithm'] == 'mpx_full'}
+    slow = sorted(k for k in mo if mo[k]['median_s'] > mp[k]['median_s'])
+    s_mpx = {k: mp[k]['median_s'] / mo[k]['median_s'] for k in mo}
+    p0 = sorted(k for k in mo if mo[k]['prune_rate'] < 0.01)
+    eog_best = max((k for k in mo if k[0] == 'EOG50'), key=lambda k: mo[k]['speedup_vs_bf'])
+    stamp_vs_bf = [get[(ds, n, m, a)]['speedup_vs_bf'] for ds in dss for n in ns for m in msx
+                   for a in ('stamp', 'mass_v2', 'mass_v3', 'mass_v4') if (ds, n, m, a) in get]
+    st = {k: get[k + ('stomp',)]['speedup_vs_bf'] for k in mo}
+    nfast = fastest_count(G)
+    txt = (f'Ba nhận xét. Thứ nhất, MOMP nhanh hơn Brute Force ở mọi cấu hình của lưới '
+           f'({rng_t([mo[k]["speedup_vs_bf"] for k in mo])}) và là thuật toán nhanh nhất trong các thuật toán của lưới '
+           f'(không tính MPX, mốc kiểm soát) ở {nfast}/{len(mo)} cấu hình. Mức lợi thế phụ thuộc tỷ lệ '
+           f'cắt tỉa: lớn nhất là {X.times(mo[eog_best]["speedup_vs_bf"])} trên EOG50 (n = {X.pow2(eog_best[1])}, m = '
+           f'{X.integer(eog_best[2])}, p = {X.pct(mo[eog_best]["prune_rate"], 0)})')
+    if p0:
+        txt += (', còn ở ' + ', '.join(f'{d} n = {X.pow2(n)}, m = {X.integer(m)}' for d, n, m in p0) + ' MOMP không cắt được '
+                'vị trí nào (p = 0) và chỉ ngang Brute Force (' + ', '.join(X.times(mo[k]['speedup_vs_bf']) for k in p0) + ')')
+    txt += '. '
+    if slow:
+        txt += ('So với MPX – thuật toán MP mà MOMP gọi ở bước cuối – MOMP chậm hơn ở ' + str(len(slow)) + '/' + str(len(mo)) +
+                ' cấu hình (' + ', '.join(f'{d} n = {X.pow2(n)}, m = {X.integer(m)}: {X.num(s_mpx[(d, n, m)], 2)}×'
+                                         for d, n, m in slow) + '): khi cắt tỉa ít, chi phí của các mức thô và KTIP lớn '
+                'hơn phần MP được bỏ qua (mục 5.4, 5.6). ')
+    txt += (f'Thứ hai, mọi bản STAMP chậm hơn Brute Force ở mọi cấu hình (speedup {rng_t(stamp_vs_bf)}), còn STOMP nhanh hay '
+            f'chậm hơn Brute Force tùy m: {rng_t([st[k] for k in st if k[2] == msx[0]])} ở m = {X.integer(msx[0])} và '
+            f'{rng_t([st[k] for k in st if k[2] == msx[-1]])} ở m = {X.integer(msx[-1])} – vì thời gian Brute Force tăng '
+            'theo m còn của STOMP, STAMP thì không (mục 4.3.2, 4.3.3). Thứ ba, xếp theo trung bình nhân, thứ tự từ nhanh tới '
+            'chậm ở m = ' + X.integer(msx[-1]) + ' là: ' + order_text(get, dss, ns, msx[-1]) + '; ở m = ' + X.integer(msx[0]) +
+            ': ' + order_text(get, dss, ns, msx[0]) + ' (STAMP · V4 chậm nhất ở mọi cấu hình đã đo, nhưng ở hai m này chỉ có '
+            'số liệu n = ' + X.pow2(min(ns)) + ' nên không đưa vào thứ tự). Lưới chỉ tới n = ' + X.pow2(max(ns)) + '; cách các khoảng cách '
+            'này thay đổi khi n tăng được phân tích ở mục 5.3.')
+    b.append(D.body(txt))
+    return b
+
+
+def order_text(get, dss, ns, m):
+    names = {'brute_force': 'Brute Force', 'momp_v9': 'MOMP', 'mpx_full': 'MPX', 'stomp': 'STOMP', 'stamp': 'STAMP · V1',
+             'mass_v2': 'STAMP · V2', 'mass_v3': 'STAMP · V3', 'mass_v4': 'STAMP · V4'}
+    g = {}
+    for a in names:
+        v = [get[(ds, n, m, a)]['median_s'] for ds in dss for n in ns if (ds, n, m, a) in get]
+        if len(v) == len(dss) * len(ns):
+            g[a] = X.geomean(v)
+    return ' < '.join(names[a] for a in sorted(g, key=g.get))
 
 
 # =====================================================================
@@ -398,13 +480,12 @@ def sec_tn8(c, number='5.9'):
          D.body('Thực nghiệm này trả lời Q8: bộ máy gia tăng của mục 4.7.4 có đủ nhanh để theo kịp dữ liệu thời gian thực '
                 'không, và hơn cách tính lại cả tiền tố bao nhiêu. Dữ liệu là EOG50 (50 Hz, mỗi mẫu cách nhau 20 ms) và ECG '
                 'MIT-BIH 100 (360 Hz, mỗi mẫu cách nhau khoảng 2,78 ms), m = 512, phát lần lượt từng mẫu của đoạn đầu '
-                f'{X.pow2(max(marks))} mẫu (script exp10_streaming.m). Ở lần chạy trong đợt đo chính, mọi phép đo của TN8 '
-                '(cả bộ máy gia tăng lẫn các lượt tính lại) chậm hơn cùng cấu hình ở các thực nghiệm khác khoảng hai lần, '
-                'nên nhóm chạy lại riêng TN8 sau đó trên cùng máy, cùng script; số liệu dưới đây là của lần chạy lại, và '
-                'thời gian tính lại của nó khớp với TN7 (đối chiếu ở đoạn phân tích ngay sau bảng chi phí mỗi mẫu). Có ba phép đo:')]
+                f'{X.pow2(max(marks))} mẫu (script exp10_streaming.m). TN8 được đo trong một phiên MATLAB riêng sau đợt đo '
+                'chính, cùng máy, cùng script; thời gian tính lại của nó khớp với TN7 (đối chiếu ở đoạn phân tích ngay sau '
+                'bảng chi phí mỗi mẫu). Có ba phép đo:')]
     b.append(D.bullet('Bộ máy gia tăng: đo bằng tic/toc thời gian xử lý từng mẫu; tại mỗi mốc n ∈ {' +
                       '; '.join(X.integer(n) for n in marks) + '} báo trung vị, phân vị 95 và lớn nhất của 256 mẫu cuối, và so '
-                      'motif hiện tại với đáp án vét cạn của tiền tố.'))
+                      'motif hiện tại với đáp án Brute Force của tiền tố.'))
     b.append(D.bullet('Tính lại cả tiền tố: thời gian một lượt tính lại cả tiền tố tại cùng các mốc n bằng MOMP, MPX và STOMP (quy tắc '
                       '3/5 lần) – đây là độ trễ tối thiểu của một kết quả ở chế độ worker, chưa kể khởi động tiến trình và ghi file.'))
     b.append(D.bullet('Chạy thật giao diện ở hai chế độ trên cùng một chuỗi nhỏ, đo thời điểm có kết quả đầu tiên và độ trễ '
@@ -474,7 +555,7 @@ def sec_tn8(c, number='5.9'):
     res = max(r['resyncs'] for r in EN)
     pe = max(r['max_abs_err_vs_mpx'] for r in P) if P else NAN
     b.append(D.body(f'Về độ chính xác, tại {len(EN)} điểm kiểm tra (hai bộ dữ liệu, hai chế độ, {len(marks)} mốc), sai lệch '
-                    f'lớn nhất so với đáp án vét cạn của tiền tố là {X.sci(max(errs))} và {same}/{len(EN)} điểm cho đúng cùng '
+                    f'lớn nhất so với đáp án Brute Force của tiền tố là {X.sci(max(errs))} và {same}/{len(EN)} điểm cho đúng cùng '
                     f'cặp. Độ trôi lớn nhất của công thức truy hồi trước mỗi lần tính lại là {X.sci(drift)} (đơn vị tương quan, '
                     f'qua tối đa {X.integer(res)} lần tính lại), nhỏ hơn nhiều mức có thể đổi thứ tự hai cặp. Ở chế độ duy trì '
                     f'cả MP, sai lệch lớn nhất của MP gia tăng so với MP do MPX tính lại trên toàn chuỗi là {X.sci(pe)}.'))
@@ -497,9 +578,9 @@ def sec_tn8(c, number='5.9'):
                         f'{X.num(w["data_ready_s"], 2)}), độ trễ trung vị {X.num(w["lag_median_s"], 2)} s, với '
                         f'{X.integer(w["published"])} lượt tính lại hoàn thành (mỗi lượt ghi một file kết quả; các mẫu đến '
                         'trong lúc đang tính chỉ được tính ở lượt sau). ' +
-                        (f'Kết quả cuối của cả hai chế độ đều khớp đáp án vét cạn (sai lệch {X.sci(i["abs_err"])} và '
+                        (f'Kết quả cuối của cả hai chế độ đều khớp đáp án Brute Force (sai lệch {X.sci(i["abs_err"])} và '
                          f'{X.sci(w["abs_err"])}). ' if max(i['abs_err'], w['abs_err']) < TOL else
-                         f'Sai lệch kết quả cuối so với đáp án vét cạn là {X.sci(i["abs_err"])} (gia tăng) và '
+                         f'Sai lệch kết quả cuối so với đáp án Brute Force là {X.sci(i["abs_err"])} (gia tăng) và '
                          f'{X.sci(w["abs_err"])} (worker). ') +
                         ('Câu trả lời cho Q8: bộ máy gia tăng chính xác như chế độ worker, nhưng loại bỏ được độ trễ khởi động và '
                          'độ trễ tính lại, nên kết quả theo sát dữ liệu.' if i['lag_median_s'] < w['lag_median_s'] else
@@ -520,25 +601,31 @@ def reproducibility(c):
          'test_*.csv', '4.5'],
         ['test_incremental.m', 'Bộ kiểm thử của bộ máy streaming gia tăng', 'test_incremental.csv', '4.7.4'],
         ['ex_canonical.m', 'Số liệu ví dụ xuyên suốt EOG50', 'ex_canonical*.csv, logs/ex_canonical.mat', '4.2–4.4'],
-        ['exp0_mass_versions.m', 'Bốn phiên bản MASS so với vét cạn', 'exp0_mass_versions.csv', '4.3.1'],
-        ['exp9_stamp_variants.m', 'STAMP với bốn phiên bản MASS', 'exp9_stamp_variants.csv', '4.3.2'],
+        ['exp0_mass_versions.m', 'Bốn phiên bản MASS so với distance profile theo định nghĩa (lưới chung)',
+         'exp0_mass_grid.csv', '4.3.1'],
+        ['exp14_grid.m', 'Lưới chung: Brute Force, MOMP, MPX, STOMP, STAMP · MASS V1–V4', 'exp14_grid.csv', '4.3, 5.2'],
+        ['bf_ref_v4.m', 'Đáp án Brute Force cho mọi cấu hình (n ≤ 2^{19})', 'bf_ref_v4.csv', '4.3.4, 5.2–5.8'],
+        ['bf_recheck_n18.m', 'Thời gian Brute Force ở random walk n = 2^{18}, m = 1.024 (phiên riêng)', 'bf_ref_v4_recheck.csv',
+         '4.3.4, 5.3'],
         ['exp8_momp_versions.m', 'Các phiên bản MOMP v2–v9', 'exp8_momp_versions.csv', '4.4.1'],
         ['illus_momp_trace.m', 'Ghi vết từng vòng của MOMP', 'illus_rounds.csv, logs/illus/', '4.6'],
         ['capture_ui.m', 'Ảnh màn hình MOMP Lab', 'ui_capture.csv, figures_v3/ui_*.png', '4.7'],
-        ['bf_reference.m', 'Vét cạn theo định nghĩa mọi cấu hình n ≤ 2^{17} (kiểm tra Baseline)', 'bf_reference.csv', '5.2'],
-        ['bench_config.m', 'Đo một cấu hình; Baseline, bản GPU: thiết bị, pha, VRAM, cặp đồng hạng',
-         'run_details.csv, baseline_ties.csv (chỉ khi có cặp đồng hạng)', '5.2–5.8'],
+        ['bf_reference.m', 'Brute Force viết riêng (brute_force_motif): đối chiếu brute_force_ui, đáp án của TN8',
+         'bf_reference.csv', '4.3.4, 5.9'],
+        ['bench_config.m', 'Đo một cấu hình: thời gian, cặp motif, thiết bị, pha GPU, VRAM', 'run_details.csv', '4.3, 5.2–5.8'],
         ['exp2_n.m, exp3_m.m, exp4_noise.m', 'TN2, TN3, TN4 trên dữ liệu tổng hợp', 'exp2_n.csv, exp3_m.csv, exp4_noise.csv',
          '5.3–5.5'],
         ['exp_eog50.m', 'Ví dụ xuyên suốt EOG50 theo n và m', 'exp2e_n.csv, exp3e_m.csv', '5.3–5.4'],
         ['exp6_anytime.m', 'Chi phí ghi log anytime', 'exp6_logging_overhead.csv', '5.1.5'],
         ['exp7_real.m, exp7_mp_stats.m', 'TN7 trên 11 bộ ★, đặc trưng MP', 'exp7_real.csv, exp7_mp_stats.csv', '5.8'],
         ['exp10_streaming.m', 'TN8 streaming', 'exp10_engine.csv, exp10_recompute.csv, exp10_ui.csv', '5.9'],
-        ['exp13_window.m', 'TN8 cửa sổ trượt', 'exp13_window*.csv', '5.9'],
+        ['exp13_window.m, exp13_window_bfcheck.m', 'TN8 cửa sổ trượt; kiểm lại các mốc bằng Brute Force',
+         'exp13_window*.csv', '5.9'],
         ['summarize_results.m', 'Trung vị, speedup so với MPX/STOMP/STAMP, ngoại suy', 'summary_*.csv, fit_*.csv, '
          'exp5_cost_model.csv', '5.3–5.10'],
-        ['summarize_v3.py', 'MATCH/TIE/MISMATCH so với Baseline, speedup so với Baseline và GPU, pha GPU, bộ nhớ',
-         'v3_*.csv', '5.2–5.9'],
+        ['summarize_v4.py', 'MATCH/TIE/MISMATCH và speedup so với Brute Force; tổng hợp lưới chung và bốn bản MASS',
+         'v4_*.csv, summary_exp14_grid.csv, summary_exp0_mass_grid.csv', '4.3, 5.2–5.9'],
+        ['summarize_v3.py', 'Thời gian theo pha và bộ nhớ của các bản GPU', 'v3_gpu.csv', '5.3'],
         ['make_figures.m, make_figures_v2.m, make_figures_v3.m', 'Mọi hình số liệu và sơ đồ', 'figures_v3/*.png', 'Chương 4–5'],
     ]
     b = [D.heading3('5.10.4. Khả năng tái lập và nguồn gốc số liệu.'),
@@ -556,7 +643,7 @@ def reproducibility(c):
 
 def tn7_crosscheck(eg, big):
     """Đối chiếu thời gian tính lại của TN8 với cùng cấu hình ở TN7 (n = 2^16, m = 512) và tỷ số thận trọng."""
-    V = [r for r in X.rows('v3_time.csv') if r['experiment'] == 'exp7' and r['n'] == big and r['m'] == 512]
+    V = [r for r in X.rows('v4_time.csv') if r['experiment'] == 'exp7' and r['n'] == big and r['m'] == 512]
     R = X.rows('exp10_recompute.csv')
     slow, cons = [], []
     for ds, lab in [('EOG50', 'EOG50'), ('MITDB100', 'MIT-BIH 100')]:

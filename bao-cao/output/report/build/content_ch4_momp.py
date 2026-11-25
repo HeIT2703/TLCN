@@ -11,7 +11,7 @@ TOL = 1e-6
 def versions(c):
     """Các phiên bản MOMP có trong mã nguồn tác giả và lý do dùng v9 (exp8_momp_versions.m)."""
     order = ['momp_v2', 'momp_v3', 'momp_v4', 'momp_v5', 'momp_v6', 'momp_v9', 'momp_score']
-    # exp8 còn đo momp_v9_gpu và Baseline GPU làm đáp án; bảng này chỉ so các phiên bản CPU của tác giả.
+    # exp8 còn đo momp_v9_gpu; bảng này chỉ so các phiên bản CPU của tác giả.
     S = [x for x in X.rows('summary_exp8_momp_versions.csv') if x['algorithm'] in order]
     label = {'momp_v2': 'v2', 'momp_v3': 'v3', 'momp_v4': 'v4', 'momp_v5': 'v5', 'momp_v6': 'v6', 'momp_v9': 'v9',
              'momp_score': 'v9_score'}
@@ -41,7 +41,7 @@ def versions(c):
         cells.append(f'{exact}/{total}')
         rows.append(cells)
     b += c.table('mompver', 'Thời gian (giây, trung vị) và độ đúng của các phiên bản MOMP (n = 2^{16}, m = 512); (×): '
-                 'khoảng cách lệch đáp án vét cạn quá 10⁻⁶.',
+                 'khoảng cách lệch đáp án Brute Force quá 10⁻⁶.',
                  ['Bản', 'Nguồn'] + [sname[d] for d in sets] + ['Đúng'], rows,
                  [900, 2300, 1050, 1050, 1050, 1050, 900], sz=19, align=['center', 'left'] + ['center'] * 5)
     ratio = {}
@@ -55,9 +55,9 @@ def versions(c):
     similar = [label[v] for v in order if v != 'momp_v9' and ratio[v] == ratio[v] and 0.95 <= ratio[v] <= 1.05]
     wrong = sorted({label[x['algorithm']] for x in S if not (x['abs_err_vs_bf'] < TOL)})
     if not wrong:
-        txt = 'Mọi bản, kể cả v9, đều cho đúng khoảng cách của đáp án vét cạn trên cả bốn bộ. '
+        txt = 'Mọi bản, kể cả v9, đều cho đúng khoảng cách của đáp án Brute Force trên cả bốn bộ. '
     else:
-        txt = (('Bản v9 cho đúng khoảng cách của đáp án vét cạn trên cả bốn bộ. ' if exact9 else
+        txt = (('Bản v9 cho đúng khoảng cách của đáp án Brute Force trên cả bốn bộ. ' if exact9 else
                 'Bản v9 chưa cho đúng khoảng cách trên mọi bộ. ') +
                'Các bản có ít nhất một kết quả lệch đáp án: ' + ', '.join(wrong) + '. ')
     txt += ('Về thời gian, tỷ số so với v9 (trung bình nhân trên bốn bộ) là: ' +
@@ -88,7 +88,7 @@ def versions(c):
     b.append(D.body(txt))
     b += c.figure('mompver', 'ch4_momp_versions.png',
                   'Thời gian của các phiên bản MOMP trên bốn bộ dữ liệu (thang logarit); dấu × đánh dấu kết quả lệch đáp '
-                  'án vét cạn.')
+                  'án Brute Force.')
     return b
 
 

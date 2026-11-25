@@ -7,9 +7,8 @@ function exp_eog50(resDir)
 %   Phần 2 (theo m, ghi exp3e_m.csv): n = 2^16, m = 2^7 ... 2^11.
 %     MOMP, MPX: quy tắc 3/5 lần; STOMP: 1 lần mỗi m (thời gian không phụ thuộc m).
 %   Log anytime của từng lần đo nằm trong results/logs/exp2e và exp3e.
-%   Bổ sung (results_v3): MOMP v9 GPU, MPX GPU (quy tắc 3/5 lần); Baseline MASS v1 CPU
-%   (1 lần mỗi n) và GPU (3 lần tới 2^16, 1 lần ở 2^17; 1 lần mỗi m); vét cạn GPU theo
-%   đường chéo (1 lần mỗi n).
+%   Bổ sung (results_v3): MOMP v9 GPU, MPX GPU (quy tắc 3/5 lần); vét cạn GPU theo đường
+%   chéo (1 lần mỗi n). Đáp án đối chiếu: Brute Force (bf_ref_v4.m).
 if nargin < 1, resDir = fullfile(fileparts(fileparts(mfilename('fullpath'))),'results'); end
 spec = struct('dataset',"EOG50",'seed',NaN,'param',NaN,'first',1);
 three = containers.Map({'stomp'},{3}); one = containers.Map({'stomp'},{1});
@@ -22,9 +21,6 @@ for e = 14:17
     bench_config(csv, spec, T, m, "stomp", struct('logDir',logDir,'runs',three));
     bench_config(csv, spec, T, m, ["momp_v9_gpu","mpx_gpu_full"], struct('logDir',logDir));
     bench_config(csv, spec, T, m, "diag_gpu", struct('logDir',logDir,'runs',containers.Map({'diag_gpu'},{1})));
-    bench_config(csv, spec, T, m, "baseline_mass_v1_gpu", struct('logDir',logDir, ...
-        'runs',containers.Map({'baseline_mass_v1_gpu'},{1 + 2*(e <= 16)})));
-    bench_config(csv, spec, T, m, "baseline_mass_v1", struct('logDir',logDir,'runs',containers.Map({'baseline_mass_v1'},{1})));
     if e <= 15
         bench_config(csv, spec, T, m, "stamp", struct('logDir',logDir,'runs',containers.Map({'stamp'},{3})));
     elseif e == 16
@@ -38,7 +34,5 @@ for m = 2.^(7:11)
     bench_config(csv, spec, T, m, ["momp_v9","mpx_full"], struct('logDir',logDir));
     bench_config(csv, spec, T, m, "stomp", struct('logDir',logDir,'runs',one));
     bench_config(csv, spec, T, m, ["momp_v9_gpu","mpx_gpu_full"], struct('logDir',logDir));
-    bench_config(csv, spec, T, m, "baseline_mass_v1_gpu", struct('logDir',logDir, ...
-        'runs',containers.Map({'baseline_mass_v1_gpu'},{1})));
 end
 end

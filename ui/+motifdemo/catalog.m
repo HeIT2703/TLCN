@@ -3,8 +3,7 @@ function catalog = catalog()
 base=struct('id',"",'family',"",'version',"",'author',"",'source',"", ...
     'file',"",'enabled',true,'note',"",'default',false);
 rows={
-    "baseline_mass_v1","BASELINE","Vét cạn · MASS v1","Nhóm thực hiện (MASS v1: Abdullah Mueen; mã fastfindNN trong STAMP: Chin-Chia Michael Yeh và cộng sự)","https://www.cs.unm.edu/~mueen/FastestSimilaritySearch.html","src/STAMP/Time_series_Self_Join_Fast.m",true
-    "baseline_mass_v1_gpu","BASELINE","Vét cạn · MASS v1 · GPU","Nhóm thực hiện (MASS v1: Abdullah Mueen; mã fastfindNN trong STAMP: Chin-Chia Michael Yeh và cộng sự)","https://www.cs.unm.edu/~mueen/FastestSimilaritySearch.html","src/STAMP/Time_series_Self_Join_Fast.m",false
+    "brute_force","BRUTEFORCE","Theo định nghĩa","Nhóm thực hiện (định nghĩa khoảng cách Euclid chuẩn hóa Z giữa hai đoạn con)","https://www.cs.ucr.edu/~eamonn/MatrixProfile.html","ui/integrations/BRUTEFORCE/brute_force_ui.m",true
     "momp_v2","MOMP","v2 · tích hợp","Maryam Shahcheraghi và cộng sự","https://github.com/maryam-shchgh/momp","src/MOMP/github_699300b/momp_v2.m",false
     "momp_v3","MOMP","v3 · tích hợp","Maryam Shahcheraghi và cộng sự","https://github.com/maryam-shchgh/momp","src/MOMP/github_699300b/momp_v3.m",false
     "momp_v4","MOMP","v4 · tích hợp","Maryam Shahcheraghi và cộng sự","https://github.com/maryam-shchgh/momp","src/MOMP/github_699300b/momp_v4.m",false
@@ -13,10 +12,10 @@ rows={
     "momp_v9","MOMP","v9 · tích hợp","Maryam Shahcheraghi và cộng sự","https://github.com/maryam-shchgh/momp","src/MOMP/momp_v9.m",true
     "momp_v9_gpu","MOMP","v9 · GPU","Maryam Shahcheraghi và cộng sự","https://github.com/maryam-shchgh/momp","src/MOMP/momp_v9.m",false
     "momp_score","MOMP","v9_score · tích hợp","Maryam Shahcheraghi và cộng sự","https://sites.google.com/view/momp2024","src/MOMP/momp_v9_score.m",false
-    "stamp","STAMP","Self-join · tích hợp","Chin-Chia Michael Yeh và cộng sự","https://sites.google.com/site/icdmstamp","src/STAMP/Time_series_Self_Join_Fast.m",true
-    "mass_v2","STAMP","MASS V2 · exhaustive","Abdullah Mueen, Yan Zhu, Michael Yeh, Kaveh Kamgar, Krishnamurthy Viswanathan, Chetan Kumar Gupta, Eamonn Keogh","https://www.cs.unm.edu/~mueen/FastestSimilaritySearch.html","src/MASS/MASS_V2.m",false
-    "mass_v3","STAMP","MASS V3 · exhaustive","Abdullah Mueen, Yan Zhu, Michael Yeh, Kaveh Kamgar, Krishnamurthy Viswanathan, Chetan Kumar Gupta, Eamonn Keogh","https://www.cs.unm.edu/~mueen/FastestSimilaritySearch.html","src/MASS/MASS_V3.m",false
-    "mass_v4","STAMP","MASS V4 · exhaustive","Sheng Zhong và Abdullah Mueen","https://www.cs.unm.edu/~mueen/FastestSimilaritySearch.html","src/MASS/MASS_V4.m",false
+    "stamp","STAMP","MASS V1 (fastfindNN) · tích hợp","Chin-Chia Michael Yeh và cộng sự","https://sites.google.com/site/icdmstamp","src/STAMP/Time_series_Self_Join_Fast.m",true
+    "mass_v2","STAMP","MASS V2","Abdullah Mueen, Yan Zhu, Michael Yeh, Kaveh Kamgar, Krishnamurthy Viswanathan, Chetan Kumar Gupta, Eamonn Keogh","https://www.cs.unm.edu/~mueen/FastestSimilaritySearch.html","src/MASS/MASS_V2.m",false
+    "mass_v3","STAMP","MASS V3","Abdullah Mueen, Yan Zhu, Michael Yeh, Kaveh Kamgar, Krishnamurthy Viswanathan, Chetan Kumar Gupta, Eamonn Keogh","https://www.cs.unm.edu/~mueen/FastestSimilaritySearch.html","src/MASS/MASS_V3.m",false
+    "mass_v4","STAMP","MASS V4","Sheng Zhong và Abdullah Mueen","https://www.cs.unm.edu/~mueen/FastestSimilaritySearch.html","src/MASS/MASS_V4.m",false
     "stomp","STOMP","mSTAMP 1D · tích hợp","Chin-Chia Michael Yeh · code mSTAMP; Yan Zhu và cộng sự · STOMP","https://github.com/mcyeh/mstamp","src/STOMP/mstamp.m",true
     "stamp_parallel","STAMP","Self-join Parfor · nguồn gốc","Chin-Chia Michael Yeh và cộng sự","https://sites.google.com/site/icdmstamp","src/STAMP/Time_series_Self_Join_Fast_Parfor.m",false
     "stream_incr","STREAM","Gia tăng · exact","Nhóm thực hiện (ý tưởng STAMPI của Chin-Chia Michael Yeh và cộng sự; công thức cập nhật theo đường chéo của MPX, Kaveh Kamgar)","https://sites.google.com/site/icdmstamp","ui/+motifdemo/IncrementalMotif.m",false
@@ -38,9 +37,11 @@ notes={
     "momp_v6","v6: lịch như v5; dùng ktip_v2; UI dùng mặc định memory_efficient=0 của nguồn."
     "momp_v9","v9: mặc định theo README tác giả; hệ số giảm tối đa 64, BSF vô cùng; xem ? để đọc chi tiết."
     "momp_score","v9_score: BSF ban đầu hữu hạn, hệ số giảm tối đa 512; hỗ trợ nghiên cứu hội tụ."
+    "mass_v2","STAMP với MASS V2: vòng lặp STAMP (thứ tự ngẫu nhiên, cập nhật hai chiều) của nhóm, distance profile tính bằng MASS_V2 thay cho fastfindNN (MASS V1)."
+    "mass_v3","STAMP với MASS V3: vòng lặp STAMP (thứ tự ngẫu nhiên, cập nhật hai chiều) của nhóm, distance profile tính bằng MASS_V3 thay cho fastfindNN (MASS V1)."
+    "mass_v4","STAMP với MASS V4: vòng lặp STAMP (thứ tự ngẫu nhiên, cập nhật hai chiều) của nhóm, distance profile tính bằng MASS_V4 thay cho fastfindNN (MASS V1)."
     "momp_v9_gpu","v9 · GPU: giữ nguyên thuật toán v9, bước MPX chạy trên GPU (float64, CuPy); chuỗi ngắn và máy không có GPU dùng CPU."
-    "baseline_mass_v1","Baseline: duyệt mọi đoạn làm truy vấn, khoảng cách tính bằng MASS v1; chuẩn đối chiếu độ chính xác và mốc tính speedup. Luôn chạy đầu tiên trong Batch."
-    "baseline_mass_v1_gpu","Baseline trên GPU: cùng công thức MASS v1, FFT float64 theo lô truy vấn; tự quay về CPU khi không có GPU hoặc tràn VRAM."
+    "brute_force","Brute Force: chuẩn hóa Z từng đoạn rồi tính khoảng cách của mọi cặp theo định nghĩa (không FFT, không truy hồi, không cắt tỉa); chuẩn đối chiếu độ chính xác và mốc tính speedup. Luôn chạy đầu tiên trong Batch."
     };
 for k=1:size(notes,1),catalog([catalog.id]==notes{k,1}).note=notes{k,2};end
 index=find([catalog.id]=="stomp");
