@@ -6,42 +6,41 @@ Tại thư mục gốc dự án, chạy:
 app = run_motif_demo;
 ```
 
-UI hiện có **MOMP, STAMP, STOMP**, ưu tiên MOMP v9. MASS V2/V3/V4 là baseline
-exhaustive thuộc nhóm STAMP. SCRIMP/SCRIMP++ đã bỏ khỏi lựa chọn thực thi;
-nguồn và kết quả lịch sử vẫn được giữ.
+UI có **MOMP, STAMP, STOMP**, mặc định MOMP v9. Brute Force là chuẩn
+đối chiếu trong Batch. STAMP có bản self-join dùng MASS V1 và các bản
+thay distance profile bằng MASS V2/V3/V4. Mã SCRIMP++ được lưu để tham khảo.
 
 ## Cách demo
 
-1. Chọn dataset, biến MAT và cột/kênh; chọn Từ và n. Mặc định n=4096 là
-   đoạn demo có ghi rõ. n=0 đọc từ Từ tới hết file, không tự lấy mẫu ít hơn.
+1. Chọn dataset, biến MAT, cột/kênh, vị trí **Từ** và độ dài **n**. Mặc
+   định dùng **Synthetic**, n=4096. n=0 đọc từ **Từ** tới hết file.
+   Với dữ liệu công khai, tải tệp cần dùng theo
+   [hướng dẫn Git LFS](../README.md#lấy-mã-và-dữ-liệu) trước khi nhấn **Nạp**.
    Các bộ **★ in đậm** là bộ ưu tiên khi trình bày (danh sách trong
    `+motifdemo/featuredDatasets.m`); dấu ★ chỉ là hiển thị, không đổi
    `SOURCES.json`, thứ tự hay dữ liệu. Sau khi **Nạp**, dòng thông tin ghi
    đoạn đã chọn, kênh/đơn vị và, nếu manifest có `samplingHz`, tần số lấy
    mẫu và độ dài đoạn. Có thể kéo thanh trượt hoặc bấm bản đồ toàn chuỗi để
    xem dữ liệu ngay khi chưa chạy (chế độ offline).
-2. Nhập m, chọn Chạy đơn / Batch thuật toán / Batch phiên bản. Batch thuật
-   toán chọn một bản mỗi nhóm; mặc định MOMP, STAMP, STOMP. Batch phiên bản
-   có MOMP v2/v3/v4/v5/v6/v9 và v9_score bổ sung, hoặc STAMP
-   self-join/MASS V2/V3/V4 exhaustive. Bấm **?** cạnh từng bản để đọc giải thích.
-   Cả hai chế độ batch đều ghi **Chạy tuần tự**: hoàn tất một mục (đủ số lần
-   lặp) rồi mới sang mục kế tiếp theo thứ tự hiển thị. Nút **?** cạnh nhãn
-   này giải thích thứ tự chạy, runtime/trung vị và việc tách thời gian
-   khởi động/nạp dữ liệu/vẽ UI. Tuần tự giữa các thuật toán không đồng
-   nghĩa ép MATLAB một luồng CPU; ứng dụng chưa áp dụng giới hạn đó.
-3. **Streaming chỉ dùng trong Chạy đơn**, với một thuật toán và một bản mã.
-   Chọn batch sẽ tự tắt và khóa streaming. Mỗi nhịp nhận đúng **1 phần tử**
-   dataset; **Nhịp (s)** mặc định **0,5**, có thể chỉnh trước khi chạy
-   (ví dụ 0,1 để nhanh hơn, 1 để chậm hơn). Đây là thời gian phát demo,
-   không tự đổi timestamp hoặc sampling rate gốc. Khi bật streaming,
-   cửa sổ mặc định 64 mẫu; có thể chỉnh số mẫu nhìn thấy trước khi Chạy.
-   Tín hiệu mới xuất hiện ở mép phải, phần cũ trôi đều sang trái trên lưới
-   đứng yên như màn hình điện tim. Trước khi đủ 2*m mẫu hoặc có hai đoạn
-   hợp lệ, biểu đồ vẫn chạy nhưng motif chờ. Với nhịp 0,5 s, thu đủ 2*m
-   mất m giây (m=128: khoảng 128 s, chưa tính thời gian tính).
-   Nét nối được vẽ dần sau khi hai mẫu đã đến, nên đầu nét trễ tối đa một
-   nhịp so với số mẫu đã nhận; không đọc mẫu tương lai. Dữ liệu tìm motif
-   luôn giữ nguyên giá trị. Nét vẽ được tái sử dụng để hạn chế giật.
+2. Nhập **m** rồi chọn **Chạy đơn**, **Batch thuật toán** hoặc **Batch phiên
+   bản**. Batch thuật toán chọn một bản mỗi nhóm. Batch phiên bản chọn
+   nhiều bản trong cùng nhóm. Cả hai chạy Brute Force trước để đối chiếu
+   kết quả và tính hệ số tăng tốc, sau đó hoàn tất số lần lặp của từng mục
+   theo thứ tự hiển thị. Bấm **?** cạnh bản mã hoặc nhãn **Chạy tuần tự**
+   để xem cách tính. Runtime trung vị chỉ tính thời gian chạy thuật toán.
+   Các bước khởi động MATLAB, nạp dữ liệu và vẽ UI nằm ngoài thời gian đó.
+3. **Streaming** chỉ bật trong **Chạy đơn**. Mỗi nhịp nhận một mẫu dữ liệu,
+   mặc định **0,5 giây/mẫu**. **Nhịp (s)** điều khiển phát lại và giữ nguyên
+   tần số lấy mẫu gốc. Tín hiệu mới xuất hiện ở mép phải, phần cũ trôi sang
+   trái. Cửa sổ hiển thị mặc định 64 mẫu. Thẻ motif chờ đến khi có hai đoạn
+   hợp lệ theo vùng loại trừ.
+
+   - **Gia tăng chính xác** là chế độ mặc định. Bộ máy cập nhật cặp motif
+     khi có mẫu mới. Có thể đặt **Giới hạn mẫu** để tìm trong cửa sổ trượt
+     gồm các mẫu mới nhất. **Cửa sổ** bên cạnh chỉ chỉnh phạm vi đồ thị.
+   - **Tính lại bằng worker** dùng thuật toán và phiên bản đang chọn, tính
+     lại trên toàn bộ phần dữ liệu đã nhận. Nếu lượt tính vượt quá một nhịp,
+     lượt sau lấy phần dữ liệu mới nhất đã nhận.
 4. Trước khi chạy, vùng thẻ liệt kê các job sẽ chạy theo thứ tự tuần tự,
    kèm ghi chú bản mã và nút **?**. Nhấn Chạy. Mỗi job có thẻ A/B riêng và
    trạng thái Chờ/Đang tính/Exact. Dòng đầu thẻ ghi vị trí A/B theo file,
@@ -56,9 +55,9 @@ nguồn và kết quả lịch sử vẫn được giữ.
    Cặp hiện trong lúc tính là tạm thời. Khi xong, thẻ ghi vị trí A/B,
    d_z, tương quan r và runtime (median nếu lặp). Runtime worker startup,
    nạp dữ liệu và vẽ UI được tách khỏi runtime tính. Realtime ghi rõ
-   **Exact trên N mẫu**, nhịp và độ trễ; exact áp dụng cho prefix đó.
-   Streaming chỉ có một job. Nếu thời gian tính dài hơn nhịp phát, lượt
-   sau dùng prefix mới nhất đã đến, không tích lũy hàng đợi các mốc cũ.
+   số mẫu đã xử lý, nhịp và độ trễ. Với chế độ gia tăng có giới hạn mẫu,
+   kết quả chính xác áp dụng cho cửa sổ tính tại thời điểm đó. Trong Batch,
+   bảng còn có cột **Khớp Brute Force** và **× Brute Force**.
 5. A là đường **đỏ nét liền**, B là đường **xanh đậm nét đứt** (màu và kiểu
    nét cùng phân biệt; cặp màu đã kiểm tra cho người mù màu).
    Bật/tắt **Chồng A/B** và **Z-normalize** để đổi cách vẽ trên tất cả thẻ.
@@ -108,9 +107,10 @@ streaming. Cửa sổ được dùng lại theo chủ đề và đóng cùng ứ
 
 | Nhóm | Bản chạy trên UI | Nguồn |
 | --- | --- | --- |
-| MOMP | v2, v3, v4, v5, v6, v9 (mặc định); v9_score bổ sung | Maryam Shahcheraghi và nhóm MOMP |
-| STAMP | Self-join; MASS V2/V3/V4 exhaustive | Chin-Chia Michael Yeh; nhóm Abdullah Mueen / Sheng Zhong |
+| MOMP | v2, v3, v4, v5, v6, v9 (mặc định), v9 GPU, v9_score | Maryam Shahcheraghi và nhóm MOMP |
+| STAMP | Self-join (MASS V1), MASS V2/V3/V4 | Chin-Chia Michael Yeh, nhóm Abdullah Mueen và Sheng Zhong |
 | STOMP | mSTAMP 1D · tích hợp | Chin-Chia Michael Yeh, kho mcyeh/mstamp |
+| Brute Force | Tính theo định nghĩa, chạy đầu trong Batch | Mã đối chiếu của nhóm |
 
 Mỗi phiên bản MOMP có adapter theo nguồn, dùng chung hợp đồng self-join;
 giữ lịch downsampling, khởi tạo, refinement, nối vùng và KTIP tương ứng.
@@ -130,20 +130,17 @@ nguồn mSTAMP, các điều chỉnh và giới hạn. Phần các bước sau k
 cùng nội dung, kèm số hàng FFT/truy hồi của lượt chạy. Xem
 [STOMP trong phạm vi chuyên ngành](STOMP.md).
 
-Nút **Nguồn & tác giả** có danh mục 30 mục code và nguồn dataset. Bản lưu
-trữ/chưa tích hợp có trạng thái riêng. Ngoài sáu bản MOMP chính và v9_score
-đã liệt kê, các bản MOMP còn lại, AB-join và helper không tự được coi là
-lựa chọn chạy. Bốn nguồn helper `ktip_v1`, `ktip_v2`, `mpx_v2` và `paa`
-có bản tích hợp dùng trong MOMP được ghi nhãn riêng là hàm hỗ trợ, không
-chạy độc lập; các bản helper lịch sử khác giữ trạng thái nguồn tham khảo.
+Nút **Nguồn & tác giả** hiển thị nguồn, trạng thái tích hợp và danh mục
+dữ liệu. Các hàm `ktip_v1`, `ktip_v2`, `mpx_v2` và `paa` dùng trong MOMP
+được ghi nhãn là hàm hỗ trợ.
 Xuất CSV giữ số liệu; result MAT
 có source hash, input metadata, runtime từng lần và trace. Trace của batch
 lặp là lần cuối, có số lần và runtime riêng, không phải trace của median.
 
-STAMP giữ bốn lựa chọn hiện tại: self-join, MASS V2/V3/V4 exhaustive.
-Nội dung ? giải thích riêng cách tính profile, lịch query, k, Seed, giới hạn
-và nguồn; xem [STAMP_MASS_VERSIONS.md](STAMP_MASS_VERSIONS.md). Tám bản ngoài
-phạm vi đã bỏ khỏi src và danh mục; self-join Parfor tiếp tục chỉ tham khảo.
+STAMP dùng cùng vòng lặp self-join cho bốn lựa chọn. Bốn bản khác nhau ở
+hàm tính distance profile. Nút **?** giải thích công thức, thứ tự query,
+tham số k, Seed và nguồn. Bản self-join Parfor được lưu để tham khảo.
+Xem [các phiên bản STAMP/MASS](STAMP_MASS_VERSIONS.md).
 
 ## Dữ liệu và quy tắc tính
 
@@ -160,12 +157,13 @@ tối ưu. Không kết luận tốc độ bài báo từ một lần demo có i
 
 ## Môi trường và kiểm tra
 
-Đã kiểm chứng bằng MATLAB R2025a 25.1.0.2943329 cùng Signal Processing
-Toolbox 25.1 tại `C:\Program Files\MATLAB\R2025a`, với
-uifigure/uigridlayout/uiaxes. Worker riêng qua .NET trên Windows giữ UI
-responsive; cần quyền khởi chạy phiên MATLAB con và ghi results. MASS V4
-cần dct (Signal Processing Toolbox). App không cần Python, trình duyệt
-hoặc MCP để mở.
+Ứng dụng được kiểm tra trên MATLAB R2025a cho Windows. Các lượt chạy qua
+worker cần quyền khởi động tiến trình MATLAB con và ghi vào `results/`.
+MASS V4 cần `dct` từ Signal Processing Toolbox. Phiên bản **MOMP v9 · GPU**
+dùng Python/CuPy trong `.venv-gpu/` cho bước MPX và có đường chạy CPU.
+Demo CPU chạy trực tiếp trong MATLAB.
+
+### Lịch sử kiểm chứng
 
 **Ngày 11/10/2026:** 19 tests đạt, 0 Failed, 0 Incomplete; smoke UI,
 worker đơn/3 nhóm/4 bản STAMP, nhập dataset và hủy/buộc dừng đều đạt.
@@ -206,9 +204,12 @@ sổ Nguồn & tác giả và đường lịch sử đo trong popup. 8 suite đ�
 đổi thuật toán, worker, catalog hay schema CSV. Xem
 [bản ghi nâng cấp UI](../review_output/2026-11-04/ui_upgrade/COMPLETION.md).
 
-Để chạy lại các kiểm tra:
+### Chạy lại các kiểm tra
+
+Tải dữ liệu dùng trong các kiểm thử và chạy các lệnh sau tại thư mục gốc của repo.
 
 ```matlab
+addpath(pwd)
 run('ui/tests/run_checks.m')
 run('ui/tests/smoke_ui.m')
 addpath('ui/tests')
@@ -219,10 +220,11 @@ smoke_realtime
 smoke_smoothing
 ```
 
-Tests gồm oracle độc lập, full profile STOMP, hủy, trace giới hạn, dataset
-public, thẻ so sánh, popup đúng m/index file, slider/stream/timer cleanup,
-worker đơn/3 nhóm/4 bản STAMP và regression chống mất event cuối. Log hồi
-quy hiện tại ở [realtime_regression.log](../results/realtime_regression.log).
+Các kiểm thử bao gồm oracle độc lập, profile STOMP, dataset công khai,
+trạng thái UI, popup, worker, hủy và dọn timer. Hai bộ
+[`testBruteForce.m`](tests/testBruteForce.m) và
+[`testIncrementalMotif.m`](tests/testIncrementalMotif.m) kiểm tra riêng
+chuẩn đối chiếu trong Batch và streaming gia tăng.
 Smoke UI mặc định xuất ảnh trong docs/images. Riêng `smoke_imports(out)`
 nhận thư mục ảnh tùy chọn để kiểm tra mà không ghi đè ảnh báo cáo cũ.
 Ảnh cửa sổ native 1180×780 của bản
@@ -230,14 +232,6 @@ streaming từng mẫu ngày 13/10/2026 là
 [momp-ecg-streaming-complete.png](../docs/images/momp-ecg-streaming-complete.png),
 demo MIT-BIH record 100, m=8, nhịp 0,5 s/mẫu. Ảnh bản cấp nhóm mẫu cũ ở
 [momp-realtime-complete-live.jpg](../docs/images/momp-realtime-complete-live.jpg).
-Log [matlab_r2025a_verification.log](../results/matlab_r2025a_verification.log)
-và các ảnh live mang tên momp-streaming/motif-detail thuộc lần kiểm tra
-cài đặt trước khi thay playback bằng realtime.
 
-Streaming được kiểm tra riêng bằng oracle trên từng prefix, mỗi thuật
-toán chạy đơn; dữ liệu đến từng mẫu với nhịp tùy chọn, cửa sổ cố định và
-trôi đều, popup/CSV đúng prefix, chờ dữ liệu và dừng sớm. Các kiểm tra
-batch vẫn chạy offline. Bằng chứng cũ của chế độ cấp nhóm mẫu/batch ở
-[realtime_verification.log](../results/realtime_verification.log) thuộc
-ngày 11/10/2026, trước thay đổi ngày 13/10/2026. Xem
-[thiết kế và kết quả realtime](../docs/REALTIME_IMPLEMENTATION.md).
+Xem [thiết kế và kiểm thử chế độ tính lại bằng worker](../docs/REALTIME_IMPLEMENTATION.md)
+để biết luồng phát lại, cách ghi độ trễ và kết quả trên phần dữ liệu đã nhận.

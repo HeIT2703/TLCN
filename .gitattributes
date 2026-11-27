@@ -1,3 +1,5 @@
+# Preserve dataset bytes and manifest hashes across checkout settings.
+dataset/** -text
 dataset/**/*.mat filter=lfs diff=lfs merge=lfs -text
 dataset/**/*.dat filter=lfs diff=lfs merge=lfs -text
 dataset/**/*.txt filter=lfs diff=lfs merge=lfs -text
