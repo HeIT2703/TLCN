@@ -32,8 +32,9 @@ def sec445(c):
                     'cách rất xa nhau trong chuỗi gốc. Nhóm giải quyết bằng hàm pruneOriginal và một điều kiện bổ sung '
                     'trong MPX, gồm năm bước sau.'))
     b.append(D.numbered('(1)', '**Chọn vị trí giữ lại.** Vị trí i được giữ nếu lbMP(i) ≤ bsf (cộng sai số tương đối 10⁻¹⁰ '
-                               'để không loại nhầm vì làm tròn) hoặc lbMP(i) không xác định. Mọi vị trí còn lại chắc chắn '
-                               'không thể là điểm bắt đầu của một cặp tốt hơn bsf, nên loại bỏ là hợp lệ (admissible).'))
+                               'để không loại nhầm vì làm tròn) hoặc lbMP(i) không xác định. Nếu lbMP là cận dưới của MP '
+                               '(điều kiện được kiểm chứng thực nghiệm ở mục 4.5.2), các vị trí còn lại không thể là điểm '
+                               'bắt đầu của một cặp tốt hơn bsf, nên loại bỏ chúng không làm mất motif.'))
     b.append(D.body('Viết dưới dạng công thức, tập vị trí được giữ ở mức dsr là:'))
     b.append(D.equation(r'K_{dsr} = \{\, i : lbMP_{dsr}(i) \le bsf + 10^{-10} \max(1, bsf) \text{ hoặc } lbMP_{dsr}(i) \text{ không xác định} \,\}'))
     b.append(D.numbered('(2)', '**Mở lề cho từng nhóm vị trí liên tiếp.** Các vị trí giữ lại liên tiếp được gom thành một '
@@ -41,8 +42,10 @@ def sec445(c):
                                'phần m − 1 điểm bên phải bảo đảm đoạn con bắt đầu ở t_{cuối} còn đủ m điểm; lề ⌊m/4⌋ ở hai bên '
                                '(giữ như mã gốc) bù cho việc lưới anchor của vòng sau bị dịch so với vòng trước.'))
     b.append(D.numbered('(3)', '**Hợp nhất các vùng chồng lấn.** Các vùng được đánh dấu trên một mặt nạ logic chung, nên '
-                               'hai vùng chồng nhau tự động thành một và mỗi điểm dữ liệu chỉ xuất hiện một lần. Nếu nối '
-                               'trùng dữ liệu, một đoạn con và bản sao của nó sẽ có khoảng cách bằng 0 – một motif giả.'))
+                               'hai vùng chồng nhau tự động thành một và mỗi điểm dữ liệu chỉ xuất hiện một lần, nên phần '
+                               'dữ liệu chung không bị tính lặp ở các vòng sau. (Nếu một điểm bị nối hai lần, bản sao của nó '
+                               'có cùng chỉ số gốc nên cặp đó vẫn bị vùng loại trừ theo chỉ số gốc loại bỏ, không thành '
+                               'motif.)'))
     b.append(D.numbered('(4)', '**Giữ chỉ số gốc và căn mức khi nối.** Mảng map lưu chỉ số gốc của từng điểm trong chuỗi '
                                'sau cắt tỉa. Dữ liệu được lấy lại từ chuỗi gốc theo map, rồi mỗi vùng được tịnh tiến để giá '
                                'trị đầu của nó bằng giá trị cuối của vùng trước (như hàm cat_T của mã gốc), tránh bước nhảy '
@@ -81,7 +84,7 @@ def sec445(c):
                   'Gom các vị trí giữ lại thành nhóm liên tiếp, mở mỗi nhóm thành vùng dữ liệu có lề, hợp nhất các vùng '
                   'trên một mặt nạ chung, lấy lại dữ liệu theo map và tịnh tiến mức từng vùng.',
                   'Kích thước bài toán ở vòng sau chỉ còn phần sống sót; không có điểm dữ liệu nào bị nhân đôi nên không '
-                  'thể sinh motif giả khoảng cách 0; mọi so sánh vẫn theo chỉ số gốc.',
+                  'tính lặp; mọi so sánh vẫn theo chỉ số gốc.',
                   'diff của targets tách nhóm (biến edges); mặt nạ logic keep thay cho hợp nhất khoảng bằng sắp xếp; map '
                   'mang chỉ số gốc qua mọi vòng, nên chỉ cần một điều kiện map(k+m−1) − map(k) = m − 1 để loại cửa sổ giả.',
                   'Vùng chạm đầu hoặc cuối chuỗi bị cắt về [1, n]; khi không còn vị trí nào được giữ, bsf hiện tại đã là '
@@ -136,8 +139,8 @@ def sec446(c):
 def sec447(c):
     b = [D.heading3('4.4.7. Những điểm khác biệt so với bài báo gốc.'),
          D.body(f'{c.B("diff")} tổng hợp các điểm mà chương trình của nhóm khác với mô tả trong bài báo hoặc với mã gốc. '
-                'Các điểm được phân thành hai loại: hành vi của mã gốc được giữ nguyên dù khác bài báo (1–3), và chỗ '
-                'nhóm điều chỉnh để bảo đảm tính đúng khi ghép nối (4–8).')]
+                'Các điểm được phân thành ba loại: hành vi của mã gốc được giữ nguyên dù khác bài báo (1–3), chỗ nhóm '
+                'điều chỉnh để bảo đảm tính đúng khi ghép nối (4–8), và quy ước, xử lý dữ liệu biên (9–10).')]
     rows = [
         ['1. dsr khởi đầu', 'm/32; số vòng log₂(m/32)', 'Mã gốc v9 ghi đè dsr = 64; bản tích hợp: min(64, m/2), luôn 6 mức thô + 1 bước chính xác khi m ≥ 128', 'Giữ hành vi mã của tác giả; ảnh hưởng được đo ở mục 5.4'],
         ['2. MP ở bước cuối', 'SCAMP (bản MATLAB, CPU)', 'MPX (mpx_v2), MATLAB, CPU', 'Mã gốc dùng MPX; cùng họ cập nhật theo đường chéo'],
@@ -157,9 +160,9 @@ def sec447(c):
                     'bắt đầu ở 64 (6 vòng). Vòng thêm ở dsr = 64 rất rẻ (MP trên chuỗi ngắn hơn 64 lần) nhưng với m nhỏ '
                     'thì đoạn con ở mức thô chỉ còn m/64 điểm – với m = 128 chỉ còn 2 điểm, không mang thông tin hình '
                     'dạng. Các điểm 4–7 không làm thay đổi kết quả motif khi thuật toán chạy đúng, nhưng bịt các khả năng '
-                    'làm sai kết quả hoặc làm kết quả phụ thuộc vào số ngẫu nhiên. Chúng có thể làm cắt tỉa kém hơn mã '
-                    'gốc một chút (điểm 5 và 7 thận trọng hơn), vì vậy thời gian đo được ở Chương 5 là thời gian của bản '
-                    'tích hợp, không đồng nhất với thời gian của mã gốc.'))
+                    'làm sai kết quả hoặc làm kết quả phụ thuộc vào số ngẫu nhiên. Về nguyên tắc chúng có thể làm cắt tỉa '
+                    'kém hơn mã gốc một chút (điểm 5 và 7 thận trọng hơn); nhóm chưa đo so sánh trực tiếp với momp_v9.m '
+                    'gốc, nên thời gian ở Chương 5 là thời gian của bản tích hợp, không đồng nhất với thời gian của mã gốc.'))
     return b
 
 
@@ -209,7 +212,10 @@ def sec45(c):
     b.append(D.body('Tính đúng của MOMP dựa trên một điều kiện: lbMP(i) ≤ MP(i) tại mọi vị trí i, nếu không thì bước cắt '
                     'tỉa có thể loại nhầm motif thật. Nhóm kiểm chứng điều kiện này bằng script test_lbmp.m: với mỗi chuỗi, '
                     'lbMP được tính trên toàn chuỗi (chưa cắt tỉa) ở mọi mức dsr từ 64 tới 2 bằng đúng các dòng mã của '
-                    'momp_v9_ui (hàm lbmp_full_level), rồi so với MP chính xác. Song song, nhóm đo cả AMP (chưa trừ KTIP) '
+                    'momp_v9_ui (hàm lbmp_full_level), rồi so với MP chính xác. Phép kiểm này ứng với vòng đầu của MOMP; '
+                    'từ vòng thứ hai lbMP được tính trên chuỗi đã cắt tỉa và ghép nối, phần này chỉ được kiểm gián tiếp qua '
+                    'kết quả cuối (mọi lần chạy MOMP trùng cặp với Brute Force, mục 4.5.3 và 5.2.1). Song song, nhóm đo cả '
+                    'AMP (chưa trừ KTIP) '
                     f'để đối chiếu với Hình 37. {c.H("lbmp")} là kết quả trên random walk seed 1, n = 2^{{14}}, m = 1024.'))
     b += c.figure('lbmp', 'ch4_lbmp_check.png',
                   'So sánh với MP chính xác: (a) AMP 16-to-1 vượt MP ở một phần vị trí; (b) lbMP ở các mức dsr luôn nằm dưới MP.')
@@ -267,8 +273,9 @@ def sec45(c):
                     f'từng đoạn và dùng ma trận Gram, không dùng FFT hay công thức cập nhật nào), STAMP, STOMP, MOMP và '
                     f'MPX trên: {nrw} chuỗi random walk (10 seed × n ∈ {{4.096; 8.192}} × m ∈ {{128; 256}}), 5 chuỗi cấy '
                     'sẵn motif (PLANT: hai bản sao của cùng một hình dạng, bản thứ hai lệch mức và gấp 3 lần biên độ, '
-                    'cộng nhiễu 0,01), một sóng sin và một chuỗi nhiễu thuần. Tiêu chí đạt: |d_{thuật toán} − d_{brute force}| '
-                    f'< 10⁻⁶. Kết quả ở {c.B("correct")}.'))
+                    'cộng nhiễu 0,01), một sóng sin và một chuỗi nhiễu thuần. Tiêu chí đạt của bộ thử ngắn này là '
+                    '|d_{thuật toán} − d_{brute force}| < 10⁻⁶; nhóm đếm thêm số lần trả về đúng cặp (i, j) – tiêu chí chính '
+                    f'của Chương 4–5. Kết quả ở {c.B("correct")}.'))
     groups = [('RW', 'Random walk'), ('PLANT', 'Cấy motif (PLANT)'), ('SINE', 'Sóng sin (SINE)'), ('NOISE', 'Nhiễu (NOISE)')]
     rows = []
     for g, lab in groups:
@@ -297,9 +304,9 @@ def sec45(c):
                     '10⁻¹⁰; MPX và MOMP cỡ 10⁻¹¹ – 10⁻¹² nhờ trung bình trượt có bù sai số. Mọi sai số đều nhỏ hơn ngưỡng '
                     '10⁻⁶ hàng trăm lần. '
                     'Trường hợp có nhiều cặp cùng khoảng cách (đồng hạng) về nguyên tắc có thể khiến các thuật toán trả về '
-                    'các cặp khác nhau với cùng khoảng cách; vì vậy tiêu chí của nhóm so khoảng cách chứ không bắt buộc '
-                    'trùng cặp. Sóng sin là dữ liệu dễ xảy ra đồng hạng nhất, nhưng ở đây cả năm cách tính vẫn trả về '
-                    'cùng một cặp.'))
+                    'các cặp khác nhau với cùng khoảng cách; vì vậy bộ thử ngắn dùng ngưỡng khoảng cách, còn ở thực nghiệm '
+                    'các cặp đồng hạng được Brute Force liệt kê và tính là TIE (mục 5.1.4). Sóng sin là dữ liệu dễ xảy ra '
+                    'đồng hạng nhất, nhưng ở đây cả năm cách tính vẫn trả về cùng một cặp.'))
     b += grid_check(c)
     return b
 
@@ -316,19 +323,17 @@ def grid_check(c):
         rs = [r for k, r in G.items() if k[3] == a]
         runs = sum(r['runs'] for r in rs)
         ok = sum(r['match'] + r['tie'] for r in rs)
-        err = max(r['abs_err_vs_bf'] for r in rs)
         tot += runs
         okt += ok
-        rows.append([lab, X.integer(len(rs)), X.integer(runs), X.integer(ok), X.integer(runs - ok), X.sci(err) if err else '0'])
+        rows.append([lab, X.integer(len(rs)), X.integer(runs), X.integer(ok), X.integer(runs - ok)])
     b = [D.body('Bộ thử trên dùng chuỗi ngắn (n ≤ 8.192). Ở quy mô của thực nghiệm, nhóm đối chiếu mọi lần chạy trên lưới chung '
                 f'(mục 4.3: RW và EOG50, n ∈ {{{"; ".join(X.pow2(n) for n in ns)}}}, m ∈ {{{"; ".join(X.integer(m) for m in ms)}}}) '
                 f'với Brute Force (mục 4.3.4); kết quả ở {c.B("gridcheck")}. Cột "Khớp" đếm số lần chạy trả về đúng cặp {{i, j}} '
-                'của Brute Force (hoặc một cặp đồng hạng); cột cuối là sai lệch khoảng cách lớn nhất so với Brute Force.')]
+                'của Brute Force (hoặc một cặp đồng hạng).')]
     b += c.table('gridcheck', 'Đối chiếu cặp motif Top-1 với Brute Force trên lưới chung, theo thuật toán.',
-                 ['Thuật toán', 'Số cấu hình', 'Số lần chạy', 'Khớp', 'Không khớp', '|d − d_{BF}| lớn nhất'],
-                 rows, [2300, 1100, 1200, 1000, 1200, 1800], sz=19)
-    b.append(D.body(X.claim(okt == tot, f'Cả {okt}/{tot} lần chạy của bảy thuật toán trả về đúng cặp Top-1 của Brute Force; '
-                    'sai lệch khoảng cách nằm ở mức làm tròn số. ') +
+                 ['Thuật toán', 'Số cấu hình', 'Số lần chạy', 'Khớp', 'Không khớp'],
+                 rows, [2900, 1500, 1500, 1500, 1600], sz=19)
+    b.append(D.body(X.claim(okt == tot, f'Cả {okt}/{tot} lần chạy của bảy thuật toán trả về đúng cặp Top-1 của Brute Force. ') +
                     'Như vậy MOMP và các thuật toán so sánh là chính xác ở cả hai quy mô: chuỗi ngắn có đáp án biết trước và '
                     'chuỗi dài của thực nghiệm. Thời gian của các thuật toán trên cùng lưới này được so sánh ở mục 4.3.2, '
                     '4.3.3 (các thuật toán nền tảng so với Brute Force) và mục 5.2 (so sánh tổng hợp, có MOMP).'))
@@ -401,14 +406,18 @@ def sec46(c):
     first_prune = next(x for x in r if x['targets'] < (x['samples_in'] - 512 + 1) * 0.95)
     fin = r[-1]
     b.append(D.body(f'Ba quan sát rút ra từ hình và bảng. Thứ nhất, ở các mức thô (64, 32, 16) lbMP gần như bằng 0 khắp nơi '
-                    f'nên không cắt được vị trí nào. Tuy vậy các mức này vẫn có ích: tinh chỉnh bsf '
-                    f'quanh cặp ứng viên kéo bsf từ {X.num(r[0]["bsf_after_refine"], 2)} xuống {X.num(r[3]["bsf_after_refine"], 2)} '
-                    f'chỉ trong khoảng {X.num(r[3]["seconds"], 1)} giây, và giá trị này đã là khoảng cách của motif cuối cùng. '
+                    f'nên không cắt được vị trí nào. Tuy vậy các mức thô vẫn có ích: tinh chỉnh bsf quanh cặp ứng viên ở '
+                    f'các mức {r[0]["dsr"]} → {r[3]["dsr"]} kéo bsf từ {X.num(r[0]["bsf_after_refine"], 2)} xuống '
+                    f'{X.num(r[3]["bsf_after_refine"], 2)} (giá trị cuối đạt ở mức {r[3]["dsr"]}-to-1) chỉ trong khoảng '
+                    f'{X.num(r[3]["seconds"], 1)} giây, và giá trị này đã là khoảng cách của motif cuối cùng. '
                     f'Thứ hai, cắt tỉa bắt đầu có hiệu quả từ mức {first_prune["dsr"]}-to-1, khi lbMP đủ chặt để vượt bsf; ở '
                     f'mức này chỉ còn {X.integer(first_prune["targets"])} vị trí được giữ. Thứ ba, khi vào bước chính xác chỉ còn '
                     f'{X.integer(fin["samples_in"])}/{X.integer(n)} mẫu, tức tỷ lệ cắt tỉa tại mức 2-to-1 là '
                     f'{X.pct(fin["fraction_pruned_before"])}. Theo mô hình chi phí ở mục 3.4.6, bước MP chính xác chỉ còn '
                     f'khoảng {X.pct((1 - fin["fraction_pruned_before"]) ** 2)} chi phí so với tính MP trên toàn chuỗi. '
+                    f'Tuy vậy các mức thô chiếm {X.pct(r[-2]["seconds"] / fin["seconds"], 0)} thời gian chạy '
+                    f'({X.num(r[-2]["seconds"], 2)}/{X.num(fin["seconds"], 2)} giây), nên tổng thời gian không giảm theo tỷ '
+                    'lệ đó (mục 5.6). '
                     'Thời điểm bsf đạt giá trị cuối sớm hơn nhiều so với lúc thuật toán kết thúc chính là tính anytime của '
                     'MOMP, được đo kỹ ở mục 5.7.'))
     return b
@@ -430,10 +439,12 @@ def sec48(c):
                    '64 chứ không phải m/32.'),
             D.body('Brute Force tính mọi cặp đoạn con theo đúng định nghĩa bằng phép nhân ma trận theo khối, kiểm chứng lại '
                    'trực tiếp các cặp sát giá trị nhỏ nhất và liệt kê cặp đồng hạng; nó độc lập với mọi thuật toán được '
-                   'đánh giá và cho cùng kết quả với một bản Brute Force viết riêng. Trên lưới chung của Chương 4–5, bốn '
+                   'đánh giá, cho cùng kết quả với một bản cài đặt lại theo cùng phương pháp, và trùng cặp với các thuật '
+                   'toán dùng FFT hoặc truy hồi (STAMP, STOMP, MPX). Trên lưới chung của Chương 4–5, bốn '
                    'phiên bản MASS cho cùng láng giềng gần nhất với cách tính theo định nghĩa; STAMP với MASS V1–V4, STOMP, '
                    'MPX và MOMP đều trả về đúng cặp Top-1 của Brute Force. Về thời gian, thay MASS chỉ đổi hằng số của STAMP '
-                   '(MASS V2 nhanh nhất, MASS V4 chậm nhất); nhờ phép nhân ma trận của thư viện BLAS, Brute Force nhanh hơn '
+                   '(với kích thước khối k đã chọn, MASS V2 nhanh nhất, MASS V4 chậm nhất); nhờ phép nhân ma trận của thư '
+                   'viện BLAS, Brute Force nhanh hơn '
                    'mọi bản STAMP trên lưới đã đo, nhanh hơn STOMP ở m nhỏ và chậm hơn ở m lớn, đổi lại cần bộ nhớ tỷ lệ với '
                    'm·n.'),
             D.body('Phần bài báo lược bỏ – cắt tỉa và ghép nối các đoạn sống sót – được nhóm cài đặt bằng mảng chỉ số gốc, '

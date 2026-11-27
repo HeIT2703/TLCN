@@ -96,7 +96,8 @@ def brute_force(c):
     dmax = max(abs(old[k]['bf_dist'] - new[k]['bf_dist']) for k in both)
     b.append(D.body(X.claim(same == len(both),
                     'Để kiểm tra chính hàm brute_force_ui, nhóm so kết quả của nó với hàm brute_force_motif – một bản cài '
-                    'đặt Brute Force viết riêng trong thư mục thực nghiệm từ đợt đo trước (bf_reference.csv) – trên '
+                    'đặt lại theo cùng phương pháp (ma trận Gram theo khối), viết riêng trong thư mục thực nghiệm từ đợt đo '
+                    'trước (bf_reference.csv) – trên '
                     f'{len(both)} cấu hình chung: {same}/{len(both)} cấu hình cho cùng cặp motif, khoảng cách lệch lớn nhất '
                     f'{X.sci(dmax) if dmax else "0"}. Ở mọi cấu hình của Chương 5, Brute Force chỉ tìm thấy một cặp tối ưu '
                     '(không có cặp đồng hạng).')))
@@ -115,8 +116,9 @@ def brute_force(c):
 # =====================================================================
 def gpu(c):
     b = [D.heading3('4.4.8. Tăng tốc bằng GPU (tham khảo).')]
-    b.append(D.body('Phần tốn thời gian nhất của MOMP là bước tính Matrix Profile chính xác bằng MPX trên các đoạn sống sót '
-                    '(mục 4.4.6), gồm rất nhiều phép tính độc lập, phù hợp với GPU. Bản GPU là phần mở rộng để tham khảo: bài '
+    b.append(D.body('Phần tính toán lớn của MOMP là các lời gọi MPX – trên chuỗi giảm mẫu ở các mức thô và trên các đoạn '
+                    'sống sót ở bước chính xác (mục 4.4.6) – gồm rất nhiều phép tính độc lập theo đường chéo, phù hợp với '
+                    'GPU; KTIP, lbMP và cắt tỉa vẫn ở lại CPU. Bản GPU là phần mở rộng để tham khảo: bài '
                     'báo MOMP đo trên CPU [9], nên mọi kết luận của Chương 5 dựa trên bản CPU. MATLAB của nhóm không có Parallel '
                     'Computing Toolbox, nên phần GPU được viết bằng Python với thư viện CuPy (mô-đun '
                     'ui/integrations/GPU/motif_gpu.py, nhân CUDA biên dịch khi chạy) và gọi từ MATLAB qua pyenv ở chế độ '
@@ -137,7 +139,10 @@ def gpu(c):
                 find_line(GPU_PY, '    cov[d] = c;', a) + 1)
     b.append(D.body('MOMP v9 GPU (bản "v9 · GPU" trong MOMP Lab, tệp ui/integrations/MOMP/momp_v9_gpu_ui.m) giữ nguyên toàn bộ '
                     'thuật toán v9 – KTIP, lbMP, cắt tỉa và ghép đoạn vẫn chạy trên CPU – và chỉ thay hai lời gọi mpx_v2 bằng '
-                    'mpx_gpu có cùng giao diện và cùng ngữ nghĩa; chuỗi dưới 4.096 đoạn vẫn dùng CPU vì chi phí chép dữ liệu '
+                    'mpx_gpu có cùng giao diện và cho cùng Matrix Profile. mpx_gpu chỉ trả chỉ số láng giềng ở cặp tốt nhất '
+                    '(đối tác các vị trí khác được chọn lại bằng tương quan trực tiếp), nên cặp ứng viên ở các mức thô có '
+                    'thể khác bản CPU: đường bsf và tỷ lệ cắt tỉa có thể khác, còn kết quả cuối vẫn trùng Brute Force (mục '
+                    '5.2.1). Chuỗi dưới 4.096 đoạn vẫn dùng CPU vì chi phí chép dữ liệu '
                     'lớn hơn phần tính. Mỗi lời gọi ghi riêng thời gian chuẩn bị trên CPU, chép dữ liệu, tính toán và bộ nhớ GPU '
                     'lớn nhất; lần gọi đầu (biên dịch nhân, khởi tạo CUDA) được làm trước khi đo. Khi không có GPU hoặc tràn '
                     'bộ nhớ, bản GPU tự chạy lại trên CPU và ghi lý do; trong thực nghiệm, chế độ nghiêm ngặt '

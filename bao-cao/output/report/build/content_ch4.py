@@ -68,7 +68,7 @@ def canonical(c):
         ['dsr', 'Tỷ lệ giảm mẫu PAA (64, 32, …, 2, 1)'],
         ['AMP_{dsr}, KTIP_{dsr}, lbMP_{dsr}', 'MP xấp xỉ trên chuỗi PAA (đã nhân √dsr), bán kính cohort, cận dưới của MP'],
         ['bsf', 'Khoảng cách nhỏ nhất tìm được tới thời điểm đang xét (best-so-far)'],
-        ['p', 'Tỷ lệ vị trí bị cắt tỉa trước bước tính chính xác'],
+        ['p', 'Tỷ lệ cắt tỉa: phần mẫu dữ liệu đã bị loại trước bước tính chính xác, p = 1 − n_{còn lại}/n'],
         ['fs, t', 'Tần số lấy mẫu (Hz); thời điểm của chỉ số i: t = (i − 1)/fs'],
         ['S_{A}, GM', 'Speedup của MOMP so với thuật toán A; trung bình nhân của nhiều speedup'],
         ['e_{max}, e_{rel}', 'Sai số tuyệt đối và tương đối lớn nhất của distance profile so với tính theo định nghĩa (kiểm tra số học của MASS, mục 4.3.1)'],
@@ -106,10 +106,12 @@ def sec41(c):
     b.append(D.body(f'Bộ xử lý i5-12500H là loại lai gồm nhân hiệu năng cao và nhân tiết kiệm điện. Mặc định MATLAB dùng '
                     f'số luồng bằng số nhân vật lý cho các phép toán vector và FFT; nhóm đặt cố định '
                     f'{e["maxNumCompThreads (dùng chung cho mọi thuật toán)"]} luồng (maxNumCompThreads) cho mọi lần đo để '
-                    'kết quả ổn định và so sánh công bằng. Cần lưu ý rằng vòng lặp vô hướng '
+                    'kết quả ổn định và mọi thuật toán dùng cùng một giới hạn tài nguyên. Cần lưu ý rằng vòng lặp vô hướng '
                     'của MATLAB (như trong MPX và KTIP) chỉ chạy trên một luồng, còn các phép toán trên cả vector (như '
                     'trong STOMP và FFT của STAMP) được thư viện của MATLAB song song hóa. Điểm này ảnh hưởng tới hằng số '
-                    'thời gian của từng thuật toán, cần lưu ý khi đọc thời gian tuyệt đối ở Chương 5. GPU của máy là loại '
+                    'thời gian của từng thuật toán: cùng 4 luồng nhưng Brute Force (phép nhân ma trận của BLAS), STOMP và '
+                    'STAMP tận dụng được cả 4 luồng, còn MPX và KTIP – phần lớn thời gian của MOMP – chỉ chạy trên một luồng. '
+                    'Thiết lập này bất lợi cho MOMP, nên các speedup của MOMP ở Chương 5 là ước lượng thận trọng. GPU của máy là loại '
                     'dành cho máy xách tay với 4 GB bộ nhớ; các nhân GPU của nhóm dùng số thực độ chính xác kép (float64), '
                     'loại phép tính mà GPU tiêu dùng chạy chậm hơn nhiều so với độ chính xác đơn, nên mức tăng tốc GPU ở '
                     'Chương 5 là cận dưới so với GPU dành cho tính toán khoa học.'))
@@ -243,8 +245,9 @@ def sec42(c):
     a = find_line('ui/+motifdemo/runAlgorithm.m', '[T,valid]=motifdemo.validateInput(T,m);')
     b.append(D.body('Ngoài ra, trước khi gọi thuật toán, runAlgorithm trừ toàn chuỗi cho T(1) và chia cho biên độ lớn '
                     f'nhất (dòng {a}–{a + 4} của runAlgorithm.m). Phép biến đổi affine chung này không làm thay đổi bất kỳ '
-                    'đoạn con nào sau chuẩn hóa Z, nhưng làm giảm hiện tượng triệt tiêu số học khi chuỗi có giá trị lớn '
-                    '(ví dụ tín hiệu ADC của ECG). Nguồn lỗi thứ ba ở mục 3.1.8 – bình phương khoảng cách âm rất nhỏ '
+                    'đoạn con nào sau chuẩn hóa Z. Về lý thuyết, trừ T(1) hạn chế triệt tiêu số học khi chuỗi có mức nền '
+                    'rất lớn so với dao động; trên các chuỗi của đồ án (mức nền nhỏ) bước này không làm giảm sai số khoảng '
+                    'cách (mục 4.3.1). Nguồn lỗi thứ ba ở mục 3.1.8 – bình phương khoảng cách âm rất nhỏ '
                     'do làm tròn – được xử lý bằng cách chặn dưới max(0, ·) trước khi lấy căn ở cả STAMP, STOMP và MPX.'))
     from content_ch4_mass import analysis
     b += analysis(c, 'an_common', 'Phân tích mã các hàm dùng chung (runAlgorithm, validateInput, normalize).',
@@ -278,8 +281,11 @@ def sec42(c):
     b.append(D.body('PAA với tỷ lệ dsr thay mỗi khối dsr điểm liên tiếp bằng trung bình của khối (mục 2.3.2):'))
     b.append(D.equation(r"T'_{k} = \frac{1}{dsr}\sum_{l=(k-1)dsr+1}^{k \cdot dsr} t_{l}, \quad k = 1, \ldots, \lceil n/dsr \rceil"))
     b.append(D.body(f'Hàm paa.m của tác giả ({c.M("paa")}) giả định độ dài chia hết cho số khối. Khi n không chia hết '
-                    'cho dsr, mã gốc momp_v9.m đệm thêm các giá trị ngẫu nhiên randn rồi gọi paa với số khối làm tròn '
-                    'xuống, khiến độ dài khối có thể lớn hơn dsr và phụ thuộc vào trạng thái bộ sinh số ngẫu nhiên. Bản '
+                    'cho dsr, mã gốc momp_v9.m đệm randn tới bội của dsr rồi gọi paa với ⌊n/dsr⌋ khối. Khi số khối lớn '
+                    'hơn dsr (trường hợp thường gặp), paa chỉ lấy ⌊n/dsr⌋·dsr mẫu đầu: phần đệm bị bỏ, kéo theo n mod dsr '
+                    'mẫu cuối của dữ liệu thật cũng bị bỏ; chỉ khi chuỗi ngắn (số khối không quá dsr) thì độ dài khối lớn '
+                    'hơn dsr và giá trị randn đi vào PAA. Với n và dsr đều là lũy thừa của 2 như trong thực nghiệm, trường '
+                    'hợp này không xảy ra. Bản '
                     'tích hợp của nhóm đệm bằng cách lặp lại điểm cuối cho đủ khối (kiểm thử U3.2: T = 1..10, dsr = 4 '
                     'cho [2,5; 6,5; 9,75]). Cách này không tạo dữ liệu nhân tạo có thể trở thành motif và cho kết quả '
                     'xác định.'))
@@ -358,7 +364,7 @@ def sec44(c):
                     'tới các đoạn lệch nó ít hơn dsr vị trí:'))
     b.append(D.equation(r'KTIP_{dsr}(i) = \max_{0 \le |l| < dsr} d_{i,i+l}'))
     b.append(D.body('Cần lưu ý điều kiện |l| < dsr là hai phía: mã ktip_v1 cập nhật giá trị ở cả hai đầu của mỗi cặp '
-                    '(row và col), nên KTIP_{dsr}(i) xét cả các đoạn đứng trước lẫn đứng sau i. Mục 2.3.3 viết định nghĩa '
+                    '(row và col), nên KTIP_{dsr}(i) xét cả các đoạn đứng trước lẫn đứng sau i. Mục 2.3.4 viết định nghĩa '
                     'theo một phía (l = 0, …, dsr − 1); bản hai phía cho giá trị lớn hơn hoặc bằng, tức cận dưới lbMP ở mục '
                     '4.4.3 thận trọng hơn. Nhóm theo mã của tác giả và dùng định nghĩa hai phía trong mọi kiểm thử.'))
     b.append(D.body(f'Hàm ktip_v1 của tác giả ({c.M("ktip")}) tính đồng thời mọi mức dsr trong một lần duyệt: biến diag '

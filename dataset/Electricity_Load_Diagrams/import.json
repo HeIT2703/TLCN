@@ -1,0 +1,55 @@
+{
+  "collection": {
+    "id": "Electricity_Load_Diagrams",
+    "name": "Electricity Load Diagrams 2011-2014",
+    "priority": 50,
+    "creators": [
+      "Artur Trindade"
+    ],
+    "publisher": "UCI Machine Learning Repository",
+    "doi": "10.24432/C58C86",
+    "license": "CC BY 4.0",
+    "page": "https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014",
+    "download": "https://archive.ics.uci.edu/static/public/321/electricityloaddiagrams20112014.zip",
+    "citation": "Trindade A. ElectricityLoadDiagrams20112014 [Dataset]. UCI, 2015.",
+    "fs": 0.0011111111111111111
+  },
+  "archive": {
+    "url": "https://archive.ics.uci.edu/static/public/321/electricityloaddiagrams20112014.zip",
+    "final_url": "https://archive.ics.uci.edu/static/public/321/electricityloaddiagrams20112014.zip",
+    "bytes": 261335609,
+    "sha256": "f6c4d0e0df12ecdb9ea008dd6eef3518adb52c559d04a9bac2e1b81dcfc8d4e1",
+    "downloaded_at_utc": "2026-09-10T05:09:03.765269+00:00"
+  },
+  "crc_check": "passed",
+  "publisher_hashes_checked": 0,
+  "files": [
+    {
+      "path": "dataset/Electricity_Load_Diagrams/raw/LD2011_2014.txt",
+      "original_name": "LD2011_2014.txt",
+      "archive_member": "LD2011_2014.txt",
+      "bytes": 710998915,
+      "sha256": "d51565f2cb5a6b768d06ba1bbd3c084c6e2f3aab07f00c6f2dcb80e90175124b",
+      "archive_crc32": "db132fb7",
+      "role": "raw_dataset",
+      "ui_enabled": false,
+      "collection": "Electricity Load Diagrams 2011-2014",
+      "source_url": "https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014",
+      "download_url": "https://archive.ics.uci.edu/static/public/321/electricityloaddiagrams20112014.zip",
+      "authors": [
+        "Artur Trindade"
+      ],
+      "publisher": "UCI Machine Learning Repository",
+      "license": "CC BY 4.0",
+      "doi": "10.24432/C58C86",
+      "status": "downloaded",
+      "downloaded_at_utc": "2026-09-10T05:09:03.765269+00:00"
+    }
+  ],
+  "excluded": [
+    {
+      "member": "__MACOSX/._LD2011_2014.txt",
+      "reason": "OS metadata"
+    }
+  ]
+}

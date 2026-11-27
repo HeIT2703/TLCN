@@ -15,7 +15,7 @@ SNAME = {'stamp': 'STAMP · MASS V1', 'mass_v2': 'STAMP · MASS V2', 'mass_v3': 
          'mass_v4': 'STAMP · MASS V4'}
 STAMPS = ['stamp', 'mass_v2', 'mass_v3', 'mass_v4']
 GRID_DS = ['EOG50', 'RW']
-TOL = 1e-6          # cùng ngưỡng "cùng khoảng cách" với TN1
+TOL = 1e-6          # ngưỡng sai số của MASS; nhỏ hơn nhiều khoảng cách tới cặp kế tiếp (mục 5.2.1)
 
 
 def analysis(c, key, title, mech, strong, tech, edge):
@@ -115,7 +115,8 @@ def mass(c):
                     'V3 chia T thành các khối độ dài k để mỗi phép FFT nhỏ hơn; V4 (Sheng Zhong và Mueen) thay FFT bằng '
                     'biến đổi cosin rời rạc (DCT) trên từng khối. Kích thước khối k không có giá trị mặc định trong mã của '
                     'tác giả; nhóm chọn k = min(n, 2^{⌈log₂ max(4m, 256)⌉}) (V4 cần thêm k ≥ (3m + 1)/2), và dùng đúng giá '
-                    'trị này trong vòng lặp STAMP ở mục 4.3.2. Nhóm so sánh bốn bản (script exp0_mass_versions.m) với '
+                    'trị này trong vòng lặp STAMP ở mục 4.3.2. Giá trị k này không qua khảo sát, nên thứ hạng thời gian giữa '
+                    'V2, V3, V4 dưới đây là thứ hạng với k đã chọn. Nhóm so sánh bốn bản (script exp0_mass_versions.m) với '
                     'distance profile tính theo định nghĩa: với mỗi truy vấn, chuẩn hóa Z truy vấn và từng đoạn đích rồi '
                     'lấy chuẩn Euclid của hiệu. Đây là phép kiểm tra từng distance profile, khác với Brute Force ở mục 4.3.4 '
                     'là thuật toán tìm motif trên mọi cặp. Thiết kế cụ thể:'))
@@ -138,7 +139,8 @@ def mass(c):
                     'không phải sai số khoảng cách.'))
     b.append(D.body('Ngoài hai độ đo trên, nhóm đếm số truy vấn mà phiên bản MASS trả về đúng láng giềng gần nhất như cách '
                     'tính theo định nghĩa (cột "Đúng NN"). Tiêu chí xếp hạng được cố định trước khi xem số liệu: (i) e_{max} '
-                    '< 10⁻⁶ – cùng ngưỡng "cùng khoảng cách" của TN1 – ở mọi cấu hình đã biến đổi affine; (ii) đúng láng '
+                    '< 10⁻⁶ – nhỏ hơn nhiều khoảng cách giữa cặp tốt nhất và cặp kế tiếp (mục 5.2.1) – ở mọi cấu hình đã '
+                    'biến đổi affine; (ii) đúng láng '
                     'giềng gần nhất ở mọi truy vấn; (iii) trong các bản thỏa (i) và (ii), bản có thời gian một lời gọi nhỏ '
                     f'nhất theo trung bình nhân trên mọi cấu hình. Kết quả tổng hợp theo phiên bản ở {c.B("mass")}.'))
     rows = []
@@ -181,10 +183,20 @@ def mass(c):
                 'nguồn lỗi triệt tiêu số học đã nêu ở mục 3.1.8; đây là bằng chứng định lượng cho bước biến đổi affine '
                 'chung của runAlgorithm. ')
     else:
-        txt += ('Trên dữ liệu gốc chưa biến đổi, mọi phiên bản cũng giữ sai số dưới 10⁻⁶ trên các bộ đã đo; tuy vậy '
-                f'e_{{max}} của MASS V1 vẫn lớn hơn của MASS V2 khoảng '
-                f'{X.num(by[("raw", "fastfindNN")]["e_max_max"] / by[("raw", "MASS_V2")]["e_max_max"], 0)} '
-                'lần, đúng dấu hiệu của phép trừ hai tổng tích lũy khi tính σ_{i} (mục 3.1.8). ')
+        EG = {}
+        for r in X.rows('exp0_mass_grid.csv'):
+            EG[(r['dataset'], r['n'], r['m'], r['version'], r['prep'])] = r['e_max']
+        pairs = [(k, EG[k[:4] + ('raw',)]) for k in EG if k[4] == 'affine' and k[:4] + ('raw',) in EG]
+        worse = sum(1 for k, raw in pairs if EG[k] > raw)
+        txt += ('Trên dữ liệu gốc chưa biến đổi, mọi phiên bản cũng giữ sai số dưới 10⁻⁶ trên các bộ đã đo. Bước biến đổi '
+                f'affine của runAlgorithm không làm giảm sai số trên các chuỗi này: e_{{max}} khi đã biến đổi lớn hơn dữ '
+                f'liệu gốc ở {worse}/{len(pairs)} cặp (cấu hình, phiên bản) – các chuỗi đã đo có mức nền nhỏ so với dao '
+                'động nên không có triệt tiêu đáng kể để khử, còn phép chia biên độ chỉ đổi thang đo. MASS V1 có sai số '
+                'lớn nhất ở cả hai cách chuẩn bị (lớn hơn MASS V2 khoảng '
+                f'{X.num(by[("affine", "fastfindNN")]["e_max_max"] / by[("affine", "MASS_V2")]["e_max_max"], 0)} lần trên '
+                'dữ liệu đã biến đổi và '
+                f'{X.num(by[("raw", "fastfindNN")]["e_max_max"] / by[("raw", "MASS_V2")]["e_max_max"], 0)} lần trên dữ '
+                'liệu gốc), đúng dấu hiệu của phép trừ hai tổng tích lũy khi tính σ_{i} (mục 3.1.8). ')
     ff = by[('affine', 'fastfindNN')]
     txt += (f'Riêng MASS V1 cần tiền xử lý một lần (trung vị t_{{pre}} = {X.num(ff["t_pre_median_ms"], 2)} ms, lớn nhất '
             f'{X.num(ff["t_pre_max_ms"], 2)} ms); với STAMP, phần này được chia đều cho n − m + 1 truy vấn nên không đáng kể.')
@@ -255,7 +267,10 @@ def stamp(c):
     v4_txt = '; '.join(f'n = {X.pow2(n)}, m = {X.integer(m)}' for n, m in v4)
     b.append(D.body(f'{c.B("stampvar")} là kết quả trên lưới chung (mục 4.3). Cột Brute Force là thời gian của đáp án '
                     '(mục 4.3.4); cột cuối đếm số lần chạy của bốn bản STAMP trả về đúng cặp {i, j} của Brute Force trên tổng '
-                    'số lần chạy. STAMP với MASS V4 rất chậm nên chỉ được đo 1 lần ở mỗi cấu hình: ' + v4_txt + '.'))
+                    'số lần chạy. STAMP với MASS V4 rất chậm nên chỉ được đo 1 lần ở mỗi cấu hình: ' + v4_txt + '; các '
+                    f'cấu hình còn lại ở n = {X.pow2(max(ns))} không đo vì quỹ thời gian của đợt đo bổ sung (một lần ở '
+                    f'n = {X.pow2(max(ns))}, m = 512 đã mất khoảng '
+                    f'{X.num(G[("EOG50", max(ns), 512, "mass_v4")]["median_s"] / 60, 0)} phút; mục 5.1.5).'))
     rows = []
     v2v1, v3v1, v4v1, bf_vs_best, v1_by_n = [], [], [], [], {}
     tot_runs = tot_ok = 0
@@ -301,19 +316,50 @@ def stamp(c):
                     f'{rng(v4v1, lambda x: X.num(x, 1))} lần – chậm nhất ở m nhỏ vì kích thước khối k nhỏ (mục 4.3.1). Thứ '
                     'hạng này khớp với thời gian một lời gọi MASS ở ' + c.B('mass') + ': STAMP chỉ là n − m + 1 lời gọi MASS '
                     'liên tiếp.'))
+    # số phép tính: Brute Force 2·m·L²; STAMP gốc hai FFT độ dài 2n mỗi truy vấn, 2,5–5·N·log₂N phép tính mỗi FFT
+    import math
+    n0, m_lo, m_hi = min(ns), min(ms), max(ms)
+    fl_bf = lambda n, m: 2 * m * (n - m + 1) ** 2
+    fl_st = lambda n, m, cst: (n - m + 1) * 2 * cst * (2 * n) * math.log2(2 * n)
+    r_lo = [fl_bf(n0, m_lo) / fl_st(n0, m_lo, cst) for cst in (5, 2.5)]
+    r_hi = [fl_bf(n0, m_hi) / fl_st(n0, m_hi, cst) for cst in (5, 2.5)]
+    st_rate = [fl_st(n, m, 5) / G[(ds, n, m, 'stamp')]['median_s'] / 1e9 for ds in GRID_DS for n in ns for m in ms]
+    bf_rate = [fl_bf(n, m) / G[(ds, n, m, 'brute_force')]['median_s'] / 1e9 for ds in GRID_DS for n in ns for m in ms]
+    grow = [G[(ds, n, m_hi, 'brute_force')]['median_s'] / G[(ds, n, m_lo, 'brute_force')]['median_s']
+            for ds in GRID_DS for n in ns]
+    cross = {'mass_v2': [], 'stamp': []}
+    for ds in GRID_DS:
+        for n in ns:
+            t1, t2 = G[(ds, n, ms[-2], 'brute_force')]['median_s'], G[(ds, n, m_hi, 'brute_force')]['median_s']
+            slope = (t2 - t1) / (m_hi - ms[-2])
+            for a in cross:
+                cross[a].append(ms[-2] + (G[(ds, n, m_hi, a)]['median_s'] - t1) / slope)
+    rd = lambda x: X.integer(round(x, -2))
     b.append(D.body('Kết quả đáng chú ý là Brute Force nhanh hơn mọi bản STAMP ở mọi cấu hình của lưới: bản STAMP nhanh nhất '
-                    f'vẫn chậm hơn Brute Force {rng(bf_vs_best, X.times)}. Theo số phép tính thì ngược lại – Brute Force cần '
-                    'khoảng L²·m phép nhân – cộng, STAMP chỉ cần khoảng L·n·log n – nhưng thời gian trên MATLAB còn phụ thuộc '
-                    'cách các phép tính được thực hiện. STAMP là một vòng lặp L lần, mỗi lần gọi vài phép FFT độ dài 2n và '
-                    'nhiều phép toán vector đọc – ghi lại toàn bộ chuỗi, nên bị giới hạn bởi băng thông bộ nhớ và chi phí mỗi '
-                    'vòng lặp. Brute Force gom toàn bộ công việc vào một số ít phép nhân ma trận lớn; thư viện BLAS của '
-                    'MATLAB thực hiện phép nhân này theo khối vừa bộ nhớ đệm, bằng lệnh vector và trên cả 4 luồng, nên đạt '
-                    'tốc độ tính toán cao hơn nhiều lần. Lợi thế này giảm dần khi m tăng vì thời gian Brute Force tỷ lệ với m '
-                    '(mục 4.3.4), còn thời gian STAMP thì không. Kết luận "Brute Force nhanh hơn STAMP" vì vậy chỉ đúng trong '
-                    'phạm vi đã đo (MATLAB, n ≤ ' + X.pow2(max(ns)) + ', m ≤ ' + X.integer(max(ms)) + '); về bộ nhớ, Brute '
-                    'Force cần ma trận Z cỡ 8·m·L byte, còn STAMP chỉ cần O(n).'))
-    b.append(D.body('Nhóm dùng STAMP gốc (MASS V1) làm mốc STAMP chính trong Chương 5, vì đó là đúng bản được công bố; các '
-                    'bản thay MASS cho thấy chương trình con MASS chỉ ảnh hưởng hằng số thời gian của STAMP.'))
+                    f'vẫn chậm hơn Brute Force {rng(bf_vs_best, X.times)}. Về số phép tính, Brute Force cần 2·m·L² phép tính '
+                    '(nhân và cộng), STAMP gốc cần cho mỗi truy vấn hai phép FFT độ dài 2n – ước tính 2,5 – 5·N·log₂N phép '
+                    'tính cho một FFT độ dài N, tùy dữ liệu thực hay phức. Ở n = ' + X.pow2(n0) + ', m = ' + X.integer(m_lo) +
+                    f' hai số này cùng cỡ (Brute Force bằng {X.num(min(r_lo), 1)} – {X.num(max(r_lo), 1)} lần STAMP); ở m = '
+                    f'{X.integer(m_hi)} Brute Force cần nhiều phép tính hơn {X.num(min(r_hi), 0)} – {X.num(max(r_hi), 0)} lần. '
+                    'Khác biệt chính nằm ở tốc độ thực hiện: phép nhân ma trận của Brute Force đạt khoảng '
+                    f'{X.num(min(bf_rate), 0)} – {X.num(max(bf_rate), 0)} tỷ phép tính mỗi giây, còn STAMP chỉ khoảng '
+                    f'{X.num(min(st_rate), 0)} – {X.num(max(st_rate), 0)} tỷ (tính với cận trên 5·N·log₂N). STAMP là một vòng '
+                    'lặp L lần, mỗi lần gọi vài phép FFT độ dài 2n và nhiều phép toán vector đọc – ghi lại toàn bộ chuỗi; '
+                    'Brute Force gom toàn bộ công việc vào một số ít phép nhân ma trận lớn mà thư viện BLAS của MATLAB thực '
+                    'hiện theo khối vừa bộ nhớ đệm, bằng lệnh vector và trên cả 4 luồng. Lợi thế này giảm dần khi m tăng: '
+                    'số phép tính của Brute Force tỷ lệ với m, còn của STAMP thì không. Thời gian Brute Force tăng chậm hơn m '
+                    f'(m gấp {X.integer(m_hi // m_lo)} lần, thời gian gấp {X.num(min(grow), 2)} – {X.num(max(grow), 2)} lần) vì '
+                    'phép nhân ma trận càng hiệu quả khi m lớn. Theo đường thẳng qua hai điểm m = '
+                    f'{X.integer(ms[-2])} và {X.integer(m_hi)} của Brute Force, STAMP · MASS V2 sẽ nhanh bằng Brute Force ở '
+                    f'khoảng m ≈ {rd(min(cross["mass_v2"]))} – {rd(max(cross["mass_v2"]))} (*) và STAMP gốc ở khoảng m ≈ '
+                    f'{rd(min(cross["stamp"]))} – {rd(max(cross["stamp"]))} (*), đều ngoài lưới đã đo. Kết luận "Brute Force '
+                    'nhanh hơn STAMP" vì vậy chỉ đúng trong phạm vi đã đo (MATLAB, n ≤ ' + X.pow2(max(ns)) + ', m ≤ ' +
+                    X.integer(max(ms)) + '); về bộ nhớ, Brute Force cần ma trận Z cỡ 8·m·L byte, còn STAMP chỉ cần O(n).'))
+    b.append(D.body('Nhóm dùng STAMP gốc (MASS V1) làm mốc STAMP chính trong Chương 5, vì đó là đúng bản được công bố – lựa '
+                    'chọn này không dựa trên số đo, vì STAMP · MASS V2 nhanh hơn ở mọi cấu hình (thời gian bằng '
+                    f'{rng(v2v1, lambda x: X.num(x, 2))} lần). Các speedup "so với STAMP" ở Chương 5 vì vậy là so với bản V1; '
+                    f'so với bản V2 chúng nhỏ hơn khoảng {X.num(1 / max(v2v1), 1)} – {X.num(1 / min(v2v1), 1)} lần. Các bản '
+                    'thay MASS cho thấy chương trình con MASS chỉ ảnh hưởng hằng số thời gian của STAMP.'))
     return b
 
 
@@ -393,6 +439,10 @@ def stomp(c):
                     'phép tính chia cho thời gian) – còn mỗi hàng của STOMP là chuỗi phép toán vector phải đọc – ghi lại '
                     'các mảng độ dài L. Khi m nhỏ, số phép tính của Brute Force đủ ít để tốc độ cao bù lại; khi m lớn, '
                     'lợi thế về số phép tính của STOMP chiếm ưu thế. MPX, cùng họ truy hồi O(1) mỗi phần tử nhưng chỉ tính '
-                    'nửa ma trận, nhanh hơn cả STOMP và Brute Force ở mọi cấu hình của lưới; đây là lý do MOMP dùng MPX cho '
-                    'bước tính chính xác (mục 4.4.6).'))
+                    'nửa ma trận, nhanh hơn cả STOMP và Brute Force ở mọi cấu hình của lưới – kết quả này cũng ủng hộ việc '
+                    'tác giả chọn MPX cho bước tính chính xác (mục 4.4.6). MPX nhanh hơn STOMP '
+                    f'{rng([G[(ds, n, m, "stomp")]["median_s"] / G[(ds, n, m, "mpx_full")]["median_s"] for ds, n, m in G1], lambda x: X.num(x, 2))} '
+                    'lần, nhiều hơn mức 2 lần mà riêng việc tính nửa ma trận giải thích được, dù vòng lặp của MPX chỉ chạy '
+                    'trên một luồng; phần chênh còn lại là đặc điểm của cài đặt trên MATLAB (mỗi hàng của STOMP tạo và đọc – '
+                    'ghi lại nhiều mảng độ dài L), không phải khác biệt về bậc độ phức tạp.'))
     return b

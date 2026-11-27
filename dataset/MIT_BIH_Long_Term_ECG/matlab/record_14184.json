@@ -1,0 +1,84 @@
+{
+  "path": "dataset/MIT_BIH_Long_Term_ECG/matlab/record_14184.mat",
+  "bytes": 15781271,
+  "sha256": "393201f1dcaa204a1b15fd4700ea4c83452c2cc563fa32b957bfe2639c203514",
+  "status": "prepared",
+  "role": "matlab_dataset",
+  "ui_enabled": true,
+  "source_url": "https://physionet.org/content/ltdb/1.0.0/",
+  "authors": [
+    "George Moody"
+  ],
+  "publisher": "PhysioNet",
+  "doi": "10.13026/C2KS3F",
+  "license": "Open Data Commons Attribution License v1.0",
+  "collection": "MIT-BIH Long-Term ECG",
+  "ui_label": "MIT-BIH Long-Term ECG · record 14184",
+  "ui_priority": 40,
+  "default_variable": "T",
+  "allowed_variables": [
+    "T"
+  ],
+  "default_column": 1,
+  "suggested_first": 1,
+  "suggested_m": [
+    128,
+    256,
+    512,
+    1024,
+    2048
+  ],
+  "sampling_hz": 128,
+  "n": 10252800,
+  "channels": 2,
+  "channel_names": [
+    "ECG1",
+    "ECG2"
+  ],
+  "channel_units": [
+    "ADC counts",
+    "ADC counts"
+  ],
+  "missing_per_channel": [
+    0,
+    0
+  ],
+  "conversion": {
+    "schema": 1,
+    "source_files": [
+      {
+        "path": "dataset/MIT_BIH_Long_Term_ECG/raw/14184.hea",
+        "sha256": "ae900c8aefc313150e7074e54f1506c4ee2e20c4d21dcb2976e7b827116dbb1b"
+      },
+      {
+        "path": "dataset/MIT_BIH_Long_Term_ECG/raw/14184.dat",
+        "sha256": "3055df43cdb1e39040b13ba626d06e8205760f97ff7f519019f3666bbdae3a4b"
+      }
+    ],
+    "channel_names": [
+      "ECG1",
+      "ECG2"
+    ],
+    "units": [
+      "ADC counts",
+      "ADC counts"
+    ],
+    "notes": "WFDB digital decoding only; calibration/gain are preserved in raw header; channels are not concatenated."
+  },
+  "original_files": [
+    {
+      "path": "dataset/MIT_BIH_Long_Term_ECG/raw/14184.hea",
+      "sha256": "ae900c8aefc313150e7074e54f1506c4ee2e20c4d21dcb2976e7b827116dbb1b"
+    },
+    {
+      "path": "dataset/MIT_BIH_Long_Term_ECG/raw/14184.dat",
+      "sha256": "3055df43cdb1e39040b13ba626d06e8205760f97ff7f519019f3666bbdae3a4b"
+    }
+  ],
+  "preparation": {
+    "python": "3.11.9",
+    "wfdb": "4.3.1",
+    "hdf5storage": "0.2.2",
+    "pandas": "3.0.5"
+  }
+}

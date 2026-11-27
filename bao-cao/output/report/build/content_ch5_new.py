@@ -210,32 +210,37 @@ def sec52(c):
     b.append(D.heading3('5.2.1. Đối chiếu cặp motif với Brute Force.'))
     per = {}
     for r in Ab:
-        p = per.setdefault(r['algorithm'], {'cfg': set(), 'runs': 0, 'm': 0, 't': 0, 'x': 0, 'exps': set()})
+        p = per.setdefault(r['algorithm'], {'cfg': set(), 'runs': 0, 'm': 0, 't': 0, 'x': 0, 'exps': set(), 'sec': 0.0})
         p['cfg'].add(ckey(r)); p['runs'] += r['runs']; p['m'] += r['match']; p['t'] += r['tie']; p['x'] += r['mismatch']
+        p['sec'] += r['total_time_s']
         p['exps'].add(r['experiment'])
     b.append(D.body(f'{c.B("exp1")} là kết quả chính của phần thứ nhất: mỗi dòng là một thuật toán (hoặc phiên bản), gộp mọi lần '
                     'chạy của nó trong tất cả thực nghiệm; cột "Số cấu hình" đếm các cấu hình (dữ liệu, n, m) khác nhau mà '
                     'thuật toán đã chạy – một cấu hình đo ở nhiều thực nghiệm chỉ tính một lần; ba cột MATCH, TIE, MISMATCH '
-                    'đếm số lần chạy theo từng loại, cột '
+                    'đếm số lần chạy theo từng loại, cột "Tổng thời gian" là tổng thời gian thực thi của mọi lần chạy đó (phút) '
+                    '– cho biết khối lượng tính toán đã dùng để kiểm chứng, không dùng để so sánh tốc độ vì mỗi thuật toán chạy '
+                    'trên một tập cấu hình khác nhau; cột '
                     '"Chính xác" là tỷ lệ MATCH + TIE. Cột "Thực nghiệm" cho biết thuật toán xuất hiện ở những thực nghiệm nào.'))
     rows = []
-    tot = [0, 0, 0, 0, set()]
+    tot = [0, 0, 0, 0, set(), 0.0]
     for a in ORDER + sorted(set(per) - set(ORDER)):
         p = per.get(a)
         if not p:
             continue
         ok = p['m'] + p['t']
         rows.append([ALG.get(a, a), X.integer(len(p['cfg'])), X.integer(p['runs']), X.integer(p['m']), X.integer(p['t']),
-                     X.integer(p['x']), X.pct(ok / p['runs'], 1) if p['runs'] else '–',
+                     X.integer(p['x']), X.pct(ok / p['runs'], 1) if p['runs'] else '–', X.sec(p['sec'] / 60),
                      ', '.join(EXPS.get(e, e) for e in sorted(p['exps'], key=lambda e: list(EXPS).index(e) if e in EXPS else 99))])
+        tot[5] += p['sec']
         tot[0] += p['runs']; tot[1] += p['m']; tot[2] += p['t']; tot[3] += p['x']; tot[4] |= {ckey(r) for r in Ab
                                                                                             if r['algorithm'] == a}
     rows.append(['Tổng', X.integer(len(tot[4])), X.integer(tot[0]), X.integer(tot[1]), X.integer(tot[2]), X.integer(tot[3]),
-                 X.pct((tot[1] + tot[2]) / tot[0], 1) if tot[0] else '–', ''])
+                 X.pct((tot[1] + tot[2]) / tot[0], 1) if tot[0] else '–', X.sec(tot[5] / 60), ''])
     b += c.table('exp1', 'Khớp motif chính xác so với Brute Force của mọi lần chạy, theo thuật toán (MATCH: cùng cặp {i, j}; '
                  'TIE: cặp đồng hạng do Brute Force liệt kê; MISMATCH: sai).',
-                 ['Thuật toán', 'Số cấu hình', 'Số lần chạy', 'MATCH', 'TIE', 'MISMATCH', 'Chính xác', 'Thực nghiệm'],
-                 rows, [1650, 850, 850, 900, 650, 1200, 1000, 1900], sz=17)
+                 ['Thuật toán', 'Số cấu hình', 'Số lần chạy', 'MATCH', 'TIE', 'MISMATCH', 'Chính xác',
+                  'Tổng thời gian (phút)', 'Thực nghiệm'],
+                 rows, [1500, 800, 800, 800, 550, 1200, 850, 950, 1500], sz=17)
     bad = [r for r in Ab if r['mismatch'] > 0]
     txt = (f'Trên {X.integer(tot[0])} lần chạy thuộc {X.integer(len(tot[4]))} cấu hình, {X.integer(tot[1])} lần trả về đúng '
            f'cặp của Brute Force và {X.integer(tot[2])} lần trả về một cặp đồng hạng; ')

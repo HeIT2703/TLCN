@@ -1,0 +1,84 @@
+{
+  "path": "dataset/MIT_BIH_Arrhythmia/matlab/record_118.mat",
+  "bytes": 1208798,
+  "sha256": "bd3fca98a722a5413263b6320414483975263daf8c65ba3faee8a9156a166c18",
+  "status": "prepared",
+  "role": "matlab_dataset",
+  "ui_enabled": true,
+  "source_url": "https://physionet.org/content/mitdb/1.0.0/",
+  "authors": [
+    "George Moody",
+    "Roger Mark"
+  ],
+  "publisher": "PhysioNet",
+  "doi": "10.13026/C2F305",
+  "license": "Open Data Commons Attribution License v1.0",
+  "collection": "MIT-BIH Arrhythmia",
+  "ui_label": "MIT-BIH Arrhythmia · record 118",
+  "ui_priority": 35,
+  "default_variable": "T",
+  "allowed_variables": [
+    "T"
+  ],
+  "default_column": 1,
+  "suggested_first": 1,
+  "suggested_m": [
+    180,
+    360,
+    720,
+    1800
+  ],
+  "sampling_hz": 360,
+  "n": 650000,
+  "channels": 2,
+  "channel_names": [
+    "MLII",
+    "V1"
+  ],
+  "channel_units": [
+    "ADC counts",
+    "ADC counts"
+  ],
+  "missing_per_channel": [
+    0,
+    0
+  ],
+  "conversion": {
+    "schema": 1,
+    "source_files": [
+      {
+        "path": "dataset/MIT_BIH_Arrhythmia/raw/118.hea",
+        "sha256": "48a3d0c4e7742ca0e39a2cbb3ea5142a4d41261adbd0bb25651e0fcd9c6aef2b"
+      },
+      {
+        "path": "dataset/MIT_BIH_Arrhythmia/raw/118.dat",
+        "sha256": "66ea4b70b7d64abd0f49089ae1b8f0f577664c46e5b29ac23b291934e063df15"
+      }
+    ],
+    "channel_names": [
+      "MLII",
+      "V1"
+    ],
+    "units": [
+      "ADC counts",
+      "ADC counts"
+    ],
+    "notes": "WFDB digital decoding only; calibration/gain are preserved in raw header; channels are not concatenated."
+  },
+  "original_files": [
+    {
+      "path": "dataset/MIT_BIH_Arrhythmia/raw/118.hea",
+      "sha256": "48a3d0c4e7742ca0e39a2cbb3ea5142a4d41261adbd0bb25651e0fcd9c6aef2b"
+    },
+    {
+      "path": "dataset/MIT_BIH_Arrhythmia/raw/118.dat",
+      "sha256": "66ea4b70b7d64abd0f49089ae1b8f0f577664c46e5b29ac23b291934e063df15"
+    }
+  ],
+  "preparation": {
+    "python": "3.11.9",
+    "wfdb": "4.3.1",
+    "hdf5storage": "0.2.2",
+    "pandas": "3.0.5"
+  }
+}

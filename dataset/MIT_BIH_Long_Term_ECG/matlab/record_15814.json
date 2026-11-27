@@ -1,0 +1,89 @@
+{
+  "path": "dataset/MIT_BIH_Long_Term_ECG/matlab/record_15814.mat",
+  "bytes": 27711643,
+  "sha256": "a26976a9590334563ce77ff37eb201495b8eef007acd14b5b4a95e43869f7d7f",
+  "status": "prepared",
+  "role": "matlab_dataset",
+  "ui_enabled": true,
+  "source_url": "https://physionet.org/content/ltdb/1.0.0/",
+  "authors": [
+    "George Moody"
+  ],
+  "publisher": "PhysioNet",
+  "doi": "10.13026/C2KS3F",
+  "license": "Open Data Commons Attribution License v1.0",
+  "collection": "MIT-BIH Long-Term ECG",
+  "ui_label": "MIT-BIH Long-Term ECG · record 15814",
+  "ui_priority": 40,
+  "default_variable": "T",
+  "allowed_variables": [
+    "T"
+  ],
+  "default_column": 1,
+  "suggested_first": 1,
+  "suggested_m": [
+    128,
+    256,
+    512,
+    1024,
+    2048
+  ],
+  "sampling_hz": 128,
+  "n": 10237440,
+  "channels": 3,
+  "channel_names": [
+    "ECG1",
+    "ECG2",
+    "ECG3"
+  ],
+  "channel_units": [
+    "ADC counts",
+    "ADC counts",
+    "ADC counts"
+  ],
+  "missing_per_channel": [
+    0,
+    0,
+    0
+  ],
+  "conversion": {
+    "schema": 1,
+    "source_files": [
+      {
+        "path": "dataset/MIT_BIH_Long_Term_ECG/raw/15814.hea",
+        "sha256": "160a43de59922549834f1b9c08758341416293378f574871bed4df4ce2f07b34"
+      },
+      {
+        "path": "dataset/MIT_BIH_Long_Term_ECG/raw/15814.dat",
+        "sha256": "8700ccc373123c4a9b2e1fd693f704456a49b8c40581ce3b9fe3db383ffa33de"
+      }
+    ],
+    "channel_names": [
+      "ECG1",
+      "ECG2",
+      "ECG3"
+    ],
+    "units": [
+      "ADC counts",
+      "ADC counts",
+      "ADC counts"
+    ],
+    "notes": "WFDB digital decoding only; calibration/gain are preserved in raw header; channels are not concatenated."
+  },
+  "original_files": [
+    {
+      "path": "dataset/MIT_BIH_Long_Term_ECG/raw/15814.hea",
+      "sha256": "160a43de59922549834f1b9c08758341416293378f574871bed4df4ce2f07b34"
+    },
+    {
+      "path": "dataset/MIT_BIH_Long_Term_ECG/raw/15814.dat",
+      "sha256": "8700ccc373123c4a9b2e1fd693f704456a49b8c40581ce3b9fe3db383ffa33de"
+    }
+  ],
+  "preparation": {
+    "python": "3.11.9",
+    "wfdb": "4.3.1",
+    "hdf5storage": "0.2.2",
+    "pandas": "3.0.5"
+  }
+}

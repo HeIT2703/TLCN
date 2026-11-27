@@ -35,13 +35,13 @@ def versions(c):
                 cells.append('–')
                 continue
             total += 1
-            ok = r['abs_err_vs_bf'] < TOL
+            ok = r['same_pair_as_bf'] == 1
             exact += ok
             cells.append(X.num(r['median_s'], 2) + ('' if ok else ' (×)'))
         cells.append(f'{exact}/{total}')
         rows.append(cells)
     b += c.table('mompver', 'Thời gian (giây, trung vị) và độ đúng của các phiên bản MOMP (n = 2^{16}, m = 512); (×): '
-                 'khoảng cách lệch đáp án Brute Force quá 10⁻⁶.',
+                 'không trả về đúng cặp motif của Brute Force.',
                  ['Bản', 'Nguồn'] + [sname[d] for d in sets] + ['Đúng'], rows,
                  [900, 2300, 1050, 1050, 1050, 1050, 900], sz=19, align=['center', 'left'] + ['center'] * 5)
     ratio = {}
@@ -151,11 +151,15 @@ def lbmp_example(c):
                   'anchor và KTIP nhỏ nhất của các cohort khác, rồi tăng mẫu về độ dài gốc.',
                   'Chi phí ở mức dsr chỉ cỡ (n/dsr)² thay vì n²; cận dưới cho phép loại cả một cohort dsr vị trí mà không '
                   'tính khoảng cách nào trên chuỗi gốc.',
-                  'Biểu thức đóng max_{j≠i}(…) = AMP(i) − KTIP(i) − min_{j≠i} KTIP(j) thay cho vòng lặp O(n²); KTIP tra '
-                  'theo map(starts) – chỉ số gốc của anchor – vì KTIP chỉ tính một lần trên chuỗi ban đầu.',
+                  'Giữ vòng lặp của compLB trong mã gốc: với mỗi anchor, lấy max theo các anchor khác, tức tính '
+                  '√dsr·AMP(i) − KTIP(i) − min_{j≠i} KTIP(j) bằng vòng lặp O((n/dsr)²) (kiểm thử U8 đối chiếu vòng lặp '
+                  'này với biểu thức đóng tương ứng, nhưng mã không dùng biểu thức đóng); KTIP tra theo map(starts) – chỉ '
+                  'số gốc của anchor – vì KTIP chỉ tính một lần trên chuỗi ban đầu.',
                   'AMP không xác định khi chuỗi giảm mẫu có đoạn hằng: gán 0, cho cận dưới không mang thông tin nhưng an '
                   'toàn; giá trị âm của lbMP không bao giờ cắt được vị trí nào; lbMP chưa được chứng minh chặt chẽ là cận '
-                  'dưới nên được kiểm chứng bằng thực nghiệm ở mục 4.5.2.')
+                  'dưới cho cách cài đặt này (AMP do MPX tính trên chuỗi PAA, chuẩn hóa Z lại theo từng đoạn; trừ KTIP nhỏ '
+                  'nhất của cohort khác) nên được kiểm chứng bằng thực nghiệm ở mục 4.5.2 – tính chính xác của MOMP trong '
+                  'đồ án là kết luận thực nghiệm.')
     return b
 
 

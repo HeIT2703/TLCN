@@ -87,7 +87,7 @@ def sec47(c):
                       'Cơ chế này dùng để kiểm chứng chéo với các thuật toán theo lô.'))
     eng = 'gia tăng chính xác' if str(st.get('engine', '')) == 'incremental' else 'tính lại bằng worker'
     b.append(D.body(f'{c.H("ui_stream")} là giao diện trong lúc phát dữ liệu với cơ chế {eng}: {X.integer(st["n"])} mẫu đã nhận '
-                    f'của EOG50, nhịp 0,02 giây/mẫu, m = {X.integer(st["m"])}, Cửa sổ chỉnh thành 512 mẫu trước khi Chạy '
+                    f'của EOG50, nhịp 0,02 giây/mẫu, m = {X.integer(st["m"])}, ô "Cửa sổ" (khung nhìn của biểu đồ, khác giới hạn mẫu của cửa sổ trượt ở mục 4.7.5) chỉnh thành 512 mẫu trước khi Chạy '
                     '(mặc định khi bật streaming là 64).'))
     b += c.figure('ui_stream', 'ui_stream.png',
                   'Chế độ streaming của MOMP Lab với cơ chế gia tăng chính xác: dữ liệu đến từng mẫu, motif luôn chính xác '

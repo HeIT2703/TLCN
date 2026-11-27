@@ -1,0 +1,105 @@
+[
+  {
+    "path": "dataset/Household_Power/matlab/household_power.mat",
+    "bytes": 36266621,
+    "sha256": "c89d29db1b6dd5abbe066f688f3eafce7d07a74c09f6f3b477f13056631044ec",
+    "status": "prepared",
+    "role": "matlab_dataset",
+    "ui_enabled": true,
+    "source_url": "https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption",
+    "authors": [
+      "Georges Hebrail",
+      "Alice Berard"
+    ],
+    "publisher": "UCI Machine Learning Repository",
+    "doi": "10.24432/C58K54",
+    "license": "CC BY 4.0",
+    "collection": "Household Electric Power",
+    "ui_label": "Household Electric Power",
+    "ui_priority": 60,
+    "default_variable": "T",
+    "allowed_variables": [
+      "T"
+    ],
+    "default_column": 1,
+    "suggested_first": 1,
+    "suggested_m": [
+      60,
+      180,
+      360,
+      1440,
+      2880,
+      10080
+    ],
+    "sampling_hz": 0.016666666666666666,
+    "n": 2075259,
+    "channels": 7,
+    "channel_names": [
+      "Global_active_power",
+      "Global_reactive_power",
+      "Voltage",
+      "Global_intensity",
+      "Sub_metering_1",
+      "Sub_metering_2",
+      "Sub_metering_3"
+    ],
+    "channel_units": [
+      "kW",
+      "kW",
+      "V",
+      "A",
+      "Wh",
+      "Wh",
+      "Wh"
+    ],
+    "missing_per_channel": [
+      25979,
+      25979,
+      25979,
+      25979,
+      25979,
+      25979,
+      25979
+    ],
+    "conversion": {
+      "schema": 1,
+      "source_files": [
+        {
+          "path": "dataset/Household_Power/raw/household_power_consumption.txt",
+          "sha256": "4259c9d7ece5dbee9ab8d53682baac68d791c864f0f64a52b4043cb3b90894b7"
+        }
+      ],
+      "channel_names": [
+        "Global_active_power",
+        "Global_reactive_power",
+        "Voltage",
+        "Global_intensity",
+        "Sub_metering_1",
+        "Sub_metering_2",
+        "Sub_metering_3"
+      ],
+      "units": [
+        "kW",
+        "kW",
+        "V",
+        "A",
+        "Wh",
+        "Wh",
+        "Wh"
+      ],
+      "notes": "Date/time kept separately; ? converted to NaN; every original timestamp and row retained."
+    },
+    "original_files": [
+      {
+        "path": "dataset/Household_Power/raw/household_power_consumption.txt",
+        "sha256": "4259c9d7ece5dbee9ab8d53682baac68d791c864f0f64a52b4043cb3b90894b7"
+      }
+    ],
+    "preparation": {
+      "python": "3.11.9",
+      "wfdb": "4.3.1",
+      "hdf5storage": "0.2.2",
+      "pandas": "3.0.5"
+    }
+  }
+]

@@ -1,0 +1,453 @@
+{
+  "collection": {
+    "id": "PAMAP2",
+    "name": "PAMAP2 Physical Activity",
+    "priority": 70,
+    "creators": [
+      "Attila Reiss"
+    ],
+    "paper_authors": [
+      "Attila Reiss",
+      "Didier Stricker"
+    ],
+    "publisher": "UCI Machine Learning Repository",
+    "doi": "10.24432/C5NW2H",
+    "license": "CC BY 4.0",
+    "page": "https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring",
+    "download": "https://archive.ics.uci.edu/static/public/231/pamap2+physical+activity+monitoring.zip",
+    "citation": "Reiss A. PAMAP2 Physical Activity Monitoring [Dataset]. UCI, 2012. Introductory paper: Reiss A, Stricker D, ISWC 2012, doi:10.1109/ISWC.2012.13.",
+    "fs": 100
+  },
+  "archive": {
+    "url": "https://archive.ics.uci.edu/static/public/231/pamap2+physical+activity+monitoring.zip",
+    "final_url": "https://archive.ics.uci.edu/static/public/231/pamap2+physical+activity+monitoring.zip",
+    "bytes": 688226940,
+    "sha256": "76b3580bd5a804121f507717cb498c66a312ef5c774f4a78ac470e6558add352",
+    "downloaded_at_utc": "2026-09-10T05:33:00.456121+00:00"
+  },
+  "crc_check": "passed",
+  "publisher_hashes_checked": 0,
+  "files": [
+    {
+      "path": "dataset/PAMAP2/raw/DataCollectionProtocol.pdf",
+      "original_name": "DataCollectionProtocol.pdf",
+      "archive_member": "PAMAP2_Dataset.zip!PAMAP2_Dataset/DataCollectionProtocol.pdf",
+      "bytes": 44308,
+      "sha256": "8160247da55b1b89880474015d63c0f4a2caa9e79184bf8951b9adb961c163ea",
+      "archive_crc32": "49201efb",
+      "role": "raw_dataset",
+      "ui_enabled": false,
+      "collection": "PAMAP2 Physical Activity",
+      "source_url": "https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring",
+      "download_url": "https://archive.ics.uci.edu/static/public/231/pamap2+physical+activity+monitoring.zip",
+      "authors": [
+        "Attila Reiss"
+      ],
+      "publisher": "UCI Machine Learning Repository",
+      "license": "CC BY 4.0",
+      "doi": "10.24432/C5NW2H",
+      "status": "downloaded",
+      "downloaded_at_utc": "2026-09-10T05:33:00.456121+00:00"
+    },
+    {
+      "path": "dataset/PAMAP2/raw/DescriptionOfActivities.pdf",
+      "original_name": "DescriptionOfActivities.pdf",
+      "archive_member": "PAMAP2_Dataset.zip!PAMAP2_Dataset/DescriptionOfActivities.pdf",
+      "bytes": 26087,
+      "sha256": "ad3f4375b70f6e6e4b3217db9f616ff1fde0a25655c3a520fd0cd3dc1e19f9c5",
+      "archive_crc32": "2172be28",
+      "role": "raw_dataset",
+      "ui_enabled": false,
+      "collection": "PAMAP2 Physical Activity",
+      "source_url": "https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring",
+      "download_url": "https://archive.ics.uci.edu/static/public/231/pamap2+physical+activity+monitoring.zip",
+      "authors": [
+        "Attila Reiss"
+      ],
+      "publisher": "UCI Machine Learning Repository",
+      "license": "CC BY 4.0",
+      "doi": "10.24432/C5NW2H",
+      "status": "downloaded",
+      "downloaded_at_utc": "2026-09-10T05:33:00.456121+00:00"
+    },
+    {
+      "path": "dataset/PAMAP2/raw/Optional/subject101.dat",
+      "original_name": "subject101.dat",
+      "archive_member": "PAMAP2_Dataset.zip!PAMAP2_Dataset/Optional/subject101.dat",
+      "bytes": 121246257,
+      "sha256": "a8b71371406001ae563acad1d7d946ceacd0afeb51b97bfb9a9cbad95c78e52c",
+      "archive_crc32": "95e8ab01",
+      "role": "raw_dataset",
+      "ui_enabled": false,
+      "collection": "PAMAP2 Physical Activity",
+      "source_url": "https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring",
+      "download_url": "https://archive.ics.uci.edu/static/public/231/pamap2+physical+activity+monitoring.zip",
+      "authors": [
+        "Attila Reiss"
+      ],
+      "publisher": "UCI Machine Learning Repository",
+      "license": "CC BY 4.0",
+      "doi": "10.24432/C5NW2H",
+      "status": "downloaded",
+      "downloaded_at_utc": "2026-09-10T05:33:00.456121+00:00"
+    },
+    {
+      "path": "dataset/PAMAP2/raw/Optional/subject105.dat",
+      "original_name": "subject105.dat",
+      "archive_member": "PAMAP2_Dataset.zip!PAMAP2_Dataset/Optional/subject105.dat",
+      "bytes": 72521536,
+      "sha256": "a7c4ccd8d7e8fe21abad8c111229649ec10ca9b353cc29fcc4986c2243301adc",
+      "archive_crc32": "61203e3d",
+      "role": "raw_dataset",
+      "ui_enabled": false,
+      "collection": "PAMAP2 Physical Activity",
+      "source_url": "https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring",
+      "download_url": "https://archive.ics.uci.edu/static/public/231/pamap2+physical+activity+monitoring.zip",
+      "authors": [
+        "Attila Reiss"
+      ],
+      "publisher": "UCI Machine Learning Repository",
+      "license": "CC BY 4.0",
+      "doi": "10.24432/C5NW2H",
+      "status": "downloaded",
+      "downloaded_at_utc": "2026-09-10T05:33:00.456121+00:00"
+    },
+    {
+      "path": "dataset/PAMAP2/raw/Optional/subject106.dat",
+      "original_name": "subject106.dat",
+      "archive_member": "PAMAP2_Dataset.zip!PAMAP2_Dataset/Optional/subject106.dat",
+      "bytes": 60905306,
+      "sha256": "50882fc519f01e8fe200a5a4373daff443e88624d7e8a2d31d759569823fb491",
+      "archive_crc32": "dbcd12ba",
+      "role": "raw_dataset",
+      "ui_enabled": false,
+      "collection": "PAMAP2 Physical Activity",
+      "source_url": "https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring",
+      "download_url": "https://archive.ics.uci.edu/static/public/231/pamap2+physical+activity+monitoring.zip",
+      "authors": [
+        "Attila Reiss"
+      ],
+      "publisher": "UCI Machine Learning Repository",
+      "license": "CC BY 4.0",
+      "doi": "10.24432/C5NW2H",
+      "status": "downloaded",
+      "downloaded_at_utc": "2026-09-10T05:33:00.456121+00:00"
+    },
+    {
+      "path": "dataset/PAMAP2/raw/Optional/subject108.dat",
+      "original_name": "subject108.dat",
+      "archive_member": "PAMAP2_Dataset.zip!PAMAP2_Dataset/Optional/subject108.dat",
+      "bytes": 85403002,
+      "sha256": "e871b2e5692867f8655b69b769e866927739aa288b9da5cc9a15dc930f154336",
+      "archive_crc32": "3a65fe42",
+      "role": "raw_dataset",
+      "ui_enabled": false,
+      "collection": "PAMAP2 Physical Activity",
+      "source_url": "https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring",
+      "download_url": "https://archive.ics.uci.edu/static/public/231/pamap2+physical+activity+monitoring.zip",
+      "authors": [
+        "Attila Reiss"
+      ],
+      "publisher": "UCI Machine Learning Repository",
+      "license": "CC BY 4.0",
+      "doi": "10.24432/C5NW2H",
+      "status": "downloaded",
+      "downloaded_at_utc": "2026-09-10T05:33:00.456121+00:00"
+    },
+    {
+      "path": "dataset/PAMAP2/raw/Optional/subject109.dat",
+      "original_name": "subject109.dat",
+      "archive_member": "PAMAP2_Dataset.zip!PAMAP2_Dataset/Optional/subject109.dat",
+      "bytes": 90594049,
+      "sha256": "a6a8f7521d63fe80bd7f203c5ee1256a2bc8b3772f028ae767256ec1d6a93930",
+      "archive_crc32": "9a522c34",
+      "role": "raw_dataset",
+      "ui_enabled": false,
+      "collection": "PAMAP2 Physical Activity",
+      "source_url": "https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring",
+      "download_url": "https://archive.ics.uci.edu/static/public/231/pamap2+physical+activity+monitoring.zip",
+      "authors": [
+        "Attila Reiss"
+      ],
+      "publisher": "UCI Machine Learning Repository",
+      "license": "CC BY 4.0",
+      "doi": "10.24432/C5NW2H",
+      "status": "downloaded",
+      "downloaded_at_utc": "2026-09-10T05:33:00.456121+00:00"
+    },
+    {
+      "path": "dataset/PAMAP2/raw/PerformedActivitiesSummary.pdf",
+      "original_name": "PerformedActivitiesSummary.pdf",
+      "archive_member": "PAMAP2_Dataset.zip!PAMAP2_Dataset/PerformedActivitiesSummary.pdf",
+      "bytes": 19175,
+      "sha256": "e6404d197499a0b265126b4730258310031644fd066806efd3f73ec8d16d74a9",
+      "archive_crc32": "66033cca",
+      "role": "raw_dataset",
+      "ui_enabled": false,
+      "collection": "PAMAP2 Physical Activity",
+      "source_url": "https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring",
+      "download_url": "https://archive.ics.uci.edu/static/public/231/pamap2+physical+activity+monitoring.zip",
+      "authors": [
+        "Attila Reiss"
+      ],
+      "publisher": "UCI Machine Learning Repository",
+      "license": "CC BY 4.0",
+      "doi": "10.24432/C5NW2H",
+      "status": "downloaded",
+      "downloaded_at_utc": "2026-09-10T05:33:00.456121+00:00"
+    },
+    {
+      "path": "dataset/PAMAP2/raw/Protocol/subject101.dat",
+      "original_name": "subject101.dat",
+      "archive_member": "PAMAP2_Dataset.zip!PAMAP2_Dataset/Protocol/subject101.dat",
+      "bytes": 141698539,
+      "sha256": "80b3fffd089c236ae88098df3b906b8d3c67a858023fe4f75045d78612147266",
+      "archive_crc32": "0f2b670a",
+      "role": "raw_dataset",
+      "ui_enabled": false,
+      "collection": "PAMAP2 Physical Activity",
+      "source_url": "https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring",
+      "download_url": "https://archive.ics.uci.edu/static/public/231/pamap2+physical+activity+monitoring.zip",
+      "authors": [
+        "Attila Reiss"
+      ],
+      "publisher": "UCI Machine Learning Repository",
+      "license": "CC BY 4.0",
+      "doi": "10.24432/C5NW2H",
+      "status": "downloaded",
+      "downloaded_at_utc": "2026-09-10T05:33:00.456121+00:00"
+    },
+    {
+      "path": "dataset/PAMAP2/raw/Protocol/subject102.dat",
+      "original_name": "subject102.dat",
+      "archive_member": "PAMAP2_Dataset.zip!PAMAP2_Dataset/Protocol/subject102.dat",
+      "bytes": 207349310,
+      "sha256": "468f3c6ba3e6e961f383783665265afbcddbbd33a3a84bba0386b7d0d4e3c632",
+      "archive_crc32": "038c96e0",
+      "role": "raw_dataset",
+      "ui_enabled": false,
+      "collection": "PAMAP2 Physical Activity",
+      "source_url": "https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring",
+      "download_url": "https://archive.ics.uci.edu/static/public/231/pamap2+physical+activity+monitoring.zip",
+      "authors": [
+        "Attila Reiss"
+      ],
+      "publisher": "UCI Machine Learning Repository",
+      "license": "CC BY 4.0",
+      "doi": "10.24432/C5NW2H",
+      "status": "downloaded",
+      "downloaded_at_utc": "2026-09-10T05:33:00.456121+00:00"
+    },
+    {
+      "path": "dataset/PAMAP2/raw/Protocol/subject103.dat",
+      "original_name": "subject103.dat",
+      "archive_member": "PAMAP2_Dataset.zip!PAMAP2_Dataset/Protocol/subject103.dat",
+      "bytes": 117863364,
+      "sha256": "5be64631d085e3efc700728395516da3512ff9de17dab30d253508441a98d3f0",
+      "archive_crc32": "3e780cdd",
+      "role": "raw_dataset",
+      "ui_enabled": false,
+      "collection": "PAMAP2 Physical Activity",
+      "source_url": "https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring",
+      "download_url": "https://archive.ics.uci.edu/static/public/231/pamap2+physical+activity+monitoring.zip",
+      "authors": [
+        "Attila Reiss"
+      ],
+      "publisher": "UCI Machine Learning Repository",
+      "license": "CC BY 4.0",
+      "doi": "10.24432/C5NW2H",
+      "status": "downloaded",
+      "downloaded_at_utc": "2026-09-10T05:33:00.456121+00:00"
+    },
+    {
+      "path": "dataset/PAMAP2/raw/Protocol/subject104.dat",
+      "original_name": "subject104.dat",
+      "archive_member": "PAMAP2_Dataset.zip!PAMAP2_Dataset/Protocol/subject104.dat",
+      "bytes": 153227482,
+      "sha256": "7eb272213cbfe11d9e466a2163b6c9c2ed8d2542fc6f08283fd1bf222cac8994",
+      "archive_crc32": "37238300",
+      "role": "raw_dataset",
+      "ui_enabled": false,
+      "collection": "PAMAP2 Physical Activity",
+      "source_url": "https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring",
+      "download_url": "https://archive.ics.uci.edu/static/public/231/pamap2+physical+activity+monitoring.zip",
+      "authors": [
+        "Attila Reiss"
+      ],
+      "publisher": "UCI Machine Learning Repository",
+      "license": "CC BY 4.0",
+      "doi": "10.24432/C5NW2H",
+      "status": "downloaded",
+      "downloaded_at_utc": "2026-09-10T05:33:00.456121+00:00"
+    },
+    {
+      "path": "dataset/PAMAP2/raw/Protocol/subject105.dat",
+      "original_name": "subject105.dat",
+      "archive_member": "PAMAP2_Dataset.zip!PAMAP2_Dataset/Protocol/subject105.dat",
+      "bytes": 173773599,
+      "sha256": "7837cfede57fe45ec20d553c6c2b0c498ab324daae23bfd202c0ffea9f71a7f6",
+      "archive_crc32": "fcafa15f",
+      "role": "raw_dataset",
+      "ui_enabled": false,
+      "collection": "PAMAP2 Physical Activity",
+      "source_url": "https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring",
+      "download_url": "https://archive.ics.uci.edu/static/public/231/pamap2+physical+activity+monitoring.zip",
+      "authors": [
+        "Attila Reiss"
+      ],
+      "publisher": "UCI Machine Learning Repository",
+      "license": "CC BY 4.0",
+      "doi": "10.24432/C5NW2H",
+      "status": "downloaded",
+      "downloaded_at_utc": "2026-09-10T05:33:00.456121+00:00"
+    },
+    {
+      "path": "dataset/PAMAP2/raw/Protocol/subject106.dat",
+      "original_name": "subject106.dat",
+      "archive_member": "PAMAP2_Dataset.zip!PAMAP2_Dataset/Protocol/subject106.dat",
+      "bytes": 168263273,
+      "sha256": "0da1dda3fa56d75d6413fc9198949d3ebc2102d77574cb5fe0739674687609f2",
+      "archive_crc32": "60b600c2",
+      "role": "raw_dataset",
+      "ui_enabled": false,
+      "collection": "PAMAP2 Physical Activity",
+      "source_url": "https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring",
+      "download_url": "https://archive.ics.uci.edu/static/public/231/pamap2+physical+activity+monitoring.zip",
+      "authors": [
+        "Attila Reiss"
+      ],
+      "publisher": "UCI Machine Learning Repository",
+      "license": "CC BY 4.0",
+      "doi": "10.24432/C5NW2H",
+      "status": "downloaded",
+      "downloaded_at_utc": "2026-09-10T05:33:00.456121+00:00"
+    },
+    {
+      "path": "dataset/PAMAP2/raw/Protocol/subject107.dat",
+      "original_name": "subject107.dat",
+      "archive_member": "PAMAP2_Dataset.zip!PAMAP2_Dataset/Protocol/subject107.dat",
+      "bytes": 145823268,
+      "sha256": "a02195e9599eb249f79103912d27eb4f62d8a0f59e4763b0dd8250fee5f3f020",
+      "archive_crc32": "f429bf32",
+      "role": "raw_dataset",
+      "ui_enabled": false,
+      "collection": "PAMAP2 Physical Activity",
+      "source_url": "https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring",
+      "download_url": "https://archive.ics.uci.edu/static/public/231/pamap2+physical+activity+monitoring.zip",
+      "authors": [
+        "Attila Reiss"
+      ],
+      "publisher": "UCI Machine Learning Repository",
+      "license": "CC BY 4.0",
+      "doi": "10.24432/C5NW2H",
+      "status": "downloaded",
+      "downloaded_at_utc": "2026-09-10T05:33:00.456121+00:00"
+    },
+    {
+      "path": "dataset/PAMAP2/raw/Protocol/subject108.dat",
+      "original_name": "subject108.dat",
+      "archive_member": "PAMAP2_Dataset.zip!PAMAP2_Dataset/Protocol/subject108.dat",
+      "bytes": 190019653,
+      "sha256": "81ce6b21b9c1e01dc02099c4f9387699547b08b28b387d09a56e0cb0a8af22fc",
+      "archive_crc32": "0284deaa",
+      "role": "raw_dataset",
+      "ui_enabled": false,
+      "collection": "PAMAP2 Physical Activity",
+      "source_url": "https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring",
+      "download_url": "https://archive.ics.uci.edu/static/public/231/pamap2+physical+activity+monitoring.zip",
+      "authors": [
+        "Attila Reiss"
+      ],
+      "publisher": "UCI Machine Learning Repository",
+      "license": "CC BY 4.0",
+      "doi": "10.24432/C5NW2H",
+      "status": "downloaded",
+      "downloaded_at_utc": "2026-09-10T05:33:00.456121+00:00"
+    },
+    {
+      "path": "dataset/PAMAP2/raw/Protocol/subject109.dat",
+      "original_name": "subject109.dat",
+      "archive_member": "PAMAP2_Dataset.zip!PAMAP2_Dataset/Protocol/subject109.dat",
+      "bytes": 3891140,
+      "sha256": "5109d5cd8334769566b4ae602adf3e5f4bb7b9ee8ca678f0c481d333114b07c7",
+      "archive_crc32": "18bd062c",
+      "role": "raw_dataset",
+      "ui_enabled": false,
+      "collection": "PAMAP2 Physical Activity",
+      "source_url": "https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring",
+      "download_url": "https://archive.ics.uci.edu/static/public/231/pamap2+physical+activity+monitoring.zip",
+      "authors": [
+        "Attila Reiss"
+      ],
+      "publisher": "UCI Machine Learning Repository",
+      "license": "CC BY 4.0",
+      "doi": "10.24432/C5NW2H",
+      "status": "downloaded",
+      "downloaded_at_utc": "2026-09-10T05:33:00.456121+00:00"
+    },
+    {
+      "path": "dataset/PAMAP2/raw/readme.pdf",
+      "original_name": "readme.pdf",
+      "archive_member": "PAMAP2_Dataset.zip!PAMAP2_Dataset/readme.pdf",
+      "bytes": 59070,
+      "sha256": "99a0339f1d754089fc2f7f2c24f5a47888a51dc0646a8b210af60358c00da30d",
+      "archive_crc32": "3e140780",
+      "role": "raw_dataset",
+      "ui_enabled": false,
+      "collection": "PAMAP2 Physical Activity",
+      "source_url": "https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring",
+      "download_url": "https://archive.ics.uci.edu/static/public/231/pamap2+physical+activity+monitoring.zip",
+      "authors": [
+        "Attila Reiss"
+      ],
+      "publisher": "UCI Machine Learning Repository",
+      "license": "CC BY 4.0",
+      "doi": "10.24432/C5NW2H",
+      "status": "downloaded",
+      "downloaded_at_utc": "2026-09-10T05:33:00.456121+00:00"
+    },
+    {
+      "path": "dataset/PAMAP2/raw/readme.pdf",
+      "original_name": "readme.pdf",
+      "archive_member": "readme.pdf",
+      "bytes": 59070,
+      "sha256": "99a0339f1d754089fc2f7f2c24f5a47888a51dc0646a8b210af60358c00da30d",
+      "archive_crc32": "3e140780",
+      "role": "raw_dataset",
+      "ui_enabled": false,
+      "collection": "PAMAP2 Physical Activity",
+      "source_url": "https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring",
+      "download_url": "https://archive.ics.uci.edu/static/public/231/pamap2+physical+activity+monitoring.zip",
+      "authors": [
+        "Attila Reiss"
+      ],
+      "publisher": "UCI Machine Learning Repository",
+      "license": "CC BY 4.0",
+      "doi": "10.24432/C5NW2H",
+      "status": "downloaded",
+      "downloaded_at_utc": "2026-09-10T05:33:00.456121+00:00"
+    },
+    {
+      "path": "dataset/PAMAP2/raw/subjectInformation.pdf",
+      "original_name": "subjectInformation.pdf",
+      "archive_member": "PAMAP2_Dataset.zip!PAMAP2_Dataset/subjectInformation.pdf",
+      "bytes": 17851,
+      "sha256": "f26ee309f1496c615855f91a184f9a7a2a688a852e53e363a6d1a6f4db070031",
+      "archive_crc32": "1cb57ca7",
+      "role": "raw_dataset",
+      "ui_enabled": false,
+      "collection": "PAMAP2 Physical Activity",
+      "source_url": "https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring",
+      "download_url": "https://archive.ics.uci.edu/static/public/231/pamap2+physical+activity+monitoring.zip",
+      "authors": [
+        "Attila Reiss"
+      ],
+      "publisher": "UCI Machine Learning Repository",
+      "license": "CC BY 4.0",
+      "doi": "10.24432/C5NW2H",
+      "status": "downloaded",
+      "downloaded_at_utc": "2026-09-10T05:33:00.456121+00:00"
+    }
+  ],
+  "excluded": []
+}

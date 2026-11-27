@@ -5,7 +5,8 @@ Chỉ đọc CSV thô (bench_config, bf_ref_v4.m, exp0_mass_versions.m) và ghi 
 không sửa tệp thô.
 
 Đầu ra:
-  v4_accuracy.csv  : mỗi (thực nghiệm, cấu hình, thuật toán) – số lần MATCH / TIE / MISMATCH so với Brute Force.
+  v4_accuracy.csv  : mỗi (thực nghiệm, cấu hình, thuật toán) – số lần MATCH / TIE / MISMATCH so với Brute Force
+      và tổng thời gian của các lần chạy đó (total_time_s, giây).
       MATCH: cùng cặp {i, j}; TIE: cặp khác nhưng nằm trong danh sách cặp đồng hạng của Brute Force
       (bf_ref_v4_ties.csv); MISMATCH: còn lại. Cấu hình không có Brute Force: ref = "none" (không xếp loại).
   v4_time.csv      : trung vị thời gian mỗi (thực nghiệm, cấu hình, thuật toán) và speedup so với Brute Force
@@ -117,13 +118,13 @@ def main():
                     pair = tuple(sorted((int(float(r['motif_i'])), int(float(r['motif_j'])))))
                     cnt[classify(pair, bf, TIES.get(k, set()))] += 1
                 acc.append([exp, *k, alg, len(rs), cnt['MATCH'], cnt['TIE'], cnt['MISMATCH'],
-                            'bf' if bf else 'none'])
+                            'bf' if bf else 'none', f"{sum(fnum(r['time_s']) for r in rs):.6g}"])
             t = median([fnum(r['time_s']) for r in rs])
             tbf = fnum(bf['time_s']) if bf else float('nan')
             tim.append([exp, *k, alg, len(rs), f'{t:.6g}', f'{tbf:.6g}' if bf else '',
                         f'{tbf / t:.6g}' if bf and t > 0 else ''])
     write('v4_accuracy.csv', ['experiment', 'dataset', 'seed', 'param', 'n', 'm', 'algorithm', 'runs', 'match',
-                              'tie', 'mismatch', 'ref'], acc)
+                              'tie', 'mismatch', 'ref', 'total_time_s'], acc)
     write('v4_time.csv', ['experiment', 'dataset', 'seed', 'param', 'n', 'm', 'algorithm', 'runs', 'median_s',
                           'bf_time_s', 'speedup_vs_bf'], tim)
 
