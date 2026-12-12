@@ -1,0 +1,126 @@
+{
+  "description": "SHA-256 (line endings normalised to LF) of the authors' original files in src/, the fixed copies and the adapter files. testOriginalAdapters checks the files against this list; regenerate it only together with README.md and patches/ when a fix or an optimization (OPT) changes.",
+  "date": "2026-12-11",
+  "files": [
+    {
+      "path": "src/MOMP/momp_v9.m",
+      "role": "source",
+      "sha256_lf": "d66e9dd3436db40487fe9df984f0ad533df720c6a686ca53efe50b5ea861a711"
+    },
+    {
+      "path": "src/MOMP/mpx_v2.m",
+      "role": "source",
+      "sha256_lf": "79aba74d24c1f4d61c8dd235e99e4de5cc5e60e95f524eda863668b0cb02facb"
+    },
+    {
+      "path": "src/MOMP/ktip_v1.m",
+      "role": "source",
+      "sha256_lf": "b96a797eab866f081e0d18f8172a2761d77b6fbc1dc69cc21464c337ba52a334"
+    },
+    {
+      "path": "src/MOMP/paa.m",
+      "role": "source",
+      "sha256_lf": "7480023c6bc696d1d30c6f5568e069563329418c1e0f0c73e9232f7299a5d37d"
+    },
+    {
+      "path": "src/STAMP/Time_series_Self_Join_Fast.m",
+      "role": "source",
+      "sha256_lf": "4ed2f7f3b20923934868e52cc63d0b639d56d98b7f98b5728c888b39ce8a5a87"
+    },
+    {
+      "path": "src/STOMP/mstamp.m",
+      "role": "source",
+      "sha256_lf": "c75187339a0f243fcf22811abc2fc10a6e372236f105fc98f681597ba40f1266"
+    },
+    {
+      "path": "src/MASS/MASS_V2.m",
+      "role": "source",
+      "sha256_lf": "7e6dd57ba2676792d69d0eee53c4c003441959631df667fbe4e39104146c9276"
+    },
+    {
+      "path": "src/MASS/MASS_V3.m",
+      "role": "source",
+      "sha256_lf": "1cecaa9cb3cf1e8479c09cfa329c7ed9b833be5db617deb85a8a9cb9418e4f5c"
+    },
+    {
+      "path": "src/MASS/MASS_V4.m",
+      "role": "source",
+      "sha256_lf": "fa10b247a3d5e993eca5f34ab57ece93e4a09795dfd679ff8b0b1c2b96c28d89"
+    },
+    {
+      "path": "ui/integrations/ORIGINAL/MOMP/momp_v9.m",
+      "role": "fixed",
+      "sha256_lf": "8644abc0ffe32c346fc05e0a3ffd0ca32a792c59a83e5a5edd648a0dbb6b22a7"
+    },
+    {
+      "path": "ui/integrations/ORIGINAL/STAMP/Time_series_Self_Join_Fast.m",
+      "role": "fixed",
+      "sha256_lf": "3ea7dacc1c896802f8e18f3c7ce1dec534b9226f3d608a451b1068b7e83527c2"
+    },
+    {
+      "path": "ui/integrations/ORIGINAL/STAMP/stamp_mass.m",
+      "role": "fixed",
+      "sha256_lf": "32c6759529d413469865e8d06e5c5eb84101cd5c2dfbb09a716d3a81edd27ebf"
+    },
+    {
+      "path": "ui/integrations/ORIGINAL/STOMP/mstamp.m",
+      "role": "fixed",
+      "sha256_lf": "af5aa97298b44e25e6206b457fe3c9c1bc33576c7d83513097cd53eff6647075"
+    },
+    {
+      "path": "ui/integrations/ORIGINAL/run_original.m",
+      "role": "project",
+      "sha256_lf": "26c077eed1953401d5a09afd7bcc5832371cb554148cbfbe3b720d49512719cf"
+    },
+    {
+      "path": "ui/integrations/ORIGINAL/BRUTEFORCE/bf_pure_2loop.m",
+      "role": "project",
+      "sha256_lf": "80ed46f9034c70323581a8fcf750df3e039f043f0eae89c33e34eaff3621b762"
+    },
+    {
+      "path": "ui/integrations/ORIGINAL/helpers/zNorm.m",
+      "role": "project",
+      "sha256_lf": "9c2565180c50f87fb92cd92de29cba32686d2b6b0125238f152e680c7293cf54"
+    },
+    {
+      "path": "ui/integrations/ORIGINAL/stubs/box.m",
+      "role": "project",
+      "sha256_lf": "8ff879c3212f15fcbe3e5cf350f5e4de4d66a9a1cfa60f80eae7aadfba65b3de"
+    },
+    {
+      "path": "ui/integrations/ORIGINAL/stubs/figure.m",
+      "role": "project",
+      "sha256_lf": "e009e3c77d188d315ea7983804271986f0b08dc20ca949583604a7650294fcb9"
+    },
+    {
+      "path": "ui/integrations/ORIGINAL/stubs/hold.m",
+      "role": "project",
+      "sha256_lf": "f48608f782b29d4cac90c91ee9473435450842a918645efe1ba9a3a946cb02d2"
+    },
+    {
+      "path": "ui/integrations/ORIGINAL/stubs/plot.m",
+      "role": "project",
+      "sha256_lf": "09a2126c76750ac03635eb49a12538b18acb317401e2c3c0cfa86eb3935b8cbe"
+    },
+    {
+      "path": "ui/integrations/ORIGINAL/stubs/subplot.m",
+      "role": "project",
+      "sha256_lf": "4e33fa1b688477012be2d3ccc5aa140b33838e7f9cbde77d3487be014b3b761a"
+    },
+    {
+      "path": "ui/integrations/ORIGINAL/stubs/title.m",
+      "role": "project",
+      "sha256_lf": "af67e362d1cc7fa4c087256c282de6c5100019de1f96853a66a8fd22d5fc09bf"
+    },
+    {
+      "path": "ui/integrations/ORIGINAL/stubs/zscore.m",
+      "role": "project",
+      "sha256_lf": "e01403c50c657e7e841c2a91b0b3d6b562ed080f85457df351550f6ec45b7dba"
+    },
+    {
+      "path": "ui/integrations/ORIGINAL/stubs_print/fprintf.m",
+      "role": "project",
+      "sha256_lf": "8d42abd7bfc5d0fc54c83aa6a93ec6c5857aad898fe481bf94c5983e617863ea"
+    }
+  ]
+}

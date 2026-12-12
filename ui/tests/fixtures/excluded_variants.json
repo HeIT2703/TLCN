@@ -1,0 +1,14 @@
+{
+  "removed_on": "2026-11-04",
+  "reason": "User-selected removal from the specialized fixed-length self-join project. Do not import or advertise these variants.",
+  "paths": [
+    "src/MASS/extensions/MASS_absolute.m",
+    "src/MASS/extensions/MASS_weighted.m",
+    "src/MOMP/github_699300b/momp_v4_AB.m",
+    "src/MOMP/github_699300b/momp_v5_AB.m",
+    "src/MOMP/momp_v9_global.m",
+    "src/STAMP/ab_join/Time_series_Join_Fast.m",
+    "src/STAMP/ab_join/Time_series_Join_Fast_Parfor.m",
+    "src/STAMP/anytime_gui/interactiveMatrixProfile.m"
+  ]
+}

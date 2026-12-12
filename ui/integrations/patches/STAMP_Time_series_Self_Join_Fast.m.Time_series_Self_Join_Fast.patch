@@ -1,0 +1,48 @@
+--- src/STAMP/Time_series_Self_Join_Fast.m
++++ ui/integrations/STAMP/Time_series_Self_Join_Fast.m
+@@ -16,7 +16,7 @@
+ 
+ function [MatrixProfile, MPindex] = Time_series_Self_Join_Fast(A, SubsequenceLength)
+ %% set trivial match exclusion zone
+-exclusionZone = round(SubsequenceLength/4);
++exclusionZone = floor(SubsequenceLength/2); % MOMP Lab: common exclusion.
+ 
+ %% check input
+ if SubsequenceLength > length(A)/2
+@@ -36,15 +36,21 @@
+ [X, n, sumx2, sumx, meanx, sigmax2, sigmax] = ...
+     fastfindNNPre(A, SubsequenceLength);
+ 
++valid = movmax(A,[0 SubsequenceLength-1],'Endpoints','discard') > movmin(A,[0 SubsequenceLength-1],'Endpoints','discard');
++MatrixProfile(:)=inf;
+ %% compute the matrix profile
+ pickedIdx = randperm(MatrixProfileLength);
+ for i = 1:MatrixProfileLength
+     % compute the distance profile
+     idx = pickedIdx(i);
++    motifdemo.checkpoint(i-1, MatrixProfileLength, "STAMP · MASS / FFT", MatrixProfile, MPindex, ...
++        struct('nextQueryIndex',idx));
++    if ~valid(idx), continue; end
+     subsequence = A(idx:idx+SubsequenceLength-1);
+     distanceProfile = fastfindNN(X, subsequence, n, SubsequenceLength, ...
+         sumx2, sumx, meanx, sigmax2, sigmax);
+-    distanceProfile = abs(distanceProfile);
++    distanceProfile = sqrt(max(0,real(distanceProfile.^2)));
++    distanceProfile(~valid)=inf;
+     
+     % apply exclusion zone
+     exclusionZoneStart = max(1, idx-exclusionZone);
+@@ -52,7 +58,7 @@
+     distanceProfile(exclusionZoneStart:exclusionZoneEnd) = inf;
+     
+     % figure out and store the neareest neighbor
+-    if i == 1
++    if false % Uniform update also handles skipped constant first queries
+         MatrixProfile = distanceProfile;
+         MPindex(:) = idx;
+         [MatrixProfile(idx), MPindex(idx)] = min(distanceProfile);
+@@ -96,4 +102,4 @@
+ %computing the distances -- O(n) time
+ dist = (sumx2 - 2*sumx.*meanx + m*(meanx.^2))./sigmax2 - 2*(z(m:n) - sumy.*meanx)./sigmax + sumy2;
+ %dist = 1-dist./(2*m);
+-dist = sqrt(dist);+dist = sqrt(dist);

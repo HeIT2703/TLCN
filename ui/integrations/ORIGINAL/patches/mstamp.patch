@@ -1,0 +1,13 @@
+diff --git a/src/STOMP/mstamp.m b/ui/integrations/ORIGINAL/STOMP/mstamp.m
+index 710fdfc..1a4498e 100644
+--- a/src/STOMP/mstamp.m
++++ b/ui/integrations/ORIGINAL/STOMP/mstamp.m
+@@ -21,7 +21,7 @@
+ function [pro_mul, pro_idx] = ...
+     mstamp(data, sub_len, must_dim, exc_dim)
+ %% get various length
+-exc_zone = round(sub_len / 2);
++exc_zone = floor(sub_len / 2); % [FIX 1] common exclusion |i-j| > floor(m/2) (was round(m/2))
+ data_len = size(data, 1);
+ pro_len = data_len - sub_len + 1;
+ n_dim = size(data, 2);

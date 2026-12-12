@@ -1,0 +1,22 @@
+# Thư mục chạy worker do MOMP Lab sinh ra và file kết quả test tạm
+/results/
+ui/tests/last_results.mat
+
+# Môi trường Python cục bộ cho GPU và cache công cụ
+/.venv-gpu/
+/.codegraph/
+*.asv
+*.m~
+~$*
+__pycache__/
+*.pyc
+
+# Dữ liệu thô tải về từ nguồn ngoài
+/dataset/**/raw/
+
+# Tài liệu, công cụ và thực nghiệm lưu cục bộ. Bản nộp nằm trong final_report/.
+/bao-cao/
+/docs/
+/tools/
+/tmp_exp_verify/
+/review_output/

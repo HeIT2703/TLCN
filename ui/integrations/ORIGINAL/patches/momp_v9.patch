@@ -1,0 +1,151 @@
+diff --git a/src/MOMP/momp_v9.m b/ui/integrations/ORIGINAL/MOMP/momp_v9.m
+index c23c409..4fa4309 100644
+--- a/src/MOMP/momp_v9.m
++++ b/ui/integrations/ORIGINAL/MOMP/momp_v9.m
+@@ -48,12 +48,17 @@ function [momp_out, momp_loc] = momp_v9(T, m, verbose, run_mp, plotting)
+     if m < 512, dd = (2^floor(log2(m))) / 16; else, dd = (2^floor(log2(m))) / 128; end
+     dd = 64;
+     % Computing initial bsf value by picking random indices from 1:n-m+1 
++    % [FIX 5] vals is never used (bsf = inf below). A gap > m between two indices of 1:n-m+1
++    % exists only when n > 2m; otherwise the loop never ends. Skip it then; for n > 2m it runs
++    % unchanged (same random draws).
++    if n_orig - m > floor(m)
+     while true
+         [vals] = randi(n_orig-m+1, 2,1);
+         if vals(2)-vals(1) > floor(m)
+             break;
+         end
+     end
++    end
+ 
+     
+     bsf = inf; bsfloc = nan;
+@@ -100,6 +105,7 @@ function [momp_out, momp_loc] = momp_v9(T, m, verbose, run_mp, plotting)
+ 
+     while true
+         if dd > 1, curr_ktip = ktip(1:end, log2(dd)); else, curr_ktip = last_ktip; end
++        if dd == 1, T = T_orig(indices); end % [FIX 4] full resolution: original samples, no cat_T level shifts
+         [lbmp, camp, uamp, ~, local_bsf_loc, ip, uamp_time, lbmp_time] = upsample_approximate_mp(T, m, dd, indices, curr_ktip, plotting);
+         
+         refine_tic = tic;
+@@ -112,6 +118,8 @@ function [momp_out, momp_loc] = momp_v9(T, m, verbose, run_mp, plotting)
+             [pruned_T, pruned_indices] = prune(T_orig, m, indices, lbmp, bsf);
+         end
+         prune_time = toc(prune_tic);
++        % [FIX 3] every location pruned (lbMP > bsf everywhere): finish with the current bsf
++        if dd > 1 && isempty(pruned_indices), dd = 1; end
+         
+         pruning = 1 - (length(pruned_T) / n_orig) ;
+         
+@@ -156,15 +164,18 @@ function [momp_out, momp_loc] = momp_v9(T, m, verbose, run_mp, plotting)
+             if run_mp, fprintf('>> Speedup: %dX \n', floor(mp_time/momp_time)); end
+             
+             if plot_final_motif
++                % [FIX 6] the plot takes m+1 samples from each location; stop at n_orig (the last
++                % subsequence starts at n_orig-m+1). Unchanged when loc+m <= n_orig.
++                e1 = min(momp_loc(1)+m, n_orig); e2 = min(momp_loc(2)+m, n_orig);
+                 figure;
+                 subplot(2,1,1); plot(T_orig, 'b', 'LineWidth', 1); hold on;
+-                plot((momp_loc(1):momp_loc(1)+m), T_orig(momp_loc(1):momp_loc(1)+m), 'r', 'LineWidth', 1);
+-                plot((momp_loc(2):momp_loc(2)+m), T_orig(momp_loc(2):momp_loc(2)+m), 'r', 'LineWidth', 1);
++                plot((momp_loc(1):e1), T_orig(momp_loc(1):e1), 'r', 'LineWidth', 1);
++                plot((momp_loc(2):e2), T_orig(momp_loc(2):e2), 'r', 'LineWidth', 1);
+                 title('Input Time Series', 'FontSize',14); box off;
+                 subplot(2,1,2);
+-                plot(zscore(T_orig(momp_loc(1):momp_loc(1)+m)), 'b', 'LineWidth', 2);
++                plot(zscore(T_orig(momp_loc(1):e1)), 'b', 'LineWidth', 2);
+                 hold on;
+-                plot(zscore(T_orig(momp_loc(2):momp_loc(2)+m)), 'r', 'LineWidth', 1);
++                plot(zscore(T_orig(momp_loc(2):e2)), 'r', 'LineWidth', 1);
+                 title(sprintf('MOMP : T_{%d} and T_{%d} (znorm)', momp_loc(1), momp_loc(2)),'FontSize',14);
+                 box off;
+             end
+@@ -243,9 +254,15 @@ function [lbmp, camp, uamp, absf, absf_loc, uktip, uamp_time, lbmp_time] = upsam
+     if dd > 1, [Tds, ~] = paa(T, floor(n/dd)); else, Tds = T; end
+     mds = floor(m/dd);
+ 
+-    [amp, ~, loc, ~] = mpx_v2(Tds, floor(mds/2), mds);
+-    absf_loc = (loc(1:2,1) * dd) - dd + 1;
+-    absf_loc = indices(absf_loc);
++    if dd > 1
++        [amp, ~, loc, ~] = mpx_v2(Tds, floor(mds/2), mds);
++        absf_loc = (loc(1:2,1) * dd) - dd + 1;
++        absf_loc = indices(absf_loc);
++    else
++        % [FIX 4] full resolution: only real windows (no window spans a seam between
++        % surviving runs) and the common exclusion |i-j| > floor(m/2) in original indices
++        [amp, absf_loc] = exact_mp_on_runs(Tds, m, indices);
++    end
+     
+     
+     if plotting
+@@ -276,16 +293,27 @@ end
+ function [bsf, bsfloc] = refine(T, m, bsf, bsfloc, amloc, dd)
+ 
+ 
++    if any(~isfinite(amloc)), return; end % [FIX 3] no candidate pair at this level
++    amloc = sort(amloc);
+     ii = amloc(1); jj = amloc(2);
+     
+    
+-    st1 = max([1, ii - dd + 1]); end1 = ii + m + dd - 1;
+-    st2 = max([jj - dd + 1, end1]); end2 = min([length(T), jj + m + dd - 1]);
+-    
+-    indices = [(st1:end1), (st2:end2)];
+-    T_temp = [T(st1:end1); T(st2:end2)];
++    st1 = max([1, ii - dd + 1]); end1 = min([length(T), ii + m + dd - 1]);
++    st2 = max([1, jj - dd + 1]); end2 = min([length(T), jj + m + dd - 1]);
++    
++    % [FIX 2] the two neighbourhoods overlap or touch: one contiguous piece (no duplicated
++    % sample); otherwise separate them by NaN so no window spans the seam
++    % (mpx_v2 skips windows that contain NaN)
++    if st2 <= end1 + 1
++        indices = (st1:end2);
++        T_temp = T(st1:end2);
++    else
++        indices = [(st1:end1), NaN, (st2:end2)];
++        T_temp = [T(st1:end1); NaN; T(st2:end2)];
++    end
+ 
+-    [mp, ~, loc, ~] = mpx_v2(T_temp, floor(m/2), m);
++    % [FIX 1] common exclusion |i-j| > floor(m/2) (minlag of mpx_v2 is inclusive)
++    [mp, ~, loc, ~] = mpx_v2(T_temp, floor(m/2) + 1, m);
+     
+     currbsf = min(mp);
+ 
+@@ -296,6 +324,27 @@ function [bsf, bsfloc] = refine(T, m, bsf, bsfloc, amloc, dd)
+    
+ end
+ 
++function [amp, loc] = exact_mp_on_runs(T, m, indices)
++    % [FIX 4] matrix profile of the surviving samples at full resolution. Runs that are
++    % not contiguous in the original series are separated by one NaN, so every window
++    % is a real subsequence; a window across two runs has offset >= m+1 in Tsep, so the
++    % inclusive minlag floor(m/2)+1 is exactly the common exclusion in original indices.
++    n = length(T);
++    amp = NaN(max(n - m + 1, 0), 1); loc = [NaN; NaN];
++    if n < m + 1, return; end
++    newRun = [false; diff(indices(:)) ~= 1];
++    shift = cumsum(newRun);
++    Tsep = NaN(n + shift(end), 1);
++    Tsep((1:n)' + shift) = T;
++    if numel(Tsep) - m + 1 < 2, return; end
++    [mpSep, ~, locSep, ~] = mpx_v2(Tsep, floor(m/2) + 1, m);
++    amp = mpSep((1:n-m+1)' + shift(1:n-m+1));
++    if any(~isfinite(locSep(1:2,1))), return; end
++    back = zeros(numel(Tsep), 1); back((1:n)' + shift) = (1:n)';
++    loc = indices(back(locSep(1:2,1)));
++    loc = loc(:);
++end
++
+ function [aligned_T, split] = cat_T(T1, T2, dd)
+ 
+     if isrow(T1), T1 = T1'; end
+@@ -333,6 +382,7 @@ end
+ function [pruned_T, pruned_indices] = prune(T, m, indices, uamp, bsf)
+ 
+     targets = find(uamp <= bsf);
++    if isempty(targets), pruned_T = []; pruned_indices = []; return; end % [FIX 3] avoid idxFilter crash
+     
+     [pruned_T, pruned_indices] = idxFilter(T, targets, indices, m);
+ %     pruned_T = T(pruned_indices);
