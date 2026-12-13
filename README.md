@@ -21,9 +21,10 @@ Các chỗ sửa tối thiểu (FIX 1–6) và tối ưu theo môi trường ch�
 [`ui/integrations/ORIGINAL/README.md`](ui/integrations/ORIGINAL/README.md), kèm `manifest.json` (SHA-256) và
 `patches/`. Các bản tích hợp nêu ở trên (MOMP v2–v6, GPU, Brute Force nhân ma trận khối) dùng trong giao diện MOMP Lab.
 
-Báo cáo nằm trong `final_report/` (bản 13/12/2026). Mọi số liệu của Chương 4–5 đã đo xong; trong các bảng của
-thực nghiệm 6 (mục 5.7: lưới mở rộng tới n = 2^18, m = 8.192 và năm chuỗi thật dài), chỉ MPX và MOMP được đo, ô "–" là
-thuật toán không chạy ở cấu hình đó.
+Báo cáo nằm trong `final_report/` (bản viết lại Chương 4–5 ngày 13/12/2026: chín thực nghiệm, mỗi thực nghiệm dùng cả
+lưới cấu hình và năm chuỗi thật dài). Ngoài lưới chính (lưới m = 4.096, n = 2^18, EOG50 ở n = 2^17 và chuỗi thật dài)
+chỉ MPX và MOMP được đo ở mọi ô; trong các bảng, "–" là chưa đo, "k.a.d." là không áp dụng (STAMP · MASS V3 khi
+m ≥ 4.096). Thực nghiệm 7 có thêm một thí nghiệm có kiểm soát mức nhiễu (random walk có cấy motif, n = 2^16, m = 512).
 
 - [`final_report/TIEU_LUAN_CHUYEN_NGANH_CH4_CH5.docx`](final_report/TIEU_LUAN_CHUYEN_NGANH_CH4_CH5.docx)
 - [`final_report/TIEU_LUAN_CHUYEN_NGANH_CH4_CH5.pdf`](final_report/TIEU_LUAN_CHUYEN_NGANH_CH4_CH5.pdf)
