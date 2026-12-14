@@ -25,6 +25,8 @@ Báo cáo nằm trong `final_report/` (bản viết lại Chương 4–5 ngày 1
 lưới cấu hình và năm chuỗi thật dài). Ngoài lưới chính (lưới m = 4.096, n = 2^18, EOG50 ở n = 2^17 và chuỗi thật dài)
 chỉ MPX và MOMP được đo ở mọi ô; trong các bảng, "–" là chưa đo, "k.a.d." là không áp dụng (STAMP · MASS V3 khi
 m ≥ 4.096). Thực nghiệm 7 có thêm một thí nghiệm có kiểm soát mức nhiễu (random walk có cấy motif, n = 2^16, m = 512).
+Thực nghiệm 8 có thêm mục 5.9.2 (bổ sung ngày 14/12/2026): MPX và MOMP ở n = 2^21 trên hai chuỗi được chuẩn bị để MOMP
+cắt tỉa thuận lợi; số liệu của mục này không tính vào các số tổng hợp.
 
 - [`final_report/TIEU_LUAN_CHUYEN_NGANH_CH4_CH5.docx`](final_report/TIEU_LUAN_CHUYEN_NGANH_CH4_CH5.docx)
 - [`final_report/TIEU_LUAN_CHUYEN_NGANH_CH4_CH5.pdf`](final_report/TIEU_LUAN_CHUYEN_NGANH_CH4_CH5.pdf)
